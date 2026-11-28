@@ -48,7 +48,10 @@ export function initChatbot() {
   async function configure(focusInput = false) {
     if (checking) return;
     checking = true;
-    config = null; controls(); updateLauncher();
+    // A background recheck keeps the last answer until the new one arrives: clearing it first hid
+    // the launcher for the length of every request, once a minute (site#33). Opening the panel
+    // still waits for a fresh answer before the input is enabled.
+    if (focusInput) { config = null; controls(); }
     try {
       const response = await fetch('/api/chat', {cache: 'no-store', signal: AbortSignal.timeout(8_000)});
       if (!response.ok) throw new Error();
@@ -58,6 +61,7 @@ export function initChatbot() {
       disclosure.textContent = value.stub ? 'This local demo uses fixed replies. Messages stay on this server.' : value.available ? 'Claude answers from this site. Anthropic receives messages to generate replies. Answers can be wrong.' : 'The chat is not available yet. The FAQ can help.';
       logging.hidden = !value.logging;
     } catch {
+      config = null;
       disclosure.textContent = 'The chat is not available. Please read the FAQ on the About page.';
       logging.hidden = true;
     }
