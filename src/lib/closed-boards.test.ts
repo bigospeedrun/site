@@ -84,7 +84,7 @@ test('the exact-dft board carries one note, links OpenAI at the pinned commit, a
   type Row = {id: string; score: string; score_relation?: string};
   assert(dft.records.every((r: Row) => versusHalf(r.score) < 0 || r.score_relation === 'strict-upper-bound'), 'every row is below 1/2 or a strict 1/2');
   assert.deepEqual(dft.records.filter((r: Row) => versusHalf(r.score) === 0).map((r: Row) => r.id), ['halit-dft-routeb-228']);
-  assert.match(text, /Halit Ziya KARTAL's proof from verifier PR 228, which our maintainer rebuild made Lean Verified, now leads the board/);
+  assert.match(text, /Halit Ziya KARTAL's proof from verifier PR 228 is Lean Verified \(we rebuilt it unchanged\) and now leads the board/);
   assert.equal(versusHalf('4999999999999999999999999999999999999999/9999999999999999999999999999999999999999'), -1);
   assert.equal(versusHalf('1/2'), 0);
 });
