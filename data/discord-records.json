@@ -5847,7 +5847,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-pr-223",
+        "leader": "halit-dft-routeb-228",
         "direction": "higher",
         "records": [
           {
@@ -5941,6 +5941,16 @@
               "Ryan Shea"
             ],
             "bound": "O(n log^(1 - 0.0012331685) n)"
+          },
+          {
+            "id": "halit-dft-routeb-228",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Halit Ziya KARTAL"
+            ],
+            "bound": "O(n log^(1/2 + epsilon) n), for every fixed epsilon > 0"
           },
           {
             "id": "direct-issue-16",
@@ -10121,7 +10131,8 @@
     "[\"other-busy-beaver-zfc\",\"jamesyc:192\",\"192\",\"attained\"]:record",
     "[\"subset-sum\",\"direct-issue-226\",\"9999/20000\",\"attained\"]:lean",
     "[\"integer-factoring\",\"gldanoob-two-thirds-2026\",\"301/3\",\"attained\"]:record",
-    "[\"integer-factoring-randomized\",\"keybreak-sjtu-randomized-1-3-2026\",\"1/3\",\"attained\",\"297/100\"]:record"
+    "[\"integer-factoring-randomized\",\"keybreak-sjtu-randomized-1-3-2026\",\"1/3\",\"attained\",\"297/100\"]:record",
+    "[\"exact-dft\",\"halit-dft-routeb-228\",\"1/2\",\"strict-upper-bound\"]:lean"
   ],
   "deferred": [
     {

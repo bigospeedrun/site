@@ -492,6 +492,49 @@
       }
     },
     {
+      "id": "halit-dft-routeb-228",
+      "kind": "improvement",
+      "score": "1/2",
+      "tier": "verified",
+      "submitted_at": "2026-11-28T09:53:48Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-11-28T09:53:48Z",
+      "site_observed_at": "2026-11-28T11:50:00Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/HalitZiyaKARTAL/bigO-dft-verifier/blob/8364a084dd6c6362882852b6d12f428f6f723176/submissions/dft/halitziyakartal-halitziyav8-half/Submission.lean"
+      },
+      "spec_version": "1",
+      "title": "Halit Ziya KARTAL exact DFT: every fixed saving s < 1/2 (verifier#228, route B)",
+      "authors": [
+        {
+          "name": "HalitZiyaKARTAL",
+          "url": "https://github.com/HalitZiyaKARTAL"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/pull/223"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/verifier/pull/228",
+      "artifact": {
+        "path": "sources/halit-dft-routeb-228-Submission.lean",
+        "sha256": "9127e03604692dae4c329c27092d0512e13a064ba2d646cab05b68582a2024fe"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/pull/228",
+        "theorem": "OAI.PowerSaving.RouteB.routeB_all",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "source_commit": "8364a084dd6c6362882852b6d12f428f6f723176",
+      "score_relation": "strict-upper-bound",
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-11-28T11:49:32.325533Z",
+        "receipt_path": "sources/halit-dft-routeb-228-46140793429-1.json"
+      }
+    },
+    {
       "id": "direct-issue-16",
       "kind": "improvement",
       "score": "63/50000",
@@ -1220,49 +1263,6 @@
       }
     },
     {
-      "id": "halit-dft-routeb-228",
-      "kind": "improvement",
-      "score": "1/2",
-      "tier": "verified",
-      "submitted_at": "2026-11-28T09:53:48Z",
-      "upstream_status": "not-applicable",
-      "upstream_status_at": "2026-11-28T09:53:48Z",
-      "site_observed_at": "2026-11-28T11:50:00Z",
-      "source": {
-        "kind": "repo-artifact",
-        "url": "https://github.com/HalitZiyaKARTAL/bigO-dft-verifier/blob/8364a084dd6c6362882852b6d12f428f6f723176/submissions/dft/halitziyakartal-halitziyav8-half/Submission.lean"
-      },
-      "spec_version": "1",
-      "title": "Halit Ziya KARTAL exact DFT: every fixed saving s < 1/2 (verifier#228, route B)",
-      "authors": [
-        {
-          "name": "HalitZiyaKARTAL",
-          "url": "https://github.com/HalitZiyaKARTAL"
-        }
-      ],
-      "predecessors": [
-        "https://github.com/bigospeedrun/verifier/pull/223"
-      ],
-      "submission_url": "https://github.com/bigospeedrun/verifier/pull/228",
-      "artifact": {
-        "path": "sources/halit-dft-routeb-228-Submission.lean",
-        "sha256": "9127e03604692dae4c329c27092d0512e13a064ba2d646cab05b68582a2024fe"
-      },
-      "evidence": {
-        "paper_url": "https://github.com/bigospeedrun/verifier/pull/228",
-        "theorem": "OAI.PowerSaving.RouteB.routeB_all",
-        "certificate_path": null
-      },
-      "dependencies": [],
-      "source_commit": "8364a084dd6c6362882852b6d12f428f6f723176",
-      "score_relation": "strict-upper-bound",
-      "rerun_status": {
-        "state": "passed",
-        "checked_at": "2026-11-28T11:49:32.325533Z",
-        "receipt_path": "sources/halit-dft-routeb-228-46140793429-1.json"
-      }
-    },
-    {
       "id": "direct-pr-29",
       "kind": "improvement",
       "score": "3577409/2000000000",
@@ -1854,6 +1854,30 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/38318642758",
       "verification_source_commit": "0a637219b43fb723f4ae7a180ec329549e7cc2aa"
     },
+    "halit-dft-routeb-228": {
+      "checked_at": "2026-11-28",
+      "source_url": "https://github.com/HalitZiyaKARTAL/bigO-dft-verifier/blob/8364a084dd6c6362882852b6d12f428f6f723176/submissions/dft/halitziyakartal-halitziyav8-half/Submission.lean",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed. We rebuilt the submission's Lean proof with Comparator on GitHub Actions (bigospeedrun/verifier run 46140793429, a test run at verifier commit 1084d4c4): Lean's kernel and nanoda accept OAI.PowerSaving.RouteB.routeB_all at commit 8364a084 against our strict frontier target over this board's DFTProgram, toolchain Lean 4.34.1, with only the axioms propext, Classical.choice and Quot.sound. The theorem gives every real saving s < 1/2, not s = 1/2.",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "comparison_status": "Same statement as every direct DFT submission on this board (the verifier's UniformFourier233.lean model, OpenAI's DFTProgram for all positive lengths), with the fixed saving replaced by every real s < 1/2. The verifier's PR check (verifier#228) checked only the fixed bound in manifest.json, 1/2-1/(2(10^40-1)), a tie with verifier#223, so it started no run; this maintainer rebuild checks the general theorem.",
+      "scope": "For every real s < 1/2, a fixed DFTProgram (it may depend on s) computes the exact DFT of every positive length with work O(n (log n)^(1-s)). Unconditional.",
+      "exact_statement": "theorem OAI.PowerSaving.RouteB.routeB_all (s : R) (hs : s < 1/2) : exists order solve W, DFTProgram order solve W and W =O[atTop] n (log n)^(1-s). Therefore O(n (log n)^(1/2+eps)) for every fixed eps > 0. The value s = 1/2 is not claimed.",
+      "credit_note": "Halit Ziya KARTAL's own code: the kernel templates follow OpenAI's binary kernel-pass (Walsh) template, and the model and cost calculus are adapted from OpenAI's.",
+      "publication_date": "2026-11-28T09:53:48Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Commit date of the submission (8364a084), not scientific priority",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/228",
+      "upstream_tier": "claimed",
+      "site_tier": "verified",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46140793429",
+      "rerun_theorem": "OAI.PowerSaving.RouteB.routeB_all",
+      "rerun_artifact": {
+        "path": "sources/halit-dft-routeb-228-46140793429-1-source.json",
+        "sha256": "507ca850a48a5613e6418af29d8b3931b59954402c131889f329d8f335be6503"
+      }
+    },
     "direct-issue-16": {
       "checked_at": "2026-11-28",
       "source_url": "https://github.com/canghaimeng/exact-dft-lean/blob/5fea541a2a3134b656c7bbdb6bf0b759cf78cb5c/Submission.lean",
@@ -2352,31 +2376,7 @@
       "credit_note": "Halit Ziya KARTAL raises the proved saving to 0.00312780997 in their own Lean Verified 0.0030103 proof by changing its supplier of helper slots to the P104 word that CubeJerry published in CrocSwap's integer-multiplication repository, built on work by DreamingOfClouds and Ali Romman. The controller unit and the engine come from that proof: the construction is Jacob Sussman's, and the unit's controller is Cinna Davis's.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/41308731612",
       "verification": "passed"
-    },
-    "halit-dft-routeb-228": {
-      "checked_at": "2026-11-28",
-      "source_url": "https://github.com/HalitZiyaKARTAL/bigO-dft-verifier/blob/8364a084dd6c6362882852b6d12f428f6f723176/submissions/dft/halitziyakartal-halitziyav8-half/Submission.lean",
-      "site_badge": false,
-      "eligible_for_record": true,
-      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed. We rebuilt the submission's Lean proof with Comparator on GitHub Actions (bigospeedrun/verifier run 46140793429, a test run at verifier commit 1084d4c4): Lean's kernel and nanoda accept OAI.PowerSaving.RouteB.routeB_all at commit 8364a084 against our strict frontier target over this board's DFTProgram, toolchain Lean 4.34.1, with only the axioms propext, Classical.choice and Quot.sound. The theorem gives every real saving s < 1/2, not s = 1/2.",
-      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
-      "comparison_status": "Same statement as every direct DFT submission on this board (the verifier's UniformFourier233.lean model, OpenAI's DFTProgram for all positive lengths), with the fixed saving replaced by every real s < 1/2. The verifier's PR check (verifier#228) checked only the fixed bound in manifest.json, 1/2-1/(2(10^40-1)), a tie with verifier#223, so it started no run; this maintainer rebuild checks the general theorem.",
-      "scope": "For every real s < 1/2, a fixed DFTProgram (it may depend on s) computes the exact DFT of every positive length with work O(n (log n)^(1-s)). Unconditional.",
-      "exact_statement": "theorem OAI.PowerSaving.RouteB.routeB_all (s : R) (hs : s < 1/2) : exists order solve W, DFTProgram order solve W and W =O[atTop] n (log n)^(1-s). Therefore O(n (log n)^(1/2+eps)) for every fixed eps > 0. The value s = 1/2 is not claimed.",
-      "credit_note": "Halit Ziya KARTAL's own code: the kernel templates follow OpenAI's binary kernel-pass (Walsh) template, and the model and cost calculus are adapted from OpenAI's.",
-      "publication_date": "2026-11-28T09:53:48Z",
-      "publication_date_precision": "date-time",
-      "publication_date_role": "Commit date of the submission (8364a084), not scientific priority",
-      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/228",
-      "upstream_tier": "claimed",
-      "site_tier": "verified",
-      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46140793429",
-      "rerun_theorem": "OAI.PowerSaving.RouteB.routeB_all",
-      "rerun_artifact": {
-        "path": "sources/halit-dft-routeb-228-46140793429-1-source.json",
-        "sha256": "507ca850a48a5613e6418af29d8b3931b59954402c131889f329d8f335be6503"
-      }
     }
   },
-  "updated_at": "2026-11-28T11:22:14Z"
+  "updated_at": "2026-11-28T12:21:20Z"
 }
