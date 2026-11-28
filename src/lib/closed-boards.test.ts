@@ -80,7 +80,11 @@ test('the exact-dft board carries one note, links OpenAI at the pinned commit, a
   assert.equal(dft.score.direction, 'higher-is-better');
   // Exact, not float: direct-pr-223's 4999...9/9999...9 (40 digits each) is 1/2 - 1/(2(10^40-1)), and a double rounds it to 1/2 (2026-11-25: the hourly refresh failed on this).
   assert.deepEqual(dft.records.filter((r: {score: string}) => versusHalf(r.score) > 0).map((r: {id: string}) => r.id), [], 'the note says no row can exceed 1/2');
-  assert(dft.records.every((r: {score: string}) => versusHalf(r.score) < 0), 'every row is below the 1/2 the note calls the ceiling');
+  // Every row is below the 1/2 the note calls the ceiling, or a strict 1/2 (every saving below 1/2; Lead, 2026-11-28, verifier#228).
+  type Row = {id: string; score: string; score_relation?: string};
+  assert(dft.records.every((r: Row) => versusHalf(r.score) < 0 || r.score_relation === 'strict-upper-bound'), 'every row is below 1/2 or a strict 1/2');
+  assert.deepEqual(dft.records.filter((r: Row) => versusHalf(r.score) === 0).map((r: Row) => r.id), ['halit-dft-routeb-228']);
+  assert.match(text, /Halit Ziya KARTAL's proof from verifier PR 228, which our maintainer rebuild made Lean Verified, now leads the board/);
   assert.equal(versusHalf('4999999999999999999999999999999999999999/9999999999999999999999999999999999999999'), -1);
   assert.equal(versusHalf('1/2'), 0);
 });
