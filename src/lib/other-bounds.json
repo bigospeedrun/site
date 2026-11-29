@@ -2672,6 +2672,31 @@
           ],
           "proofScope": "Author-run Lean 4.34.1 audit: Snaky.snaky_wins_plane_in_19 (every legal Breaker reply on the infinite board) and the 17×17 theorem use only the standard axioms; no independent rerun.",
           "bound": "\\text{Maker moves}\\le 19"
+        },
+        {
+          "author": "Nándor Sieben (strategy) and gotrevor (Lean formalization)",
+          "handle": "gotrevor",
+          "value": "18",
+          "display": "18",
+          "date": "2026-10-15T23:55:44Z",
+          "dateSource": "https://github.com/nandorsieben/Snaky/commit/fa4fa954194740cab7b032927704c18603797850",
+          "dateKind": "first-stated",
+          "url": "https://github.com/gotrevor/snaky-15x15/blob/dd44b5443b94d0798b24b3cfa8e1c45e39161b53/docs/notes/snaky-17x17.md",
+          "lean": true,
+          "leanNote": "Yes; strategy-checker formalization on the finite 17×17 board. The author reports a green kernel build and the standard axioms only. We have not rerun it.",
+          "evidence": "claimed",
+          "note": "The strategy is Nándor Sieben's 18-move proof sequence ([proof-sequence-18](https://github.com/nandorsieben/Snaky/blob/da8236fac73a66ac0054aab4456e6f56da69916c/proof-sequence-18.html.gz)), which builds on the strategy in OpenAI's 21-move preprint. gotrevor converted it to cards and checked it in Lean (gotrevor/snaky-15x15@dd44b5443b94d0798b24b3cfa8e1c45e39161b53, 29 November). The date is Sieben's first public 18-move commit.",
+          "authors": [
+            {
+              "name": "Nándor Sieben (strategy)"
+            },
+            {
+              "name": "gotrevor (Lean formalization)",
+              "url": "https://github.com/gotrevor"
+            }
+          ],
+          "proofScope": "Author-reported Lean 4.34.1 proof of Snaky.snaky_wins_17x17_in_18: on the empty 17×17 board Black moves first and owns a Snaky by her 18th move. A card checker, proved sound, runs on 1,973 cards in the kernel (decide, no native_decide); the author reports only propext, Classical.choice and Quot.sound. The theorem is about the finite 17×17 board. We have not checked the transfer to the infinite board and have not rerun the proof.",
+          "bound": "\\text{Maker moves}\\le 18"
         }
       ],
       "repos": [
@@ -2685,7 +2710,7 @@
           "url": "https://github.com/KaiaSage/snaky-demo"
         }
       ],
-      "bestHandle": "shjvandekamp"
+      "bestHandle": "gotrevor"
     },
     {
       "family": "190",
