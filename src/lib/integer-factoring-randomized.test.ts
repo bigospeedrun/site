@@ -132,3 +132,18 @@ test('record posts show the theta bound and never go to X', () => {
   const seeded = baseline({schema_version: 1, boards: [board]});
   assert.deepEqual(plan(seeded, {schema_version: 1, boards: [board]}).messages, []);
 });
+
+// Lead brief 2026-11-29 (site brief: KaTeX for all math): the credit tooltip showed the raw \( L_N[1/3, 2.97] \) delimiters.
+test('credit notes render their TeX with KaTeX and escape the rest as text, in the record table and the SSSP board', async () => {
+  const {textMath} = await import('./math.ts');
+  const note: string = json(SLUG + '.json').record_metadata['keybreak-sjtu-randomized-1-3-2026'].credit_note;
+  assert.match(note, /\\\(L_N\[1\/3, 2\.97\]\\\)/);
+  const html = textMath(note);
+  assert.equal(html.match(/class="katex"/g)?.length, 2);
+  assert.doesNotMatch(html, /\\\(|\\\)/);
+  assert.equal(textMath('A <b>&</b> "x"'), 'A &lt;b&gt;&amp;&lt;/b&gt; &quot;x&quot;');
+  for (const file of ['RecordTable.astro', 'SsspBoard.astro']) {
+    const src = readFileSync(new URL('../components/' + file, import.meta.url), 'utf8');
+    assert.match(src, /set:html=\{textMath\(r(\.record)?\.creditNote\)\}/);
+  }
+});
