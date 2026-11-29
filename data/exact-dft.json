@@ -535,6 +535,53 @@
       }
     },
     {
+      "id": "ananasclassic-dft-frontier223",
+      "kind": "improvement",
+      "score": "1/2",
+      "tier": "verified",
+      "submitted_at": "2026-11-29T09:04:03Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-11-29T09:04:03Z",
+      "site_observed_at": "2026-11-29T10:06:00Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bigospeedrun/verifier/blob/0a9ca7a9eec0f5324460f3dcf775f6bddc34d195/submissions/dft/ananasclassic-binary-kernel/Submission/Frontier223.lean"
+      },
+      "spec_version": "1",
+      "title": "OpenAI and Vladislav Kuznetsov exact DFT: every fixed saving s < 1/2 (verifier#223, Frontier223)",
+      "authors": [
+        {
+          "name": "OpenAI",
+          "url": "https://github.com/openai"
+        },
+        {
+          "name": "Vladislav Kuznetsov",
+          "url": "https://github.com/AnanasClassic"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/pull/223"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/verifier/pull/223#issuecomment-7253513693",
+      "artifact": {
+        "path": "sources/ananasclassic-dft-frontier223-Frontier223.lean",
+        "sha256": "59e10063575e3e1cefe3170f19f1c3858acedf212adf25b7ebc436476a52ca3b"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/pull/223#issuecomment-7253513693",
+        "theorem": "OAI.PowerSaving.RouteB.routeB_all",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "source_commit": "0a9ca7a9eec0f5324460f3dcf775f6bddc34d195",
+      "score_relation": "strict-upper-bound",
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-11-29T09:36:14.327221Z",
+        "receipt_path": "sources/ananasclassic-dft-frontier223-46246592387-1.json"
+      }
+    },
+    {
       "id": "direct-issue-16",
       "kind": "improvement",
       "score": "63/50000",
@@ -2376,6 +2423,30 @@
       "credit_note": "Halit Ziya KARTAL raises the proved saving to 0.00312780997 in their own Lean Verified 0.0030103 proof by changing its supplier of helper slots to the P104 word that CubeJerry published in CrocSwap's integer-multiplication repository, built on work by DreamingOfClouds and Ali Romman. The controller unit and the engine come from that proof: the construction is Jacob Sussman's, and the unit's controller is Cinna Davis's.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/41308731612",
       "verification": "passed"
+    },
+    "ananasclassic-dft-frontier223": {
+      "checked_at": "2026-11-29",
+      "source_url": "https://github.com/bigospeedrun/verifier/blob/0a9ca7a9eec0f5324460f3dcf775f6bddc34d195/submissions/dft/ananasclassic-binary-kernel/Submission/Frontier223.lean",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed. We rebuilt the Lean proof with Comparator on GitHub Actions (bigospeedrun/verifier run 46246592387, a test run at verifier commit 0dbfde9c): Lean's kernel and nanoda accept OAI.PowerSaving.RouteB.routeB_all from Frontier223.lean on the #223 tree (commit 0a9ca7a9) against the #228 strict target, reused unchanged, over this board's DFTProgram, toolchain Lean 4.34.1, with only the axioms propext, Classical.choice and Quot.sound. The theorem gives every real saving s < 1/2, not s = 1/2.",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "comparison_status": "Same statement as the strict 1/2 row of verifier#228: the #228 strict target, reused unchanged (the verifier's UniformFourier233.lean model, OpenAI's DFTProgram for all positive lengths, with the fixed saving replaced by every real s < 1/2). Frontier223.lean imports only modules of the verifier#223 tree; this maintainer rebuild checks it.",
+      "scope": "For every real s < 1/2, a fixed DFTProgram (it may depend on s) computes the exact DFT of every positive length with work O(n (log n)^(1-s)). Unconditional.",
+      "exact_statement": "theorem OAI.PowerSaving.RouteB.routeB_all (s : R) (hs : s < 1/2) : exists order solve W, DFTProgram order solve W and W =O[atTop] n (log n)^(1-s). Therefore O(n (log n)^(1/2+eps)) for every fixed eps > 0. The value s = 1/2 is not claimed.",
+      "credit_note": "Joint credit, as on the verifier PR 223 row: OpenAI (the binary Walsh template and the proof of its call-rate bound) and Vladislav Kuznetsov (the RAM program, the proof of its cost on this board, and the Frontier223.lean wrapper for every exponent above 1/2). The all-length compiler is his from PR 222, with Gigabyte0x1337's rate-to-DFT wrapper from PR 220. OpenAI Codex assisted.",
+      "publication_date": "2026-11-29T09:04:03Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Date of the verifier#223 comment that posted Frontier223.lean (claim date, Nil 2026-11-29), not scientific priority",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/223#issuecomment-7253513693",
+      "upstream_tier": "claimed",
+      "site_tier": "verified",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46246592387",
+      "rerun_theorem": "OAI.PowerSaving.RouteB.routeB_all",
+      "rerun_artifact": {
+        "path": "sources/ananasclassic-dft-frontier223-46246592387-1-source.json",
+        "sha256": "5762592006099fe78671358cb2b93aba97a9c05b28049d32760b795981a89c33"
+      }
     }
   },
   "updated_at": "2026-11-29T00:24:06Z"

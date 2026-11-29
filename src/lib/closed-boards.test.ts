@@ -83,7 +83,8 @@ test('the exact-dft board carries one note, links OpenAI at the pinned commit, a
   // Every row is below the 1/2 the note calls the ceiling, or a strict 1/2 (every saving below 1/2; Lead, 2026-11-28, verifier#228).
   type Row = {id: string; score: string; score_relation?: string};
   assert(dft.records.every((r: Row) => versusHalf(r.score) < 0 || r.score_relation === 'strict-upper-bound'), 'every row is below 1/2 or a strict 1/2');
-  assert.deepEqual(dft.records.filter((r: Row) => versusHalf(r.score) === 0).map((r: Row) => r.id), ['halit-dft-routeb-228']);
+  // The 1/2 rows: verifier#228, then the Frontier223 rebuild on the #223 tree (Lead, 2026-11-29; it ranks after #228 by claim date).
+  assert.deepEqual(dft.records.filter((r: Row) => versusHalf(r.score) === 0).map((r: Row) => r.id), ['halit-dft-routeb-228', 'ananasclassic-dft-frontier223']);
   assert.match(text, /Halit Ziya KARTAL's proof from verifier PR 228 is Lean Verified \(we rebuilt it unchanged\) and now leads the board/);
   assert.equal(versusHalf('4999999999999999999999999999999999999999/9999999999999999999999999999999999999999'), -1);
   assert.equal(versusHalf('1/2'), 0);
