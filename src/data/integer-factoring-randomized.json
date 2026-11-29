@@ -46,6 +46,10 @@
     {
       "url": "https://web.archive.org/web/20261127035818/https://crypto.sjtu.edu.cn/factoring.pdf",
       "checked_at": "2026-11-27"
+    },
+    {
+      "url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+      "checked_at": "2026-11-29"
     }
   ],
   "records": [
@@ -222,6 +226,78 @@
         }
       ],
       "l_constant": "297/100"
+    },
+    {
+      "id": "sulmone-astra-randomized-1-3-2026",
+      "kind": "improvement",
+      "score": "1/3",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-11-29T21:52:49Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-11-29T21:52:49Z",
+      "site_observed_at": "2026-11-29T23:12:00Z",
+      "source": {
+        "kind": "paper",
+        "url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf"
+      },
+      "spec_version": "1",
+      "title": "Diana Sulmone and Astra (GPT-6.2 Astra): randomized factoring in L_N[1/3, 1.9431417] under RH and Dirichlet GRH",
+      "authors": [
+        {
+          "name": "Diana Sulmone",
+          "url": "https://github.com/sulmone"
+        },
+        {
+          "name": "Astra (GPT-6.2 Astra)"
+        }
+      ],
+      "predecessors": [
+        "https://crypto.sjtu.edu.cn/factoring.pdf"
+      ],
+      "submission_url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+      "artifact": {
+        "path": "sources/integer-factoring-randomized-sulmone-astra-1-3-2026.json",
+        "sha256": "d63fbbe8d698131686c1edfee0e7f55cbe567d92b7843787e3486e6d971da0f6"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+        "theorem": "Theorem 1, with Theorem 8 in Appendix B (paper-level multitape bound for r44)",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "rh-and-dirichlet-grh",
+          "statement": "Theorem 1 assumes the Riemann hypothesis and GRH for Dirichlet L-functions. Levent Alpöge proved both (Lean Verified on our quasi-Riemann board, whose Dirichlet L-functions include zeta).",
+          "source_url": "https://bigospeedrun.com/other/quasi-riemann",
+          "status": "unverified"
+        },
+        {
+          "id": "corrected-keybreak-estimates",
+          "statement": "The proof uses the numbered estimates of the KeyBreak manuscript (G.2-G.55, H.1-H.32, E.1-E.27) with three errata, and from round r19 a changed guard in its H.1. The manuscript is not refereed; the authors' AI committee checked the changes.",
+          "source_url": "https://crypto.sjtu.edu.cn/factoring.pdf",
+          "status": "unverified"
+        },
+        {
+          "id": "cureton-thorner-strip",
+          "statement": "The short probes use the zero-free strip Re s > 31/32 for Dedekind zeta functions, claimed unconditionally by Cureton and Thorner in an unrefereed preprint with a Lean proof.",
+          "source_url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+          "status": "unverified"
+        },
+        {
+          "id": "estimate-6",
+          "statement": "The proof rests on a new estimate (6) for smooth orders in short intervals, proved twice in the paper. The authors name it as the first item for expert review.",
+          "source_url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+          "status": "unverified"
+        },
+        {
+          "id": "ai-review-only",
+          "statement": "AI systems produced and checked the mathematics; no human referee has checked the paper. No Lean proof of the running time. No site rerun.",
+          "source_url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+          "status": "unverified"
+        }
+      ],
+      "l_constant": "19431417/10000000"
     }
   ],
   "record_metadata": {
@@ -278,6 +354,21 @@
       "publication_date": "2026-10-28T08:57:34Z",
       "publication_date_precision": "minute",
       "publication_date_role": "Author date of commit d33c24a5 (first states Theorem U-MF)"
+    },
+    "sulmone-astra-randomized-1-3-2026": {
+      "checked_at": "2026-11-29",
+      "source_url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof, 55 pages, produced and reviewed by AI systems only (GPT-6.2 Astra; committee seats on Gemini 4 Carbon and Claude Fable 5.2); no human referee; no Lean proof of the running time; no site rerun",
+      "comparison_status": "source scope only",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "integer-factoring-randomized/randomized-bit-model/v1",
+      "publication_date": "2026-11-29T21:52:49Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Release 3.1.0 of sulmone/ai-research (commit 12a530d8): the first release whose Theorem 1 does not assume the multitape refinement",
+      "credit_note": "Agent-assisted: Diana Sulmone directed AI agent systems on GPT-6.2 Astra, which wrote and checked the mathematics. The algorithm refines the KeyBreak Cryptanalysis Agent's descent, built on Kasper Nielsen's factoring-connection manuscripts, from \\(L_N[1/3, 2.97]\\) to \\(L_N[1/3, 1.9431417]\\). No human referee has checked it."
     }
   },
   "updated_at": "2026-11-27T04:15:00Z"

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-29",
+  "source_url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+  "score": "1/3",
+  "publication_date": "2026-11-29T21:52:49Z",
+  "publication_date_role": "Release 3.1.0 of sulmone/ai-research (commit 12a530d8, a commit time in UTC): the first release whose Theorem 1 does not assume the multitape refinement. Release 3.0.0 (85964a49) still assumed it, and the constant 1.9431417 first appeared in release 2.0 (902bc2c9, 2026-11-29T16:56Z) with that assumption.",
+  "scope": "Theorem 1 (the proof of round r44): a randomized multitape Turing machine that, for every integer N >= 2, halts on every random tape and outputs the complete prime factorization with multiplicities, with expected bit cost at most exp((1.9431417+o(1)) Lambda(N)), Lambda(N) = (log N)^(1/3)(log log N)^(2/3), that is L_N[1/3, 1.9431417], where 1.9431417 = 19431417/10^7. Theorem 8 (Appendix B) gives the multitape bound for r44, so Theorem 1 holds without assuming the multitape refinement. Premises: the Riemann hypothesis and GRH for Dirichlet L-functions (A1, which Alpöge proved; Lean Verified on our quasi-Riemann board) and the KeyBreak estimates with three errata and a changed guard (A2). Supporting results: the Cureton-Thorner zero-free strip Re s > 31/32 (S1, claimed unconditionally, unrefereed) and Younis's theorem under RH (S2). On this board the row is theta 1/3 with c = 1.9431417.",
+  "files": {
+    "paper.pdf": {
+      "sha256": "c7dd8d3d0e71ac50a87dfcb1fa49627f955cdadae22d71425933d507d21a8f4a",
+      "git_blob_sha1": "d5133699d90a036637082a5d853ecab76d7f732f",
+      "url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+      "fetched": "2026-11-29",
+      "bytes": 655471,
+      "pages": 55
+    }
+  },
+  "lean": "The paper reports that Lean checks the finite ledger arithmetic of rounds r09-r23 and r41-r44 and the Appendix A route to estimate (6). The expected-cost statements of the r09 and r44 reductions are Lean interfaces that are not yet proved. We have not rerun any of it.",
+  "authors_statement": "AUTHORS.md at the pinned release: Diana Sulmone directed two separately configured AI agent systems; the mathematics, code and text of the result come from the first system, whose model is GPT-6.2 Astra. The second system audited the argument and supplied the two derivations in Appendix A. The committee seats are GPT-6.2 Astra, Gemini 4 Carbon and Claude Fable 5.2. No human referee has reviewed the paper.",
+  "note": "Source claim only. Written proof of 55 pages, produced and reviewed by AI systems only; no human referee; no Lean proof of the running time. No independent site proof check; evidence stays Claimed."
+}
