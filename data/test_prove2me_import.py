@@ -330,6 +330,51 @@ class Prove2meImportTest(unittest.TestCase):
                 else:
                     self.assertEqual(held, {})
 
+    def move_to_buckets(self, import_bucket=b'hex_ab.hex_cd'):
+        """The Formalpedia bucket move (snapshot 82697708): every file moves to hex_XX/hex_YY/, and import
+        lines name the bucket module. The trust file gets the new paths and keeps its hashes."""
+        moved = {}
+        for path, raw in list(self.f.files.items()):
+            kind, name = path[len(ENV):].split('/')
+            target = ENV + kind + '/hex_ab/hex_cd/' + name
+            moved[path] = target
+            self.f.files[target] = raw.replace(b'import Definitions.Def_Spec', b'import Definitions.' + import_bucket + b'.Def_Spec')
+        for path in moved:
+            del self.f.files[path]
+        board = self.f.trust['boards']['apsp']
+        board['definitions'] = {moved[p]: h for p, h in board['definitions'].items()}
+        for entry in board['entries']:
+            entry['theorem']['statement_path'] = moved[entry['theorem']['statement_path']]
+            entry['theorem']['definitions'] = [moved[p] for p in entry['theorem']['definitions']]
+            entry['solution']['path'] = moved[entry['solution']['path']]
+        self.f.save_trust()
+
+    def test_a_bucket_move_keeps_the_reviewed_hashes_and_the_import(self):
+        before = self.f.run()[1]
+        self.move_to_buckets()
+        changed, state, held = self.f.run()
+        self.assertEqual(held, {})
+        self.assertEqual(state['boards']['apsp']['links'], before['boards']['apsp']['links'])
+        self.assertEqual([r['record']['score'] for r in state['boards']['apsp']['rows']], [r['record']['score'] for r in before['boards']['apsp']['rows']])
+        self.assertEqual(p2m.module_name(ENV + 'Definitions/hex_ab/hex_cd/Def_Spec.lean'), 'Definitions.hex_ab.hex_cd.Def_Spec')
+        # The same body with flat import lines hashes the same; an old file keeps its raw sha256.
+        body = statement('x', '2.9')
+        self.assertEqual(p2m.pinned_sha(body.replace(b'Definitions.Def_Spec', b'Definitions.hex_ab.hex_cd.Def_Spec')), p2m.sha(body))
+        self.assertEqual(p2m.pinned_sha(body), p2m.sha(body))
+
+    def test_after_a_bucket_move_an_import_of_another_bucket_or_another_change_holds(self):
+        self.move_to_buckets(import_bucket=b'hex_00.hex_00')
+        self.assertIn('imports changed', self.f.run()[2]['apsp'])
+        self.f = Fixture()
+        self.addCleanup(self.f.temp.cleanup)
+        self.move_to_buckets()
+        path = self.f.trust['boards']['apsp']['entries'][1]['theorem']['statement_path']
+        reason = self.held_after(lambda: self.f.files.__setitem__(path, self.f.files[path].replace(b'by sorry', b' := by sorry -- x')))
+        self.assertIn('statement changed', reason)
+        # A bucket is removed only from an import line: the same text elsewhere in a body still changes the hash.
+        self.assertNotEqual(p2m.pinned_sha(b'-- import Definitions.hex_ab.hex_cd.Def_Spec\n'), p2m.pinned_sha(b'-- import Definitions.Def_Spec\n'))
+        self.assertEqual(p2m.pinned_sha(b'import Mathlib.hex_ab.hex_cd.X\n'), p2m.sha(b'import Mathlib.hex_ab.hex_cd.X\n'))
+
     def test_a_changed_definition_holds_the_board(self):
         reason = self.held_after(lambda: self.f.files.__setitem__(DEF, self.f.files[DEF] + b'instance : True := trivial\n'))
         self.assertIn('changed', reason)

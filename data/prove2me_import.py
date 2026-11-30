@@ -154,10 +154,26 @@ def split_header(raw):
     return header, b'\n'.join(lines[i:])
 
 
+# Since snapshot 82697708 (2026-11-30) Formalpedia keeps each file in a bucket of two directories,
+# hex_XX/hex_YY/, from the first four hex digits of a UUID: its own prove2.me UUID for a definition or a
+# theorem, the UUID of its theorem for a solution. Its import lines then name the bucket module
+# (import Definitions.hex_64.hex_1a.Def_X). A path without a bucket is the layout before that snapshot.
+BUCKET = r'(?:hex_[0-9a-f]{2}/hex_[0-9a-f]{2}/)?'
+BUCKET_IMPORT = re.compile(rb'(?m)^(import[ \t]+(?:Definitions|Theorems)\.)hex_[0-9a-f]{2}\.hex_[0-9a-f]{2}\.')
+
+
 def module_name(path):
-    match = re.fullmatch(r'envs/[0-9a-f]+/(Definitions|Theorems)/([A-Za-z0-9_]+)\.lean', path)
+    match = re.fullmatch(r'envs/[0-9a-f]+/(Definitions|Theorems)/(' + BUCKET + r'[A-Za-z0-9_]+)\.lean', path)
     require(match, 'invalid Formalpedia path ' + path)
-    return match[1] + '.' + match[2]
+    return match[1] + '.' + match[2].replace('/', '.')
+
+
+def pinned_sha(body):
+    """The reviewed hash of a file body: the sha256 of the bytes after the Formalpedia header, with the bucket
+    removed from each Definitions or Theorems import line (import Definitions.hex_64.hex_1a.Def_X hashes as
+    import Definitions.Def_X). A file without buckets hashes as before, so a bucket move keeps every
+    reviewed hash; any other change of the body changes it. The import check below still uses the full names."""
+    return sha(BUCKET_IMPORT.sub(rb'\1', body))
 
 
 def utc(stamp):
@@ -255,7 +271,7 @@ def verify_campaign(board, files, get, today):
     for path, digest in board['definitions'].items():
         header, body = files.read(path)
         require(header.get('status') == 'Definition', f'{path} status is {header.get("status")!r}')
-        require(sha(body) == digest, f'{path} changed')
+        require(pinned_sha(body) == digest, f'{path} changed')
 
 
 def verify_entry(entry, board, files, higher_is_better=False):
@@ -264,7 +280,7 @@ def verify_entry(entry, board, files, higher_is_better=False):
     header, body = files.read(theorem['statement_path'])
     require(header.get('status') == 'Proved', f'{theorem["name"]} status is {header.get("status")!r}')
     require(header.get('url') == theorem['url'], f'{theorem["name"]} has a new theorem URL')
-    require(sha(body) == theorem['statement_sha256'], f'{theorem["name"]} statement changed')
+    require(pinned_sha(body) == theorem['statement_sha256'], f'{theorem["name"]} statement changed')
     # theorem['definitions'] is the reviewed import closure of the statement.
     require(all(p in board['definitions'] for p in theorem['definitions']), f'{theorem["name"]} uses an unreviewed definition file')
     closure = {module_name(p).encode() for p in theorem['definitions']} | {m.encode() for m in theorem.get('allowed_imports', [])}
@@ -289,7 +305,7 @@ def verify_entry(entry, board, files, higher_is_better=False):
     require(re.search(pattern.replace('{value}', re.escape(entry['value'])).encode(), body), f'{theorem["name"]} does not state {entry["value"]}')
     header, body = files.read(solution['path'])
     require(header.get('status', '').startswith('ACCEPTED'), f'{solution["path"]} status is {header.get("status")!r}')
-    require(sha(body) == solution['sha256'], f'{solution["path"]} changed')
+    require(pinned_sha(body) == solution['sha256'], f'{solution["path"]} changed')
 
 
 def check_board(slug, board, doc, files, get, today='9999-12-31'):
