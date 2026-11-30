@@ -4,7 +4,7 @@ export interface Link { name: string; url: string }
 // An author links to its profile (GitHub, else ORCID) or has no link (data/author_links.py; Lead, 2026-11-08, site#17).
 export interface Author { name: string; url?: string; login?: string; twitterUsername?: string; avatar?: string }
 export interface RecordEntry {
- id: string; isBreakthrough?: boolean; reproductionOf?: string; score: string; scoreRelation?: ScoreRelation; evidenceLevel: EvidenceLevel; title: string; date: string; dateLabel: string; publicationYear?: number; repo: string; repoId: number;
+ id: string; isBreakthrough?: boolean; isAssistedBreakthrough?: boolean; reproductionOf?: string; score: string; scoreRelation?: ScoreRelation; evidenceLevel: EvidenceLevel; title: string; date: string; dateLabel: string; publicationYear?: number; repo: string; repoId: number;
  authors: Author[]; evidenceUrl?: string; bound: string; shortBound?: string; scoreScale?: 'theta'; lConstant?: string; evidence: Link[]; predecessors: string[];
  dependencies: { id?: string; statement: string; source_url: string; status: string }[];
  status: string; comparisonNote: string; creditNote?: string; refiledBy?: string; methodNote?: string; upstreamStatus: string; upstreamSelected?: boolean; comparison: string; eligible: boolean; raceEventAt?: string; humanVerifiedAt?: string; certifiedBy?: string; humanVerifiedBasis?: string; rerunStatus?: {state:string;checked_at?:string;receipt_path?:string|null};

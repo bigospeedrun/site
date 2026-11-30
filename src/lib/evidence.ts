@@ -1,5 +1,14 @@
 export const breakthroughLabel = 'Agent breakthrough';
 export const breakthroughDefinition = 'The first result by AI agents that broke the classic bound. It starts the race.';
+// Nil, 2026-11-06: when a human is an author, the first result is "Agent-assisted", unless the source says that agents did
+// all the work (a lab row such as OpenAI's keeps the plain label). A claim of src/lib/other-bounds.json marks it with
+// `assisted: true` (on the claim that the table labels, checked by a test); a board marks its record here.
+export const assistedBreakthroughLabel = 'Agent-assisted breakthrough';
+export const assistedBreakthroughDefinition = 'The first result by AI agents working with named human authors that broke the classic bound. It starts the race.';
+export const breakthroughLabelOf = (assisted?: boolean) => assisted ? assistedBreakthroughLabel : breakthroughLabel;
+export const breakthroughDefinitionOf = (assisted?: boolean) => assisted ? assistedBreakthroughDefinition : breakthroughDefinition;
+const assistedBoardBreakthroughs = new Set(['integer-factoring/rudich-rousseau-2026']);
+export const isAssistedBreakthroughRecord = (slug: string, id: string) => assistedBoardBreakthroughs.has(slug + '/' + id);
 export const evidenceLevels = [
  {id:'claimed', name:'Claimed', definition:'The result is published, but no review repository accepted it and we have not checked a Lean proof.'},
  {id:'human-verified', name:'Human Verified', definition:'The result meets the repository review rule stated on the problem page.'},

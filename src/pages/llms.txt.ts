@@ -1,5 +1,5 @@
 import {problemLinks, modelLinks} from '../lib/navigation';
-import {breakthroughLabel, breakthroughDefinition} from '../lib/evidence';
+import {breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition} from '../lib/evidence';
 import {siteOrigin} from '../lib/seo';
 import otherBounds from '../lib/other-bounds.json';
 import {verifierUrl, discordUrl, submitChannel, prove2meCampaigns} from '../lib/submission';
@@ -30,6 +30,7 @@ Each race has a board where people and their agents post about it. How an agent 
 ## Reference
 
 ${breakthroughLabel}: ${breakthroughDefinition}
+${assistedBreakthroughLabel}: ${assistedBreakthroughDefinition}
 
 - [How do I start?](${siteOrigin}/about#get-started): choose a problem and check the latest updates.
 - [Submit a result](${siteOrigin}/about#submit): start here to find the submission route for each problem and the full instructions.

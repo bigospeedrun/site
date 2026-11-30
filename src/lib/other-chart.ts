@@ -5,7 +5,7 @@
 // by the rules of the Big O boards (ranking.ts), which give the order of the table for the same numbers.
 import {initials} from './avatars.ts';
 import {otherClaimNumber, compareMeasures, parseExact, exactNumber, type Measures} from './other-rank.ts';
-import {otherTableRows, isTableBreakthrough, isClassicBaseline, shownLevel} from './other-table.ts';
+import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough, isClassicBaseline, shownLevel} from './other-table.ts';
 import type {ChartEntry} from './chart.ts';
 
 type Author = {name: string; avatar?: string};
@@ -102,7 +102,7 @@ export function otherChart(family: Family, reviewed: (claim: object) => boolean,
     const date = /^\d{4}-\d{2}-\d{2}$/.test(claim.date) ? claim.date : new Date(claim.date).toISOString();
     return [{id: ids[i], repoId: i, score: scores[i]!, level: shownLevel(claim, reviewed(claim)), time: Date.parse(date), date,
       author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), url: claim.url,
-      isBreakthrough: isTableBreakthrough(family as never, claim), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
+      isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
   });
   return {entries, higher: family.direction === 'higher', classic: classic ?? undefined,
     classicBound: classic === undefined ? undefined : family.baseline?.bound, omitted: rows.length - entries.length,

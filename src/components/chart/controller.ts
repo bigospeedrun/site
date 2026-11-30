@@ -1,5 +1,5 @@
 import {getEvidenceLevels} from '../../lib/evidence-filters';
-import { breakthroughLabel } from '../../lib/evidence';
+import { breakthroughLabelOf } from '../../lib/evidence';
 import { chartWindow, chartWindowScale, chartTimeTicks, chartMaxDays, chartShowsYear, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
 interface Payload {
  entries: ChartEntry[]; higher: boolean; limit?: number; classic?: number; integer?: boolean;
@@ -259,7 +259,7 @@ class ProgressChart extends HTMLElement {
   }
   point.append(svg('circle',{r:r+RING/2,class:`avatar-outline ${entry.level}`}));
  }
- private entryLevel(entry:ChartEntry){return entry.isBreakthrough?breakthroughLabel+(entry.level==='lean-verified'?' · Lean Verified':''):this.data.levels[entry.level]}
+ private entryLevel(entry:ChartEntry){return entry.isBreakthrough?breakthroughLabelOf(entry.assisted)+(entry.level==='lean-verified'?' · Lean Verified':''):this.data.levels[entry.level]}
  private showEntry(entry:ChartEntry,x:number,y:number,width:number,height:number){
   const tooltip=this.querySelector<HTMLElement>('.plot-tooltip')!;
   tooltip.replaceChildren();tooltip.hidden=false;

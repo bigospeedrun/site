@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {classifyEvidence,classifyOtherEvidence,otherReviewPrUrl,evidenceLevels,isBoardEntry,isBreakthroughRecord,isVisibleAtEvidence,breakthroughLabel} from './evidence.ts';
+import {classifyEvidence,classifyOtherEvidence,otherReviewPrUrl,evidenceLevels,isBoardEntry,isBreakthroughRecord,isVisibleAtEvidence,breakthroughLabel,breakthroughLabelOf,breakthroughDefinitionOf,isAssistedBreakthroughRecord,assistedBreakthroughLabel} from './evidence.ts';
 import {logExponent} from './ranking.ts';
 test('review levels follow the named repository and proof gates',()=>{
  const base={slug:'integer-multiplication',repo:'CrocSwap/integer-mult-bounds',proofPassed:false};
@@ -101,4 +101,13 @@ test('each refile or port line on the site links to its definition on the About 
  for(const file of readdirSync('src/data').filter(f=>f.endsWith('.json')))for(const m of readFileSync('src/data/'+file,'utf8').matchAll(/"refiled_by": "([^"]+)"/g))lines.add(m[1]);
  assert.ok(lines.size>=3);
  for(const line of lines)assert.ok(creditLine(line),line);
+});
+test('the assisted label: Rudich and Rousseau on the factoring board, never a lab or company row',()=>{
+ assert.equal(isAssistedBreakthroughRecord('integer-factoring','rudich-rousseau-2026'),true);
+ assert.equal(isBreakthroughRecord('integer-factoring','rudich-rousseau-2026'),true);
+ for(const [slug,id] of [['directed-sssp','directed-sssp-2026'],['integer-factoring-randomized','cogentic-randomized-1-3-2026'],['3sum','anthropic-2026'],['matrix-multiplication','openai-matrix-nine-fourths-2026']])assert.equal(isAssistedBreakthroughRecord(slug,id),false,id);
+ assert.equal(breakthroughLabelOf(true),assistedBreakthroughLabel);
+ assert.equal(breakthroughLabelOf(false),breakthroughLabel);
+ assert.equal(breakthroughLabelOf(),breakthroughLabel);
+ assert.notEqual(breakthroughDefinitionOf(true),breakthroughDefinitionOf(false));
 });

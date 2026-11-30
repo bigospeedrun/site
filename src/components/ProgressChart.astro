@@ -27,7 +27,7 @@ const classicRecord = ['apsp','3sum','matrix-multiplication','integer-factoring'
 const classic = other ? other.classic : classicRecord ? scoreValue(classicRecord.score,axis) : undefined;
 const integer = other?.integer ?? false;
 const dated = records.filter(r=>chartDate(r)!==undefined);
-const entries:ChartEntry[] = other ? other.entries : dated.map(r=>({id:r.id,isBreakthrough:r.isBreakthrough,repoId:r.repoId,score:r.score,scoreRelation:r.scoreRelation,...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),level:r.evidenceLevel,time:Date.parse(chartDate(r)!),date:chartDate(r)!,author:r.authors.map(a=>a.name).join(', ')||r.title,boundHtml:math(r.bound),url:r.evidence[0]?.url??'#',avatar:r.authors[0]?.avatar,initials:initials(r.authors[0]?.name??r.title)}));
+const entries:ChartEntry[] = other ? other.entries : dated.map(r=>({id:r.id,isBreakthrough:r.isBreakthrough,assisted:r.isAssistedBreakthrough,repoId:r.repoId,score:r.score,scoreRelation:r.scoreRelation,...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),level:r.evidenceLevel,time:Date.parse(chartDate(r)!),date:chartDate(r)!,author:r.authors.map(a=>a.name).join(', ')||r.title,boundHtml:math(r.bound),url:r.evidence[0]?.url??'#',avatar:r.authors[0]?.avatar,initials:initials(r.authors[0]?.name??r.title)}));
 const defaultLevels=evidenceLevels.map(l=>l.id);
 const maxDays=chartMaxDays(entries);
 // The browser computes each scale itself. KaTeX runs only here, so the build

@@ -7,7 +7,7 @@ import otherBounds from '../lib/other-bounds.json';
 import {inlineMath} from '../lib/math';
 import Layout from '../layouts/Layout.astro';
 import {siteIssuesUrl, repoSelectionText} from '../lib/site';
-import {evidenceName, evidenceLevels, breakthroughLabel, breakthroughDefinition, creditLines} from '../lib/evidence';
+import {evidenceName, evidenceLevels, breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, creditLines} from '../lib/evidence';
 import {boardOrigin, boardFeedUrl} from '../lib/board';
 import PlayerAvatar from '../components/PlayerAvatar.astro';
 import supportersFile from '../lib/supporters.json';
@@ -126,7 +126,7 @@ const separator = (index: number, length: number) => index === 0 ? '' : index ==
     </section>
     <section aria-labelledby="evidence-levels">
       <h2 id="evidence-levels">What does each evidence level mean?</h2>
-      <dl><dt><strong>{breakthroughLabel}</strong></dt><dd>{breakthroughDefinition}</dd>{evidenceLevels.map(level=><><dt><strong>{level.name}</strong></dt><dd>{level.definition}</dd></>)}</dl>
+      <dl><dt><strong>{breakthroughLabel}</strong></dt><dd>{breakthroughDefinition}</dd><dt><strong>{assistedBreakthroughLabel}</strong></dt><dd>{assistedBreakthroughDefinition} The source does not say that agents did all the work, so the label does not claim it.</dd>{evidenceLevels.map(level=><><dt><strong>{level.name}</strong></dt><dd>{level.definition}</dd></>)}</dl>
     </section>
     <section aria-labelledby="credit-lines">
       <h2 id="credit-lines">What do "Ported by" and "Refiled by" mean?</h2>

@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import data from './other-bounds.json' with {type: 'json'};
 import {rankOtherClaims} from './other-rank.ts';
-import {otherTableRows, isTableBreakthrough, shownLevel, baselineClaim} from './other-table.ts';
+import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough, shownLevel, baselineClaim} from './other-table.ts';
 import avatars from './author-avatars.json' with {type: 'json'};
 import {isVisibleAtEvidence} from './evidence.ts';
 
@@ -85,4 +85,26 @@ test('the OpenAI baseline row of every Other bounds row carries OpenAI\'s avatar
     const row = otherTableRows(f).find(r => (r.claim as {handle: string}).handle === 'openai-baseline');
     if (row) assert.equal((row.claim as {authors: {avatar?: string}[]}).authors[0].avatar, picture, f.slug);
   }
+});
+
+// Nil, 2026-11-06: "Agent-assisted breakthrough" when a human is an author and the source does not say that agents did all the
+// work. The flag marks a claim of the data; it can only sit on the claim that the table labels as the first result.
+test('an assisted claim is the labelled breakthrough row of its race, and only the reviewed claims are marked', () => {
+  const marked: string[] = [];
+  for (const family of data.families as any[]) {
+    for (const c of family.claims as any[]) {
+      if (c.assisted === undefined) continue;
+      assert.equal(c.assisted, true, family.slug);
+      assert.equal(isTableBreakthrough(family, c), true, family.slug + ' ' + c.handle);
+      assert.equal(isAssistedTableBreakthrough(family, c), true, family.slug);
+      marked.push(family.slug + '/' + c.handle);
+    }
+  }
+  // Árpád Csizmadia and Elliot Glazer: named human authors, work "with substantial AI assistance" / "primarily" by agents.
+  assert.deepEqual(marked.sort(), ['binary-polynomial-multiplication/arpcs', 'z-diophantine-in-q/elliotglazer']);
+  // A lab row (OpenAI's baseline, OpenAI's or Anthropic's first claim) keeps the plain label.
+  const lab = (data.families as any[]).find(f => f.slug === 'prime-gaps');
+  const first = lab.claims.filter((c: any) => c.agent).sort((a: any, b: any) => Date.parse(a.date) - Date.parse(b.date))[0];
+  assert.equal(isTableBreakthrough(lab, first), true);
+  assert.equal(isAssistedTableBreakthrough(lab, first), false);
 });

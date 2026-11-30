@@ -9,7 +9,7 @@ import {inlineMath} from '../lib/math';
 import {problems, boardRecords, factoringClassic, randomizedFactoringClassic} from '../lib/data';
 import {landingRecords} from '../lib/landing-records';
 import EvidenceFilters from '../components/EvidenceFilters.astro';
-import {breakthroughLabel} from '../lib/evidence';
+import {breakthroughLabel, isAssistedBreakthroughRecord} from '../lib/evidence';
 const rows = [
   {slug:'integer-multiplication', classic:'O(n \\log n)', breakthroughId:'openai-original-109', source:'https://github.com/openai/math/tree/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026'},
   {slug:'matrix-multiplication', classic:'O(n^{2.371177+\\varepsilon})', breakthroughId:'openai-matrix-nine-fourths-2026', source:'https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf'},
@@ -29,7 +29,7 @@ const rows = [
   const breakthroughRecord=problem.records.find(record=>record.id===row.breakthroughId)!;
   const breakthrough=breakthroughRecord.shortBound??breakthroughRecord.bound;
   const latest=landingRecords(records,problem.direction,problem.chartLines).map(record=>({bound:record.shortBound??record.bound,url:record.evidence[0]?.url??modelPath(problem.slug,problem.modelId,isPrimaryModel(problem)),evidenceLevel:record.evidenceLevel,date:record.date,endpoint:record.scoreRelation==='strict-upper-bound',evidenceUrl:record.evidenceLevel==='claimed'?undefined:record.evidenceUrl,authors:record.authors,refiledBy:record.refiledBy}));
-  return {...row,href:modelPath(problem.slug,problem.modelId,isPrimaryModel(problem)),name:modelDisplayName(problem.slug,problem.modelId,isPrimaryModel(problem),problem.title),breakthrough,breakthroughAuthors:breakthroughRecord.authors,latest,endpoint:latest.some(record=>record.endpoint)};
+  return {...row,href:modelPath(problem.slug,problem.modelId,isPrimaryModel(problem)),name:modelDisplayName(problem.slug,problem.modelId,isPrimaryModel(problem),problem.title),breakthrough,breakthroughAuthors:breakthroughRecord.authors,breakthroughAssisted:isAssistedBreakthroughRecord(problem.slug,row.breakthroughId),latest,endpoint:latest.some(record=>record.endpoint)};
 });
 
 ---

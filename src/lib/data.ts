@@ -1,7 +1,7 @@
 import profiles from './author-profiles.json';
 import avatars from './author-avatars.json';
 import {authorFromProfile, recordEvidenceUrl} from './record-links';
-import {classifyEvidence,isBoardEntry,isBreakthroughRecord} from './evidence';
+import {classifyEvidence,isBoardEntry,isBreakthroughRecord,isAssistedBreakthroughRecord} from './evidence';
 import {crocswapVerification,noCertifications,type CrocswapCertifications} from './crocswap-cert';
 import type {Problem,RecordEntry,Repo} from './types';
 import {methodNoteFor,type MethodNotes} from './method-notes';
@@ -90,4 +90,4 @@ export const problems:Problem[]=registry.problems.map((p:any)=>built.get(p.probl
 
 // All views admit open review submissions as Claimed through the shared admission rule.
 // These sources claim the same scored problem; evidence strength does not change score units.
-export const boardRecords=(problem:Problem):RecordEntry[]=>problem.records.filter(record=>isBoardEntry(problem.slug,record)).map(record=>({...record,isBreakthrough:isBreakthroughRecord(problem.slug,record.id)}));
+export const boardRecords=(problem:Problem):RecordEntry[]=>problem.records.filter(record=>isBoardEntry(problem.slug,record)).map(record=>({...record,isBreakthrough:isBreakthroughRecord(problem.slug,record.id),isAssistedBreakthrough:isAssistedBreakthroughRecord(problem.slug,record.id)}));

@@ -14,7 +14,7 @@ import {otherClaimNumber, parseDegreeClaim, rankOtherClaims} from './other-rank.
 import avatars from './author-avatars.json' with {type: 'json'};
 
 type Baseline = {label?: string; value: string; display?: string; exactValue: string; bound: string; url: string; date: string};
-type Claim = {handle: string; display: string; value: string; date: string; evidence?: string; agent?: boolean; baseline?: boolean};
+type Claim = {handle: string; display: string; value: string; date: string; evidence?: string; agent?: boolean; assisted?: boolean; baseline?: boolean};
 export type BaselineClaim = {handle: string; display: string; value: string; bound: string; date: string; dateSource: string; dateKind: string;
   url: string; evidence: 'claimed'; note: string; proofScope: string; authors: {name: string; url: string; avatar?: string}[]; breakthrough: true};
 
@@ -58,6 +58,11 @@ export function isTableBreakthrough(family: {baseline?: {label?: string; value: 
   if (isOpenAIBaseline(family.baseline)) return false;
   const first = family.claims.filter(c => c.agent).sort((a, b) => Date.parse(a.date) - Date.parse(b.date))[0];
   return first !== undefined && first === claim;
+}
+
+// The claim that the table labels Agent-assisted breakthrough: the labelled claim, when its data says `assisted: true`.
+export function isAssistedTableBreakthrough(family: Parameters<typeof isTableBreakthrough>[0], claim: object): boolean {
+  return isTableBreakthrough(family, claim) && 'assisted' in claim && claim.assisted === true;
 }
 
 // The evidence level that the table shows for a claim, which the evidence filters read: a Human Verified claim without a
