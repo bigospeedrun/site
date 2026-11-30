@@ -2545,6 +2545,28 @@
           ],
           "proofScope": "No Lean proof is supplied.",
           "bound": "C\\le 189"
+        },
+        {
+          "author": "floration",
+          "handle": "floration",
+          "value": "33",
+          "display": "33",
+          "date": "2026-11-21T00:56:43Z",
+          "dateSource": "https://github.com/floration/bigOspeedrunning/commit/981438ee549e4568d16d54d74dbd93ab057b8207",
+          "dateKind": "first-stated",
+          "url": "https://github.com/floration/bigOspeedrunning/blob/981438ee549e4568d16d54d74dbd93ab057b8207/sidorenko/README.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Extends Rohan Arun's template refinements (rohanarun/sidorenko-template-refinements@5ca68cb81cfcd7f1b32102b93e186b2b51d5e2f8) with a new rank lemma, a reverse-counting step and other exact savings. The graph and cuts of OpenAI's manuscript and Rohan Arun's type-sequence count are unchanged. The value is for every dimension D at least 33, the same form as the 189 row.",
+          "authors": [
+            {
+              "name": "floration",
+              "url": "https://github.com/floration"
+            }
+          ],
+          "proofScope": "Written proof with exact-rational Python audits; no Lean proof. It changes only the nondirect residual step of Rohan Arun's argument, which is itself an unreviewed Claimed proof. The README states \\(-Dd+R_d\\le -D+33\\) for every \\(d\\ge1\\) once \\(D\\ge33\\). We have not rerun the audit scripts or checked the proof.",
+          "bound": "C\\le 33"
         }
       ],
       "repos": [
@@ -2558,7 +2580,7 @@
           "note": "A conditional specialization of the concrete host from \\(D=7296\\) to \\(D=600\\), under the analytic inputs of an earlier recovered proof. It is a different quantity from the residual constant, and no smaller graph is built."
         }
       ],
-      "bestHandle": "rohanarun"
+      "bestHandle": "floration"
     },
     {
       "family": "167",
