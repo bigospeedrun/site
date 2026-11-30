@@ -1535,6 +1535,20 @@
      ],
      "ported_by": "Ported by dbenbenn, Himan, marwahaha, 0xbf and others on prove2.me",
      "note": "A port of lw56's Lean proof (LW56e2/quasi-riemann-improved at b83dbbd, 2026-10-08), which refines OpenAI's 7/8 proof. Of the 479 goals in its proof on prove2.me (all proved or definitions), 407 port OpenAI's 7/8 proof (mostly by dbenbenn) and 68 port lw56's repository (mostly by Himan and marwahaha). The goal imports only Mathlib and states our row with the threshold 0.8749570698 = 4374785349/5000000000 (reviewed 2026-11-16)."
+    },
+    {
+     "mission_id": "ee9d0606-8416-4e0c-a2de-3f40079e1b6a",
+     "value": "0.8749570697994",
+     "solved_at": "2026-11-28T05:12:45.123408+00:00",
+     "action": "skip",
+     "note": "Not the best result at its time, and not the best Lean Verified result: the board had Levent Alpöge's Lean Verified 1/2 (2026-11-20). The goal TowardsGRH_08749570697994.dirichlet_zero_free_bound (@scuba8684, prove2.me theorem 46e66f1e) states our row with the threshold 0.8749570697994; its solution (@scuba8684, 2026-11-28) retunes LW56e2's transport proof (b83dbbd), 6e-13 below our 0.8749570698 row (reviewed 2026-11-30)."
+    },
+    {
+     "mission_id": "8d6e3f81-b4c8-4fc2-97e1-fc530f169515",
+     "value": "0.5",
+     "solved_at": "2026-11-29T05:49:08.734995+00:00",
+     "action": "skip",
+     "note": "The same bound as Levent Alpöge's Lean Verified 1/2 row (2026-11-20), proved later: no separate row and no post (Lead 2026-11-27 for QuasiRiemannTracker #145: we rank bounds, not proof editions). The goal GRH.dirichlet_zero_free_bound (@LG, prove2.me theorem 12cefa1f) states our row at 1/2. Its accepted solutions derive it from the AlpoGeChallenge critical-line theorem (solutions by @Yi and @marozols, the latter after Alpöge's window criterion) and from the cut top of the compact GRH proof (@dbenbenn, 2026-11-27) (reviewed 2026-11-30)."
     }
    ]
   }
