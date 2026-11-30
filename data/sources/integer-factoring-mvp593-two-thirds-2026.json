@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-30",
+  "source_url": "https://github.com/mvp593/math/tree/8f37c497a04cec9b620d302b9f79b56d63bf80da/integer-factoring",
+  "score": "301/3",
+  "publication_date": "2026-11-30T15:36:13Z",
+  "publication_date_role": "author date of commit 8f37c497 in mvp593/math (adds the Lean proof of the deterministic two-thirds factoring bound)",
+  "scope": "Theorem factoring_bound (integer-factoring/Submission.lean, L6, commit 8f37c497). It says that one finite-alphabet Mathlib TM2 machine computes Nat.minFac on binary inputs (Computability.encodeNat) and, for every real eps > 0, runs in at most 2^(b^(2/3+eps)) steps for all large input bit lengths b. That is theta 2/3 on this board, score 101 - 2/3 = 301/3. The machine model is the one of the board's Challenge.lean. The statement has no hypothesis.",
+  "hypothesis": "None in the final statement. The generalized Riemann hypothesis for Dirichlet L-functions is the theorem LFunction_eq_zero_re of leanprover-community/riemann-hypothesis at 9fdaa924 (the community Lean formalization), imported as a proved theorem. The factoring development is gldanoob/int-fac at 2b406e74 (MissRank.lean, Construction.eventual_box_has_rank); auxiliary modules come from CocoSgt/riemann-hypothesis-lean at 7cbf7a0c.",
+  "lean": "Lean v4.37.0-rc1 with a compatibility patch (eth-4.37.patch). Our verifier profiles are v4.33.0-rc2, v4.33.1 and v4.34.1, so we have not rebuilt it. The README says a full run from an empty checkout is still pending; the final theorem was checked by the author on existing dependency builds. Expected axioms: propext, Classical.choice, Quot.sound.",
+  "authors_statement": "The repository is by mvp593 (Max Petersen). The method is Google's Cogentic deterministic factoring; the two-thirds search and the rank lemma are gldanoob's int-fac work; the Riemann hypothesis input is the community formalization.",
+  "note": "Source claim only. No independent site proof check; evidence stays Claimed."
+}
