@@ -25,6 +25,11 @@ export function authorFromProfile(author: {name: string; url?: string}, profiles
   url: `https://github.com/${profile?.login || login}`,
   twitterUsername: profile?.twitter_username || undefined, ...(avatar ? {avatar} : {})};
 }
+// The page that a dependency statement points to with the word "linked" (for example "Lean Verified on our quasi-Riemann
+// board, linked"). Only then does the Assumptions tooltip show the dependency's source_url, so "linked" is true.
+export function dependencyLinkUrl(dependency: {statement: string; source_url: string}): string | undefined {
+ return /\blinked\b/.test(dependency.statement) && /^https:\/\/[^\s"<>]+$/.test(dependency.source_url) ? dependency.source_url : undefined;
+}
 export function recordEvidenceUrl(level: EvidenceLevel, record: {submission_url?: string; rerun_status?: {receipt_path?: string | null}}, source?: string, receiptUrl?: string): string | undefined {
  if (level === 'lean-verified') {
   const run = receiptUrl;

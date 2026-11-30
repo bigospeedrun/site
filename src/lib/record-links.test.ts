@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {authorFromProfile,recordEvidenceUrl} from './record-links.ts';
+import {authorFromProfile,dependencyLinkUrl,recordEvidenceUrl} from './record-links.ts';
 test('authors use only published profile names and X handles, with login fallback',()=>{
  assert.deepEqual(authorFromProfile({name:'Unverified name',url:'https://github.com/Example/repo'},{}),{name:'Example',login:'Example',url:'https://github.com/Example',twitterUsername:undefined});
  assert.equal(authorFromProfile({name:'old',url:'https://github.com/Example'},{example:{name:'Published name',login:'example',twitter_username:'published'}}).twitterUsername,'published');
@@ -26,4 +26,11 @@ test('evidence links distinguish publication, accepted review and verifier recei
  assert.equal(recordEvidenceUrl('lean-verified',record,undefined,'https://example.org/run'),'/receipts/receipt');
  // A prove2.me import's own receipt file is not a proof check receipt.
  assert.equal(recordEvidenceUrl('lean-verified',{rerun_status:{receipt_path:'sources/prove2me-3sum-1-99913.json'}}),'/sources/prove2me-3sum-1-99913.json');
+});
+test('a dependency that says "linked" shows its source_url, and no other dependency does',()=>{
+ const url='https://bigospeedrun.com/other/quasi-riemann';
+ assert.equal(dependencyLinkUrl({statement:'which Alpöge proved (Lean Verified on our quasi-Riemann board, linked), enters as a theorem',source_url:url}),url);
+ assert.equal(dependencyLinkUrl({statement:'The bound rests on the written proof.',source_url:url}),undefined);
+ assert.equal(dependencyLinkUrl({statement:'a linked page',source_url:'javascript:alert(1)'}),undefined);
+ assert.equal(dependencyLinkUrl({statement:'an unlinked page',source_url:url}),undefined);
 });
