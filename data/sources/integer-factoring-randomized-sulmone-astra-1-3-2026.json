@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-29",
-  "source_url": "https://github.com/sulmone/ai-research/blob/12a530d8c7af26aeb7a58b1ae88704defeadf433/rigorous-factoring/paper-t3/paper.pdf",
+  "checked_at": "2026-11-30",
+  "source_url": "https://hexagonmath.org/2611.01427v1",
   "score": "1/3",
   "publication_date": "2026-11-29T21:52:49Z",
   "publication_date_role": "Release 3.1.0 of sulmone/ai-research (commit 12a530d8, a commit time in UTC): the first release whose Theorem 1 does not assume the multitape refinement. Release 3.0.0 (85964a49) still assumed it, and the constant 1.9431417 first appeared in release 2.0 (902bc2c9, 2026-11-29T16:56Z) with that assumption.",
@@ -13,9 +13,16 @@
       "fetched": "2026-11-29",
       "bytes": 655471,
       "pages": 55
+    },
+    "hexagon-2611.01427v1.pdf": {
+      "sha256": "dbf00f1217804d619bad0a950e47af315b611590ecbc88d4511aa65d38735aaf",
+      "url": "https://hexagonmath.org/pdf/2611.01427v1",
+      "fetched": "2026-11-30",
+      "bytes": 652081,
+      "pages": 55
     }
   },
   "lean": "The paper reports that Lean checks the finite ledger arithmetic of rounds r09-r23 and r41-r44 and the Appendix A route to estimate (6). The expected-cost statements of the r09 and r44 reductions are Lean interfaces that are not yet proved. We have not rerun any of it.",
   "authors_statement": "AUTHORS.md at the pinned release: Diana Sulmone directed two separately configured AI agent systems; the mathematics, code and text of the result come from the first system, whose model is GPT-6.2 Astra. The second system audited the argument and supplied the two derivations in Appendix A. The committee seats are GPT-6.2 Astra, Gemini 4 Carbon and Claude Fable 5.2. No human referee has reviewed the paper.",
-  "note": "Source claim only. Written proof of 55 pages, produced and reviewed by AI systems only; no human referee; no Lean proof of the running time. No independent site proof check; evidence stays Claimed."
+  "note": "Source claim only. Written proof of 55 pages, produced and reviewed by AI systems only; no human referee; no Lean proof of the running time. No independent site proof check; evidence stays Claimed. The Hexagon preprint 2611.01427v1 (posted 2026-11-30 by Diana Sulmone, CC BY 4.0) carries the same 55-page PDF text as the pinned release 3.1.0 file (compared word by word: the only changes are a page stamp and bullet glyphs). The row keeps the release 3.1.0 date."
 }
