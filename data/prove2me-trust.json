@@ -1271,6 +1271,64 @@
      "solved_at": "2026-10-27T21:14:21.511437+00:00",
      "action": "skip",
      "note": "Proved 2026-10-27 21:14 UTC, after the 2.13981 result (05:12 UTC), so it was not the best result when it was proved, and not the best Lean Verified result either. Its goal states AchievesExponent (213519/100000 : ℝ). Reviewed 2026-10-31."
+    },
+    {
+     "mission_id": "e3132974-de45-4f47-bd0a-d28e364c90e8",
+     "value": "2.14001",
+     "solved_at": "2026-11-29T07:23:22.40413+00:00",
+     "action": "row",
+     "theorem": {
+      "name": "SensitivityCampaign.reach_214001",
+      "url": "https://prove2.me/theorems/c3db93f6-f6fe-4805-964d-20d67c1e1ddb",
+      "statement_path": "envs/0df444a/Theorems/hex_c3/hex_db/Thm_SensitivityCampaign_reach_214001.lean",
+      "statement_sha256": "90e46d626e6307bfedebeda990ffb4fdec7f5a703a319a574d187a950aa23b62",
+      "definitions": [
+       "envs/0df444a/Definitions/hex_03/hex_e4/Def_SensitivityCampaign.lean",
+       "envs/0df444a/Definitions/hex_64/hex_1a/Def_SensitivitySeparation.lean"
+      ]
+     },
+     "solution": {
+      "path": "envs/0df444a/Solutions/hex_c3/hex_db/Sol_SensitivityCampaign_reach_214001.lean",
+      "sha256": "4430c4f9ab2b1aa92ea2bdf245e578f56d805e3c1081348b2686146e590a2eef",
+      "author": "@Robin Kothari",
+      "submission_url": "https://prove2.me/submissions/74876a6f-6c08-4ce9-a6f0-ccf4a2b25260"
+     },
+     "authors": [
+      {
+       "name": "Robin Kothari",
+       "url": "https://prove2.me/submissions/74876a6f-6c08-4ce9-a6f0-ccf4a2b25260"
+      }
+     ],
+     "note": "A shorter 401-group construction whose gate recipes come from the 2.13981 construction by yousofy. The goal states AchievesExponent (2.14001 : ℝ) over Def_SensitivityCampaign only. Its 5,069-line Lean proof imports no other prove2.me module (reviewed 2026-11-30)."
+    },
+    {
+     "mission_id": "b11beec0-ba5b-4f26-a2c1-f3bfba4d623c",
+     "value": "2.144",
+     "solved_at": "2026-11-29T11:04:01.495108+00:00",
+     "action": "row",
+     "theorem": {
+      "name": "SensitivityCampaign.reach_2144",
+      "url": "https://prove2.me/theorems/e3db3e4a-1838-527d-8592-b19f5a8e9990",
+      "statement_path": "envs/0df444a/Theorems/hex_e3/hex_db/Thm_SensitivityCampaign_reach_2144.lean",
+      "statement_sha256": "642610d63de272c27f06f2efc81205c9b3d98cdf7ce194ff7144c10d9f7e6754",
+      "definitions": [
+       "envs/0df444a/Definitions/hex_03/hex_e4/Def_SensitivityCampaign.lean",
+       "envs/0df444a/Definitions/hex_64/hex_1a/Def_SensitivitySeparation.lean"
+      ]
+     },
+     "solution": {
+      "path": "envs/0df444a/Solutions/hex_e3/hex_db/Sol_SensitivityCampaign_reach_2144.lean",
+      "sha256": "93ace16df812df925a8626e5e1a941b9e19a0638e2e64e509963ac61f3ba1301",
+      "author": "@Robin Kothari",
+      "submission_url": "https://prove2.me/submissions/02ec65c5-a7c0-49e9-9f40-2d778f737cfc"
+     },
+     "authors": [
+      {
+       "name": "Robin Kothari",
+       "url": "https://prove2.me/submissions/02ec65c5-a7c0-49e9-9f40-2d778f737cfc"
+      }
+     ],
+     "note": "Five-stage periodic rank-profile construction from a Paley tournament on 2,659 vertices and signed cyclic tournaments. The goal states AchievesExponent (2.144 : ℝ) over Def_SensitivityCampaign only. Its 12,435-line Lean proof uses accepted prove2.me theorems by the same author (paleyBounds, signed tournament caps, paired and unary numerics) (reviewed 2026-11-30)."
     }
    ]
   },
