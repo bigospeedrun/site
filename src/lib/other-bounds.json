@@ -1888,6 +1888,28 @@
           ],
           "proofScope": "The supplied Lean code proves the rational-approximation bound with exponent 269.78163755 (theorem Race.bound in Submission.lean, stated as 5395632751/20000000) for all sufficiently large natural denominators and all integer numerators. The README reports that it depends only on propext, Classical.choice and Quot.sound. The package repeats the files of Litsey's 270 development with a Submission. prefix on the imports; 57 of them also have small edits for the newer Lean and Mathlib versions (renamed lemmas). We compared every file. It adds two new files (MeasureImproved.lean and ContentSharper.lean). We did not rebuild it. No site rerun.",
           "bound": "\\mu(G)\\le 269.78163755"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "mvp593",
+          "value": "269.78126371055721",
+          "display": "269.78126371055721",
+          "date": "2026-12-01T22:28:49Z",
+          "dateSource": "https://github.com/mvp593/math/commit/93cb30c176e0ed2ae236a897dfd4cd26b2c8e867",
+          "dateKind": "first-stated",
+          "url": "https://github.com/mvp593/math/blob/93cb30c176e0ed2ae236a897dfd4cd26b2c8e867/README.md",
+          "lean": true,
+          "leanNote": "Lean states and proves the bound for all sufficiently large denominators and all integer numerators, as the README reports, with only the standard axioms. The proof needs Lean v4.37.0-rc1 and our verifier uses v4.34.1, so it cannot check it yet. No site rerun.",
+          "evidence": "claimed",
+          "note": "The README says Max Petersen prepared a Lean proof of this bound. The proof is S. Litsey's 270 Lean development (his repository at commit 79135dad) with new work by Max Petersen: MeasureImproved.lean, a new weight and radius cost step; ContentSharper.lean, a sharper count; and Litsey's HCirc.lean, where a new three-point concavity lemma and a tighter certified circle cap replace the old cap. The board gave \\(269.78163755\\) before.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "proofScope": "The supplied Lean code proves the rational-approximation bound with exponent 269.78126371055721 (theorem Race.bound in Submission.lean, stated as 26978126371055721/100000000000000) for all sufficiently large natural denominators and all integer numerators. The README reports that it depends only on propext, Classical.choice and Quot.sound. The package is S. Litsey's 270 Lean development with a Submission. prefix on the imports and small edits for the newer Lean and Mathlib versions, as in the previous row. Against the previous row's package (269.78163755) five files change: MeasureImproved.lean (new weight and radius cost, a log upper check, a new final assembly), ContentSharper.lean (the ledger gain with more digits), Litsey's HCirc.lean (the new lemma threePointCap and the circle cap 3250529765045669/10^15 in place of 3.2506, with the old statements kept as wrappers), Submission.lean and the README. We compared that change. We did not rebuild it. No site rerun.",
+          "bound": "\\mu(G)\\le 269.78126371055721"
         }
       ],
       "repos": [
