@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import data from './other-bounds.json' with {type: 'json'};
-import {mergeProve2me, mergeDirect, applyMaintainer, claimNumber} from './other-merge.ts';
+import {mergeProve2me, mergeDirect, applyMaintainer, claimNumber, upgradeTargets} from './other-merge.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import {otherFeedBoard} from './records-feed.ts';
 
@@ -169,7 +169,29 @@ test('every reviewed upgrade in data/direct-notes.json names exactly one hand cl
   const notes = JSON.parse(readFileSync('data/direct-notes.json', 'utf8')).notes as Record<string, {upgrades?: {handle: string; value: string}}>;
   const claims = (data as any).families.flatMap((f: any) => f.claims) as {handle: string; value: string}[];
   for (const [key, note] of Object.entries(notes)) if (note.upgrades)
-    assert.equal(claims.filter(c => c.handle === note.upgrades!.handle && c.value === note.upgrades!.value).length, 1, key);
+    assert.equal(upgradeTargets(claims, note.upgrades).length, 1, key);
+});
+
+// Lead, 2026-12-01 (verifier #235): the upgrade carries the submitted bound 5395632751/20000000, and the hand row keeps
+// its decimal 269.78163755 (its feed key stays). mvp593 has two hand rows on Catalan, so only the exact number decides.
+test('an upgrade matches its hand claim by handle and exactly the same number when the value text differs', () => {
+  const rows = [
+    {handle: 'mvp593', value: '269.781962', display: '269.781962', date: '2026-11-29T10:00:00Z', evidence: 'claimed', url: 'https://example.org/a'},
+    {handle: 'mvp593', value: '269.78163755', display: '269.78163755', date: '2026-11-30T10:00:00Z', evidence: 'claimed', url: 'https://example.org/b'},
+    {handle: 'other', value: '5395632751/20000000', display: '269.78163755', date: '2026-11-30T11:00:00Z', evidence: 'claimed', url: 'https://example.org/c'}];
+  assert.deepEqual(upgradeTargets(rows, {handle: 'mvp593', value: '5395632751/20000000'}), [rows[1]]);
+  assert.deepEqual(upgradeTargets(rows, {handle: 'mvp593', value: '269.78163755'}), [rows[1]]);
+  assert.deepEqual(upgradeTargets(rows, {handle: 'mvp593', value: '269.781962'}), [rows[0]]);
+  // Not equal: one unit off in the last place, the other row's number, a value that does not read exactly.
+  for (const value of ['5395632752/20000000', '269.7816375', '269.781963', '269.78163755e0', '\\infty'])
+    assert.deepEqual(upgradeTargets(rows, {handle: 'mvp593', value}), [], value);
+  const catalan = {families: [{slug: 'catalan', direction: 'lower', bestHandle: 'mvp593', claims: rows.slice(0, 2)}]};
+  const state = {boards: {'other-catalan': {claims: [direct(235, '5395632751/20000000', '269.78163755', {author: 'mvp593', authors: [{name: 'mvp593', url: 'https://github.com/mvp593'}],
+    upgrades: {handle: 'mvp593', value: '5395632751/20000000'}}).boards['other-average-sensitivity'].claims[0]]}}};
+  const merged = (mergeDirect(catalan as any, state as any).families[0] as any).claims;
+  assert.deepEqual(merged.map((c: any) => [c.value, c.evidence]), [['269.781962', 'claimed'], ['269.78163755', 'lean-verified']]);
+  assert.throws(() => mergeDirect(catalan as any, {boards: {'other-catalan': {claims: [{...state.boards['other-catalan'].claims[0],
+    upgrades: {handle: 'mvp593', value: '5395632752/20000000'}}]}}} as any), /upgrades no single claim/);
 });
 
 // Nil, 2026-11-09: the refiler line of an upgrading port reaches the upgraded claim; the authors are the original author.
