@@ -1844,6 +1844,50 @@
           ],
           "proofScope": "The supplied Lean code proves the rational-approximation bound with exponent 270 (theorem catalan_irrationalityMeasure_270 in Challenge.lean, proved in Solution.lean) for all sufficiently large natural denominators and all integer numerators. The README reports that it is kernel-checked with only the standard axioms and that it has not been run through lake comparator; no CI build, independent-kernel or comparator result is reported. No site rerun.",
           "bound": "\\mu(G)\\le 270"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "mvp593",
+          "value": "269.781962",
+          "display": "269.781962",
+          "date": "2026-12-01T13:04:48Z",
+          "dateSource": "https://github.com/mvp593/math/commit/e52ae647732a7646b82e10f63adc445d521e5290",
+          "dateKind": "first-stated",
+          "url": "https://github.com/mvp593/math/blob/e52ae647732a7646b82e10f63adc445d521e5290/README.md",
+          "lean": true,
+          "leanNote": "Lean states and proves the bound for all sufficiently large denominators and all integer numerators, as the README reports, with only the standard axioms. The proof needs Lean v4.37.0-rc1 and our verifier uses v4.34.1, so it cannot check it yet. No site rerun.",
+          "evidence": "claimed",
+          "note": "The README says Max Petersen prepared a Lean proof of this bound. The proof is S. Litsey's 270 Lean development (his repository at commit 79135dad) with a new file by Max Petersen, MeasureImproved.lean, that sets a new exponent and decay step. The README does not name Litsey; this row credits his construction, which the package builds on. The board gave \\(270\\) before.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "proofScope": "The supplied Lean code proves the rational-approximation bound with exponent 269.781962 (theorem Race.bound in Submission.lean, stated as 134890981/500000) for all sufficiently large natural denominators and all integer numerators. The README reports that it depends only on propext, Classical.choice and Quot.sound. The package repeats the files of Litsey's 270 development with a Submission. prefix on the imports; 57 of them also have small edits for the newer Lean and Mathlib versions (renamed lemmas). We compared every file. It adds one new file (MeasureImproved.lean). We did not rebuild it. No site rerun.",
+          "bound": "\\mu(G)\\le 269.781962"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "mvp593",
+          "value": "269.78163755",
+          "display": "269.78163755",
+          "date": "2026-12-01T13:20:33Z",
+          "dateSource": "https://github.com/mvp593/math/commit/54731729f3ecb3523be928b2b5cebe2ab8047aa3",
+          "dateKind": "first-stated",
+          "url": "https://github.com/mvp593/math/blob/54731729f3ecb3523be928b2b5cebe2ab8047aa3/README.md",
+          "lean": true,
+          "leanNote": "Lean states and proves the bound for all sufficiently large denominators and all integer numerators, as the README reports, with only the standard axioms. The proof needs Lean v4.37.0-rc1 and our verifier uses v4.34.1, so it cannot check it yet. No site rerun.",
+          "evidence": "claimed",
+          "note": "The README says Max Petersen prepared a Lean proof of this bound. The proof is S. Litsey's 270 Lean development (his repository at commit 79135dad) with two new files by Max Petersen: MeasureImproved.lean, a new exponent and decay step, and ContentSharper.lean, a sharper count. The README does not name Litsey; this row credits his construction, which the package builds on. The board gave \\(269.781962\\) before.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "proofScope": "The supplied Lean code proves the rational-approximation bound with exponent 269.78163755 (theorem Race.bound in Submission.lean, stated as 5395632751/20000000) for all sufficiently large natural denominators and all integer numerators. The README reports that it depends only on propext, Classical.choice and Quot.sound. The package repeats the files of Litsey's 270 development with a Submission. prefix on the imports; 57 of them also have small edits for the newer Lean and Mathlib versions (renamed lemmas). We compared every file. It adds two new files (MeasureImproved.lean and ContentSharper.lean). We did not rebuild it. No site rerun.",
+          "bound": "\\mu(G)\\le 269.78163755"
         }
       ],
       "repos": [
@@ -1858,7 +1902,7 @@
           "note": "Lean proof of \\(\\mu(G)\\le 528.23288\\), the current leader; our verifier checked it at commit 3c451531."
         }
       ],
-      "bestHandle": "slitsey"
+      "bestHandle": "mvp593"
     },
     {
       "family": "029",
