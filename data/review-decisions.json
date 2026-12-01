@@ -2286,6 +2286,51 @@
       "at": "2026-11-27T02:50:00Z",
       "note": "NOT A CLAIM. The title \"An explicit all-input overhead bound for integer multiplication on tapes\" states no kappa to score, and the package research/numerical-tape-overhead/ (138 files) has no CLAIM.json, RESULT.json, ARITHMETIC.json or TASK.json; its only json file is dependencies.json, so no file holds a kappa key. I read the PR text and the package files at the head sha and ran nothing. The body gives one explicit bound for one multiplier, T(n) <= n sqrt(L) 2^(63 Phi(x)) with L = 1 + log2 n, which is n (log n)^(1/2+o(1)): an exponent 1/2 + epsilon for every fixed epsilon > 0, that is, every fixed kappa < 1/2. That is the result of the board row openai-multitape-nov24-2026 (OpenAI's November 24 theorem, every fixed kappa < 1/2, Lean Verified), whose strict endpoint 1/2 ranks above any single witness. The endpoint is what this PR lists as open: \"For exponent $0.5$, the open problem is to bound\" the overhead by a constant. So nothing here is above the leader. The body also says \"The complete time, output and space argument for the multiplier remains a written proof.\" and \"Its adaptive interchange and Fourier implementation draw directly on the November 24 papers.\" and \"OpenAI supplied the published constructions and tape model.\", so a row would put the PR author on a result built on OpenAI's constructions. Hosted: 1 workflow run exists on this exact head at reading: Registered research packages 45916611953; its plan job 140237331688 failed (Ran 760 tests, FAILED failures=1, skipped=24) on test_current_ci_section_matches_selected_record and its replay job 140238740131 was skipped, so no hosted package replay exists. Credit as the PR gives it: \"Jerry Chen (@CubeJerry) directed this work with substantial ChatGPT research and verification assistance.\" Not a claim. Open, not draft (no ready_for_review or convert_to_draft event), created 2026-11-27T00:21:37Z, 9 commits, base main, head fcbfcb21. Proposed by BOS Ops & Records; the Lead decides by pushing.",
       "carry": true
+    },
+    {
+      "pr": 8104,
+      "head": "5a200e75dfc228e50ce77c9e3999e7f540399657",
+      "score": null,
+      "by": "BOS Ops & Records",
+      "at": "2026-12-01T20:15:00Z",
+      "note": "NOT A CLAIM. The title \"Reduce two-wire gate lowering from sixteen to ten Hadamards\" states no kappa to score, and the package research/short-hadamard-pair/ (6 files) has no CLAIM.json, RESULT.json or ARITHMETIC.json; its json files are SOURCES.json, TASK.json, VERIFY.json, and none holds a kappa key. I read the PR text and the package json files at the head sha and ran nothing. The body says \"Scoped construction and proof.\" and \"No new κ is claimed.\", so it is a scoped result with no score for the board. Credit as the PR gives it: \"Credit to Ali Romman for the direct Fourier construction and the shortening question\". Hosted: 1 workflow run exists on this exact head at reading: Registered research packages 46729624908; its plan job 142937064604 and its replay job 142940302037 both succeeded. Open, not draft (no ready_for_review or convert_to_draft event), created 2026-12-01T19:43:47Z, 1 commit, base main, head 5a200e75. Proposed by BOS Ops & Records; the Lead decides by pushing.",
+      "carry": true
+    },
+    {
+      "pr": 8105,
+      "head": "9a37e09a7dac59a675e1a4963d5713f5a160ac8d",
+      "score": null,
+      "by": "BOS Ops & Records",
+      "at": "2026-12-01T20:15:00Z",
+      "note": "NOT A CLAIM. The title \"Prove sharp product widths for sum-only sibling returns\" states no kappa to score, and the package research/sibling-product-width-profile/ (6 files) has no CLAIM.json, RESULT.json or ARITHMETIC.json; its json files are SOURCES.json, TASK.json, VERIFY.json, and none holds a kappa key. I read the PR text and the package json files at the head sha and ran nothing. The body says \"Scoped proof.\" and \"The proof gives no change to κ or the selected supplier invoice.\", so it is a scoped result with no score for the board. The PR names no author credit beyond its opener, PR author petalas. Hosted: 1 workflow run exists on this exact head at reading: Registered research packages 46729716465; its plan job 142937405674 and its replay job 142941173127 both succeeded. Open, not draft (no ready_for_review or convert_to_draft event), created 2026-12-01T19:44:15Z, 1 commit, base main, head 9a37e09a. Proposed by BOS Ops & Records; the Lead decides by pushing.",
+      "carry": true
+    },
+    {
+      "pr": 8106,
+      "head": "fc32428c09fdc663294a14d513061d7994e8a7e1",
+      "score": null,
+      "by": "BOS Ops & Records",
+      "at": "2026-12-01T20:15:00Z",
+      "note": "NOT A CLAIM. The title \"Reuse low Clifford products across high sectors (no new κ)\" states no kappa to score, and the package research/grouped-clifford-sector-products/ (6 files) has no CLAIM.json, RESULT.json or ARITHMETIC.json; its json files are SOURCES.json, TASK.json, VERIFY.json, and none holds a kappa key. I read the PR text and the package json files at the head sha and ran nothing. The body says \"Scoped construction\" and \"This result carries zero new κ.\", so it is a scoped result with no score for the board. The title also says \"(no new κ)\". The PR names no author credit beyond its opener, PR author petalas. Hosted: 1 workflow run exists on this exact head at reading: Registered research packages 46729805412; its plan job 142937739992 and its replay job 142940847977 both succeeded. Open, not draft (no ready_for_review or convert_to_draft event), created 2026-12-01T19:44:44Z, 1 commit, base main, head fc32428c. Proposed by BOS Ops & Records; the Lead decides by pushing.",
+      "carry": true
+    },
+    {
+      "pr": 8107,
+      "head": "aadc90c4fff08962fa90d1408b4ffdae592eb9bb",
+      "score": null,
+      "by": "BOS Ops & Records",
+      "at": "2026-12-01T20:15:00Z",
+      "note": "NOT A CLAIM. The title \"Prove exact width six for a single carryless odd-product channel\" states no kappa to score, and the package research/width-six-odd-product/ (5 files) has no CLAIM.json, RESULT.json or ARITHMETIC.json; its json files are SOURCES.json, TASK.json, VERIFY.json, and none holds a kappa key. I read the PR text and the package json files at the head sha and ran nothing. The body says \"Scoped theorem and finite construction.\" and \"has zero κ credit\", so it is a scoped result with no score for the board. The PR names no author credit beyond its opener, PR author petalas. Hosted: 1 workflow run exists on this exact head at reading: Registered research packages 46729814252; its plan job 142937765143 and its replay job 142941231543 both succeeded. Open, not draft (no ready_for_review or convert_to_draft event), created 2026-12-01T19:44:47Z, 1 commit, base main, head aadc90c4. Proposed by BOS Ops & Records; the Lead decides by pushing.",
+      "carry": true
+    },
+    {
+      "pr": 8108,
+      "head": "ce3fe4f442dcabeb5aec631d76ad5e7ae65c33e8",
+      "score": null,
+      "by": "BOS Ops & Records",
+      "at": "2026-12-01T20:15:00Z",
+      "note": "NOT A CLAIM. The title \"Bound spectral repair rank for binary swap pencils\" states no kappa to score, and the package research/parity-pencil-repair-rank/ (5 files) has no CLAIM.json, RESULT.json or ARITHMETIC.json; its json files are SOURCES.json, TASK.json, VERIFY.json, and none holds a kappa key. I read the PR text and the package json files at the head sha and ran nothing. The body says \"Scoped proof.\", so it is a scoped result with no score for the board. The body names no kappa at all, and the PR names no author credit beyond its opener, PR author petalas. Hosted: 1 workflow run exists on this exact head at reading: Registered research packages 46729813884; its plan job 142937763750 and its replay job 142941069335 both succeeded. Open, not draft (no ready_for_review or convert_to_draft event), created 2026-12-01T19:44:48Z, 1 commit, base main, head ce3fe4f4. Proposed by BOS Ops & Records; the Lead decides by pushing.",
+      "carry": true
     }
   ],
   "derivations": [
