@@ -162,15 +162,34 @@ class Importer:
     def prefetch(self,jobs):
         """The same GETs as artifact() and run(), in parallel, before verify() reads them one by one in its own order.
         On 2026-11-12 its 435 artifact and 233 run reads (about 1 s each) took the step past its 14-minute limit. A failed
-        prefetch changes nothing: the read in order tries again and fails as before."""
+        prefetch changes nothing: the read in order tries again and fails as before. A ('json', path) job is any other
+        GET that a serial loop reads by fetched_json (2026-12-02: the PR objects and the issue source commits)."""
         jobs=[job for job in dict.fromkeys(jobs) if job not in self.fetched]
         def one(job):
             kind,value=job
-            try:return job,(self.api.get(PREFIX+f'actions/artifacts/{value}/zip') if kind=='zip' else self.api.json(PREFIX+f'actions/runs/{value}'))
+            try:return job,(self.api.get(PREFIX+f'actions/artifacts/{value}/zip') if kind=='zip' else self.api.json(value) if kind=='json'
+                            else self.api.json(PREFIX+f'actions/runs/{value}'))
             except Exception:return job,None
         with ThreadPoolExecutor(self.PREFETCH_WORKERS) as pool:
             for job,result in pool.map(one,jobs):
                 if result:self.fetched[job]=result
+
+    def fetched_json(self,path):
+        """api.json(path), from the prefetch when it read it."""
+        return self.fetched.get(('json',path)) or self.api.json(path)
+
+    def prefetch_inspect(self,jobs):
+        """inspect() of each (PR object, base) in parallel, before verify() asks for them one by one. Each costs about ten
+        GETs in a row; on 2026-12-02 about 100 of them, one after the other, took 4.5 of the 13.5 minutes of the direct
+        step (the step limit is 14). inspect() keeps a failure as its answer, so the later call in order gets the same
+        result or error as without the prefetch."""
+        unique={}
+        for pr,base in jobs:unique.setdefault(json.dumps([pr,base],sort_keys=True,default=str),(pr,base))
+        def one(job):
+            try:self.inspect(*job)
+            except Exception:pass
+        with ThreadPoolExecutor(self.PREFETCH_WORKERS) as pool:
+            list(pool.map(one,unique.values()))
 
     def prefetch_results(self,results,claims,by_id):
         """Prefetch the result archives that verify() reads, then the receipt archives and runs that they name."""
@@ -180,7 +199,7 @@ class Importer:
             if (match and 'direct-issue-'+match[3] in claims) or (not match and artifact['name'].startswith('pr-submission-') and claims):
                 wanted.append(artifact)
         self.prefetch([('zip',a['id']) for a in wanted])
-        follow=[]
+        follow=[];inspect=[]
         for artifact in wanted:
             try:
                 for name,content in archive_members(self.fetched[('zip',artifact['id'])],artifact).items():
@@ -192,9 +211,11 @@ class Importer:
                     proof=by_id.get(env['receipt_artifact']['id'])
                     if proof and not proof.get('expired'):follow.append(('zip',proof['id']))
                     follow+=[('run',int(env[k])) for k in ('run_id','publisher_run_id') if env.get(k) is not None]
+                    if env.get('schema_version')!=1:inspect.append((claims[key]['item'],env['request']['base_sha']))
             except Exception:
                 continue
         self.prefetch(follow)
+        self.prefetch_inspect(inspect)
 
     def discover(self):
         claims={}
@@ -205,6 +226,13 @@ class Importer:
         prs=self.api.pages(PREFIX+'pulls',{'state':'all'})
         self.listed={('direct-pr-' if 'pull_request' in i else 'direct-issue-')+str(i['number']) for i in issues}
         self.listed|={'direct-pr-'+str(p['number']) for p in prs}
+        # The source commit of each issue and the full object of each PR, in parallel (prefetch); the loops below read them in order.
+        commits=[]
+        for item in issues:
+            if 'pull_request' in item or item['number'] in SMOKE_NUMBERS or not item.get('title','').startswith('[Lean submission]'):continue
+            try:sub=parse_body(item['body']);commits.append(('json',f'repos/{sub["repo_url"].removeprefix("https://github.com/")}/commits/{sub["commit"]}'))
+            except Exception:continue
+        self.prefetch(commits+[('json',PREFIX+f'pulls/{p["number"]}') for p in prs if p['number'] not in SMOKE_NUMBERS])
         for item in issues:
             if 'pull_request' in item:continue
             if item['number'] in SMOKE_NUMBERS or is_test_submission(item):
@@ -213,7 +241,7 @@ class Importer:
             try:
                 sub=parse_body(item['body'])
                 owner_repo=sub['repo_url'].removeprefix('https://github.com/')
-                commit=self.api.json(f'repos/{owner_repo}/commits/{sub["commit"]}')
+                commit=self.fetched_json(f'repos/{owner_repo}/commits/{sub["commit"]}')
                 require(commit['sha']==sub['commit'],'Issue source pin mismatch')
                 claims['direct-issue-'+str(item['number'])]=dict(route='issue',item=item,submission=sub,closed=item.get('state')!='open',
                                                                  commit_message=((commit.get('commit') or {}).get('message') or ''))
@@ -226,7 +254,7 @@ class Importer:
             number=listing['number']
             if number in SMOKE_NUMBERS or is_test_submission(listing):
                 self.notes.append(f'Excluded test PR #{number}');continue
-            pr=self.api.json(PREFIX+f'pulls/{number}')
+            pr=self.fetched_json(PREFIX+f'pulls/{number}')
             if is_test_submission(pr):continue
             if pr['state']=='closed' and not pr.get('merged'):
                 # A PR closed after the verifier's claimed-only report for its head stays a Claimed claim.

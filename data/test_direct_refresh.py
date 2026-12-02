@@ -262,6 +262,33 @@ class RefreshTests(unittest.TestCase):
         with self.assertRaises(r.GitHubError):importer.artifact({'id':7})  # not prefetched: read again in order, fails as before
         self.assertEqual(calls,[r.PREFIX+'actions/artifacts/7/zip'])
 
+    def test_prefetch_json_and_inspect_serve_the_reads_in_order(self):
+        # 2026-12-02: the PR objects, issue source commits and PR inspections in order took the step to 13.5 of its 14 min.
+        calls=[]
+        class API(DiscoveryAPI):
+            def json(self,path,params=None):
+                calls.append(path)
+                if path.endswith('/8'):raise r.GitHubError(404)
+                return {'path':path}
+        importer=r.Importer(API([],[]))
+        importer.prefetch([('json','a/1'),('json','a/8'),('json','a/1')])
+        self.assertEqual(sorted(calls),['a/1','a/8'])
+        calls.clear()
+        self.assertEqual(importer.fetched_json('a/1'),{'path':'a/1'})
+        self.assertEqual(calls,[])
+        with self.assertRaises(r.GitHubError):importer.fetched_json('a/8')  # a failed prefetch: read again in order, fails as before
+        self.assertEqual(calls,['a/8'])
+        pr={'number':52,'head':{'sha':'1'*40},'base':{'sha':'2'*40}}
+        with patch.object(r,'inspect_pr',side_effect=lambda api,item,base=None:{'pr':item['number'],'base':base}) as inspect:
+            importer.prefetch_inspect([(pr,'3'*40),(pr,'3'*40),(dict(pr,number=53),None)])
+            self.assertEqual(inspect.call_count,2)
+            self.assertEqual(importer.inspect(pr,'3'*40),{'pr':52,'base':'3'*40})
+            self.assertEqual(inspect.call_count,2)  # from the prefetch
+        with patch.object(r,'inspect_pr',side_effect=d.Rejected('Wrong PR base')) as inspect:
+            importer.prefetch_inspect([(dict(pr,number=54),None)])
+            with self.assertRaises(d.Rejected):importer.inspect(dict(pr,number=54))  # the prefetched failure is the answer
+            self.assertEqual(inspect.call_count,1)
+
     def test_the_claimed_only_verdict_is_cached_per_version_and_update_time(self):
         # Lead, 2026-10-23: the site read the comments of every closed unmerged PR each hour.
         pr=dict(number=52,state='closed',merged=False,head={'sha':'c'*40},labels=[],user={'login':'alice'},updated_at='2026-10-23T20:00:00Z')
