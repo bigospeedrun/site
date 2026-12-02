@@ -55,6 +55,33 @@
           }
         },
         {
+          "author": "Max Petersen",
+          "handle": "direct-issue-235",
+          "value": "5395632751/20000000",
+          "display": "269.781638",
+          "date": "2026-12-01T22:29:28Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/235",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/235",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of \\(\\mu(G)\\le 269.78163755\\), ported by him to Lean v4.34.1, the verifier's version; his first package needs v4.37.0-rc1. The proof is S. Litsey's 270 Lean development (his repository at commit 79135dad) with two new files by Max Petersen: MeasureImproved.lean, a new exponent and decay step, and ContentSharper.lean, a sharper count. The board gave \\(269.781962\\) before.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Catalan.Bound (5395632751/20000000) at commit 44e98bdc4af082fd082a3ea94a25fc70fef87758 of https://github.com/mvp593/math.",
+          "bound": "\\mu(G)\\le 269.781638",
+          "receiptPath": "sources/direct-issue-235-46760273840-1.json",
+          "upgrades": {
+            "handle": "mvp593",
+            "value": "5395632751/20000000"
+          }
+        },
+        {
           "author": "1337isnot1337",
           "handle": "direct-issue-87",
           "value": "6602911/12500",

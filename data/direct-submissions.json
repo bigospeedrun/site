@@ -12,6 +12,48 @@
         "authors": []
       }
     },
+    "direct-issue-235": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "catalan",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "44e98bdc4af082fd082a3ea94a25fc70fef87758",
+        "bound": "5395632751/20000000",
+        "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain",
+        "id": "direct-235-579e8657621d9534306ff00f9eb95ecd513b019b891363359bcfaeabf0b4359c",
+        "problem_id": "other/catalan",
+        "score": "5395632751/20000000",
+        "score_relation": "attained",
+        "source_commit": "44e98bdc4af082fd082a3ea94a25fc70fef87758",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46760273840",
+        "checked_at": "2026-12-02T07:05:08.710257Z",
+        "issue_created_at": "2026-12-01T22:29:28Z",
+        "issue_updated_at_at_verification": "2026-12-01T22:29:43Z",
+        "issue_updated_at_at_import": "2026-12-02T07:05:33Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-235-46760273840-1.json",
+        "receipt_sha256": "b3b100cb5fba8018788378dd99d3899af5afa519f87ed50839ceaa58f229c9c1",
+        "policy_hash": "4a335d5f999af30ecd67f7e21fb51d01bf37f58855ea4a9e23d18bd58a14053c",
+        "result_artifact_id": 15579142044,
+        "controller_fingerprint": "255cf3bc7ee29811129de40fcc803c975df9bf555801ba9fc8da086949ee3d34",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
     "direct-issue-229": {
       "route": "issue",
       "submission": {
@@ -6046,10 +6088,10 @@
         "bound": "5395632751/20000000",
         "authors": []
       },
-      "decision": "held",
+      "decision": "lean-verified",
       "evidence": {
-        "decision": "held",
-        "reason": "Proof checks passed; held for a credit note: the submission says it is a port or refile of another proof. The submitted bound remains Claimed.",
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain",
         "id": "direct-235-579e8657621d9534306ff00f9eb95ecd513b019b891363359bcfaeabf0b4359c",
         "problem_id": "other/catalan",
         "score": "5395632751/20000000",
@@ -6071,14 +6113,13 @@
           "historical record eligibility"
         ],
         "receipt_path": "sources/direct-issue-235-46760273840-1.json",
-        "receipt_sha256": "2f7149f18887002a272e07ba9ea714a9da9df242d9bae8ac015ddc61f0d4b6e7",
+        "receipt_sha256": "b3b100cb5fba8018788378dd99d3899af5afa519f87ed50839ceaa58f229c9c1",
         "policy_hash": "4a335d5f999af30ecd67f7e21fb51d01bf37f58855ea4a9e23d18bd58a14053c",
         "result_artifact_id": 15579142044,
         "controller_fingerprint": "255cf3bc7ee29811129de40fcc803c975df9bf555801ba9fc8da086949ee3d34",
         "pr_identity": null,
         "source_file": "Submission.lean"
-      },
-      "note": "Proof checks passed; held for a credit note: the submission says it is a port or refile of another proof. The submitted bound remains Claimed."
+      }
     }
   },
   "claimed_only_cache": {
@@ -6246,11 +6287,6 @@
       "version": "5b68a21ced0348aa53fe86bb1448876f1c3acefa",
       "updated_at": "2026-11-29T02:33:24Z",
       "claimed_only": false
-    },
-    "235": {
-      "version": "579e8657621d9534306ff00f9eb95ecd513b019b891363359bcfaeabf0b4359c",
-      "updated_at": "2026-12-02T07:05:33Z",
-      "claimed_only": false
     }
   },
   "not_verified_cache": {
@@ -6294,14 +6330,9 @@
       "updated_at": "2026-11-26T14:33:16Z",
       "not_verified": true
     },
-    "235": {
-      "version": "579e8657621d9534306ff00f9eb95ecd513b019b891363359bcfaeabf0b4359c",
-      "updated_at": "2026-12-02T07:05:33Z",
-      "not_verified": false
-    },
     "236": {
       "version": "25deaed6158fda5dd7d8c1ead92c8ef2deca2f7733d22355cad6816914c6e5cf",
-      "updated_at": "2026-12-01T23:35:40Z",
+      "updated_at": "2026-12-02T07:17:37Z",
       "not_verified": false
     }
   }
