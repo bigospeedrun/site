@@ -5847,7 +5847,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-issue-239",
+        "leader": "direct-issue-241",
         "direction": "higher",
         "records": [
           {
@@ -6035,6 +6035,21 @@
             ],
             "bound": "O(n sqrt(log n) e^(6.5955 sqrt(log log n)))",
             "rateConstant": "5210722708630210502952804499851418771201/790042634436801239517618397987980435415"
+          },
+          {
+            "id": "direct-issue-241",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Claimed",
+            "authors": [
+              "josephbebel"
+            ],
+            "bound": "O(n sqrt(log n) e^(2.2076 sqrt(log log n)))",
+            "rateConstant": "9409002501120211902568056984452382989669/4262110802794192620739628339405243827532",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-02T22:02:08Z"
+            }
           },
           {
             "id": "direct-issue-30",
@@ -10317,6 +10332,14 @@
       "slug": "3sum",
       "authors": [
         "Max Petersen"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"exact-dft\",\"direct-issue-241\",\"1/2\",\"strict-upper-bound\",\"9409002501120211902568056984452382989669/4262110802794192620739628339405243827532\"]:record",
+      "slug": "exact-dft",
+      "authors": [
+        "josephbebel"
       ],
       "hold": true
     }

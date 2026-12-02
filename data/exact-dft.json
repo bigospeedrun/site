@@ -881,6 +881,43 @@
       }
     },
     {
+      "id": "direct-issue-241",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "strict-upper-bound",
+      "rate_constant": "9409002501120211902568056984452382989669/4262110802794192620739628339405243827532",
+      "tier": "claimed",
+      "submitted_at": "2026-12-02T22:02:08Z",
+      "spec_version": "1",
+      "title": "josephbebel direct dft submission",
+      "authors": [
+        {
+          "name": "josephbebel",
+          "url": "https://github.com/josephbebel"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/241",
+      "source_commit": "0278c3536b4539ef4b26e63a371c6041b5479c61",
+      "artifact": {
+        "path": "sources/direct-issue-241-submission.json",
+        "sha256": "1048fe3d215dc8d3bb42cd50a6f0552bd8e2e53c0cb5147ff1797756466079fe"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/241",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-02T22:02:08Z",
+      "site_observed_at": "2026-12-02T22:20:04Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/josephbebel/exact-dft-quantitative-proof/tree/0278c3536b4539ef4b26e63a371c6041b5479c61"
+      }
+    },
+    {
       "id": "direct-issue-30",
       "kind": "improvement",
       "score": "2532237/2000000000",
@@ -2176,6 +2213,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46906641031",
       "verification": "passed"
     },
+    "direct-issue-241": {
+      "checked_at": "2026-12-02",
+      "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof/tree/0278c3536b4539ef4b26e63a371c6041b5479c61",
+      "repo": "josephbebel/exact-dft-quantitative-proof",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "publication_date": "2026-12-02T22:02:08Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/241",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-30": {
       "checked_at": "2026-12-02",
       "source_url": "https://github.com/ptweezy/exact-dft-lean/blob/f9357424312209f85e0c7e28dce0e6bb01986608/Submission.lean",
@@ -2575,5 +2630,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-02T16:25:51Z"
+  "updated_at": "2026-12-02T22:20:04Z"
 }
