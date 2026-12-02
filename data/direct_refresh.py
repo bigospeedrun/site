@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from direct_github import GitHub, GitHubError
 from direct_import import (REPOSITORY, PROBLEMS, Rejected, require, read_json, sha,
-    canonical, parse_body, is_test_submission, validate_result, statement_fixture)
+    canonical, parse_body, is_test_submission, validate_result, statement_fixture, board_score)
 from pr_record_binding import apply_bindings, SLUGS
 from refresh import is_silent_draft
 from direct_pr import PREFIX, archive_members, inspect_pr, validate_pr_result
@@ -521,7 +521,9 @@ def row_for(key,claim,now,old=None,note=None):
             else sub['repo_url']+'/tree/'+sub['commit']+('/'+folder.rstrip('/') if folder else ''))
     snapshot=dict(route=route,number=item['number'],url=item['html_url'],submitter=login,created_at=item['created_at'],submission=sub)
     path='sources/'+key+'-submission.json';raw=json_bytes(snapshot)
-    row=dict(id=key,kind='improvement',score=sub['bound'],score_relation='attained',tier=tier,
+    # A dft rate bound "sqrtloglog:C" is the open endpoint 1/2 with the third key C (direct_import.board_score).
+    score,relation,rate=board_score(sub)
+    row=dict(id=key,kind='improvement',score=score,score_relation=relation,**({'rate_constant':rate} if rate else {}),tier=tier,
         submitted_at=item['created_at'],spec_version='1',title=f'{login} direct {sub["problem"]} submission',
         authors=[dict(name=login,url='https://github.com/'+login)],predecessors=[note['predecessor']] if note and note.get('predecessor') else [],submission_url=item['html_url'],
         source_commit=sub['commit'],artifact=dict(path=path,sha256=sha(raw)),
@@ -656,7 +658,7 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
         doc['record_metadata']={k:v for k,v in doc['record_metadata'].items() if not v.get('direct_submission')}
         for key,claim in sorted(claims.items()):
             if key in suppressed or key in withdrawn or SLUGS.get(claim['submission']['problem'])!=slug:continue
-            if not claim.get('verification') and worse_than_classic(doc,claim['submission']['bound']):continue
+            if not claim.get('verification') and worse_than_classic(doc,board_score(claim['submission'])[0]):continue
             row,meta,source=row_for(key,claim,now,old.get(key),notes.get(key));files.update(source)
             meta['verification']=verification_state(key,claim,final_states)
             doc['records'].append(row);doc['record_metadata'][key]=meta

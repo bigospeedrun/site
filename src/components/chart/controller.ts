@@ -271,7 +271,8 @@ class ProgressChart extends HTMLElement {
   const link=document.createElement('a');link.href=entry.url;link.textContent='Read the source';
   if(new URL(entry.url,location.href).hostname==='github.com'){link.target='_blank';link.rel='noopener'}
   tooltip.append(author,bound,date,level);
-  if(entry.scoreRelation==='strict-upper-bound'){const note=document.createElement('p');note.textContent='This endpoint is not attained.';tooltip.append(note)}
+  // A DFT rate row is an open 1/2 too, but its bound states the rate (Nil, Ask 97536155): no endpoint note.
+  if(entry.scoreRelation==='strict-upper-bound'&&entry.rateConstant===undefined){const note=document.createElement('p');note.textContent='This endpoint is not attained.';tooltip.append(note)}
   tooltip.append(link);
   const tooltipWidth=tooltip.offsetWidth,tooltipHeight=tooltip.offsetHeight;
   const left=x+16+tooltipWidth<=width-4?x+16:x-16-tooltipWidth;

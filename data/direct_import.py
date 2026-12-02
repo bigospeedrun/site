@@ -51,6 +51,13 @@ HIGHER = {'dft', 'heilbronn-triangle', '3sat'}
 BOUND_DIGITS = {'heilbronn-triangle': 300}
 MAX_BYTES = 2_000_000
 
+# Exact DFT rate rows (Nil, Ask 97536155, 2026-12-02; verifier#237), as the verifier's submissions.RATE: the bound
+# "sqrtloglog:C" states work O(n sqrt(log n) e^{C sqrt(log log n)}) for one program. That is n log^{1/2+o(1)} n, so the
+# row has score 1/2 with relation strict-upper-bound, and C is a third key: an attained 1/2 > a rate row (a smaller C
+# first) > an open 1/2 with no C. C is a positive integer or a reduced fraction p/q, with the digit limit of dft.
+RATE = 'sqrtloglog:'
+RATE_SCORE = Fraction(1, 2)
+
 class Rejected(ValueError):
     """Identity or statement binding failed; never import this artifact."""
 
@@ -102,6 +109,32 @@ def is_test_submission(github_item, *payloads):
                        ('request', 'inputs', 'receipt', 'submission', 'direct_submission')))
     return any(marked(value) for value in (github_item, *payloads))
 
+def rate_constant(text):
+    """C of a reduced positive rational text, as in "168/25" (the verifier's submissions.rate_constant)."""
+    digits = BOUND_DIGITS.get('dft', 40)
+    require(isinstance(text, str) and re.fullmatch(rf'[1-9][0-9]{{0,{digits - 1}}}(?:/[1-9][0-9]{{0,{digits - 1}}})?', text)
+            and str(Fraction(text)) == text, 'Invalid rate constant')
+    return Fraction(text)
+
+def dft_rate(submission):
+    """C of a dft rate submission ("sqrtloglog:C"), else None."""
+    bound = submission.get('bound')
+    if submission.get('problem') != 'dft' or not isinstance(bound, str) or not bound.startswith(RATE):
+        return None
+    return rate_constant(bound[len(RATE):])
+
+def rate_key(text):
+    """Third key of a dft row: (1, -C) for a rate row (a smaller C is better; max wins on dft), (0, 0) otherwise."""
+    return (0, 0) if text is None else (1, -rate_constant(text))
+
+def board_score(submission):
+    """(score, score_relation, rate_constant or None) of the board row of a submission: a rate bound is the open
+    endpoint 1/2 with its C; any other bound is attained."""
+    rate = dft_rate(submission)
+    if rate is not None:
+        return str(RATE_SCORE), 'strict-upper-bound', str(rate)
+    return submission['bound'], 'attained', None
+
 def normalize(value):
     fields = {'schema_version', 'problem', 'bound', 'repo_url', 'commit', 'authors'}
     require(isinstance(value, dict) and fields <= value.keys() and not value.keys()-fields-{'entrypoint'}, 'Invalid submission fields')
@@ -109,10 +142,11 @@ def normalize(value):
     require(isinstance(value['problem'], str) and value['problem'] in PROBLEMS, 'Unsupported problem')
     if value['problem'] == 'directed-sssp':
         return normalize_sssp(value)
-    # A digit limit per integer of the bound, as the verifier's bound_digits.
+    rate = dft_rate(value)
+    # A digit limit per integer of the bound, as the verifier's bound_digits. A rate bound (RATE) is already in normal form.
     digits = BOUND_DIGITS.get(value['problem'], 40)
-    require(isinstance(value['bound'], str) and re.fullmatch(rf'(?:0|[1-9][0-9]{{0,{digits - 1}}})(?:/[1-9][0-9]{{0,{digits - 1}}})?', value['bound']), 'Invalid rational bound')
-    bound = Fraction(value['bound'])
+    require(rate is not None or isinstance(value['bound'], str) and re.fullmatch(rf'(?:0|[1-9][0-9]{{0,{digits - 1}}})(?:/[1-9][0-9]{{0,{digits - 1}}})?', value['bound']), 'Invalid rational bound')
+    bound = RATE_SCORE if rate is not None else Fraction(value['bound'])
     require(0 <= bound <= PROBLEMS[value['problem']][1], 'Bound outside model range')
     # A Snaky bound counts Maker moves (verifier submissions.validate_submission): a whole number, no fraction.
     require(value['problem'] != 'snaky' or bound.denominator == 1, 'Snaky bound must be a whole number of Maker moves')
@@ -127,8 +161,8 @@ def normalize(value):
     entrypoint = value.get('entrypoint', 'Race.bound')
     require(entrypoint in ('Race.bound', 'dft233'), 'Unsupported entrypoint')
     if entrypoint == 'dft233':
-        require(value['problem'] == 'dft' and bound == Fraction('47171/62500000'), 'Legacy bound mismatch')
-    result = dict(value, bound=str(bound))
+        require(value['problem'] == 'dft' and rate is None and bound == Fraction('47171/62500000'), 'Legacy bound mismatch')
+    result = dict(value, bound=value['bound'] if rate is not None else str(bound))
     if entrypoint == 'Race.bound':
         result.pop('entrypoint', None)
     return result
@@ -201,6 +235,21 @@ def challenge_bytes(submission, base):
         # As the verifier's challenge_source: the five exponents a, b, a', b', c' as reduced rationals.
         args = ' '.join(f'(({e.numerator} : ℚ) / {e.denominator})' for e in sssp.parse(submission['bound']))
         target = f'theorem Race.bound : BigOSpeedrun.DirectedSSSP.Bound {args} := by\n  sorry\n'
+        return base + ('\n-- Big O Speedrun exact-bound target; generated from validated integers.\n' + target).encode()
+    rate = dft_rate(submission)
+    if rate is not None:
+        # The statement of the maintainer check of verifier#237 (challenges/dft/Quant237.lean on the verifier branch
+        # measure/dft-quant-237), as the verifier's challenge_source, with C = p/q.
+        p, q = rate.as_integer_ratio()
+        target = f'''open OAI.PowerSaving Filter Asymptotics
+
+theorem Race.bound :
+    ∃ order solve W, DFTProgram order solve W ∧
+      (fun n : ℕ => (W n : ℝ)) =O[atTop]
+        (fun n : ℕ => (n : ℝ) * Real.sqrt (Real.log (n : ℝ)) *
+          Real.exp ((({p} : ℝ) / {q}) * Real.sqrt (Real.log (Real.log (n : ℝ))))) := by
+  sorry
+'''
         return base + ('\n-- Big O Speedrun exact-bound target; generated from validated integers.\n' + target).encode()
     n, d = Fraction(submission['bound']).as_integer_ratio()
     if submission['problem'] == 'dft':
@@ -349,7 +398,8 @@ def validate_result(archive, issue, run, artifact, trusted_revisions, *, receipt
     decision, reason, checked_at = validate_proof(submission, receipt, trust, revision, run_url, allow_timeout=not early)
     require(env.get('checked_at') == checked_at, 'Envelope completion timestamp mismatch')
     return dict(decision=decision, reason=reason, id=f'direct-{issue["number"]}-{env["submission_sha256"]}',
-                problem_id=PROBLEMS[submission['problem']][0], score=submission['bound'], score_relation='attained',
+                problem_id=PROBLEMS[submission['problem']][0], score=board_score(submission)[0], score_relation=board_score(submission)[1],
+                **({'rate_constant': board_score(submission)[2]} if dft_rate(submission) is not None else {}),
                 source_commit=submission['commit'], source_url=submission['repo_url'], authors=submission['authors'],
                 workflow_conclusion=run.get('conclusion'), issue_submitter=env['issue_submitter_login'], receipt_url=run_url, checked_at=checked_at,
                 issue_created_at=issue.get('created_at'),
@@ -609,18 +659,21 @@ def current_record_gate(problem, data_bytes, site_commit, checked_at, exclude_is
         require(relation in ('attained', 'strict-upper-bound'), 'Invalid board relation')
         # An open endpoint is weaker than an attained value at the same score: it sorts below on
         # the HIGHER problems (max wins) and above on the exponent boards (min wins).
-        key = (Fraction(record['score']), open_rank(problem) if relation == 'strict-upper-bound' else 0)
+        # On dft a rate row (RATE) is better than an open 1/2 with no C, and a smaller C is better (third key).
+        key = (Fraction(record['score']), open_rank(problem) if relation == 'strict-upper-bound' else 0,
+               rate_key(record.get('rate_constant') if problem == 'dft' else None))
         verified = (meta.get('site_tier') == 'verified' and record.get('rerun_status', {}).get('state') == 'passed'
                     and bool(record['rerun_status'].get('receipt_path')))
         if verified:
             candidates.append((key, record['id'], verified))
     if not candidates:
-        candidates = [((range_end(problem), 0), 'profile-range', False)]
+        candidates = [((range_end(problem), 0, (0, 0)), 'profile-range', False)]
     leader_key = (max if problem in HIGHER else min)(row[0] for row in candidates)
     leaders = [row for row in candidates if row[0] == leader_key]
     return dict(schema_version=1, problem_id=data['problem_id'], site_commit=site_commit,
                 data_sha256=sha(data_bytes), checked_at=checked_at, direction=direction,
                 score=str(leader_key[0]), score_relation='strict-upper-bound' if leader_key[1] != 0 else 'attained',
+                **({'rate_constant': str(-leader_key[2][1])} if leader_key[2] != (0, 0) else {}),
                 leader_ids=sorted(row[1] for row in leaders), any_lean_verified_at_bound=any(row[2] for row in leaders))
 
 
@@ -648,8 +701,10 @@ def qualifies_for_run(submission, record_gate):
         lines = [(sssp.parse_function(l['function']), sssp.density(l['up_to'])) for l in record_gate['lean_lines']]
         return sssp.qualifies(sssp.parse(submission['bound']), [sssp.parse(p['score']) for p in record_gate['lean_verified']], lines)
     require(type(record_gate.get('any_lean_verified_at_bound')) is bool, 'Missing leader evidence')
-    candidate = (Fraction(submission['bound']), 0)
-    current = (Fraction(record_gate['score']), open_rank(submission['problem']) if record_gate['score_relation'] == 'strict-upper-bound' else 0)
+    rate = dft_rate(submission)
+    candidate = (RATE_SCORE, open_rank('dft'), (1, -rate)) if rate is not None else (Fraction(submission['bound']), 0, (0, 0))
+    current = (Fraction(record_gate['score']), open_rank(submission['problem']) if record_gate['score_relation'] == 'strict-upper-bound' else 0,
+               rate_key(record_gate.get('rate_constant')) if submission['problem'] == 'dft' else (0, 0))
     if candidate == current:
         return not record_gate['any_lean_verified_at_bound']
     return candidate > current if submission['problem'] in HIGHER else candidate < current

@@ -48,6 +48,15 @@ export function validateData(directory,{artifacts=true}={}) {
    }
    assert(!data.record_metadata[record.id].site_badge,'Unreviewed site badge');
    // l_constant, the c of L_N[theta, c], ranks rows of one theta on the randomized integer factoring board only (data/validate.py).
+   // rate_constant, the C of a rate row on the exact DFT board only (Nil, Ask 97536155; data/validate.py).
+   if(record.rate_constant!==undefined){
+    assert.equal(entry.slug,'exact-dft','rate_constant is only for the exact DFT board');
+    assert.ok(record.score==='1/2'&&record.score_relation==='strict-upper-bound','rate_constant needs score 1/2 with relation strict-upper-bound');
+    assert.equal(record.l_constant,undefined,'a row has both l_constant and rate_constant');
+    const [n,d=1n]=record.rate_constant.split('/').map(BigInt);const gcd=(a,b)=>b?gcd(b,a%b):a;
+    assert(d!==1n||!record.rate_constant.includes('/'),'rate_constant: write an integer without /1');
+    assert.equal(gcd(n,d),1n,'rate_constant is not in lowest terms');
+   }
    if(record.l_constant!==undefined){
     assert.equal(entry.slug,'integer-factoring-randomized','l_constant is only for the randomized integer factoring board');
     const [n,d=1n]=record.l_constant.split('/').map(BigInt);const gcd=(a,b)=>b?gcd(b,a%b):a;

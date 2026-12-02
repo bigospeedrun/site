@@ -20,24 +20,29 @@ export function decimal(score: string): string {
 // Positive when a beats b. An open endpoint is weaker than an attained value at the same
 // score in both directions: a kappa endpoint gives every saving below it, an exponent
 // endpoint every exponent above it (n^(a+o(1)) is weaker than O(n^a)).
-// At an equal score and relation, the constant c of L_N[theta, c] decides (lConstantOrder).
-function better(a:{score:string;scoreRelation?:string;lConstant?:string},b:{score:string;scoreRelation?:string;lConstant?:string},direction:string):number {
+// At an equal score and relation, the third key decides (constantOrder).
+type Keys={score:string;scoreRelation?:string;lConstant?:string;rateConstant?:string};
+function better(a:Keys,b:Keys,direction:string):number {
  const open=(r:{scoreRelation?:string})=>r.scoreRelation==='strict-upper-bound'?1:0;
- return (direction==='higher-is-better'?1:-1)*compare(a.score,b.score)||open(b)-open(a)||lConstantOrder(a,b);
+ return (direction==='higher-is-better'?1:-1)*compare(a.score,b.score)||open(b)-open(a)||constantOrder(a,b);
 }
-// The randomized integer factoring board (Lead, 2026-11-27): rows with the same theta rank by the constant c of their
-// bound L_N[theta, c] = e^{(c+o(1))(ln N)^theta (ln ln N)^{1-theta}}, lower is better. A row with no stated c ranks after
-// every row with one. Positive when a beats b; 0 when neither row states c (every other board).
-export function lConstantOrder(a:{lConstant?:string},b:{lConstant?:string}):number {
- if(a.lConstant===undefined||b.lConstant===undefined)return (a.lConstant===undefined?0:1)-(b.lConstant===undefined?0:1);
- return compare(b.lConstant,a.lConstant);
+// The third ranking key, a constant of the bound, lower is better: the c of L_N[theta, c] = e^{(c+o(1))(ln N)^theta
+// (ln ln N)^{1-theta}} on the randomized integer factoring board (Lead, 2026-11-27), or the C of a rate row
+// O(n sqrt(log n) e^{C sqrt(log log n)}) at the open endpoint 1/2 on the exact DFT board (Nil, Ask 97536155, 2026-12-02;
+// verifier#237). No board has both (data/validate.py). A row with no constant ranks after every row with one at the same
+// score and relation. Positive when a beats b; 0 when neither row states a constant (every other board).
+export const thirdKey=(r:{lConstant?:string;rateConstant?:string})=>r.lConstant??r.rateConstant;
+export function constantOrder(a:{lConstant?:string;rateConstant?:string},b:{lConstant?:string;rateConstant?:string}):number {
+ const x=thirdKey(a),y=thirdKey(b);
+ if(x===undefined||y===undefined)return (x===undefined?0:1)-(y===undefined?0:1);
+ return compare(y,x);
 }
 // Best first. Of equal bounds, the higher evidence level first (evidenceOrder), then the earlier row. Equal bounds share a rank.
-export function ranked<T extends {score:string;scoreRelation?:string;lConstant?:string;date:string;repoId:number;id:string;evidenceLevel?:string}>(records:T[], direction:string, level:(record:T)=>string|undefined=record=>record.evidenceLevel) {
+export function ranked<T extends {score:string;scoreRelation?:string;lConstant?:string;rateConstant?:string;date:string;repoId:number;id:string;evidenceLevel?:string}>(records:T[], direction:string, level:(record:T)=>string|undefined=record=>record.evidenceLevel) {
  const sorted=[...records].sort((a,b)=>better(b,a,direction)||evidenceOrder(level(b))-evidenceOrder(level(a))||a.date.localeCompare(b.date)||a.repoId-b.repoId||a.id.localeCompare(b.id));
  let rank=1;return sorted.map((record,i)=>{if(i&&better(record,sorted[i-1],direction)!==0)rank=i+1;return {record,rank,tie:i>0&&better(record,sorted[i-1],direction)===0}});
 }
-export function progression<T extends {score:string;scoreRelation?:string;lConstant?:string;date:string;repoId:number;id:string}>(records:T[], direction:string):T[]{
+export function progression<T extends {score:string;scoreRelation?:string;lConstant?:string;rateConstant?:string;date:string;repoId:number;id:string}>(records:T[], direction:string):T[]{
  const ordered=[...records].sort((a,b)=>a.date.localeCompare(b.date)||a.repoId-b.repoId||a.id.localeCompare(b.id));
  const best:T[]=[];for(const r of ordered){const prev=best.at(-1);if(!prev||better(r,prev,direction)>0)best.push(r)}return best;
 }
@@ -184,6 +189,14 @@ export function lBound(theta:string,c:string,cap:number=displayDigits.table):str
 export function lPlainBound(theta:string,c:string,cap:number=displayDigits.table):string {
  return `L_N[${factoringThetaText(theta,cap)}, ${lConstantText(c,false)}]`;
 }
+// The bound of an exact DFT rate row (C exact, an integer or p/q), in KaTeX and as plain text for posts.
+export function rateBound(c:string):string {
+ const [n,d]=c.split('/');
+ return `O(n\\sqrt{\\log n}\\,e^{${d?`\\frac{${n}}{${d}}`:n}\\sqrt{\\log\\log n}})`;
+}
+export function ratePlainBound(c:string):string {
+ return `O(n sqrt(log n) e^(${c} sqrt(log log n)))`;
+}
 export function factoringBound(score:string,cap:number=displayDigits.table):string {
  const sign=compare(score,'0');
  if(sign===0)return 'N^{o(1)}';
@@ -204,7 +217,8 @@ export function factoringPlainBound(score:string,cap:number=displayDigits.table)
 }
 const factoringForm=/N\^|\\log b|\\log N\)\^/;
 // scoreScale 'theta': the score is theta itself (the randomized integer factoring board), not a point of the deterministic scale.
-export function tableBound(record:{score:string;scoreRelation?:string;bound:string;scoreScale?:'theta';lConstant?:string},kappa:boolean,digits:number,cap:number=displayDigits.table):string {
+export function tableBound(record:{score:string;scoreRelation?:string;bound:string;scoreScale?:'theta';lConstant?:string;rateConstant?:string},kappa:boolean,digits:number,cap:number=displayDigits.table):string {
+ if(record.rateConstant!==undefined)return rateBound(record.rateConstant);
  if(record.scoreScale==='theta')return record.lConstant!==undefined?lBound(record.score,record.lConstant,cap):thetaBound(record.score,cap);
  if(factoringForm.test(record.bound))return factoringBound(record.score,cap);
  const exponent=kappa?kappaExponentFraction(record.score)??'1-'+scientificSaving(record.score,Math.min(digits,cap)).replace(/10\^\{/g,'10^{\\scriptstyle '):exactExponent(record.score,cap);

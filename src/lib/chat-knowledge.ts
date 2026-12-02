@@ -137,7 +137,7 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
       const sssp = p.slug === 'directed-sssp';
       const digits = sssp ? 0 : boundPrecision(records.map(r => r.score), p.symbol === 'kappa');
       const leaders = (entries: RecordEntry[]) => boardLeaders(p, entries).map(r => ({
-          id: r.id, bound: sssp ? r.bound : tableBound(r, p.symbol === 'kappa', digits), exactScore: r.score, scoreRelation: r.scoreRelation, ...(r.lConstant !== undefined ? {lConstant: r.lConstant} : {}),
+          id: r.id, bound: sssp ? r.bound : tableBound(r, p.symbol === 'kappa', digits), exactScore: r.score, scoreRelation: r.scoreRelation, ...(r.lConstant !== undefined ? {lConstant: r.lConstant} : {}), ...(r.rateConstant !== undefined ? {rateConstant: r.rateConstant} : {}),
           // Integer factoring's exactScore is a point on its one scale (101 - theta for 2^{b^{theta+o(1)}}), not a bound value.
           ...(p.slug === 'integer-factoring' ? {scaleBand: factoringBand(r.score)} : {}),
           evidence: evidenceName(r.evidenceLevel), authors: r.authors, ...(r.refiledBy ? {refiledBy: r.refiledBy} : {}), date: r.date,

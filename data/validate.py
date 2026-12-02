@@ -32,6 +32,15 @@ import review_hold
 _decisions=load(review_hold.DECISIONS) if (ROOT/review_hold.DECISIONS).exists() else {}
 _unreduced=review_hold.unreduced_scores(_decisions)
 assert not _unreduced,f"review-decisions.json score is not reduced (write str(Fraction(score))): {_unreduced[0]}"
+def check_rate_constant(slug,r):
+ """The constant C of a rate row O(n sqrt(log n) e^{C sqrt(log log n)}) (Nil, Ask 97536155, 2026-12-02; verifier#237): the
+ third ranking key of the exact DFT board only, on an open endpoint 1/2, as an exact positive rational in lowest terms."""
+ if 'rate_constant' not in r:return
+ assert slug=='exact-dft','rate_constant is only for the exact DFT board: '+r['id']
+ assert r['score']=='1/2' and r.get('score_relation')=='strict-upper-bound','rate_constant needs score 1/2 with relation strict-upper-bound: '+r['id']
+ assert 'l_constant' not in r,'A row has both l_constant and rate_constant: '+r['id']
+ assert isinstance(r['rate_constant'],str),'rate_constant is not a text: '+r['id']
+ c=Fraction(r['rate_constant']);assert c>0 and str(c)==r['rate_constant'],'rate_constant is not a positive rational in lowest terms: '+r['id']
 def safe_path(rel):
  p=ROOT/rel
  assert not p.is_symlink(),rel
@@ -143,6 +152,7 @@ for entry in registry['problems']:
   if 'l_constant' in r:
    assert entry['slug']=='integer-factoring-randomized','l_constant is only for the randomized integer factoring board: '+r['id']
    c=Fraction(r['l_constant']);assert c>0 and str(c)==r['l_constant'],'l_constant is not a positive rational in lowest terms: '+r['id']
+  check_rate_constant(entry['slug'],r)
   if p['score']['encoding']=='density-time':
    # directed-sssp (data/sssp.py): a point row "D ; T" in the verifier's normal form, or a function row (the
    # classic, papers) in function_text normal form. Only a point row can be Lean Verified. A point row whose T is

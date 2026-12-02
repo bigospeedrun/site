@@ -463,6 +463,11 @@
             ],
             "description": "Absent means attained. strict-upper-bound stores an excluded endpoint: every fixed saving below score (higher-is-better) or every fixed exponent above score (lower-is-better) is supported, not the endpoint itself."
           },
+          "rate_constant": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*(/[1-9][0-9]*)?$",
+            "description": "Exact DFT board only (Nil, Ask 97536155, 2026-12-02): the constant C of a rate row with work O(n sqrt(log n) e^{C sqrt(log log n)}), as an exact positive rational in lowest terms, on a row with score 1/2 and relation strict-upper-bound. At score 1/2 an attained row ranks first, then the rate rows (a smaller C first), then an open 1/2 with no C."
+          },
           "l_constant": {
             "type": "string",
             "pattern": "^[1-9][0-9]*(/[1-9][0-9]*)?$",

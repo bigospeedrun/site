@@ -1,4 +1,4 @@
-import {kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,lConstantOrder} from './ranking.ts';
+import {kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,constantOrder,thirdKey,ratePlainBound} from './ranking.ts';
 import {evidenceName,evidenceLevels} from './evidence.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import type {ChartLine,Problem,RecordEntry} from './types';
@@ -12,8 +12,10 @@ export interface FeedVerification {state:'pending'|'failed'|'held'; since:string
 // refiledBy: the refiler line of a refile of another author's proof (Nil, 2026-11-09): the post names it on its own line,
 // never among the authors.
 // lConstant: the constant c of L_N[theta, c] on the randomized integer factoring board (Lead, 2026-11-27). Rows with the same
-// theta and different c are different bounds: c is part of the row identity and of the posted bound key.
-export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string}
+// theta and different c are different bounds: c is part of the row identity and of the posted bound key. rateConstant: the C
+// of an exact DFT rate row O(n sqrt(log n) e^{C sqrt(log log n)}) at the open endpoint 1/2 (Nil, Ask 97536155), the same
+// third key (ranking.ts thirdKey).
+export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string}
 // table: the landing-page table of the board. 'big-o' (also when absent, in older
 // snapshots) posts to the Big O records channel; 'other-bounds' to the Other bounds one.
 export type FeedTable='big-o'|'other-bounds';
@@ -69,11 +71,11 @@ export function plainBound(slug:string,score:string,relation='attained',digits?:
  if(slug==='subset-sum')return epsilon?`O(2^((${value} + epsilon)n))${epsilon}`:`O(2^(${value}n))`;
  return epsilon?`O(n^(${value} + epsilon))${epsilon}`:`O(n^${value})`;
 }
-export function feedBoard(problem:Pick<Problem,'slug'|'direction'>&Partial<Pick<Problem,'chartLines'>>,records:(Pick<RecordEntry,'id'|'score'|'scoreRelation'|'date'|'repoId'|'evidenceLevel'|'authors'>&Partial<Pick<RecordEntry,'verification'|'refiledBy'|'lConstant'>>)[],name:string):FeedBoard {
+export function feedBoard(problem:Pick<Problem,'slug'|'direction'>&Partial<Pick<Problem,'chartLines'>>,records:(Pick<RecordEntry,'id'|'score'|'scoreRelation'|'date'|'repoId'|'evidenceLevel'|'authors'>&Partial<Pick<RecordEntry,'verification'|'refiledBy'|'lConstant'|'rateConstant'>>)[],name:string):FeedBoard {
  if(problem.slug==='directed-sssp')return ssspFeedBoard(problem,records,name,problem.chartLines??[]);
  const digits=boundPrecision(records.map(r=>r.score),problem.slug==='integer-multiplication'||problem.slug==='exact-dft');
  return {slug:problem.slug,name,url:`https://bigospeedrun.com/${problem.slug}`,leader:ranked(records,problem.direction)[0]?.record.id??null,direction:problem.direction==='higher-is-better'?'higher':'lower',
- records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):plainBound(problem.slug,r.score,r.scoreRelation,digits),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),
+ records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.rateConstant!==undefined?ratePlainBound(r.rateConstant):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):plainBound(problem.slug,r.score,r.scoreRelation,digits),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),
   ...(r.verification&&evidenceName(r.evidenceLevel)==='Claimed'?{verification:r.verification}:{})}))};
 }
 // The board of a later model of a race (Lead, 2026-11-20: the randomized APSP leaderboard). Its slug is <race>/<modelId>, so its
@@ -122,8 +124,8 @@ export function directedDecimal(score:string,up:boolean,{sig,places}:{sig?:numbe
 // value of the Lean Verified 1/2 row. Rows with the same exact score (another relation, a refile) never separate,
 // so they are skipped.
 export function postBound(board:FeedBoard,record:FeedRecord,minDigits=3):string {
- // The randomized factoring board shows theta and c exactly (feedBoard).
- if(board.frontier||board.slug==='integer-factoring-randomized')return record.bound;
+ // The randomized factoring board shows theta and c exactly, a DFT rate row its exact C (feedBoard).
+ if(board.frontier||board.slug==='integer-factoring-randomized'||record.rateConstant!==undefined)return record.bound;
  const kappa=board.slug==='integer-multiplication'||board.slug==='exact-dft';
  // Toward the weaker bound: down on a higher-is-better board (kappa, 3-SAT alpha), up otherwise.
  const higher=kappa||board.direction==='higher';
@@ -188,7 +190,8 @@ export function otherFeedBoard(row:OtherRow):FeedBoard {
 }
 const isOther=(slug:string)=>slug.startsWith('other-');
 export const HOLD_LIMIT=24*60*60*1000;
-function identity(board:FeedBoard,record:FeedRecord):string {return JSON.stringify([board.slug,record.id,record.score,record.relation,...(record.lConstant!==undefined?[record.lConstant]:[])]);}
+// The key of a row: its third key (thirdKey: the c of L_N[theta, c], or the C of a DFT rate row) when it has one.
+function identity(board:FeedBoard,record:FeedRecord):string {const third=thirdKey(record);return JSON.stringify([board.slug,record.id,record.score,record.relation,...(third!==undefined?[third]:[])]);}
 function eventKey(board:FeedBoard,record:FeedRecord):string {return identity(board,record)+':'+(record.evidence==='Lean Verified'?'lean':'record');}
 function clean(text:string):string {return text.replace(/[<>@]/g,' ').replace(/\s+/g,' ').trim();}
 function discordText(text:string):string {return text.replace(/[\\`*_~|[\]()]/g,'\\$&');}
@@ -241,9 +244,9 @@ function ratio(score:string):[bigint,bigint]|null {
  return null;
 }
 // Two rows of one board have the same bound: an equal score (exact value, or the same "D ; T" point on the directed-sssp
-// board), the same relation and the same c of L_N[theta, c] (lConstant). A score that is not a number compares as text.
+// board), the same relation and the same third key (thirdKey). A score that is not a number compares as text.
 function sameBound(board:FeedBoard,a:FeedRecord,b:FeedRecord):boolean {
- if(a.relation!==b.relation||a.lConstant!==b.lConstant)return false;
+ if(a.relation!==b.relation||thirdKey(a)!==thirdKey(b))return false;
  if(board.frontier){const x=parse(a.score),y=parse(b.score);return x.length===y.length&&lexCmp(x,y)===0;}
  const x=ratio(a.score),y=ratio(b.score);
  return x&&y?x[0]*y[1]===y[0]*x[1]:a.score===b.score;
@@ -270,17 +273,17 @@ function superseded(board:FeedBoard,old:FeedBoard|undefined,reserved:Set<string>
   groups.set(group,[...(groups.get(group)??[]),record]);
  }
  // Is the score of record a better than b by the direction? At an equal score: an attained row beats an open endpoint,
- // then the lower c of L_N[theta, c] (lConstantOrder).
+ // then the lower third key (constantOrder: the c of L_N[theta, c], or the C of a DFT rate row).
  const better=(a:FeedRecord,b:FeedRecord)=>{
   const [an,ad]=ratio(a.score)!,[bn,bd]=ratio(b.score)!,x=an*bd,y=bn*ad;
   if(x!==y)return board.direction==='higher'?x>y:x<y;
   if(a.relation!==b.relation)return a.relation==='attained';
-  return lConstantOrder(a,b)>0;
+  return constantOrder(a,b)>0;
  };
  // At least as good: not worse, whatever the relation (at an equal score, a c that is not higher).
  const atLeastAsGood=(a:FeedRecord,b:FeedRecord)=>{
   const [an,ad]=ratio(a.score)!,[bn,bd]=ratio(b.score)!,x=an*bd,y=bn*ad;
-  return x===y&&lConstantOrder(a,b)>=0||(board.direction==='higher'?x>y:x<y);
+  return x===y&&constantOrder(a,b)>=0||(board.direction==='higher'?x>y:x<y);
  };
  for(const [group,gaining] of groups){
   const prior=(existing.get(group)??[]).filter(r=>ratio(r.score));
