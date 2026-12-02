@@ -378,7 +378,8 @@ class DirectImportTests(unittest.TestCase):
                 ran={'chain_build1','chain_build2','chain_export','chain_check1'}
                 jobs+=[job(7,name,'completed','skipped') for name in ['build','verify','pr_verify']]
                 jobs+=[job(7,name,'completed','success' if name in ran else 'skipped') for name in
-                       ['chain_build1','chain_build2','chain_build3','chain_build4','chain_export','chain_check1','chain_check2','chain_check3','chain_check4']]
+                       ['chain_build1','chain_build2','chain_build3','chain_build4','chain_export','chain_check1','chain_check2','chain_check3','chain_check4',
+                        'chain_check5','chain_check6']]
                 jobs.append(job(7,'chain_final',status,conclusion))
                 if status=='completed':jobs.append(job(7,'report','completed',conclusion))
                 continue
@@ -408,9 +409,14 @@ class DirectImportTests(unittest.TestCase):
             self.assertEqual(self.check(run=running,jobs=self.jobs(chain=True,top_report=top_report))['decision'],'lean-verified')
         for own in [('in_progress',None),('completed','failure'),('completed','skipped'),('completed','cancelled')]:
             with self.subTest(chain_final=own),self.assertRaises(gate.Rejected):self.check(run=running,jobs=self.jobs(chain=True,own=own))
-        for name in ['chain_build2','chain_export','chain_check1','chain_check4']:
+        for name in ['chain_build2','chain_export','chain_check1','chain_check4','chain_check5','chain_check6']:
             jobs=[dict(j,conclusion='failure') if j['name']=='check (7, submitter, issue, true) / '+name else j for j in self.jobs(chain=True)]
             with self.subTest(failed=name),self.assertRaises(gate.Rejected):self.check(run=running,jobs=jobs)
+        # Verifier 2049039: check5 and check6 are jobs of the issue (a running check5 rejects too); a check7 is no job name.
+        self.assertTrue(gate.CHECK_JOB.fullmatch('check (7, submitter, issue, true) / chain_check6'))
+        self.assertIsNone(gate.CHECK_JOB.fullmatch('check (7, submitter, issue, true) / chain_check7'))
+        jobs=[dict(j,status='in_progress',conclusion=None) if j['name']=='check (7, submitter, issue, true) / chain_check5' else j for j in self.jobs(chain=True)]
+        with self.assertRaises(gate.Rejected):self.check(run=running,jobs=jobs)
         for name in ['chain_final','report']:
             jobs=[j for j in self.jobs(chain=True) if j['name']!='check (7, submitter, issue, true) / '+name]
             with self.subTest(missing=name),self.assertRaises(gate.Rejected):self.check(run=running,jobs=jobs)
@@ -745,6 +751,24 @@ class DirectImportTests(unittest.TestCase):
             with self.subTest(count=count),self.assertRaises(gate.Rejected):self.check(env=env)
         self.assertTrue(gate.same_profile({'a':1},{'a':1,'lake_workers_start':1}))
         self.assertFalse(gate.same_profile({'a':2,'lake_workers_start':1},{'a':1}))
+        # Lead 2026-12-02 (verifier 2049039): the chain caps and the first nanoda thread count are execution keys. A receipt
+        # with other caps or threads, or none, still matches; any other key that differs still rejects.
+        for extra in [{'chain':{'max_build_jobs':4,'max_check_jobs':6,'max_hours':30,'segment_parts':5}},{'nanoda_threads_start':2},
+                      {'chain':{'max_check_jobs':4},'nanoda_threads_start':1}]:
+            env=copy.deepcopy(self.env);env['receipt']['profile'].update(extra)
+            with self.subTest(extra=extra):self.assertEqual(self.check(env=env)['decision'],'lean-verified')
+        profile=self.env['receipt']['profile']
+        others=[k for k in profile if k not in gate.EXECUTION_KEYS]
+        for key in ['challenge_sha256','lean_toolchain','tools_file','theorem_names','upstream_commit']:self.assertIn(key,others)
+        # A key that the reviewed profile does not have (here an axiom list) rejects too.
+        env=copy.deepcopy(self.env);env['receipt']['profile'].update(chain={'max_check_jobs':6},permitted_axioms=['propext','sorryAx'])
+        with self.assertRaises(gate.Rejected):self.check(env=env)
+        for key in others:
+            env=copy.deepcopy(self.env);env['receipt']['profile']['chain']={'max_check_jobs':6};env['receipt']['profile']['nanoda_threads_start']=2
+            env['receipt']['profile'][key]='changed'
+            with self.subTest(key=key),self.assertRaises(gate.Rejected):self.check(env=env)
+        self.assertTrue(gate.same_profile({'a':1,'chain':{'max_check_jobs':6}},{'a':1,'chain':{'max_check_jobs':4}}))
+        self.assertFalse(gate.same_profile({'a':2,'chain':{'max_check_jobs':6}},{'a':1,'chain':{'max_check_jobs':6}}))
 
     def test_input_parser_rejects_unbounded_and_ambiguous_data(self):
         with self.assertRaises(gate.Rejected):gate.read_json('{"bound":1,"bound":2}')

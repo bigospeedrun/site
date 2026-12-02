@@ -235,9 +235,10 @@ theorem Race.bound : ∃ order solve W, DFTProgram order solve W ∧
 # A job of a submissions run, named after its matrix entry (issue number, submitter login, route, and true for a split
 # build or a check chain): a job of the reusable check workflow, or the report job of submissions.yml (verifier#190: before
 # 6872df1, report ran inside the reusable workflow as "check (...) / report"). A check chain (runner github-chain, verifier
-# task b1457f08) runs the jobs chain_build1-4, chain_export, chain_check1-4 and chain_final instead of build and verify.
+# task b1457f08) runs the jobs chain_build1-4, chain_export, chain_check1-6 and chain_final instead of build and verify
+# (check5 and check6 since verifier 2049039; the importer and the workflow name the same jobs).
 MATRIX_ENTRY = r'\(([1-9][0-9]*), [A-Za-z0-9][A-Za-z0-9-]{0,38}, (issue|pull_request)(?:, true)?\)'
-CHAIN_JOBS = r'chain_build[1-4]|chain_export|chain_check[1-4]|chain_final'
+CHAIN_JOBS = r'chain_build[1-4]|chain_export|chain_check[1-6]|chain_final'
 CHECK_JOB = re.compile(r'check ' + MATRIX_ENTRY + r' / (build|verify|report|pr_verify|' + CHAIN_JOBS + r')|(report) ' + MATRIX_ENTRY)
 
 def own_jobs_finished(jobs, run, number):
@@ -476,7 +477,13 @@ RUNNERS = ('github', 'github-split', 'github-chain')
 # The Lake worker count of the first build attempt is an execution key too (verifier 7158429, task b1457f08: Catalan
 # starts at 1 since verifier c141043, older Catalan receipts carry none). It changes how many Lake workers build the
 # solution, not what is checked. Its values are the verifier's LAKE_WORKERS.
-EXECUTION_KEYS = ('runner', 'lake_workers_start')
+# The check chain caps ('chain': how many build and check jobs may run, max_hours, segment_parts) and the first nanoda
+# thread count ('nanoda_threads_start', verifier 674be94) are execution keys too (Lead 2026-12-02, verifier 2049039: Catalan
+# 4 -> 6 check jobs). They set how many jobs run and how many threads the advisory nanoda pass starts with, not what is
+# checked: the statement, toolchain, axioms, tools and theorem names must still match, the chain's coverage rule and the
+# caps' ranges stay in the trusted verifier code that the controller blobs pin, and a chain receipt still matches only a
+# chain profile (same_profile). Receipts made before and after a cap change then match one reviewed profile.
+EXECUTION_KEYS = ('runner', 'lake_workers_start', 'chain', 'nanoda_threads_start')
 LAKE_WORKERS = (4, 3, 2, 1)
 
 def same_profile(actual, reviewed):
