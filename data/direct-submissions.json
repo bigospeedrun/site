@@ -1,17 +1,6 @@
 {
   "schema_version": 1,
   "entries": {
-    "direct-issue-236": {
-      "route": "issue",
-      "submission": {
-        "schema_version": 1,
-        "problem": "catalan",
-        "repo_url": "https://github.com/mvp593/math",
-        "commit": "dea5004b022654727c1e5e3a151dcaeab722c80d",
-        "bound": "5356525617/20000000",
-        "authors": []
-      }
-    },
     "direct-issue-235": {
       "route": "issue",
       "submission": {
@@ -6120,6 +6109,49 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-236:25deaed6158fda5dd7d8c1ead92c8ef2deca2f7733d22355cad6816914c6e5cf": {
+      "key": "direct-issue-236",
+      "submission": {
+        "schema_version": 1,
+        "problem": "catalan",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "dea5004b022654727c1e5e3a151dcaeab722c80d",
+        "bound": "5356525617/20000000",
+        "authors": []
+      },
+      "decision": "pending",
+      "evidence": {
+        "decision": "pending",
+        "reason": "Verification incomplete or ambiguous",
+        "id": "direct-236-25deaed6158fda5dd7d8c1ead92c8ef2deca2f7733d22355cad6816914c6e5cf",
+        "problem_id": "other/catalan",
+        "score": "5356525617/20000000",
+        "score_relation": "attained",
+        "source_commit": "dea5004b022654727c1e5e3a151dcaeab722c80d",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46831384602",
+        "checked_at": "2026-12-02T12:03:45.821760Z",
+        "issue_created_at": "2026-12-01T23:22:22Z",
+        "issue_updated_at_at_verification": "2026-12-01T23:35:40Z",
+        "issue_updated_at_at_import": "2026-12-02T12:04:04Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-236-46831384602-1.json",
+        "receipt_sha256": "504e890fb5de013efa75ca7c49c65ecee9a820b1f5d1785d8fd98baf6fda7ad3",
+        "policy_hash": "4a335d5f999af30ecd67f7e21fb51d01bf37f58855ea4a9e23d18bd58a14053c",
+        "result_artifact_id": 15600327675,
+        "controller_fingerprint": "255cf3bc7ee29811129de40fcc803c975df9bf555801ba9fc8da086949ee3d34",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -6280,7 +6312,7 @@
     },
     "228": {
       "version": "8364a084dd6c6362882852b6d12f428f6f723176",
-      "updated_at": "2026-12-02T06:47:59Z",
+      "updated_at": "2026-12-02T12:18:25Z",
       "claimed_only": true
     },
     "230": {
@@ -6332,8 +6364,8 @@
     },
     "236": {
       "version": "25deaed6158fda5dd7d8c1ead92c8ef2deca2f7733d22355cad6816914c6e5cf",
-      "updated_at": "2026-12-02T07:17:37Z",
-      "not_verified": false
+      "updated_at": "2026-12-02T12:04:04Z",
+      "not_verified": true
     }
   }
 }
