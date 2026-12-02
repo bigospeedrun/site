@@ -4,8 +4,7 @@ import {plan, message, xMessage} from './records-feed.ts';
 import type {FeedBoard, FeedRecord, FeedDirection} from './records-feed.ts';
 
 // Run of 2026-10-24 19:17 UTC: the #62 post (3.76153979) showed 3.76154, the same text as the #58 post (3.76154), and X
-// refused it (403). A Lean Verified post on an Other bounds board shows the digits that separate it from the best Lean
-// Verified row before the pass (Lead), and never an identical text.
+// refused it (403). A post never repeats a live text of its board (the safety net in plan).
 const SLUG = 'other-average-sensitivity';
 const row = (n: number, score: string, display: string, evidence = 'Lean Verified', authors = ['darkhipo']): FeedRecord =>
  ({id: `direct-issue-${n}:${score}`, score, relation: 'attained', evidence, authors, display, bound: `AS(f) ≤ ${display}d sqrt(n)`});
@@ -24,39 +23,46 @@ const r62 = row(62, '376153979/100000000', '3.76154');
 const r63 = row(63, '188076989/50000000', '3.76154');
 const saved = (rows: FeedRecord[], direction: FeedDirection = 'lower') => board([lead, ...rows], lead.id, direction);
 
-test('#62 shows the digits that separate it from the best earlier Lean Verified row (#58)', () => {
+// Lead, 2026-12-02: every Other bounds post shows the bound as the row displays it, not a rounded value (the Catalan #235
+// post "μ(G) ≤ 269.782"). Only the safety net below adds digits, and only when the text equals a live post of the board.
+test('a Lean Verified post shows the row display, whatever the best earlier Lean Verified row is', () => {
+ const r64 = row(64, '37615397/10000000', '3.7615397');
+ const before = saved([r58]);
+ const result = plan(state(before), snapshot(saved([r58, r64])), [post(before, r58)], NOW);
+ assert.deepEqual(result.messages.map(m => m.key), [key(r64)]);
+ assert.match(result.messages[0].content, /`AS\(f\) ≤ 3\.7615397d sqrt\(n\)`/);
+ assert.match(result.messages[0].x_text ?? '', /Value: AS\(f\) ≤ 3\.7615397d sqrt\(n\)\n/);
+ // A long display stays whole; a short one is not padded.
+ const long = row(65, '3761539791/1000000000', '3.761539791');
+ assert.match(plan(state(before), snapshot(saved([r58, long])), [post(before, r58)], NOW).messages[0].content, /≤ 3\.761539791d/);
+ const short = row(66, '188/50', '3.76');
+ assert.match(plan(state(saved([])), snapshot(saved([short])), [], NOW).messages[0].content, /≤ 3\.76d/);
+});
+
+test('a display that rounds to an earlier post still gets digits from the safety net (#62 after #58)', () => {
  const before = saved([r58]);
  const result = plan(state(before), snapshot(saved([r58, r62])), [post(before, r58)], NOW);
  assert.deepEqual(result.messages.map(m => m.key), [key(r62)]);
+ // 3.76154 is #58's live text, so one more place: 3.761540 up from 3.76153979, which is 3.76154 again; then 3.7615398.
  assert.match(result.messages[0].content, /`AS\(f\) ≤ 3\.7615398d sqrt\(n\)`/);
- assert.match(result.messages[0].x_text ?? '', /Value: AS\(f\) ≤ 3\.7615398d sqrt\(n\)\n/);
- // The burst #60, #62 after #58: #60 is superseded, #62 compares with #58, not with #60.
- const burst = plan(state(before), snapshot(saved([r58, r60, r62])), [post(before, r58)], NOW);
- assert.deepEqual(burst.messages.map(m => m.key), [key(r62)]);
- assert.match(burst.messages[0].content, /3\.7615398d/);
 });
 
-test('a later #63 compares with #62 and shows one more digit than #62 did', () => {
- const before = saved([r58, r62]);
- const prior = plan(state(saved([r58])), snapshot(before), [post(saved([r58]), r58)], NOW).messages[0];
- const result = plan(state(before), snapshot(saved([r58, r62, r63])), [post(saved([r58]), r58), {...post(before, r62), text: prior.content, x_text: prior.x_text}], NOW);
- assert.deepEqual(result.messages.map(m => m.key), [key(r63)]);
- assert.match(result.messages[0].content, /`AS\(f\) ≤ 3\.76153978d sqrt\(n\)`/);
- assert.notEqual(result.messages[0].x_text, prior.x_text);
-});
-
-test('a higher-is-better board rounds down, toward the weaker bound', () => {
+test('a higher-is-better board shows the display too; the safety net rounds down', () => {
  const hi = (n: number, score: string, display: string) => ({...row(n, score, display), bound: `bs(f) ≥ s(f)^${display}`});
- const a = hi(1, '2131121719/1000000000', '2.131122'), b = hi(2, '2131121719191/1000000000000', '2.131122');
+ const a = hi(1, '2131121719/1000000000', '2.131122'), b = hi(2, '2131121719191/1000000000000', '2.131121719191');
  const before = board([a], null, 'higher', 'other-block-sensitivity');
  const result = plan(state(before), snapshot(board([a, b], null, 'higher', 'other-block-sensitivity')), [], NOW);
- // 2.131121719191 against 2.131121719: seven places separate them, cut down: 2.1311217 vs 2.1311217 (equal), 2.13112171 vs 2.13112171, then 2.131121719 equal, 2.1311217191 differs.
- assert.match(result.messages[0].content, /s\(f\)\^2\.1311217191`/);
+ assert.match(result.messages[0].content, /s\(f\)\^2\.131121719191`/);
+ const c = hi(3, '2131121719191/1000000000000', '2.131122');
+ const live = {key: JSON.stringify(['other-block-sensitivity', a.id, a.score, 'attained']) + ':lean', text: message(before, a, false), x_text: xMessage(before, a, false), posted_at: '2026-10-24T18:27:52Z', authors: a.authors};
+ const net = plan(state(before), snapshot(board([a, c], null, 'higher', 'other-block-sensitivity')), [live], NOW);
+ assert.match(net.messages[0].content, /s\(f\)\^2\.1311217`/);
 });
 
-test('without an earlier Lean Verified row the bound stays as the site shows it', () => {
- const result = plan(state(saved([])), snapshot(saved([r58])), [], NOW);
- assert.match(result.messages[0].content, /`AS\(f\) ≤ 3\.76154d sqrt\(n\)`/);
+test('a Claimed post shows the row display as before', () => {
+ const claimed = row(67, '37615397/10000000', '3.7615397', 'Claimed', ['someone']);
+ const result = plan(state(saved([r58])), snapshot(board([lead, r58, claimed], claimed.id)), [], NOW);
+ assert.match(result.messages[0].content, /3\.7615397d/);
 });
 
 test('safety net: a text equal to a live post of the board gets one more digit; at its end nothing posts', () => {

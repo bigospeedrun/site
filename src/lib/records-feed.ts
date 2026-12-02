@@ -140,31 +140,17 @@ export function postBound(board:FeedBoard,record:FeedRecord,minDigits=3):string 
  while(digits<displayDigits.table&&others.some(r=>shown(r.score,digits)===shown(record.score,digits)))digits++;
  return plainBound(board.slug,record.score,record.relation,digits,shown(record.score,digits));
 }
-// The bound text of a Lean Verified post on an Other bounds board (Lead, 2026-10-24, after the #62 post that showed the
-// same 3.76154 as the #58 post): the same digits rule as postBound. The row it beats is the best Lean Verified row of the
-// board before this pass (old). The claim's display decimal in the bound is replaced by the fewest decimal places (at
-// least 3) that separate the new score from that row, rounded toward the weaker bound: up on a lower-is-better board,
-// down on a higher-is-better one. minPlaces raises the floor (the safety net in plan). Returns the bound unchanged when
-// there is no such row, no direction, no plain decimal display in the bound, or a score that is not a number.
-export function otherPostBound(board:FeedBoard,old:FeedBoard|undefined,record:FeedRecord,minPlaces=0):string {
+// The bound text of a post on an Other bounds board (Lead, 2026-12-02, replaces the rounding rule of 2026-10-24): every
+// post (New claim, New record, Record verified) shows the bound as the row displays it on the board. The Catalan #235
+// post "μ(G) ≤ 269.782" read worse than the earlier posts of 269.781962 and 269.78126371055721. The one exception is the
+// safety net in plan: when that text equals a live post of the board (X refuses an identical text; the #62 post of
+// 2026-10-24 got a 403 that way), places > 0 shows the score with that many decimal places, toward the weaker bound
+// (up on a lower-is-better board, down on a higher-is-better one). The bound stays as it is when there is no direction,
+// no plain decimal display in the bound, or a score that is not a number.
+export function otherPostBound(board:FeedBoard,record:FeedRecord,places=0):string {
  const display=record.display,value=ratio(record.score);
- if(!board.direction||!display||!value||!/^\d+\.\d+$/.test(display)||record.bound.split(display).length!==2)return record.bound;
- const up=board.direction==='lower';
- const fraction=(score:string)=>{const v=ratio(score);return v?`${v[0]}/${v[1]}`:null;};
- const mine=fraction(record.score)!;
- let beaten:string|undefined;
- for(const r of old?.records??[]){
-  if(r.evidence!=='Lean Verified'||identity(old!,r)===identity(board,record))continue;
-  const other=ratio(r.score);
-  if(!other)continue;
-  if(!beaten)beaten=fraction(r.score)!;
-  else{const [bn,bd]=ratio(beaten)!,x=other[0]*bd,y=bn*other[1];if(board.direction==='higher'?x>y:x<y)beaten=fraction(r.score)!;}
- }
- if(!beaten&&!minPlaces)return record.bound;
- const shown=(score:string,places:number)=>directedDecimal(score,up,{places});
- let places=Math.min(displayDigits.table,Math.max(3,minPlaces));
- while(beaten&&places<displayDigits.table&&shown(mine,places)===shown(beaten,places))places++;
- const text=shown(mine,places);
+ if(!places||!board.direction||!display||!value||!/^\d+\.\d+$/.test(display)||record.bound.split(display).length!==2)return record.bound;
+ const text=directedDecimal(`${value[0]}/${value[1]}`,board.direction==='lower',{places:Math.min(places,displayDigits.table)});
  return record.bound.replace(display,text.includes('.')?text:text+'.0');
 }
 // A plain-text form of a site bound (KaTeX source) for Discord and X posts.
@@ -387,12 +373,12 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
      // gains Lean Verified and posts once as a new record.
      if(hold.state==='held'||!Number.isFinite(since)||now-since<HOLD_LIMIT){deferred.set(key,{key,slug:board.slug,authors:record.authors,hold:true});continue;}
     }
-    // Digits (Lead, 2026-10-24): a Lean Verified post shows the digits that separate it from the best Lean Verified row
-    // before this pass. Safety net: when the text still equals a live post, one more digit each round; if no round gives a
-    // new text, nothing posts (X refuses an identical text; the #62 post of 2026-10-24 got a 403 that way).
+    // Digits: an Other bounds post shows the bound as the row displays it (otherPostBound, Lead, 2026-12-02). Safety net:
+    // when the text equals a live post of the board, one more digit each round; if no round gives a new text, nothing
+    // posts (X refuses an identical text; the #62 post of 2026-10-24 got a 403 that way).
     const build=(extra:number)=>{
      const places=extra&&record.display?.includes('.')?record.display.split('.')[1].length+extra:0;
-     const row=isOther(board.slug)?(record.evidence==='Lean Verified'?{...record,bound:otherPostBound(board,old,record,places)}:record):{...record,bound:postBound(board,record,3+extra)};
+     const row=isOther(board.slug)?{...record,bound:otherPostBound(board,record,places)}:{...record,bound:postBound(board,record,3+extra)};
      return {row,content:message(board,row,isNew,recordRow),x_text:xMessage(board,row,isNew,recordRow)};
     };
     let built=build(0);
