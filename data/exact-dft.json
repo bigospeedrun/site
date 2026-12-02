@@ -795,6 +795,87 @@
       }
     },
     {
+      "id": "direct-issue-238",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "strict-upper-bound",
+      "rate_constant": "168/25",
+      "tier": "verified",
+      "submitted_at": "2026-12-02T13:50:14Z",
+      "spec_version": "1",
+      "title": "josephbebel direct dft submission",
+      "authors": [
+        {
+          "name": "josephbebel",
+          "url": "https://github.com/josephbebel"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/238",
+      "source_commit": "0be052aa3dbf6a9f23a7694354d52d4c564945e7",
+      "artifact": {
+        "path": "sources/direct-issue-238-submission.json",
+        "sha256": "113218d9753c7efc3e7527e39f655c89dea2fdcbe4772d832108783b7d9b4faa"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/238",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-02T13:50:14Z",
+      "site_observed_at": "2026-12-02T15:24:10Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/josephbebel/exact-dft-quantitative-proof/blob/0be052aa3dbf6a9f23a7694354d52d4c564945e7/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-02T14:22:52.649090Z",
+        "receipt_path": "sources/direct-issue-238-46895796234-1.json"
+      }
+    },
+    {
+      "id": "direct-issue-239",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "strict-upper-bound",
+      "rate_constant": "5210722708630210502952804499851418771201/790042634436801239517618397987980435415",
+      "tier": "claimed",
+      "submitted_at": "2026-12-02T13:56:45Z",
+      "spec_version": "1",
+      "title": "josephbebel direct dft submission",
+      "authors": [
+        {
+          "name": "josephbebel",
+          "url": "https://github.com/josephbebel"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/issues/238"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/239",
+      "source_commit": "43b584ea43e167c965f0c842eafaad9c66f901fe",
+      "artifact": {
+        "path": "sources/direct-issue-239-submission.json",
+        "sha256": "f66682cb9a16da5b3c8d5fb5cd8e4074033cce3a5cb24f64e8383d7ad040a0ed"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/239",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-02T13:56:45Z",
+      "site_observed_at": "2026-12-02T15:24:10Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/josephbebel/exact-dft-quantitative-proof/tree/43b584ea43e167c965f0c842eafaad9c66f901fe"
+      }
+    },
+    {
       "id": "direct-issue-30",
       "kind": "improvement",
       "score": "2532237/2000000000",
@@ -2050,6 +2131,45 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/45048554930",
       "verification": "passed"
     },
+    "direct-issue-238": {
+      "checked_at": "2026-12-02",
+      "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof/blob/0be052aa3dbf6a9f23a7694354d52d4c564945e7/Submission.lean",
+      "repo": "josephbebel/exact-dft-quantitative-proof",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "publication_date": "2026-12-02T13:50:14Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/238",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "josephbebel's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) with \\(C=\\frac{168}{25}\\) for the exact Fourier transform, the first row of this form on the board: one planner and solver for every length. It uses OpenAI's binary Walsh template, scalar and index RAM and all-length reduction, Vladislav Kuznetsov's exact-RAM compiler, PR 223 infrastructure and PR 222 generic compiler, and Gigabyte0x1337's PR 220 rate-to-DFT wrapper. The README credits OpenAI Codex assistance.",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46895796234",
+      "verification": "passed"
+    },
+    "direct-issue-239": {
+      "checked_at": "2026-12-02",
+      "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof/tree/43b584ea43e167c965f0c842eafaad9c66f901fe",
+      "repo": "josephbebel/exact-dft-quantitative-proof",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "publication_date": "2026-12-02T13:56:45Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/239",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "josephbebel's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C\\approx 6.5955\\), a 40-digit rational just above \\(2\\sqrt{\\log 3}(\\sqrt{3}+\\sqrt{2})\\). It keeps the program and compiler of his \\(C=\\frac{168}{25}\\) proof and adds new margin and interval-arithmetic proofs. Credits as in that proof: OpenAI's Walsh template, scalar and index RAM and all-length reduction, Vladislav Kuznetsov, Gigabyte0x1337, and OpenAI Codex assistance.",
+      "verification": "pending"
+    },
     "direct-issue-30": {
       "checked_at": "2026-12-02",
       "source_url": "https://github.com/ptweezy/exact-dft-lean/blob/f9357424312209f85e0c7e28dce0e6bb01986608/Submission.lean",
@@ -2449,5 +2569,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-02T00:25:36Z"
+  "updated_at": "2026-12-02T15:24:10Z"
 }

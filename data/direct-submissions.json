@@ -1,6 +1,60 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-239": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "dft",
+        "repo_url": "https://github.com/josephbebel/exact-dft-quantitative-proof",
+        "commit": "43b584ea43e167c965f0c842eafaad9c66f901fe",
+        "bound": "sqrtloglog:5210722708630210502952804499851418771201/790042634436801239517618397987980435415",
+        "authors": []
+      }
+    },
+    "direct-issue-238": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "dft",
+        "repo_url": "https://github.com/josephbebel/exact-dft-quantitative-proof",
+        "commit": "0be052aa3dbf6a9f23a7694354d52d4c564945e7",
+        "bound": "sqrtloglog:168/25",
+        "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-238-3cd323e32caa702621942c57730ca028b93f062d2746ca5f7cdf67954751afaa",
+        "problem_id": "exact-dft/uniform-exact-arithmetic",
+        "score": "1/2",
+        "score_relation": "strict-upper-bound",
+        "rate_constant": "168/25",
+        "source_commit": "0be052aa3dbf6a9f23a7694354d52d4c564945e7",
+        "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "josephbebel",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46895796234",
+        "checked_at": "2026-12-02T14:22:52.649090Z",
+        "issue_created_at": "2026-12-02T13:50:14Z",
+        "issue_updated_at_at_verification": "2026-12-02T13:50:28Z",
+        "issue_updated_at_at_import": "2026-12-02T14:23:20Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-238-46895796234-1.json",
+        "receipt_sha256": "b122c2b0c457ce44cb5467b0a37d653669e54dd9b42805153184b8ea2507ee95",
+        "policy_hash": "abe286bb47ca4df7c4a07f45cde59518af82255c4caf861fe0a2ba6278015407",
+        "result_artifact_id": 15617270031,
+        "controller_fingerprint": "5593ccc7a09e10e406999ad795aa1a8f29454062c632a55299da5617b1ba4aea",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
     "direct-issue-235": {
       "route": "issue",
       "submission": {
@@ -6152,6 +6206,50 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-238:3cd323e32caa702621942c57730ca028b93f062d2746ca5f7cdf67954751afaa": {
+      "key": "direct-issue-238",
+      "submission": {
+        "schema_version": 1,
+        "problem": "dft",
+        "repo_url": "https://github.com/josephbebel/exact-dft-quantitative-proof",
+        "commit": "0be052aa3dbf6a9f23a7694354d52d4c564945e7",
+        "bound": "sqrtloglog:168/25",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-238-3cd323e32caa702621942c57730ca028b93f062d2746ca5f7cdf67954751afaa",
+        "problem_id": "exact-dft/uniform-exact-arithmetic",
+        "score": "1/2",
+        "score_relation": "strict-upper-bound",
+        "rate_constant": "168/25",
+        "source_commit": "0be052aa3dbf6a9f23a7694354d52d4c564945e7",
+        "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "josephbebel",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/46895796234",
+        "checked_at": "2026-12-02T14:22:52.649090Z",
+        "issue_created_at": "2026-12-02T13:50:14Z",
+        "issue_updated_at_at_verification": "2026-12-02T13:50:28Z",
+        "issue_updated_at_at_import": "2026-12-02T14:23:20Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-238-46895796234-1.json",
+        "receipt_sha256": "b122c2b0c457ce44cb5467b0a37d653669e54dd9b42805153184b8ea2507ee95",
+        "policy_hash": "abe286bb47ca4df7c4a07f45cde59518af82255c4caf861fe0a2ba6278015407",
+        "result_artifact_id": 15617270031,
+        "controller_fingerprint": "5593ccc7a09e10e406999ad795aa1a8f29454062c632a55299da5617b1ba4aea",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -6366,6 +6464,11 @@
       "version": "25deaed6158fda5dd7d8c1ead92c8ef2deca2f7733d22355cad6816914c6e5cf",
       "updated_at": "2026-12-02T12:04:04Z",
       "not_verified": true
+    },
+    "239": {
+      "version": "5a9ce18a663a544f3cff5c59e9dc60ff1f2c778ef3b2772df615aa379cbe6081",
+      "updated_at": "2026-12-02T14:47:40Z",
+      "not_verified": false
     }
   }
 }
