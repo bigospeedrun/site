@@ -1,4 +1,4 @@
-import {kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,constantOrder,thirdKey,ratePlainBound} from './ranking.ts';
+import {kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,constantOrder,thirdKey,ratePlainBound,rateShown} from './ranking.ts';
 import {evidenceName,evidenceLevels} from './evidence.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import type {ChartLine,Problem,RecordEntry} from './types';
@@ -74,8 +74,9 @@ export function plainBound(slug:string,score:string,relation='attained',digits?:
 export function feedBoard(problem:Pick<Problem,'slug'|'direction'>&Partial<Pick<Problem,'chartLines'>>,records:(Pick<RecordEntry,'id'|'score'|'scoreRelation'|'date'|'repoId'|'evidenceLevel'|'authors'>&Partial<Pick<RecordEntry,'verification'|'refiledBy'|'lConstant'|'rateConstant'>>)[],name:string):FeedBoard {
  if(problem.slug==='directed-sssp')return ssspFeedBoard(problem,records,name,problem.chartLines??[]);
  const digits=boundPrecision(records.map(r=>r.score),problem.slug==='integer-multiplication'||problem.slug==='exact-dft');
+ const rates=records.flatMap(r=>r.rateConstant!==undefined?[r.rateConstant]:[]);
  return {slug:problem.slug,name,url:`https://bigospeedrun.com/${problem.slug}`,leader:ranked(records,problem.direction)[0]?.record.id??null,direction:problem.direction==='higher-is-better'?'higher':'lower',
- records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.rateConstant!==undefined?ratePlainBound(r.rateConstant):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):plainBound(problem.slug,r.score,r.scoreRelation,digits),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),
+ records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.rateConstant!==undefined?ratePlainBound(rateShown(r.rateConstant,rates)):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):plainBound(problem.slug,r.score,r.scoreRelation,digits),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),
   ...(r.verification&&evidenceName(r.evidenceLevel)==='Claimed'?{verification:r.verification}:{})}))};
 }
 // The board of a later model of a race (Lead, 2026-11-20: the randomized APSP leaderboard). Its slug is <race>/<modelId>, so its

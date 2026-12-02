@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
-import {ranked, rateBound, ratePlainBound, tableBound, constantOrder} from './ranking.ts';
+import {ranked, rateBound, ratePlainBound, tableBound, constantOrder, rateShown} from './ranking.ts';
 import {feedBoard, plan, baseline, postBound} from './records-feed.ts';
 import type {FeedBoard} from './records-feed.ts';
 import {math} from './math.ts';
@@ -73,4 +73,39 @@ test('record posts: a first rate row over the open 1/2 leaders and a smaller C a
   // A different C is a different bound key, so the same live post does not stop it.
   result = plan(baseline({schema_version: 1, boards: [withRate]}), {schema_version: 1, boards: [smaller]}, posted, Date.parse('2026-12-03T12:00:00Z'));
   assert.equal(result.messages.length, 1);
+});
+
+// Reviewer rule (Lead, 2026-12-03, before verifier#239): a short C (at most 3 digits over 3) shows exactly; a long C shows
+// a decimal rounded up with the fewest places, at least 4, that keep it apart from every other rate C of the board.
+const LONG = '6514069715863697040556369704055636970421/987654321098765432109876543210987654323'; // 40/39 digits, 6.59549558657...
+
+test('the shown C: exact when short, else a decimal rounded up and kept apart from the other rate C of the board', () => {
+  assert.equal(rateShown('168/25', [LONG]), '168/25');
+  assert.equal(rateShown('6'), '6');
+  assert.equal(rateShown('1013'), '1013');
+  assert.equal(rateShown('999/998'), '999/998');
+  assert.equal(rateShown(LONG, ['168/25', LONG]), '6.5955');
+  assert.equal(rateShown(LONG), '6.5955');
+  // Rounded up: a value just below 6.5955 shows 6.5955, never less than C.
+  assert.equal(rateShown('6595499999/1000000000'), '6.5955');
+  // Another C with the same 4 places: more places until they differ (here 6.595496 against 6.595500, at 6 places).
+  assert.equal(rateShown(LONG, ['6595499999/1000000000']), '6.595496');
+  assert.equal(rateShown('6595499999/1000000000', [LONG]), '6.595500');
+  assert.equal(rateShown('1/1024'), '0.0010');
+});
+
+test('the long C in the table, the chat, the chart and the posts: 6.5955; the identity keeps the exact C', () => {
+  const rows = [row('c672', {rateConstant: '168/25'}, '2026-12-02T00:00:00Z'), row('long', {rateConstant: LONG}, '2026-12-03T00:00:00Z')];
+  assert.deepEqual(order(rows), [['long', 1], ['c672', 2]]);
+  assert.equal(rateBound(rateShown(LONG, [LONG, '168/25'])), 'O(n\\sqrt{\\log n}\\,e^{6.5955\\sqrt{\\log\\log n}})');
+  assert.equal(tableBound({score: '1/2', scoreRelation: 'strict-upper-bound', bound: 'x', rateConstant: LONG, rateShown: '6.5955'}, true, 3), rateBound('6.5955'));
+  assert.match(math(rateBound('6.5955')), /class="katex"/);
+  const board = (rs: ReturnType<typeof row>[]): FeedBoard => ({...feedBoard({slug: SLUG, direction: 'higher-is-better'}, rs, 'Exact DFT'), table: 'big-o'});
+  const before = board([rows[0]]), after = board(rows);
+  assert.deepEqual(after.records.map(r => r.bound), ['O(n sqrt(log n) e^(168/25 sqrt(log log n)))', 'O(n sqrt(log n) e^(6.5955 sqrt(log log n)))']);
+  const result = plan(baseline({schema_version: 1, boards: [before]}), {schema_version: 1, boards: [after]}, [], Date.parse('2026-12-03T12:00:00Z'));
+  assert.equal(result.messages.length, 1);
+  assert.equal(result.messages[0].key, JSON.stringify([SLUG, 'long', '1/2', 'strict-upper-bound', LONG]) + ':lean');
+  assert.match(result.messages[0].content, /`O\(n sqrt\(log n\) e\^\(6\.5955 sqrt\(log log n\)\)\)`/);
+  assert.match(result.messages[0].x_text!, /New value: O\(n sqrt\(log n\) e\^\(6\.5955 sqrt\(log log n\)\)\)\n/);
 });

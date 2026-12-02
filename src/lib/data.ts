@@ -5,7 +5,7 @@ import {classifyEvidence,isBoardEntry,isBreakthroughRecord,isAssistedBreakthroug
 import {crocswapVerification,noCertifications,type CrocswapCertifications} from './crocswap-cert';
 import type {Problem,RecordEntry,Repo} from './types';
 import {methodNoteFor,type MethodNotes} from './method-notes';
-import {decimal,logExponent,boundPrecision,tableBound,displayDigits,factoringBound,shortFraction,thetaBound,rateBound} from './ranking';
+import {decimal,logExponent,boundPrecision,tableBound,displayDigits,factoringBound,shortFraction,thetaBound,rateBound,rateShown} from './ranking';
 import {rowLatex} from './sssp.ts';
 // This is the boundary adapter for the reviewed, data-only snapshot. No repo code runs.
 const files=import.meta.glob('../data/*.json',{eager:true,import:'default'});
@@ -76,6 +76,9 @@ const build=(p:any):Problem=>{
  const kappa=data.score.symbol==='kappa';
  const densityTime=data.score.encoding==='density-time';
  const digits=densityTime?0:boundPrecision(records.filter(r=>isBoardEntry(p.slug,r)).map(r=>r.score),kappa);
+ // A rate row shows its C by rateShown, apart from every other rate C of the board.
+ const rates=records.flatMap(r=>r.rateConstant!==undefined?[r.rateConstant]:[]);
+ for(const record of records)if(record.rateConstant!==undefined)record.rateShown=rateShown(record.rateConstant,rates);
  // Desktop tables, charts and posts use the table cap; the landing page and phone tables use the landing cap.
  for(const record of records)if(record.id!=='classical-baseline'&&!densityTime){
   record.shortBound=tableBound(record,kappa,digits,displayDigits.landing);

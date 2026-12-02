@@ -189,7 +189,25 @@ export function lBound(theta:string,c:string,cap:number=displayDigits.table):str
 export function lPlainBound(theta:string,c:string,cap:number=displayDigits.table):string {
  return `L_N[${factoringThetaText(theta,cap)}, ${lConstantText(c,false)}]`;
 }
-// The bound of an exact DFT rate row (C exact, an integer or p/q), in KaTeX and as plain text for posts.
+// The C that a rate row shows (Reviewer rule, Lead, 2026-12-03, before verifier#239 with a 40/39-digit C): the exact
+// fraction when its numerator and denominator have at most 3 digits each (168/25), and an integer as it is; else a
+// decimal rounded up, so the shown bound stays true, with the fewest places, at least 4, that keep it apart from every
+// other rate C of the board (rounded up the same way), up to the table cap. The exact C stays in the data, the
+// "Exact score" title and the feed identity. The one helper for the table, the chart, chat-knowledge and posts.
+export function rateShown(c:string,others:string[]=[],cap:number=displayDigits.table):string {
+ const [n,d='1']=c.split('/');
+ if(d==='1'||n.length<=3&&d.length<=3)return c;
+ const up=(x:string,places:number)=>{
+  const [xn,xd=1n]=x.split('/').map(BigInt),scale=10n**BigInt(places),q=(xn*scale+xd-1n)/xd;
+  const text=q.toString().padStart(places+1,'0');return text.slice(0,-places)+'.'+text.slice(-places);
+ };
+ const rest=others.filter(o=>compare(o,c)!==0);
+ let places=4;
+ while(places<cap&&rest.some(o=>up(o,places)===up(c,places)))places++;
+ return up(c,places);
+}
+// The bound of an exact DFT rate row with its shown C (rateShown: p/q, an integer or a decimal), in KaTeX and as plain
+// text for posts.
 export function rateBound(c:string):string {
  const [n,d]=c.split('/');
  return `O(n\\sqrt{\\log n}\\,e^{${d?`\\frac{${n}}{${d}}`:n}\\sqrt{\\log\\log n}})`;
@@ -217,8 +235,8 @@ export function factoringPlainBound(score:string,cap:number=displayDigits.table)
 }
 const factoringForm=/N\^|\\log b|\\log N\)\^/;
 // scoreScale 'theta': the score is theta itself (the randomized integer factoring board), not a point of the deterministic scale.
-export function tableBound(record:{score:string;scoreRelation?:string;bound:string;scoreScale?:'theta';lConstant?:string;rateConstant?:string},kappa:boolean,digits:number,cap:number=displayDigits.table):string {
- if(record.rateConstant!==undefined)return rateBound(record.rateConstant);
+export function tableBound(record:{score:string;scoreRelation?:string;bound:string;scoreScale?:'theta';lConstant?:string;rateConstant?:string;rateShown?:string},kappa:boolean,digits:number,cap:number=displayDigits.table):string {
+ if(record.rateConstant!==undefined)return rateBound(record.rateShown??record.rateConstant);
  if(record.scoreScale==='theta')return record.lConstant!==undefined?lBound(record.score,record.lConstant,cap):thetaBound(record.score,cap);
  if(factoringForm.test(record.bound))return factoringBound(record.score,cap);
  const exponent=kappa?kappaExponentFraction(record.score)??'1-'+scientificSaving(record.score,Math.min(digits,cap)).replace(/10\^\{/g,'10^{\\scriptstyle '):exactExponent(record.score,cap);
