@@ -1,4 +1,4 @@
-import {kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,constantOrder,thirdKey,ratePlainBound,rateShown} from './ranking.ts';
+import {kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,constantOrder,thirdKey,rankKey,rateRounded,ratePlainBound,rateShown} from './ranking.ts';
 import {evidenceName,evidenceLevels} from './evidence.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import type {ChartLine,Problem,RecordEntry} from './types';
@@ -74,9 +74,8 @@ export function plainBound(slug:string,score:string,relation='attained',digits?:
 export function feedBoard(problem:Pick<Problem,'slug'|'direction'>&Partial<Pick<Problem,'chartLines'>>,records:(Pick<RecordEntry,'id'|'score'|'scoreRelation'|'date'|'repoId'|'evidenceLevel'|'authors'>&Partial<Pick<RecordEntry,'verification'|'refiledBy'|'lConstant'|'rateConstant'>>)[],name:string):FeedBoard {
  if(problem.slug==='directed-sssp')return ssspFeedBoard(problem,records,name,problem.chartLines??[]);
  const digits=boundPrecision(records.map(r=>r.score),problem.slug==='integer-multiplication'||problem.slug==='exact-dft');
- const rates=records.flatMap(r=>r.rateConstant!==undefined?[r.rateConstant]:[]);
  return {slug:problem.slug,name,url:`https://bigospeedrun.com/${problem.slug}`,leader:ranked(records,problem.direction)[0]?.record.id??null,direction:problem.direction==='higher-is-better'?'higher':'lower',
- records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.rateConstant!==undefined?ratePlainBound(rateShown(r.rateConstant,rates)):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):plainBound(problem.slug,r.score,r.scoreRelation,digits),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),
+ records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.rateConstant!==undefined?ratePlainBound(rateShown(r.rateConstant)):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):plainBound(problem.slug,r.score,r.scoreRelation,digits),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),
   ...(r.verification&&evidenceName(r.evidenceLevel)==='Claimed'?{verification:r.verification}:{})}))};
 }
 // The board of a later model of a race (Lead, 2026-11-20: the randomized APSP leaderboard). Its slug is <race>/<modelId>, so its
@@ -125,7 +124,7 @@ export function directedDecimal(score:string,up:boolean,{sig,places}:{sig?:numbe
 // value of the Lean Verified 1/2 row. Rows with the same exact score (another relation, a refile) never separate,
 // so they are skipped.
 export function postBound(board:FeedBoard,record:FeedRecord,minDigits=3):string {
- // The randomized factoring board shows theta and c exactly, a DFT rate row its exact C (feedBoard).
+ // The randomized factoring board shows theta and c exactly, a DFT rate row its shown C (rateShown, feedBoard).
  if(board.frontier||board.slug==='integer-factoring-randomized'||record.rateConstant!==undefined)return record.bound;
  const kappa=board.slug==='integer-multiplication'||board.slug==='exact-dft';
  // Toward the weaker bound: down on a higher-is-better board (kappa, 3-SAT alpha), up otherwise.
@@ -227,11 +226,14 @@ export function baseline(snapshot:FeedSnapshot):FeedState {
  for(const board of snapshot.boards)for(const r of board.records)if(leads(board,r.id)||r.evidence==='Lean Verified')reserved.push(eventKey(board,r));
  return {schema_version:1,snapshot,reserved};
 }
-// Accepted posts retain the original event key; omit only the submission ID for deduplication.
+// Accepted posts retain the original event key; omit only the submission ID for deduplication. The third key as it ranks:
+// a DFT rate C rounded up (rateRounded), so a row with the same rounded C as a posted one does not post again; the event
+// key itself keeps the exact C (identity).
 function postedBoundKey(key:string):string {
  const split=key.lastIndexOf(':');
- const [slug,,score,relation,lConstant]=JSON.parse(key.slice(0,split)) as string[];
- return JSON.stringify([slug,score,relation,key.slice(split+1),...(lConstant!==undefined?[lConstant]:[])]);
+ const [slug,,score,relation,third]=JSON.parse(key.slice(0,split)) as string[];
+ const rank=third!==undefined&&slug.split('/')[0]==='exact-dft'?rateRounded(third):third;
+ return JSON.stringify([slug,score,relation,key.slice(split+1),...(rank!==undefined?[rank]:[])]);
 }
 // The value a post showed: its X 'New value' or 'Value' line, else the bound in the Discord text.
 function postedValue(post:Partial<RecordPost>):string|undefined {
@@ -245,9 +247,10 @@ function ratio(score:string):[bigint,bigint]|null {
  return null;
 }
 // Two rows of one board have the same bound: an equal score (exact value, or the same "D ; T" point on the directed-sssp
-// board), the same relation and the same third key (thirdKey). A score that is not a number compares as text.
+// board), the same relation and the same third key as it ranks (rankKey: a rate C rounded up to 4 decimals, Nil, Ask
+// 4e460e8c). A score that is not a number compares as text.
 function sameBound(board:FeedBoard,a:FeedRecord,b:FeedRecord):boolean {
- if(a.relation!==b.relation||thirdKey(a)!==thirdKey(b))return false;
+ if(a.relation!==b.relation||rankKey(a)!==rankKey(b))return false;
  if(board.frontier){const x=parse(a.score),y=parse(b.score);return x.length===y.length&&lexCmp(x,y)===0;}
  const x=ratio(a.score),y=ratio(b.score);
  return x&&y?x[0]*y[1]===y[0]*x[1]:a.score===b.score;

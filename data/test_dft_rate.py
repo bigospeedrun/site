@@ -26,6 +26,9 @@ theorem Race.bound :
 OPEN = [('halit-dft-routeb-228', '1/2', 'strict-upper-bound', None), ('ananasclassic-dft-frontier223', '1/2', 'strict-upper-bound', None)]
 
 
+LONG = '5210722708630210502952804499851418771201/790042634436801239517618397987980435415'
+
+
 def body(bound, problem='dft'):
     return f'### Problem\n\n{problem}\n\n### Repository URL\n\nhttps://github.com/example/proof\n\n### Commit SHA\n\n{"1" * 40}\n\n### Bound\n\n{bound}\n'
 
@@ -110,6 +113,23 @@ class RateBoundTest(unittest.TestCase):
         self.assertTrue(d.qualifies_for_run(d.parse_body(body('1/2')), record))
         # Equal C on two rows: both lead.
         self.assertEqual(gate(OPEN + [('a', '1/2', 'strict-upper-bound', '6'), ('b', '1/2', 'strict-upper-bound', '6')])['leader_ids'], ['a', 'b'])
+
+    def test_the_key_is_c_rounded_up_to_4_places(self):
+        # Nil, Ask 4e460e8c (2026-12-02): the rate key is C rounded up to 4 decimals; an equal rounded C is a tie.
+        self.assertEqual(d.rate_rounded(Fraction(LONG)), Fraction(13191, 2000))
+        self.assertEqual(d.rate_rounded(Fraction(168, 25)), Fraction(168, 25))
+        self.assertEqual(d.rate_rounded(Fraction(65953000001, 10**10)), Fraction(32977, 5000))
+        # #239's C leads: the gate states the rounded key, and 168/25 stays as it is.
+        record = gate(OPEN + [('c672', '1/2', 'strict-upper-bound', '168/25'), ('long', '1/2', 'strict-upper-bound', LONG)])
+        self.assertEqual((record['leader_ids'], record['rate_constant']), (['long'], '13191/2000'))
+        # 6.5955 ties the Lean Verified 6.59549558657 (no run); 6.5954 beats it; 6.59541 rounds to 6.5955 (no run).
+        self.assertFalse(d.qualifies_for_run(d.parse_body(body('sqrtloglog:13191/2000')), record))
+        self.assertTrue(d.qualifies_for_run(d.parse_body(body('sqrtloglog:13191/2000')), dict(record, any_lean_verified_at_bound=False)))
+        self.assertTrue(d.qualifies_for_run(d.parse_body(body('sqrtloglog:32977/5000')), record))
+        self.assertFalse(d.qualifies_for_run(d.parse_body(body('sqrtloglog:659541/100000')), record))
+        # Two rows with the same rounded C both lead; the gate states the rounded key.
+        tie = gate(OPEN + [('long', '1/2', 'strict-upper-bound', LONG), ('d', '1/2', 'strict-upper-bound', '13191/2000')])
+        self.assertEqual((tie['leader_ids'], tie['rate_constant']), (['d', 'long'], '13191/2000'))
 
     def test_bad_rate_constant_on_the_board_fails(self):
         for rate in ['0', '336/50', '6.72', 6]:

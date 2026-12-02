@@ -123,9 +123,17 @@ def dft_rate(submission):
         return None
     return rate_constant(bound[len(RATE):])
 
+RATE_PLACES = 4
+
+def rate_rounded(c):
+    """C rounded up to RATE_PLACES decimals, the ranking key of a rate row (Nil, Ask 4e460e8c, 2026-12-02): an equal
+    rounded C is a tie. Integer arithmetic, as the verifier."""
+    scale = 10 ** RATE_PLACES
+    return Fraction(-((-c.numerator * scale) // c.denominator), scale)
+
 def rate_key(text):
-    """Third key of a dft row: (1, -C) for a rate row (a smaller C is better; max wins on dft), (0, 0) otherwise."""
-    return (0, 0) if text is None else (1, -rate_constant(text))
+    """Third key of a dft row: (1, -C rounded up) for a rate row (a smaller C is better; max wins on dft), (0, 0) otherwise."""
+    return (0, 0) if text is None else (1, -rate_rounded(rate_constant(text)))
 
 def board_score(submission):
     """(score, score_relation, rate_constant or None) of the board row of a submission: a rate bound is the open
@@ -702,7 +710,7 @@ def qualifies_for_run(submission, record_gate):
         return sssp.qualifies(sssp.parse(submission['bound']), [sssp.parse(p['score']) for p in record_gate['lean_verified']], lines)
     require(type(record_gate.get('any_lean_verified_at_bound')) is bool, 'Missing leader evidence')
     rate = dft_rate(submission)
-    candidate = (RATE_SCORE, open_rank('dft'), (1, -rate)) if rate is not None else (Fraction(submission['bound']), 0, (0, 0))
+    candidate = (RATE_SCORE, open_rank('dft'), (1, -rate_rounded(rate))) if rate is not None else (Fraction(submission['bound']), 0, (0, 0))
     current = (Fraction(record_gate['score']), open_rank(submission['problem']) if record_gate['score_relation'] == 'strict-upper-bound' else 0,
                rate_key(record_gate.get('rate_constant')) if submission['problem'] == 'dft' else (0, 0))
     if candidate == current:

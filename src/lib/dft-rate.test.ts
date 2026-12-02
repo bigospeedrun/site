@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
-import {ranked, rateBound, ratePlainBound, tableBound, constantOrder, rateShown} from './ranking.ts';
+import {ranked, rateBound, ratePlainBound, tableBound, constantOrder, rateShown, rateRounded} from './ranking.ts';
 import {feedBoard, plan, baseline, postBound} from './records-feed.ts';
 import type {FeedBoard} from './records-feed.ts';
 import {math} from './math.ts';
@@ -75,29 +75,56 @@ test('record posts: a first rate row over the open 1/2 leaders and a smaller C a
   assert.equal(result.messages.length, 1);
 });
 
-// Reviewer rule (Lead, 2026-12-03, before verifier#239): a short C (at most 3 digits over 3) shows exactly; a long C shows
-// a decimal rounded up with the fewest places, at least 4, that keep it apart from every other rate C of the board.
+// Nil, Ask 4e460e8c (2026-12-02): a short C (at most 3 digits over 3, or an integer) shows exactly; a long C shows its
+// ranking key, C rounded up to 4 decimals, so tied rows show the same value.
 const LONG = '6514069715863697040556369704055636970421/987654321098765432109876543210987654323'; // 40/39 digits, 6.59549558657...
 
-test('the shown C: exact when short, else a decimal rounded up and kept apart from the other rate C of the board', () => {
-  assert.equal(rateShown('168/25', [LONG]), '168/25');
+test('the shown C: exact when short, else rounded up to 4 decimals', () => {
+  assert.equal(rateShown('168/25'), '168/25');
   assert.equal(rateShown('6'), '6');
   assert.equal(rateShown('1013'), '1013');
   assert.equal(rateShown('999/998'), '999/998');
-  assert.equal(rateShown(LONG, ['168/25', LONG]), '6.5955');
   assert.equal(rateShown(LONG), '6.5955');
-  // Rounded up: a value just below 6.5955 shows 6.5955, never less than C.
+  // Rounded up: a value just below 6.5955 shows 6.5955, never less than C, and the same as LONG (a tie).
   assert.equal(rateShown('6595499999/1000000000'), '6.5955');
-  // Another C with the same 4 places: more places until they differ (here 6.595496 against 6.595500, at 6 places).
-  assert.equal(rateShown(LONG, ['6595499999/1000000000']), '6.595496');
-  assert.equal(rateShown('6595499999/1000000000', [LONG]), '6.595500');
   assert.equal(rateShown('1/1024'), '0.0010');
+});
+
+test('the rank key: C rounded up to 4 decimals, a reduced fraction as the importer gate', () => {
+  assert.equal(rateRounded(LONG), '13191/2000');
+  assert.equal(rateRounded('168/25'), '168/25');
+  assert.equal(rateRounded('6'), '6');
+  assert.equal(rateRounded('65953000001/10000000000'), '32977/5000');
+  assert.equal(rateRounded('1/1024'), '1/1000');
+});
+
+test('an equal rounded C is a tie: the earlier row first and no post; 6.5954 beats 6.5955', () => {
+  const board = (rs: ReturnType<typeof row>[]): FeedBoard => ({...feedBoard({slug: SLUG, direction: 'higher-is-better'}, rs, 'Exact DFT'), table: 'big-o'});
+  const lead = row('long', {rateConstant: LONG}, '2026-12-02T00:00:00Z');
+  const tie = row('tie', {rateConstant: '13191/2000'}, '2026-12-03T00:00:00Z');
+  const claimedTie = row('claimed-tie', {rateConstant: '6595499999/1000000000'}, '2026-12-01T00:00:00Z', 'claimed');
+  assert.deepEqual(order([tie, lead]), [['long', 1], ['tie', 1]]);
+  // The evidence level first, then the earlier row: a Claimed earlier tie ranks after the Lean Verified row.
+  assert.deepEqual(order([claimedTie, tie, lead]), [['long', 1], ['tie', 1], ['claimed-tie', 1]]);
+  const before = board([lead]), after = board([lead, tie]);
+  assert.equal(after.leader, 'long');
+  assert.deepEqual(after.records.map(r => r.bound), ['O(n sqrt(log n) e^(6.5955 sqrt(log log n)))', 'O(n sqrt(log n) e^(6.5955 sqrt(log log n)))']);
+  const posted = [{key: JSON.stringify([SLUG, 'long', '1/2', 'strict-upper-bound', LONG]) + ':lean', posted_at: '2026-12-02T01:00:00Z'}];
+  assert.deepEqual(plan(baseline({schema_version: 1, boards: [before]}), {schema_version: 1, boards: [after]}, posted, Date.parse('2026-12-03T12:00:00Z')).messages, []);
+  // Even a tie that leads its board (the first row there) does not post again: the posted bound key rounds C.
+  const alone = board([row('tie', {rateConstant: '13191/2000'}, '2026-12-03T00:00:00Z')]);
+  assert.deepEqual(plan(baseline({schema_version: 1, boards: [board([])]}), {schema_version: 1, boards: [alone]}, posted, Date.parse('2026-12-03T12:00:00Z')).messages, []);
+  const better = board([lead, row('better', {rateConstant: '32977/5000'}, '2026-12-03T00:00:00Z')]);
+  assert.equal(better.leader, 'better');
+  const result = plan(baseline({schema_version: 1, boards: [before]}), {schema_version: 1, boards: [better]}, posted, Date.parse('2026-12-03T12:00:00Z'));
+  assert.deepEqual(result.messages.map(m => m.key), [JSON.stringify([SLUG, 'better', '1/2', 'strict-upper-bound', '32977/5000']) + ':lean']);
+  assert.match(result.messages[0].content, /`O\(n sqrt\(log n\) e\^\(6\.5954 sqrt\(log log n\)\)\)`/);
 });
 
 test('the long C in the table, the chat, the chart and the posts: 6.5955; the identity keeps the exact C', () => {
   const rows = [row('c672', {rateConstant: '168/25'}, '2026-12-02T00:00:00Z'), row('long', {rateConstant: LONG}, '2026-12-03T00:00:00Z')];
   assert.deepEqual(order(rows), [['long', 1], ['c672', 2]]);
-  assert.equal(rateBound(rateShown(LONG, [LONG, '168/25'])), 'O(n\\sqrt{\\log n}\\,e^{6.5955\\sqrt{\\log\\log n}})');
+  assert.equal(rateBound(rateShown(LONG)), 'O(n\\sqrt{\\log n}\\,e^{6.5955\\sqrt{\\log\\log n}})');
   assert.equal(tableBound({score: '1/2', scoreRelation: 'strict-upper-bound', bound: 'x', rateConstant: LONG, rateShown: '6.5955'}, true, 3), rateBound('6.5955'));
   assert.match(math(rateBound('6.5955')), /class="katex"/);
   const board = (rs: ReturnType<typeof row>[]): FeedBoard => ({...feedBoard({slug: SLUG, direction: 'higher-is-better'}, rs, 'Exact DFT'), table: 'big-o'});

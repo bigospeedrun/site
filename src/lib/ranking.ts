@@ -32,8 +32,19 @@ function better(a:Keys,b:Keys,direction:string):number {
 // verifier#237). No board has both (data/validate.py). A row with no constant ranks after every row with one at the same
 // score and relation. Positive when a beats b; 0 when neither row states a constant (every other board).
 export const thirdKey=(r:{lConstant?:string;rateConstant?:string})=>r.lConstant??r.rateConstant;
+// A rate row ranks by its C rounded up to RATE_PLACES decimals (Nil, Ask 4e460e8c, 2026-12-02): an equal rounded C is a
+// tie (evidence level, then the earlier row first, and no post). As a reduced fraction, the same text as the importer's
+// gate (data/direct_import.py rate_rounded) and the verifier: 168/25 stays 168/25, #239's 40-digit C is 13191/2000.
+export const RATE_PLACES=4;
+export function rateRounded(c:string):string {
+ const [n,d=1n]=c.split('/').map(BigInt),scale=10n**BigInt(RATE_PLACES),q=(n*scale+d-1n)/d;
+ const gcd=(a:bigint,b:bigint):bigint=>b===0n?a:gcd(b,a%b),g=gcd(q,scale);
+ return scale/g===1n?`${q/g}`:`${q/g}/${scale/g}`;
+}
+// The third key as it ranks: the c of L_N[theta, c] exactly, the C of a rate row rounded up (rateRounded).
+export const rankKey=(r:{lConstant?:string;rateConstant?:string})=>r.lConstant??(r.rateConstant!==undefined?rateRounded(r.rateConstant):undefined);
 export function constantOrder(a:{lConstant?:string;rateConstant?:string},b:{lConstant?:string;rateConstant?:string}):number {
- const x=thirdKey(a),y=thirdKey(b);
+ const x=rankKey(a),y=rankKey(b);
  if(x===undefined||y===undefined)return (x===undefined?0:1)-(y===undefined?0:1);
  return compare(y,x);
 }
@@ -189,22 +200,15 @@ export function lBound(theta:string,c:string,cap:number=displayDigits.table):str
 export function lPlainBound(theta:string,c:string,cap:number=displayDigits.table):string {
  return `L_N[${factoringThetaText(theta,cap)}, ${lConstantText(c,false)}]`;
 }
-// The C that a rate row shows (Reviewer rule, Lead, 2026-12-03, before verifier#239 with a 40/39-digit C): the exact
-// fraction when its numerator and denominator have at most 3 digits each (168/25), and an integer as it is; else a
-// decimal rounded up, so the shown bound stays true, with the fewest places, at least 4, that keep it apart from every
-// other rate C of the board (rounded up the same way), up to the table cap. The exact C stays in the data, the
+// The C that a rate row shows (Nil, Ask 4e460e8c, 2026-12-02): the exact fraction when its numerator and denominator have
+// at most 3 digits each (168/25), and an integer as it is; else its ranking key, C rounded up to RATE_PLACES decimals
+// (rateRounded), so the shown bound stays true and two tied rows show the same value. The exact C stays in the data, the
 // "Exact score" title and the feed identity. The one helper for the table, the chart, chat-knowledge and posts.
-export function rateShown(c:string,others:string[]=[],cap:number=displayDigits.table):string {
+export function rateShown(c:string):string {
  const [n,d='1']=c.split('/');
  if(d==='1'||n.length<=3&&d.length<=3)return c;
- const up=(x:string,places:number)=>{
-  const [xn,xd=1n]=x.split('/').map(BigInt),scale=10n**BigInt(places),q=(xn*scale+xd-1n)/xd;
-  const text=q.toString().padStart(places+1,'0');return text.slice(0,-places)+'.'+text.slice(-places);
- };
- const rest=others.filter(o=>compare(o,c)!==0);
- let places=4;
- while(places<cap&&rest.some(o=>up(o,places)===up(c,places)))places++;
- return up(c,places);
+ const [xn,xd]=[BigInt(n),BigInt(d)],scale=10n**BigInt(RATE_PLACES),q=(xn*scale+xd-1n)/xd;
+ const text=q.toString().padStart(RATE_PLACES+1,'0');return text.slice(0,-RATE_PLACES)+'.'+text.slice(-RATE_PLACES);
 }
 // The bound of an exact DFT rate row with its shown C (rateShown: p/q, an integer or a decimal), in KaTeX and as plain
 // text for posts.

@@ -76,9 +76,8 @@ const build=(p:any):Problem=>{
  const kappa=data.score.symbol==='kappa';
  const densityTime=data.score.encoding==='density-time';
  const digits=densityTime?0:boundPrecision(records.filter(r=>isBoardEntry(p.slug,r)).map(r=>r.score),kappa);
- // A rate row shows its C by rateShown, apart from every other rate C of the board.
- const rates=records.flatMap(r=>r.rateConstant!==undefined?[r.rateConstant]:[]);
- for(const record of records)if(record.rateConstant!==undefined)record.rateShown=rateShown(record.rateConstant,rates);
+ // A rate row shows its C by rateShown (C rounded up to 4 decimals unless short).
+ for(const record of records)if(record.rateConstant!==undefined)record.rateShown=rateShown(record.rateConstant);
  // Desktop tables, charts and posts use the table cap; the landing page and phone tables use the landing cap.
  for(const record of records)if(record.id!=='classical-baseline'&&!densityTime){
   record.shortBound=tableBound(record,kappa,digits,displayDigits.landing);
