@@ -82,6 +82,29 @@
           }
         },
         {
+          "author": "Max Petersen",
+          "handle": "direct-issue-236",
+          "value": "5356525617/20000000",
+          "display": "267.826281",
+          "date": "2026-12-01T23:22:22Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/236",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/236",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.82628085\\). It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad) and on Max Petersen's earlier \\(269.78163755\\) proof. The new part changes the determinant columns to shifted columns, with a new contour of radius \\(7/8\\) checked on 128 cells (ten new Lean files).",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Catalan.Bound (5356525617/20000000) at commit 1f8ea815121d91d30a33f8ca0970aaec43c3175f of https://github.com/mvp593/math.",
+          "bound": "\\mu(G)\\le 267.826281",
+          "receiptPath": "sources/direct-issue-236-46937233327-1.json"
+        },
+        {
           "author": "1337isnot1337",
           "handle": "direct-issue-87",
           "value": "6602911/12500",
