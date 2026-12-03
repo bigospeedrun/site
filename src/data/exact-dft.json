@@ -886,7 +886,7 @@
       "score": "1/2",
       "score_relation": "strict-upper-bound",
       "rate_constant": "9409002501120211902568056984452382989669/4262110802794192620739628339405243827532",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-02T22:02:08Z",
       "spec_version": "1",
       "title": "josephbebel direct dft submission",
@@ -916,7 +916,12 @@
       "site_observed_at": "2026-12-02T22:20:04Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/josephbebel/exact-dft-quantitative-proof/tree/0278c3536b4539ef4b26e63a371c6041b5479c61"
+        "url": "https://github.com/josephbebel/exact-dft-quantitative-proof/blob/0278c3536b4539ef4b26e63a371c6041b5479c61/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-03T04:34:55.881841Z",
+        "receipt_path": "sources/direct-issue-241-47030273827-1.json"
       }
     },
     {
@@ -2217,13 +2222,13 @@
     },
     "direct-issue-241": {
       "checked_at": "2026-12-03",
-      "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof/tree/0278c3536b4539ef4b26e63a371c6041b5479c61",
+      "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof/blob/0278c3536b4539ef4b26e63a371c6041b5479c61/Submission.lean",
       "repo": "josephbebel/exact-dft-quantitative-proof",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
       "publication_date": "2026-12-02T22:02:08Z",
       "publication_date_precision": "date-time",
@@ -2232,7 +2237,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "josephbebel's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C\\approx 2.2076\\), a 40-digit rational just above \\(C_\\infty\\approx 2.2075921852974\\), the limit his README gives for this construction. It replaces the construction of his \\(C\\approx 6.5955\\) proof by a new one on the full Boolean cube (180 new Lean files) and reuses the earlier compiler and scheduler. Credits as in that proof, plus Anthropic Claude assistance.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47030273827",
+      "verification": "passed"
     },
     "direct-issue-30": {
       "checked_at": "2026-12-03",
@@ -2633,5 +2639,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-03T00:21:24Z"
+  "updated_at": "2026-12-03T05:15:39Z"
 }

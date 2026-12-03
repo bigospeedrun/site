@@ -203,6 +203,41 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Snaky.Bound (19) at commit 880106a09c1554ab6e5b551b9a9403e7c4acf639 of https://github.com/darkhipo/snaky-nineteen.",
           "bound": "\\text{Maker moves}\\le 19",
           "receiptPath": "sources/direct-issue-137-41736051923-1.json"
+        },
+        {
+          "author": "Nándor Sieben (strategy), Trevor Morris and MultiAgency swarm",
+          "handle": "direct-issue-240",
+          "value": "18",
+          "display": "18",
+          "date": "2026-12-02T21:23:53Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/240",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/240",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Nándor Sieben's 18-move strategy, which Trevor Morris turned into cards and checked in Lean on the 17 by 17 board (gotrevor/snaky-15x15 at dd44b544), carried to the infinite board by the plane argument of MultiAgency swarm's verified 19-move proof (verifier issue 137), with the move horizon set to 18 and its card table and root replaced by Trevor Morris's. Max Petersen assembled the package and ported it to the verifier's Lean v4.34.1.",
+          "authors": [
+            {
+              "name": "Nándor Sieben (strategy)"
+            },
+            {
+              "name": "Trevor Morris",
+              "url": "https://github.com/gotrevor"
+            },
+            {
+              "name": "MultiAgency swarm",
+              "url": "https://github.com/darkhipo"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Snaky.Bound (18) at commit 46856f1e37426281a9fd5d16842522111b473df1 of https://github.com/mvp593/math.",
+          "bound": "\\text{Maker moves}\\le 18",
+          "receiptPath": "sources/direct-issue-240-47030273827-1.json",
+          "refiledBy": "Ported by Max Petersen",
+          "upgrades": {
+            "handle": "gotrevor",
+            "value": "18"
+          }
         }
       ]
     },

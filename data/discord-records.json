@@ -6040,16 +6040,12 @@
             "id": "direct-issue-241",
             "score": "1/2",
             "relation": "strict-upper-bound",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "josephbebel"
             ],
             "bound": "O(n sqrt(log n) e^(2.2076 sqrt(log log n)))",
-            "rateConstant": "9409002501120211902568056984452382989669/4262110802794192620739628339405243827532",
-            "verification": {
-              "state": "pending",
-              "since": "2026-12-02T22:02:08Z"
-            }
+            "rateConstant": "9409002501120211902568056984452382989669/4262110802794192620739628339405243827532"
           },
           {
             "id": "direct-issue-30",
@@ -8723,11 +8719,13 @@
             "id": "gotrevor:18",
             "score": "18",
             "relation": "attained",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "Nándor Sieben (strategy)",
-              "gotrevor (Lean formalization)"
+              "Trevor Morris",
+              "MultiAgency swarm"
             ],
+            "refiledBy": "Ported by Max Petersen",
             "bound": "Maker moves ≤ 18",
             "display": "18"
           },
@@ -10314,7 +10312,10 @@
     "[\"exact-dft\",\"direct-issue-238\",\"1/2\",\"strict-upper-bound\",\"168/25\"]:lean",
     "[\"exact-dft\",\"direct-issue-239\",\"1/2\",\"strict-upper-bound\",\"5210722708630210502952804499851418771201/790042634436801239517618397987980435415\"]:lean",
     "[\"exact-dft\",\"direct-issue-239\",\"1/2\",\"strict-upper-bound\",\"5210722708630210502952804499851418771201/790042634436801239517618397987980435415\"]:record",
-    "[\"other-catalan\",\"direct-issue-236:5356525617/20000000\",\"5356525617/20000000\",\"attained\"]:lean"
+    "[\"other-catalan\",\"direct-issue-236:5356525617/20000000\",\"5356525617/20000000\",\"attained\"]:lean",
+    "[\"exact-dft\",\"direct-issue-241\",\"1/2\",\"strict-upper-bound\",\"9409002501120211902568056984452382989669/4262110802794192620739628339405243827532\"]:lean",
+    "[\"exact-dft\",\"direct-issue-241\",\"1/2\",\"strict-upper-bound\",\"9409002501120211902568056984452382989669/4262110802794192620739628339405243827532\"]:record",
+    "[\"other-snaky\",\"gotrevor:18\",\"18\",\"attained\"]:lean"
   ],
   "deferred": [
     {
@@ -10344,14 +10345,6 @@
       "slug": "3sum",
       "authors": [
         "Max Petersen"
-      ],
-      "hold": true
-    },
-    {
-      "key": "[\"exact-dft\",\"direct-issue-241\",\"1/2\",\"strict-upper-bound\",\"9409002501120211902568056984452382989669/4262110802794192620739628339405243827532\"]:record",
-      "slug": "exact-dft",
-      "authors": [
-        "josephbebel"
       ],
       "hold": true
     }
