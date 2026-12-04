@@ -65,11 +65,15 @@ const validUpgrade = (u: unknown): u is Upgrade => !!u && typeof u === 'object' 
   typeof (u as Upgrade).handle === 'string' && typeof (u as Upgrade).value === 'string';
 // The target of an upgrade: the claims with its handle and the same value text, else (verifier #235: the submitted
 // bound 5395632751/20000000 of the hand row 269.78163755) the claims with its handle and exactly the same number.
-// A finite decimal reads as the fraction it is; a value that neither reads exactly never matches by number.
+// A finite decimal reads as the fraction it is. A value that shows its derivation and ends in "= N" (the unit-distance
+// grid hand row "8\\cdot4=32", verifier #244) reads as N. A value that neither reads exactly never matches by number.
 const DECIMAL_VALUE = /^\s*(\d+)\.(\d+)\s*$/;
+const DERIVED_VALUE = /^[^=]*=\s*(\d+\s*(?:\/\s*\d+)?)\s*$/;
 const upgradeValue = (value: string): Exact | null => {
   const m = DECIMAL_VALUE.exec(value);
-  return m ? {a: BigInt(m[1] + m[2]), b: 0n, c: 0n, d: 10n ** BigInt(m[2].length)} : parseExact(value);
+  if (m) return {a: BigInt(m[1] + m[2]), b: 0n, c: 0n, d: 10n ** BigInt(m[2].length)};
+  const derived = DERIVED_VALUE.exec(value);
+  return parseExact(derived ? derived[1] : value);
 };
 export function upgradeTargets<C extends {handle: string; value: string}>(claims: C[], u: {handle: string; value: string}): C[] {
   const same = claims.filter(c => c.handle === u.handle && c.value === u.value);

@@ -42,7 +42,10 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             'directed-sssp': ('directed-sssp/comparison-addition-sparse', None),
             # A board (verifier profile 3sat, check chain, task 07840cc3): the exponent alpha of
             # 2^(n/(log n)^(alpha-o(1))), 0 to 100 as in the profile. A larger alpha is better (HIGHER).
-            '3sat': ('3sat/randomized-bit-model', 100)}
+            '3sat': ('3sat/randomized-bit-model', 100),
+            # An Other bounds row (verifier profile unit-distance-grid, verifier #244, opened at 769723db): the number Nj of
+            # selected edges in the final grid step, a whole number from 0 to 100 as in the profile. Fewer is better.
+            'unit-distance-grid': ('other/unit-distance-grid', 100)}
 # Problems where a larger bound is better (a saving), as the verifier's HIGHER: the weakest bound of the range is 0.
 HIGHER = {'dft', 'heilbronn-triangle', '3sat'}
 # At most 40 digits per integer of a bound (Lead decision, 2026-10-21, issue #35: a reduced 3SUM bound needed 19).
@@ -160,6 +163,8 @@ def normalize(value):
     require(value['problem'] != 'snaky' or bound.denominator == 1, 'Snaky bound must be a whole number of Maker moves')
     # A prime gap is a whole number (verifier submissions.WHOLE), no fraction.
     require(value['problem'] != 'prime-gaps' or bound.denominator == 1, 'Prime gap bound must be a whole number')
+    # Nj counts grid edges (verifier submissions.WHOLE), no fraction.
+    require(value['problem'] != 'unit-distance-grid' or bound.denominator == 1, 'Unit-distance grid bound must be a whole number of edges')
     # A Heilbronn saving must be positive (verifier submissions.validate_submission): 0 is the classical bound.
     require(value['problem'] != 'heilbronn-triangle' or bound > 0, 'Heilbronn bound must be positive')
     require(isinstance(value['repo_url'], str) and re.fullmatch(r'https://github\.com/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}', value['repo_url']), 'Invalid source repository')
@@ -280,6 +285,10 @@ theorem Race.bound : ∃ order solve W, DFTProgram order solve W ∧
     elif submission['problem'] == 'prime-gaps':
         require(d == 1, 'Prime gap bound must be a whole number')
         target = f'theorem Race.bound : BigOSpeedrun.PrimeGaps.Bound {n} := by\n  sorry\n'
+    elif submission['problem'] == 'unit-distance-grid':
+        # As the verifier's WHOLE_TARGET: the statement's Bound has a universe parameter, fixed at 0.
+        require(d == 1, 'Unit-distance grid bound must be a whole number of edges')
+        target = f'theorem Race.bound : GridRefinement.Bound.{{0}} {n} := by\n  sorry\n'
     elif submission['problem'] == 'heilbronn-triangle':
         target = f'theorem Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == '3sat':

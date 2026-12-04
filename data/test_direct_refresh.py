@@ -1085,6 +1085,11 @@ class RefreshTests(unittest.TestCase):
         listed=r.other_claims({'direct-issue-90':dict(route='issue',item=self.issue(90),submission=gaps,verification=proof)},{},{})['other-prime-gaps']['claims']
         self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),('direct-issue-90','246','246','H_1\\le 246'))
         self.assertIn('BigOSpeedrun.PrimeGaps.Bound (246)',listed[0]['proofScope'])
+        # Unit-distance final grid (verifier #244): Nj selected edges, a whole number.
+        grid=dict(sub,problem='unit-distance-grid',bound='32')
+        listed=r.other_claims({'direct-issue-252':dict(route='issue',item=self.issue(252),submission=grid,verification=proof)},{},{})['other-unit-distance-grid']['claims']
+        self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),('direct-issue-252','32','32','Nj\\le 32'))
+        self.assertIn('GridRefinement.Bound.{0} (32)',listed[0]['proofScope'])
         # Heilbronn (verifier #105): a saving, higher is better. The shown value is rounded down, never up.
         heilbronn=dict(sub,problem='heilbronn-triangle',bound='2/100866719')
         listed=r.other_claims({'direct-issue-81':dict(route='issue',item=self.issue(81),submission=heilbronn,verification=proof)},{},{})['other-heilbronn-triangle']['claims']

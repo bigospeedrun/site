@@ -38,7 +38,9 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
     'snaky':dict(bound='\\text{{Maker moves}}\\le {value}',statement='BigOSpeedrun.Snaky.Bound'),
     # A higher saving is better: the shown value is rounded down (display_down), and the row form is a lower bound.
     'heilbronn-triangle':dict(bound='\\eta\\ge {value}',statement='BigOSpeedrun.HeilbronnTriangle.Bound',higher=True),
-    'prime-gaps':dict(bound='H_1\\le {value}',statement='BigOSpeedrun.PrimeGaps.Bound')}
+    'prime-gaps':dict(bound='H_1\\le {value}',statement='BigOSpeedrun.PrimeGaps.Bound'),
+    # Verifier #244: Nj selected edges, a whole number; fewer is better (the row's form Nj\le value).
+    'unit-distance-grid':dict(bound='Nj\\le {value}',statement='GridRefinement.Bound.{0}')}
 # These hosted smoke identities are permanently excluded, even after label edits.
 SMOKE_NUMBERS={1,2}
 # A 'Not verified' report with one of these texts is not the final result of this version: it belongs to an

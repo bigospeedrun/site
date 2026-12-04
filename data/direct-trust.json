@@ -271,6 +271,26 @@
         "max_hours": 30,
         "segment_parts": 5
       }
+    },
+    "unit-distance-grid": {
+      "challenge_file": "challenges/other-unit-distance-grid/Statement.lean",
+      "challenge_sha256": "05831fea087f8b380f6a825ef0f6af52935dd6a5007f67431d79ed233ccec83b",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "manifest_file": "profiles/lake-manifest.json",
+      "tools_file": "profiles/tools.json",
+      "solution_module": "Submission",
+      "source_roots": [
+        "Submission"
+      ],
+      "theorem_names": [
+        "Race.bound"
+      ],
+      "bound_kind": "edges",
+      "maximum": "100",
+      "upstream_commit": "4eaee87548250b2682affda7d05d947c05554bae",
+      "source_lean_options": {
+        "autoImplicit": true
+      }
     }
   },
   "statement_fixtures": {
@@ -279,7 +299,8 @@
     "challenges/heilbronn-triangle/VerifierStatement.lean": "HeilbronnVerifierStatement.lean",
     "challenges/directed-sssp/VerifierStatement.lean": "SsspVerifierStatement.lean",
     "challenges/prime-gaps/Statement.lean": "PrimeGapsStatement.lean",
-    "challenges/3sat/VerifierStatement.lean": "ThreeSatVerifierStatement.lean"
+    "challenges/3sat/VerifierStatement.lean": "ThreeSatVerifierStatement.lean",
+    "challenges/other-unit-distance-grid/Statement.lean": "UnitDistanceGridStatement.lean"
   },
   "controller_blobs": {
     ".github/ISSUE_TEMPLATE/lean-submission.yml": {

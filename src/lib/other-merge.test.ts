@@ -222,3 +222,16 @@ test('an imported fraction compares exactly with a surd leader', () => {
   assert.equal(on('436690983306603759964513389321/500000000000000000000000000000'), 'direct-issue-60');
   assert.equal(on('873381966613207519929026778643/1000000000000000000000000000000'), 's');
 });
+
+// Verifier #244 (unit-distance final grid): the hand row of Rohan Arun shows its derivation, value "8\cdot4=32", and keeps
+// it (its feed key stays). An upgrade with the submitted whole number 32 matches it by the number after "=".
+test('an upgrade matches a hand value that ends in "= N" by N', () => {
+  const rows = [
+    {handle: 'rohanarun', value: '8\\cdot4=32', display: '8\\cdot4=32', date: '2026-10-09T22:36:00-07:00', evidence: 'claimed', url: 'https://example.org/a'},
+    {handle: 'other', value: '32', display: '32', date: '2026-10-10T00:00:00Z', evidence: 'claimed', url: 'https://example.org/b'}];
+  assert.deepEqual(upgradeTargets(rows, {handle: 'rohanarun', value: '32'}), [rows[0]]);
+  for (const value of ['31', '33', '8', '4']) assert.deepEqual(upgradeTargets(rows, {handle: 'rohanarun', value}), [], value);
+  // Only the number after the last "=" counts, and only when it reads exactly.
+  assert.deepEqual(upgradeTargets([{...rows[0], value: '8\\cdot4=32+\\varepsilon'}], {handle: 'rohanarun', value: '32'}), []);
+  assert.deepEqual(upgradeTargets([{...rows[0], value: '20\\cdot5=100'}], {handle: 'rohanarun', value: '100'}).length, 1);
+});

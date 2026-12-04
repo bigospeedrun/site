@@ -283,6 +283,32 @@ class DirectImportTests(unittest.TestCase):
         with self.assertRaises(gate.Rejected):gate.challenge_bytes(dict(problem='prime-gaps',bound='491/2'),raw)
         self.assertEqual((gate.range_end('prime-gaps'),gate.open_rank('prime-gaps')),(100000,1))
 
+    def test_unit_distance_grid_target_and_reviewed_statement(self):
+        # Verifier #244 (opened at 769723db): Nj selected edges, a whole number from 0 to 100; fewer is better. The receipts
+        # of the maintainer runs give the generated challenges: 32 b5783a8e (the smoke, issue #250, run 47439959523) and
+        # 31 f3a4780e (the mutation, issue #251, run 47442513581). Reviewed test vectors only: those runs are test_only.
+        trust=json.loads((FIXTURES.parent/'direct-trust.json').read_text())
+        profile=trust['profiles']['unit-distance-grid']
+        raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
+        self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
+        self.assertEqual((profile['challenge_file'],profile['maximum'],profile['lean_toolchain'],profile['bound_kind']),
+                         ('challenges/other-unit-distance-grid/Statement.lean','100','leanprover/lean4:v4.34.1','edges'))
+        self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'UnitDistanceGridStatement.lean')
+        self.assertEqual(gate.PROBLEMS['unit-distance-grid'],('other/unit-distance-grid',100))
+        sub=dict(schema_version=1,problem='unit-distance-grid',bound='32',repo_url='https://github.com/u/p',commit='a'*40,authors=[])
+        generated=gate.challenge_bytes(gate.normalize(sub),raw)
+        self.assertTrue(generated.endswith(b'theorem Race.bound : GridRefinement.Bound.{0} 32 := by\n  sorry\n'))
+        self.assertEqual(gate.sha(generated),'b5783a8ec5beb23521e3855ffcd92eaa4f0b4624a1ce0bdd4f29a5cda5fdb5ab')
+        self.assertEqual(gate.sha(gate.challenge_bytes(gate.normalize(dict(sub,bound='31')),raw)),
+                         'f3a4780ef5071923c864efb0f845dde7a00c47a6deea4ad71116209506f84cec')
+        for bound in ['0','31','32','100']:
+            with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
+        # A fraction is refused, and so is a bound above the range (as the verifier's WHOLE problems).
+        for bound in ['65/2','101']:
+            with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        with self.assertRaises(gate.Rejected):gate.challenge_bytes(dict(problem='unit-distance-grid',bound='65/2'),raw)
+        self.assertEqual((gate.range_end('unit-distance-grid'),gate.open_rank('unit-distance-grid')),(100,1))
+
     def test_heilbronn_target_and_reviewed_statement(self):
         # Verifier #105: the saving eta, 0 < eta <= 5/6, and a higher saving is better (HIGHER, as in the verifier).
         # The receipts of the test runs on verifier e5890d5 give the generated challenges: 1/50893237 cc485a03
