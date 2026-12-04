@@ -546,6 +546,23 @@
         },
         "refiledBy": "Ported by emre9690"
       }
+    },
+    "direct-issue-246": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/226",
+      "text": "A port of the Lean Verified 0.49995 proof of verifier issue 226 (algorithm: OpenAI; Lean formalization: 4latte and Chiikabu Labs), with the stated exponent lowered to 0.499905723. In 7 of the 233 Lean files, emre9690 generalized the final theorem from the fixed 9999/20000 to any exponent above the proof's own rate \\(0.4999+6/2^{20}+1/2^{45}\\approx 0.49990572205\\). The algorithm, its parameters and the proof steps are unchanged. Claude Duet by Anthropic assisted the original authors.",
+      "credit": {
+        "author": "OpenAI (algorithm) and 4latte and Chiikabu Labs (Lean formalization)",
+        "names": [
+          "OpenAI",
+          "4latte",
+          "Chiikabu Labs"
+        ],
+        "accounts": {
+          "OpenAI": "https://github.com/openai",
+          "4latte": "https://github.com/pompompur-in"
+        },
+        "refiledBy": "Ported by emre9690"
+      }
     }
   },
   "withdrawn": {
