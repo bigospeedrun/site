@@ -1,6 +1,48 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-247": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "directed-sssp",
+        "repo_url": "https://github.com/emre9690/math",
+        "commit": "54e1306412aca7c57a3731a61b0a36ce8c695fc5",
+        "bound": "n^3/2 ; n^3/2",
+        "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-247-9631ca9ae5d817eeee9f9acfd6731001954db93af8bd60f307e9c086a4539c43",
+        "problem_id": "directed-sssp/comparison-addition-sparse",
+        "score": "n^3/2 ; n^3/2",
+        "score_relation": "attained",
+        "source_commit": "54e1306412aca7c57a3731a61b0a36ce8c695fc5",
+        "source_url": "https://github.com/emre9690/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "emre9690",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47379291007",
+        "checked_at": "2026-12-04T16:59:58.009781Z",
+        "issue_created_at": "2026-12-04T16:25:33Z",
+        "issue_updated_at_at_verification": "2026-12-04T16:44:23Z",
+        "issue_updated_at_at_import": "2026-12-04T17:00:17Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-247-47379291007-1.json",
+        "receipt_sha256": "4e39a3e9d401f90a7a7944bf8ce9a1e06911e32497c038826c26e3854f317fd5",
+        "policy_hash": "20784ed8d5c0293251ae5d67c699fcf14bd3193f92f6de518dac8272b1442b78",
+        "result_artifact_id": 15863952693,
+        "controller_fingerprint": "ea95749bec30ab1a4ba89c824e08cb9ca2ea7546f799b038ae945d64b47f53d2",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
     "direct-issue-246": {
       "route": "issue",
       "submission": {
@@ -6725,6 +6767,49 @@
         "receipt_sha256": "c96a866d521236309c339d2fc55b966f0486a29b69f9f302e6ae0b4c8af23ef1",
         "policy_hash": "20784ed8d5c0293251ae5d67c699fcf14bd3193f92f6de518dac8272b1442b78",
         "result_artifact_id": 15856404648,
+        "controller_fingerprint": "ea95749bec30ab1a4ba89c824e08cb9ca2ea7546f799b038ae945d64b47f53d2",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-issue-247:9631ca9ae5d817eeee9f9acfd6731001954db93af8bd60f307e9c086a4539c43": {
+      "key": "direct-issue-247",
+      "submission": {
+        "schema_version": 1,
+        "problem": "directed-sssp",
+        "repo_url": "https://github.com/emre9690/math",
+        "commit": "54e1306412aca7c57a3731a61b0a36ce8c695fc5",
+        "bound": "n^3/2 ; n^3/2",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-247-9631ca9ae5d817eeee9f9acfd6731001954db93af8bd60f307e9c086a4539c43",
+        "problem_id": "directed-sssp/comparison-addition-sparse",
+        "score": "n^3/2 ; n^3/2",
+        "score_relation": "attained",
+        "source_commit": "54e1306412aca7c57a3731a61b0a36ce8c695fc5",
+        "source_url": "https://github.com/emre9690/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "emre9690",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47379291007",
+        "checked_at": "2026-12-04T16:59:58.009781Z",
+        "issue_created_at": "2026-12-04T16:25:33Z",
+        "issue_updated_at_at_verification": "2026-12-04T16:44:23Z",
+        "issue_updated_at_at_import": "2026-12-04T17:00:17Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-247-47379291007-1.json",
+        "receipt_sha256": "4e39a3e9d401f90a7a7944bf8ce9a1e06911e32497c038826c26e3854f317fd5",
+        "policy_hash": "20784ed8d5c0293251ae5d67c699fcf14bd3193f92f6de518dac8272b1442b78",
+        "result_artifact_id": 15863952693,
         "controller_fingerprint": "ea95749bec30ab1a4ba89c824e08cb9ca2ea7546f799b038ae945d64b47f53d2",
         "pr_identity": null,
         "source_file": "Submission.lean"

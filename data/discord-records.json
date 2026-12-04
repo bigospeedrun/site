@@ -6888,7 +6888,7 @@
           "directed-sssp-2026",
           "direct-issue-147",
           "direct-issue-213",
-          "direct-issue-214"
+          "direct-issue-247"
         ],
         "recordRows": [
           "directed-sssp-2026"
@@ -6958,6 +6958,16 @@
             ],
             "refiledBy": "Ported by floration",
             "bound": "O(n^(3/2) log n) for m <= n^(3/2)"
+          },
+          {
+            "id": "direct-issue-247",
+            "score": "n^3/2 ; n^3/2",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "emre9690"
+            ],
+            "bound": "O(n^(3/2)) for m <= n^(3/2)"
           }
         ],
         "table": "big-o"
@@ -10357,7 +10367,8 @@
     "[\"apsp/randomized-word-ram\",\"direct-pr-245\",\"5991121426449319/2000000000000000\",\"attained\"]:record",
     "[\"apsp/randomized-word-ram\",\"direct-pr-245\",\"5991121426449319/2000000000000000\",\"attained\"]:lean",
     "[\"subset-sum\",\"direct-issue-246\",\"499905723/1000000000\",\"attained\"]:record",
-    "[\"subset-sum\",\"direct-issue-246\",\"499905723/1000000000\",\"attained\"]:lean"
+    "[\"subset-sum\",\"direct-issue-246\",\"499905723/1000000000\",\"attained\"]:lean",
+    "[\"directed-sssp\",\"direct-issue-247\",\"n^3/2 ; n^3/2\",\"attained\"]:lean"
   ],
   "deferred": [
     {

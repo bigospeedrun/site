@@ -405,6 +405,47 @@
         "checked_at": "2026-11-23T06:28:58.800268Z",
         "receipt_path": "sources/direct-issue-214-45123058117-1.json"
       }
+    },
+    {
+      "id": "direct-issue-247",
+      "kind": "improvement",
+      "score": "n^3/2 ; n^3/2",
+      "score_relation": "attained",
+      "tier": "verified",
+      "submitted_at": "2026-12-04T16:25:33Z",
+      "spec_version": "1",
+      "title": "emre9690 direct directed-sssp submission",
+      "authors": [
+        {
+          "name": "emre9690",
+          "url": "https://github.com/emre9690"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/247",
+      "source_commit": "54e1306412aca7c57a3731a61b0a36ce8c695fc5",
+      "artifact": {
+        "path": "sources/direct-issue-247-submission.json",
+        "sha256": "6c6d456f2ff82acdadd654b82cc79702bb1cf80b7463c1beeb095dbdfb14de45"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/247",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-04T16:25:33Z",
+      "site_observed_at": "2026-12-04T17:19:50Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/emre9690/math/blob/54e1306412aca7c57a3731a61b0a36ce8c695fc5/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-04T16:59:58.009781Z",
+        "receipt_path": "sources/direct-issue-247-47379291007-1.json"
+      }
     }
   ],
   "record_metadata": {
@@ -557,9 +598,29 @@
       "refiled_by": "Ported by floration",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/45123058117",
       "verification": "passed"
+    },
+    "direct-issue-247": {
+      "checked_at": "2026-12-04",
+      "source_url": "https://github.com/emre9690/math/blob/54e1306412aca7c57a3731a61b0a36ce8c695fc5/Submission.lean",
+      "repo": "emre9690/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "directed-sssp/comparison-addition-sparse/v1",
+      "publication_date": "2026-12-04T16:25:33Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/247",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "emre9690 proves Directed SSSP in time \\(n^{3/2}\\) on graphs with at most \\(n^{3/2}\\) edges, in Lean, with a new program: Dijkstra's algorithm with a queue that keeps one minimum per block of about \\(\\sqrt{n}\\) vertices. The machine model is that of Vals AI's C-HD proof. The program and its proof are new; only the copied statement is shared with other rows. Devin AI assisted.",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47379291007",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-04T00:20:36Z",
+  "updated_at": "2026-12-04T17:19:50Z",
   "chart": {
     "ticks": [
       "n log^1/4",
