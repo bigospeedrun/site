@@ -365,6 +365,51 @@
         "checked_at": "2026-11-26T19:17:28.495298Z",
         "receipt_path": "sources/direct-issue-226-45874665450-1.json"
       }
+    },
+    {
+      "id": "direct-issue-246",
+      "kind": "improvement",
+      "score": "499905723/1000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-04T13:47:18Z",
+      "spec_version": "1",
+      "title": "emre9690 direct subset-sum submission",
+      "authors": [
+        {
+          "name": "OpenAI",
+          "url": "https://github.com/openai"
+        },
+        {
+          "name": "4latte",
+          "url": "https://github.com/pompompur-in"
+        },
+        {
+          "name": "Chiikabu Labs"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/issues/226"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/246",
+      "source_commit": "fb64c6d493e29ca1d008d02947f10ca7181159f0",
+      "artifact": {
+        "path": "sources/direct-issue-246-submission.json",
+        "sha256": "dc5b07381855f81ff1c6f6872f97d2663d14e43e9bd847f55ec77350fc7d14b4"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/246",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-04T13:47:18Z",
+      "site_observed_at": "2026-12-04T14:19:26Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/emre9690/math/tree/fb64c6d493e29ca1d008d02947f10ca7181159f0"
+      }
     }
   ],
   "record_metadata": {
@@ -534,7 +579,27 @@
       "credit_note": "Joint credit: OpenAI (the algorithm, from its paper \"Subset Sum in Time \\(O(2^{0.49n})\\)\" of 4 October 2026) and 4latte and Chiikabu Labs (the Lean formalization, with its parameters set for the exponent 9999/20000). Claude Duet by Anthropic assisted.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/45874665450",
       "verification": "passed"
+    },
+    "direct-issue-246": {
+      "checked_at": "2026-12-04",
+      "source_url": "https://github.com/emre9690/math/tree/fb64c6d493e29ca1d008d02947f10ca7181159f0",
+      "repo": "emre9690/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-12-04T13:47:18Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/246",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "A port of the Lean Verified 0.49995 proof of verifier issue 226 (algorithm: OpenAI; Lean formalization: 4latte and Chiikabu Labs), with the stated exponent lowered to 0.499905723. In 7 of the 233 Lean files, emre9690 generalized the final theorem from the fixed 9999/20000 to any exponent above the proof's own rate \\(0.4999+6/2^{20}+1/2^{45}\\approx 0.49990572205\\). The algorithm, its parameters and the proof steps are unchanged. Claude Duet by Anthropic assisted the original authors.",
+      "refiled_by": "Ported by emre9690",
+      "verification": "pending"
     }
   },
-  "updated_at": "2026-12-04T00:20:36Z"
+  "updated_at": "2026-12-04T14:19:26Z"
 }
