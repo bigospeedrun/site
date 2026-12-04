@@ -5,6 +5,8 @@ import {thetaBound,thetaPlainBound,factoringBound,factoringPlainBound,tableBound
 import {plainBound,postBound,feedBoard,plan,baseline} from './records-feed.ts';
 import type {FeedBoard} from './records-feed.ts';
 import {worseThanBreakthrough,DISCORD_ONLY} from './x-skip.ts';
+import {prepare} from './x-posts.ts';
+import type {XEntry,XLog} from './x-posts.ts';
 import {problemLinks} from './navigation.ts';
 import {boardSlugs,boardUrl} from './board.ts';
 import {pageDescriptions} from './seo.ts';
@@ -117,16 +119,15 @@ test('record posts: a row with c posts L_N[theta, c], and a lower c on the same 
   assert.match(messages[0].x_text!, /L_N\[1\/3, 2\.97\]/);
 });
 
-test('record posts show the theta bound and never go to X', () => {
+test('record posts show the theta bound and go to X (Nil, 2026-12-05, ask a3341daf)', () => {
   assert.equal(plainBound(SLUG, '1/3'), '2^((log N)^(1/3 + o(1)))');
   const records = [{id: 'a', score: '1/3', scoreRelation: 'attained' as const, date: '2026-11-25T10:21:00Z', repoId: 0, evidenceLevel: 'claimed' as const, authors: [{name: 'A'}]}];
   const board: FeedBoard = {...feedBoard({slug: SLUG, direction: 'lower-is-better'}, records, 'Randomized Integer Factoring'), table: 'big-o'};
   assert.equal(board.leader, 'a');
   assert.equal(postBound(board, board.records[0]), '2^((log N)^(1/3 + o(1)))');
-  assert.ok(DISCORD_ONLY.includes(SLUG));
+  assert.ok(!DISCORD_ONLY.includes(SLUG));
   const key = JSON.stringify([SLUG, 'a', '1/3', 'attained']);
-  for (const kind of ['record', 'lean'])
-    assert.match(worseThanBreakthrough({key: key + ':' + kind, x_text: 'New claim!'}, undefined)!, /Discord only/);
+  assert.equal(worseThanBreakthrough({key: key + ':record', x_text: 'New claim!'}, undefined), undefined);
   assert.equal(worseThanBreakthrough({key: JSON.stringify(['integer-factoring', 'a', '0', 'attained']) + ':record', x_text: 'New claim!'}, undefined), undefined);
   // A seeded board posts nothing for its first rows.
   const seeded = baseline({schema_version: 1, boards: [board]});
@@ -146,4 +147,17 @@ test('credit notes render their TeX with KaTeX and escape the rest as text, in t
     const src = readFileSync(new URL('../components/' + file, import.meta.url), 'utf8');
     assert.match(src, /set:html=\{textMath\(r(\.record)?\.creditNote\)\}/);
   }
+});
+
+// Nil, 2026-12-05 (ask a3341daf): no catch-up post. The 2026-11-30 Sulmone/Astra claim was logged as skipped while the race
+// was Discord only; the X plan never queues a logged key again, so with the live posts and log it queues nothing.
+test('the X plan does not queue the old randomized factoring claim again', () => {
+  const posts = JSON.parse(readFileSync('data/records-posts.json', 'utf8')) as XEntry[];
+  const log = JSON.parse(readFileSync('data/x-posts.json', 'utf8')) as XLog;
+  const old = JSON.stringify([SLUG, 'sulmone-astra-randomized-1-3-2026', '1/3', 'attained', '19431417/10000000']) + ':record';
+  assert.ok(posts.some(p => p.key === old));
+  assert.equal(log[old]?.status, 'skipped');
+  const {batch, log: next} = prepare(posts.filter(p => p.key.startsWith(JSON.stringify([SLUG]).slice(0, -1))), log, '2026-12-05T12:00:00Z', post => worseThanBreakthrough(post, undefined));
+  assert.deepEqual(batch, []);
+  assert.deepEqual(next[old], log[old]);
 });
