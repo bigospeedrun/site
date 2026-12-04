@@ -113,6 +113,8 @@ Statement copies are named after their challenge file, except where two profiles
 ThreeSatVerifierStatement.lean. 3sat-chain-smoke-receipt.json is a byte copy of receipt.json of the 3-SAT check
 chain smoke (verifier run 43624031679, test issue #195, verifier 1c83d79, bound 1/2): a test vector only, since
 the smoke is test_only.
+Unit-distance final grid (challenges/other-unit-distance-grid/Statement.lean, sha256 05831fea, verifier 769723d,
+2026-12-05) is UnitDistanceGridStatement.lean.
 
 Live 3-SAT chain replay checked on 2026-11-15: verifier #205, run
 https://github.com/bigospeedrun/verifier/actions/runs/43694265500 at verifier f5e8aee (OpenAI's proof ported by
