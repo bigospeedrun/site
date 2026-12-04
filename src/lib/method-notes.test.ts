@@ -33,6 +33,13 @@ test('the prompt sends how-proved questions to the method field and admits a mis
   assert.match(prompt, /If the entry has no method field, say that the site facts hold no method text/);
 });
 
+// site#34 (2026-12-04): a DFT rate row is a strict upper bound by score (an open 1/2) but proves its bound with the constant C
+// exactly, so the prompt must not let the bot call that bound "only a limit".
+test('the prompt says that a row with a rateConstant proves its bound exactly and only its score is a limit', () => {
+  const prompt = buildSystemPrompt(createKnowledge([board([record('leader', '1/50')])], '2026-12-04'), '/', false);
+  assert.match(prompt, /Explain a strict upper bound as a limit, not an attained exponent\. A row with a rateConstant proves its stated bound with that constant C exactly; only its score, the exponent saving 1\/2, is a limit that is not attained\./);
+});
+
 // The credit note that the record table shows (record_metadata credit_note) reaches the leader's facts as credit, with the
 // earlier entry it names as builtOn, so the bot can answer which entries a record builds on (lead, 2026-10-29).
 test('a leader with a credit note carries it as credit and builtOn; the prompt sends lineage questions there', () => {
