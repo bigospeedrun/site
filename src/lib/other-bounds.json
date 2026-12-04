@@ -5380,6 +5380,50 @@
           ],
           "proofScope": "Lean 4 proof, conditional on two assumptions: if ZF is consistent, the machine never halts and ZF does not prove that it never halts; if ZF is arithmetically \\(\\Sigma_1\\)-sound, ZF proves neither halting nor non-halting. The author states that the full reverse implication for nonstandard histories is outside the scope of the proof. No minimality is claimed. We have not rebuilt the Lean proof.",
           "bound": "N_{\\mathrm{ZFC}}\\le 192"
+        },
+        {
+          "author": "James Chang",
+          "handle": "jamesyc",
+          "value": "186",
+          "display": "186",
+          "date": "2026-11-30T09:06:27Z",
+          "dateSource": "https://github.com/jamesyc/BusyBeaver/commit/cad4a97993a9fdcb1ea5d3bd7aaaa2cdf472367f",
+          "dateKind": "first-stated",
+          "url": "https://github.com/jamesyc/BusyBeaver/blob/cad4a97993a9fdcb1ea5d3bd7aaaa2cdf472367f/ZF186/README.md",
+          "lean": true,
+          "leanNote": "The repository supplies a Lean 4 proof with a Comparator configuration that permits only propext, Classical.choice and Quot.sound, with NanoDa enabled. The author reports a sandboxed Comparator replay in which Lean and NanoDa accepted the proof export (30 November). A hosted Palomar preflight of this exact commit, started by the author, passed (run 46813710318, 2 December). We have not rerun it. The evidence remains Claimed under the site policy.",
+          "evidence": "claimed",
+          "note": "ZF186 has 186 working states, 372 transition rows and a separate uncounted halt, including blank initialization. James Chang wrote the construction and its paper proof; the provenance names ChatGPT and the formalization record names Codex. The Lean proof builds on his ZF192 development and uses Elliot Glazer's negative-matrix gate. ZF counts here through its equiconsistency with ZFC. The date is the commit of the pinned page (30 November UTC); no earlier public version of this folder exists in the repository history. Table SHA-256: 1a4fbcd42d16ca24e09240cf4b06387b491a167304666c4c35a8efc0bcc0e097.",
+          "authors": [
+            {
+              "name": "James Chang",
+              "url": "https://github.com/jamesyc"
+            }
+          ],
+          "proofScope": "Lean 4 proof, conditional on two assumptions: if ZF is consistent, the machine never halts and ZF does not prove that it never halts; if ZF is arithmetically \\(\\Sigma_1\\)-sound, ZF proves neither halting nor non-halting. The author states that the checked reduction uses standard-model halting equivalence and a forward simulation from coded refutations in arbitrary PA models. No minimality is claimed. We have not rebuilt the Lean proof.",
+          "bound": "N_{\\mathrm{ZFC}}\\le 186"
+        },
+        {
+          "author": "James Chang",
+          "handle": "jamesyc",
+          "value": "180",
+          "display": "180",
+          "date": "2026-12-02T22:44:10Z",
+          "dateSource": "https://github.com/jamesyc/BusyBeaver/commit/e8013f2f3288098361f53018b7e8e576ac9b1f9b",
+          "dateKind": "first-stated",
+          "url": "https://github.com/jamesyc/BusyBeaver/blob/e8013f2f3288098361f53018b7e8e576ac9b1f9b/ZF180/README.md",
+          "lean": true,
+          "leanNote": "The repository supplies a Lean 4 proof with a Comparator configuration that permits only propext, Classical.choice and Quot.sound, with NanoDa enabled. The author reports a sandboxed Comparator replay (7 minutes 6 seconds) in which Lean, NanoDa and con-ron accepted the proof export (2 December). A hosted Palomar preflight of this exact commit, started by the author, passed (run 46988335248, 2 December). We have not rerun it. The evidence remains Claimed under the site policy.",
+          "evidence": "claimed",
+          "note": "ZF180 has 180 working states, 360 transition rows and a separate uncounted halt, including blank initialization. James Chang wrote the construction and its paper proof; the formalization record lists ChatGPT. The Lean proof adapts his ZF186 and ZF192 developments and uses Elliot Glazer's negative-matrix gate; R. Gutin and Elliot Glazer's Full NF notes informed the search for a smaller machine. ZF counts here through its equiconsistency with ZFC. The date is the commit of the pinned page (2 December UTC). Table SHA-256: 1d4d03fbb00ec2bac804a673be7d6d70ab2469ef21ced1fbee59aa38cb11d329.",
+          "authors": [
+            {
+              "name": "James Chang",
+              "url": "https://github.com/jamesyc"
+            }
+          ],
+          "proofScope": "Lean 4 proof, conditional on two assumptions: if ZF is consistent, the machine never halts and ZF does not prove that it never halts; if ZF is arithmetically \\(\\Sigma_1\\)-sound, ZF proves neither halting nor non-halting. The author states that the proof covers the leading Shift of a fresh candidate, the positive residual fetch and the four shared comparisons. No minimality is claimed. We have not rebuilt the Lean proof.",
+          "bound": "N_{\\mathrm{ZFC}}\\le 180"
         }
       ],
       "repos": [
