@@ -12,6 +12,11 @@ export function landingRecords(records:RecordEntry[],direction:string,lines:Char
   seen.add(record.evidenceLevel);return true;
  });
 }
+// A landing bound is an open endpoint (its card says "holds for every fixed epsilon > 0, the exact endpoint is excluded")
+// when its row is a strict upper bound. A DFT rate row is an open 1/2 too, but its bound states the rate C itself
+// (Nil, Ask 97536155), so it has no endpoint note, as on the board table and the chart (josephbebel's C about 2.2076,
+// site#34).
+export const opensEndpoint=(record:Pick<RecordEntry,'scoreRelation'|'rateConstant'>):boolean=>record.scoreRelation==='strict-upper-bound'&&record.rateConstant===undefined;
 export function firstSelected<T extends {evidenceLevel:string}>(records:readonly T[],levels:readonly string[]):T|undefined{
  return records.find(record=>levels.includes(record.evidenceLevel));
 }

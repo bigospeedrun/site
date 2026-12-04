@@ -7,7 +7,7 @@ import LandingTable from '../components/LandingTable.astro';
 import content from '../lib/landing.html?raw';
 import {inlineMath} from '../lib/math';
 import {problems, boardRecords, factoringClassic, randomizedFactoringClassic} from '../lib/data';
-import {landingRecords} from '../lib/landing-records';
+import {landingRecords,opensEndpoint} from '../lib/landing-records';
 import EvidenceFilters from '../components/EvidenceFilters.astro';
 import {breakthroughLabel, isAssistedBreakthroughRecord} from '../lib/evidence';
 const rows = [
@@ -28,7 +28,7 @@ const rows = [
   const records=boardRecords(problem);
   const breakthroughRecord=problem.records.find(record=>record.id===row.breakthroughId)!;
   const breakthrough=breakthroughRecord.shortBound??breakthroughRecord.bound;
-  const latest=landingRecords(records,problem.direction,problem.chartLines).map(record=>({bound:record.shortBound??record.bound,url:record.evidence[0]?.url??modelPath(problem.slug,problem.modelId,isPrimaryModel(problem)),evidenceLevel:record.evidenceLevel,date:record.date,endpoint:record.scoreRelation==='strict-upper-bound',evidenceUrl:record.evidenceLevel==='claimed'?undefined:record.evidenceUrl,authors:record.authors,refiledBy:record.refiledBy}));
+  const latest=landingRecords(records,problem.direction,problem.chartLines).map(record=>({bound:record.shortBound??record.bound,url:record.evidence[0]?.url??modelPath(problem.slug,problem.modelId,isPrimaryModel(problem)),evidenceLevel:record.evidenceLevel,date:record.date,endpoint:opensEndpoint(record),evidenceUrl:record.evidenceLevel==='claimed'?undefined:record.evidenceUrl,authors:record.authors,refiledBy:record.refiledBy}));
   return {...row,href:modelPath(problem.slug,problem.modelId,isPrimaryModel(problem)),name:modelDisplayName(problem.slug,problem.modelId,isPrimaryModel(problem),problem.title),breakthrough,breakthroughAuthors:breakthroughRecord.authors,breakthroughAssisted:isAssistedBreakthroughRecord(problem.slug,row.breakthroughId),latest,endpoint:latest.some(record=>record.endpoint)};
 });
 

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {parseEvidenceLevels} from './evidence-filters.ts';
-import {landingRecords,firstSelected,shortAuthors} from './landing-records.ts';
+import {landingRecords,firstSelected,shortAuthors,opensEndpoint} from './landing-records.ts';
 import type {RecordEntry} from './types.ts';
 
 const record=(id:string,score:string,level:RecordEntry['evidenceLevel'],date='2026-10-10T10:00:00Z',extra:Partial<RecordEntry>={}):RecordEntry=>({id,score,evidenceLevel:level,date,repoId:0,dateLabel:'Published',...extra} as RecordEntry);
@@ -49,4 +49,15 @@ test('a landing holder shows one or two names, else the first name and the count
 // Lead, 2026-11-04: a grouped credit is not split, so the Agent breakthrough cell of 3SUM names the agent.
 test('a grouped credit is one credit, so two credits show in full', () => {
   assert.deepEqual(shortAuthors([{name: 'Josh Alman and Virginia Vassilevska Williams'}, {name: 'Anthropic'}]).more, 0);
+});
+// site#34 (JorgeCepeda, 2026-12-04): the landing card of the Fourier Transform said that the latest bound "holds for every
+// fixed epsilon > 0 and the exact endpoint is excluded" under josephbebel's rate row O(n sqrt(log n) e^(C sqrt(log log n))),
+// a note for the older 1/2 + epsilon rows. A rate row states C itself, so only a row without a rate constant is an endpoint.
+test('a strict upper bound is a landing endpoint, but a rate row that states its constant is not',()=>{
+ const open=record('open','1/2','lean-verified',undefined,{scoreRelation:'strict-upper-bound'});
+ const rate=record('rate','1/2','lean-verified',undefined,{scoreRelation:'strict-upper-bound',rateConstant:'2.2076'});
+ const attained=record('attained','1/2','lean-verified');
+ assert.equal(opensEndpoint(open),true);
+ assert.equal(opensEndpoint(rate),false);
+ assert.equal(opensEndpoint(attained),false);
 });
