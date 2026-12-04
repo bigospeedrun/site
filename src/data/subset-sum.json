@@ -371,7 +371,7 @@
       "kind": "improvement",
       "score": "499905723/1000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-04T13:47:18Z",
       "spec_version": "1",
       "title": "emre9690 direct subset-sum submission",
@@ -408,7 +408,12 @@
       "site_observed_at": "2026-12-04T14:19:26Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/emre9690/math/tree/fb64c6d493e29ca1d008d02947f10ca7181159f0"
+        "url": "https://github.com/emre9690/math/blob/fb64c6d493e29ca1d008d02947f10ca7181159f0/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-04T15:49:04.868482Z",
+        "receipt_path": "sources/direct-issue-246-47357602229-1.json"
       }
     }
   ],
@@ -582,13 +587,13 @@
     },
     "direct-issue-246": {
       "checked_at": "2026-12-04",
-      "source_url": "https://github.com/emre9690/math/tree/fb64c6d493e29ca1d008d02947f10ca7181159f0",
+      "source_url": "https://github.com/emre9690/math/blob/fb64c6d493e29ca1d008d02947f10ca7181159f0/Submission.lean",
       "repo": "emre9690/math",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "subset-sum/randomized-word-ram/v1",
       "publication_date": "2026-12-04T13:47:18Z",
       "publication_date_precision": "date-time",
@@ -598,8 +603,9 @@
       "route": "issue",
       "credit_note": "A port of the Lean Verified 0.49995 proof of verifier issue 226 (algorithm: OpenAI; Lean formalization: 4latte and Chiikabu Labs), with the stated exponent lowered to 0.499905723. In 7 of the 233 Lean files, emre9690 generalized the final theorem from the fixed 9999/20000 to any exponent above the proof's own rate \\(0.4999+6/2^{20}+1/2^{45}\\approx 0.49990572205\\). The algorithm, its parameters and the proof steps are unchanged. Claude Duet by Anthropic assisted the original authors.",
       "refiled_by": "Ported by emre9690",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47357602229",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-04T14:19:26Z"
+  "updated_at": "2026-12-04T16:20:07Z"
 }
