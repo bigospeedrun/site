@@ -1442,6 +1442,36 @@
       "author": "@xuanji"
      },
      "statement_value": "3666565558019/100000000000000000"
+    },
+    {
+     "mission_id": "ed135858-08b1-410f-a706-3b193031f69c",
+     "value": "0.003287014",
+     "solved_at": "2026-12-04T06:06:44.738437+00:00",
+     "action": "link",
+     "record_id": "crocswap-pr-6453",
+     "same_proof": "The mission is named for community PR #6453 (CrocSwap/integer-mult-bounds pull 6453, the source of our row), and the goal header cites CrocSwap/integer-mult-bounds at 56b66d58297deca1d7dd130247d720e960f77a37. The value is the same: 0.003287014 = 1643507/500000000. The goal is KappaBound (0.003287014 : ℝ) on the pinned Def_IntMul_MultitapeModel, with no other import: the full statement, not a conditional one (the word conditional is only in the theorem name). The accepted proof (gustasmickus, 15 lines) applies the accepted prove2.me theorems IntMul.Kappa.pr6453_machine (the machine-level form of the PR #6453 construction) and IntMul.Kappa.kappaBound_of_polylog_slack. A link only: no upgrade to Lean Verified, because the board had a better Lean Verified row at the solved time (openai-multitape-nov24-2026, 1/2, Lean Verified since 2026-11-25 06:30 UTC). Reviewed 2026-12-04.",
+     "statement_pattern": "KappaBound \\({value} : ℝ\\)",
+     "theorem": {
+      "name": "IntMul.Kappa.conditional_kappa_003287014_pr6453",
+      "url": "https://prove2.me/theorems/710610af-fae4-4aa4-8219-a900b99dbb19",
+      "statement_path": "envs/0df444a/Theorems/hex_71/hex_06/Thm_IntMul_Kappa_conditional_kappa_003287014_pr6453.lean",
+      "statement_sha256": "b62cea6e2c6f2b1cec068bbee90b3372199fc99a0c8d3429f0e6f1aaa6e44112",
+      "definitions": [
+       "envs/0df444a/Definitions/hex_47/hex_ff/Def_IntMul_MultitapeModel.lean"
+      ]
+     },
+     "solution": {
+      "path": "envs/0df444a/Solutions/hex_71/hex_06/Sol_IntMul_Kappa_conditional_kappa_003287014_pr6453.lean",
+      "sha256": "3c1a24b8d053deb7a18fb1401bf5bf1f613614dab1c066538961b05d0384e815",
+      "author": "@gustasmickus"
+     }
+    },
+    {
+     "mission_id": "1c240b4d-b1a1-4c02-adb3-acc1da9355c9",
+     "value": "0.4999",
+     "solved_at": "2026-12-04T06:06:44.738437+00:00",
+     "action": "skip",
+     "note": "Not the best Lean Verified result at its solved time: openai-multitape-nov24-2026 (1/2, strict upper bound: every saving below 1/2, so also 0.4999) was Lean Verified since 2026-11-25 06:30 UTC. No board row has 0.4999 for a link. The goal IntMul.Kappa.campaign_bound states KappaBound (0.4999 : ℝ) on the pinned Def_IntMul_MultitapeModel; the accepted proof (nirsi_math) uses IntMul.Kappa.near_sqrt_log_machine. Reviewed 2026-12-04."
     }
    ]
   },
