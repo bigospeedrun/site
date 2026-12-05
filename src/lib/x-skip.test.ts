@@ -1,8 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {breakthroughBar,otherBreakthroughBar,worseThanBreakthrough} from './x-skip.ts';
+import {breakthroughBar,otherBreakthroughBar,worseThanBreakthrough,DISCORD_ONLY} from './x-skip.ts';
 import {prepare} from './x-posts.ts';
+import type {XEntry,XLog} from './x-posts.ts';
 import type {FeedSnapshot,FeedBoard} from './records-feed.ts';
 const row=(id:string,score:string,authors:string[]=['Alice'])=>({id,score,relation:'attained',evidence:'Claimed',authors,bound:''});
 const board=(slug:string,direction:'lower'|'higher',records:FeedBoard['records']):FeedBoard=>({slug,name:slug,url:'',leader:null,records,direction});
@@ -131,4 +132,25 @@ test('every Other bounds row with a breakthrough by OpenAI or Anthropic has a co
  assert.deepEqual(none,[]);
  for(const slug of ['heilbronn-triangle','matroid-prophet','block-sensitivity','haldane-gap','critical-line-zeros','unit-distance-grid','contingency-tables'])
   assert.ok(otherBreakthroughBar('other-'+slug),slug);
+});
+
+// Nil, 2026-12-05: the matroid prophet race is too niche for X. Every post of the row (a claim, a Lean Verified upgrade)
+// is skipped on X by its key; Discord is not touched. The entries X already posted stay in the log.
+test('the matroid prophet row posts to Discord only',()=>{
+ assert.ok(DISCORD_ONLY.includes('other-matroid-prophet'));
+ const key=JSON.stringify(['other-matroid-prophet','someone:1/1000','1/1000','attained']);
+ for(const kind of ['record','lean'])
+  assert.match(worseThanBreakthrough({key:key+':'+kind,x_text:kind==='lean'?'Record verified!\n\nStatus: Lean Verified':'New claim!'},undefined)!,/Discord only/);
+ assert.equal(worseThanBreakthrough({key:JSON.stringify(['other-snaky','someone:17','17','attained'])+':record',x_text:'New claim!'},undefined),undefined);
+ const posts=JSON.parse(readFileSync('data/records-posts.json','utf8')) as XEntry[];
+ const log=JSON.parse(readFileSync('data/x-posts.json','utf8')) as XLog;
+ const mine=posts.filter(p=>p.key.startsWith('["other-matroid-prophet",'));
+ assert.ok(mine.some(p=>log[p.key]?.status==='posted'));
+ const {batch,log:next}=prepare(mine,log,'2026-12-05T12:00:00Z',post=>worseThanBreakthrough(post,undefined));
+ assert.deepEqual(batch,[]);
+ for(const p of mine)assert.deepEqual(next[p.key],log[p.key]);
+ const fresh={key:key+':lean',x_text:'Record verified!\n\nStatus: Lean Verified'};
+ const after=prepare([...mine,fresh],log,'2026-12-05T12:00:00Z',post=>worseThanBreakthrough(post,undefined));
+ assert.deepEqual(after.batch,[]);
+ assert.equal(after.log[fresh.key].status,'skipped');
 });
