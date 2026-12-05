@@ -708,6 +708,37 @@
             "handle": "rohanarun",
             "value": "32"
           }
+        },
+        {
+          "author": "Rohan Arun (6×5 construction) and Max Petersen (Lean formalization)",
+          "handle": "direct-issue-257",
+          "value": "30",
+          "display": "30",
+          "date": "2026-12-05T21:36:05Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/257",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/257",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof that the final algebraic-grid step holds on a \\(6\\times 5\\) grid (30 edges), which beats the \\(8\\times 4\\) grid. The mathematics is Rohan Arun's spanning-tree construction (his pull request 3 on the grid-refinement repository). The Lean proof is Max Petersen's. The verifier checks the board's statement.",
+          "authors": [
+            {
+              "name": "Rohan Arun (6×5 construction)",
+              "url": "https://github.com/rohanarun"
+            },
+            {
+              "name": "Max Petersen (Lean formalization)",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : GridRefinement.Bound.{0} (30) at commit 2fb9d30bf41393b16fc62217a0040aa2a504bf1a of https://github.com/mvp593/math.",
+          "bound": "Nj\\le 30",
+          "receiptPath": "sources/direct-issue-257-47572117096-1.json",
+          "upgrades": {
+            "handle": "rohanarun",
+            "value": "30"
+          }
         }
       ]
     }

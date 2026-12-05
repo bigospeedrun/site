@@ -1,6 +1,70 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-261": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "heilbronn-triangle",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "77772e9766a0d1416d2778de036d2605bb79edfa",
+        "bound": "2097152/371240992769",
+        "authors": []
+      }
+    },
+    "direct-issue-260": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "heilbronn-triangle",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "b419e9ed5c8e5ec3e23b24a7d7d4b5b829765d28",
+        "bound": "1/177022",
+        "authors": []
+      }
+    },
+    "direct-issue-257": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "unit-distance-grid",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "2fb9d30bf41393b16fc62217a0040aa2a504bf1a",
+        "bound": "30",
+        "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-257-412a1468512b102fdbad0be59f00e0da174266ab8d29f4e4495ec659a963bec2",
+        "problem_id": "other/unit-distance-grid",
+        "score": "30",
+        "score_relation": "attained",
+        "source_commit": "2fb9d30bf41393b16fc62217a0040aa2a504bf1a",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47572117096",
+        "checked_at": "2026-12-05T21:53:52.503634Z",
+        "issue_created_at": "2026-12-05T21:36:05Z",
+        "issue_updated_at_at_verification": "2026-12-05T21:36:21Z",
+        "issue_updated_at_at_import": "2026-12-05T21:54:17Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-257-47572117096-1.json",
+        "receipt_sha256": "e93c107ff6b63f8badd4a09f29eb01873b66574167e3b8cc5b857a11ff9f8a77",
+        "policy_hash": "ccc624d8c76d14c203a92f88a2f0b8a75f63db873ed079dc8f6006de80459ace",
+        "result_artifact_id": 15955675816,
+        "controller_fingerprint": "8b3b4e675ccd2d26c27d9f9bf3867a62fb06e8894f968c1cb38d482343374bc5",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
     "direct-issue-256": {
       "route": "issue",
       "submission": {
@@ -6984,6 +7048,49 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-257:412a1468512b102fdbad0be59f00e0da174266ab8d29f4e4495ec659a963bec2": {
+      "key": "direct-issue-257",
+      "submission": {
+        "schema_version": 1,
+        "problem": "unit-distance-grid",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "2fb9d30bf41393b16fc62217a0040aa2a504bf1a",
+        "bound": "30",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-257-412a1468512b102fdbad0be59f00e0da174266ab8d29f4e4495ec659a963bec2",
+        "problem_id": "other/unit-distance-grid",
+        "score": "30",
+        "score_relation": "attained",
+        "source_commit": "2fb9d30bf41393b16fc62217a0040aa2a504bf1a",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47572117096",
+        "checked_at": "2026-12-05T21:53:52.503634Z",
+        "issue_created_at": "2026-12-05T21:36:05Z",
+        "issue_updated_at_at_verification": "2026-12-05T21:36:21Z",
+        "issue_updated_at_at_import": "2026-12-05T21:54:17Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-257-47572117096-1.json",
+        "receipt_sha256": "e93c107ff6b63f8badd4a09f29eb01873b66574167e3b8cc5b857a11ff9f8a77",
+        "policy_hash": "ccc624d8c76d14c203a92f88a2f0b8a75f63db873ed079dc8f6006de80459ace",
+        "result_artifact_id": 15955675816,
+        "controller_fingerprint": "8b3b4e675ccd2d26c27d9f9bf3867a62fb06e8894f968c1cb38d482343374bc5",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -7193,6 +7300,16 @@
       "version": "f51a53e5ff85dc2614070a289beff05caf27f882650ab1eb942bf5a1aa38bee2",
       "updated_at": "2026-11-26T14:33:16Z",
       "not_verified": true
+    },
+    "260": {
+      "version": "c6684584c3fa66ff6529c935ce248cf719da0fa99572c806bd6e76e9293b230f",
+      "updated_at": "2026-12-05T22:04:18Z",
+      "not_verified": false
+    },
+    "261": {
+      "version": "ba0f27fa636f17091f71671f8ef28ecca2df28bb8fb36c6db1d8c67668698434",
+      "updated_at": "2026-12-05T22:12:14Z",
+      "not_verified": false
     }
   }
 }
