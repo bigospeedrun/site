@@ -137,12 +137,17 @@ tr:last-child td { border-bottom: 0; }
   .landing .table-wrap { overflow: visible; margin: 16px 0 20px; }
   .landing table, .landing tbody { display: block; min-width: 0; width: 100%; }
   .landing thead { display: none; }
-  .landing tr { display: block; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  /* One label column per card, as wide as its widest label (site#35: "Agent-assisted", which breaks after its hyphen,
+     overlapped the bound in a fixed 52px column). The cells share the card's columns through subgrid; a browser
+     without subgrid keeps the 52px column. */
+  .landing tr { display: grid; grid-template-columns: min-content minmax(0,1fr); column-gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
   .landing tr:last-child { border-bottom: 0; }
-  .landing td { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 8px; padding: 3px 0; border: 0; line-height: 1.45; }
+  .landing td { display: grid; grid-column: 1 / -1; grid-template-columns: 52px minmax(0,1fr); grid-template-columns: subgrid; gap: 8px; padding: 3px 0; border: 0; line-height: 1.45; }
   .landing td:first-child { display: block; width: auto; margin-bottom: 5px; font-size: 18px; }
   .landing .mobile-bound-label { display: inline; font-size: var(--font-min); color: var(--muted); font-weight: 400; align-self: center; }
   .landing td .katex { font-size: 18px; }
+  /* A bound wider than its column (Integer Factoring's classic bound at 360px) scrolls inside the card, not past its edge. */
+  .landing td.bound > :last-child { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: .2em 0; margin: -.2em 0; }
   .landing .latest-result { min-width: 0; }
   .landing .latest-cell .mobile-bound-label { align-self: start; }
   .landing .latest-metadata { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 2px; }
