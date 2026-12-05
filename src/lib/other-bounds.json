@@ -2798,6 +2798,28 @@
           ],
           "proofScope": "No Lean proof of the claim is supplied by its author. A third party (Hrishik Sai Bojnal, verifier pull request 27) proved the algebraic steps in Lean, 21 theorems with only the standard axioms. The source's generic-grid, private-valuation and Kummer lemmas stay hypotheses there. That work found a slip at line 71 of proof.tex (the normalization uses the wrong translation); the fix is the one the source README already uses, and the bound 32 does not change.",
           "bound": "Nj\\le 32"
+        },
+        {
+          "author": "Rohan Arun",
+          "handle": "rohanarun",
+          "value": "6\\cdot5=30",
+          "display": "6\\cdot5=30",
+          "date": "2026-10-10T17:14:30Z",
+          "dateSource": "https://github.com/rohanarun/unit-distance-grid-refinement/pull/3",
+          "dateKind": "first-stated",
+          "url": "https://github.com/rohanarun/unit-distance-grid-refinement/blob/c7005415a88d4195d41fa4c7ec14665364de225f/README.md",
+          "lean": false,
+          "leanNote": "No Lean proof by its author.",
+          "evidence": "claimed",
+          "note": "The claim is conditional on the generic-grid and private-valuation lemmas of OpenAI's preprint, which the source relies on and does not verify. The author supplies no Lean proof, and the README says that independent review, formal verification and literature priority are not claimed. The README calls the work an AI-generated research draft prepared with Codex and Claude. The grid is \\(6\\times 5\\) (30 edges), down from the author's \\(8\\times 4\\).",
+          "authors": [
+            {
+              "name": "Rohan Arun",
+              "url": "https://github.com/rohanarun"
+            }
+          ],
+          "proofScope": "No Lean proof of the claim is supplied by its author. The README says that independent mathematical review, formal verification and literature priority are not claimed, and that the original generic-grid extraction, negligible-height passage and private-valuation arguments remain dependencies. The rank bound uses one external theorem beyond the source, Whiteley's kinematic form of the Bolker-Roth theorem.",
+          "bound": "Nj\\le 30"
         }
       ],
       "repos": [
