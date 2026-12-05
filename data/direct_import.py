@@ -45,13 +45,18 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             '3sat': ('3sat/randomized-bit-model', 100),
             # An Other bounds row (verifier profile unit-distance-grid, verifier #244, opened at 769723db): the number Nj of
             # selected edges in the final grid step, a whole number from 0 to 100 as in the profile. Fewer is better.
-            'unit-distance-grid': ('other/unit-distance-grid', 100)}
+            'unit-distance-grid': ('other/unit-distance-grid', 100),
+            # An Other bounds row (verifier profile matroid-prophet, verifier #249, opened at the verifier opening commit): the
+            # fraction c of E[R] >= c E[OPT] for one-sample matroid selection, 0 < c <= 1 as in the profile. A larger c is better.
+            'matroid-prophet': ('other/matroid-prophet', 1)}
 # Problems where a larger bound is better (a saving), as the verifier's HIGHER: the weakest bound of the range is 0.
-HIGHER = {'dft', 'heilbronn-triangle', '3sat'}
+HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet'}
 # At most 40 digits per integer of a bound (Lead decision, 2026-10-21, issue #35: a reduced 3SUM bound needed 19).
 # A Heilbronn saving with a full proof can be very small (1/(100000 K) has a 237-digit denominator): 300 (Lead,
 # 2026-11-03, verifier #105), as the verifier's BOUND_DIGITS.
-BOUND_DIGITS = {'heilbronn-triangle': 300}
+# A matroid prophet bound is the exact fraction of a full proof (1,264 and 1,274 digits), so that problem allows 1300
+# (Lead, 2026-12-04, verifier #249), as the verifier's BOUND_DIGITS.
+BOUND_DIGITS = {'heilbronn-triangle': 300, 'matroid-prophet': 1300}
 MAX_BYTES = 2_000_000
 
 # Exact DFT rate rows (Nil, Ask 97536155, 2026-12-02; verifier#237), as the verifier's submissions.RATE: the bound
@@ -167,6 +172,8 @@ def normalize(value):
     require(value['problem'] != 'unit-distance-grid' or bound.denominator == 1, 'Unit-distance grid bound must be a whole number of edges')
     # A Heilbronn saving must be positive (verifier submissions.validate_submission): 0 is the classical bound.
     require(value['problem'] != 'heilbronn-triangle' or bound > 0, 'Heilbronn bound must be positive')
+    # A matroid prophet fraction must be positive (verifier ZERO_REFUSED): 0 is the vacuous bound.
+    require(value['problem'] != 'matroid-prophet' or bound > 0, 'Matroid prophet bound must be positive')
     require(isinstance(value['repo_url'], str) and re.fullmatch(r'https://github\.com/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}', value['repo_url']), 'Invalid source repository')
     require(isinstance(value['commit'], str) and re.fullmatch(r'[0-9a-f]{40}', value['commit']), 'Invalid source commit')
     authors = value['authors']
@@ -289,6 +296,8 @@ theorem Race.bound : ∃ order solve W, DFTProgram order solve W ∧
         # As the verifier's WHOLE_TARGET: the statement's Bound has a universe parameter, fixed at 0.
         require(d == 1, 'Unit-distance grid bound must be a whole number of edges')
         target = f'theorem Race.bound : GridRefinement.Bound.{{0}} {n} := by\n  sorry\n'
+    elif submission['problem'] == 'matroid-prophet':
+        target = f'theorem Race.bound : OAI.MatroidProphet.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == 'heilbronn-triangle':
         target = f'theorem Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == '3sat':

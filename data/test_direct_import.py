@@ -309,6 +309,39 @@ class DirectImportTests(unittest.TestCase):
         with self.assertRaises(gate.Rejected):gate.challenge_bytes(dict(problem='unit-distance-grid',bound='65/2'),raw)
         self.assertEqual((gate.range_end('unit-distance-grid'),gate.open_rank('unit-distance-grid')),(100,1))
 
+    def test_matroid_prophet_target_and_reviewed_statement(self):
+        # Verifier #249 (profile at d46674ad): the fraction c of E[R] >= c E[OPT], 0 < c <= 1, larger is better (HIGHER). The receipts
+        # of the maintainer runs give the generated challenges: the smoke 77e0c730 (issue #252, run 47455108141, fixture
+        # c1e3afa, Max Petersen's exact fraction) and the mutation 45118237 (issue #253, run 47458301339, the numerator plus 1
+        # over the denominator, reduced; it ended statement_mismatch on Race.bound). Reviewed test vectors only: those runs are test_only.
+        trust=json.loads((FIXTURES.parent/'direct-trust.json').read_text())
+        profile=trust['profiles']['matroid-prophet']
+        raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
+        self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
+        self.assertEqual((profile['challenge_file'],profile['maximum'],profile['lean_toolchain'],profile['bound_kind']),
+                         ('challenges/other-matroid-prophet/Statement.lean','1','leanprover/lean4:v4.34.1','fraction'))
+        self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'MatroidProphetStatement.lean')
+        self.assertNotIn('runner',profile)
+        self.assertEqual(gate.PROBLEMS['matroid-prophet'],('other/matroid-prophet',1))
+        self.assertIn('matroid-prophet',gate.HIGHER)
+        rows=json.loads((FIXTURES.parent.parent/'src'/'lib'/'other-bounds.json').read_text())['families']
+        best=[c['value'] for f in rows if f['slug']=='matroid-prophet' for c in f['claims'] if c['handle']=='mvp593'][-1]
+        n,d=best.split('/');self.assertEqual((len(n),len(d)),(1264,1274))
+        plus=Fraction(int(n)+1,int(d))
+        sub=dict(schema_version=1,problem='matroid-prophet',bound=best,repo_url='https://github.com/u/p',commit='a'*40,authors=[])
+        generated=gate.challenge_bytes(gate.normalize(sub),raw)
+        self.assertTrue(generated.endswith(f'theorem Race.bound : OAI.MatroidProphet.Bound (({n} : \u211a) / {d}) := by\n  sorry\n'.encode()))
+        self.assertEqual(gate.sha(generated),'77e0c73083025fd8e63334e68075419b785473580cd7f75e1cbdcd26b8bc4722')
+        mutated=dict(sub,bound=f'{plus.numerator}/{plus.denominator}')
+        self.assertEqual(gate.sha(gate.challenge_bytes(gate.normalize(mutated),raw)),
+                         '45118237069d4d6d6c022dcd1787d3f914570192e1f7f1a6e94abd3142a3842e')
+        for bound in ['1/2','1','1/'+'9'*1300,'5/9']:
+            with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
+        # Up to 1300 digits per integer (the verifier's BOUND_DIGITS); 0 and a value above 1 are refused.
+        for bound in ['1/1'+'0'*1300,'0','0/1','3/2','2']:
+            with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        self.assertEqual((gate.range_end('matroid-prophet'),gate.open_rank('matroid-prophet')),(0,-1))
+
     def test_heilbronn_target_and_reviewed_statement(self):
         # Verifier #105: the saving eta, 0 < eta <= 5/6, and a higher saving is better (HIGHER, as in the verifier).
         # The receipts of the test runs on verifier e5890d5 give the generated challenges: 1/50893237 cc485a03

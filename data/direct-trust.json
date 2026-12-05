@@ -291,6 +291,26 @@
       "source_lean_options": {
         "autoImplicit": true
       }
+    },
+    "matroid-prophet": {
+      "challenge_file": "challenges/other-matroid-prophet/Statement.lean",
+      "challenge_sha256": "9feca02b11f2b3760bb2de164bd87a6074d5caa1f36a5fe5b384b2c00e73efd7",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "manifest_file": "profiles/lake-manifest.json",
+      "tools_file": "profiles/tools.json",
+      "solution_module": "Submission",
+      "source_roots": [
+        "Submission"
+      ],
+      "theorem_names": [
+        "Race.bound"
+      ],
+      "bound_kind": "fraction",
+      "maximum": "1",
+      "upstream_commit": "4eaee87548250b2682affda7d05d947c05554bae",
+      "source_lean_options": {
+        "autoImplicit": true
+      }
     }
   },
   "statement_fixtures": {
@@ -300,7 +320,8 @@
     "challenges/directed-sssp/VerifierStatement.lean": "SsspVerifierStatement.lean",
     "challenges/prime-gaps/Statement.lean": "PrimeGapsStatement.lean",
     "challenges/3sat/VerifierStatement.lean": "ThreeSatVerifierStatement.lean",
-    "challenges/other-unit-distance-grid/Statement.lean": "UnitDistanceGridStatement.lean"
+    "challenges/other-unit-distance-grid/Statement.lean": "UnitDistanceGridStatement.lean",
+    "challenges/other-matroid-prophet/Statement.lean": "MatroidProphetStatement.lean"
   },
   "controller_blobs": {
     ".github/ISSUE_TEMPLATE/lean-submission.yml": {

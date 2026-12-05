@@ -1090,6 +1090,12 @@ class RefreshTests(unittest.TestCase):
         listed=r.other_claims({'direct-issue-252':dict(route='issue',item=self.issue(252),submission=grid,verification=proof)},{},{})['other-unit-distance-grid']['claims']
         self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),('direct-issue-252','32','32','Nj\\le 32'))
         self.assertIn('GridRefinement.Bound.{0} (32)',listed[0]['proofScope'])
+        # Matroid prophet (verifier #249): the fraction of E[R] >= c E[OPT], higher is better. The shown value is rounded down.
+        matroid=dict(sub,problem='matroid-prophet',bound='2/3913')
+        listed=r.other_claims({'direct-issue-260':dict(route='issue',item=self.issue(260),submission=matroid,verification=proof)},{},{})['other-matroid-prophet']['claims']
+        self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),
+                         ('direct-issue-260','2/3913','\\approx5.11116\\cdot10^{-4}','\\mathbb{E}[R]\\ge 5.11116\\cdot10^{-4}\\mathbb{E}[\\mathrm{OPT}]'))
+        self.assertIn('OAI.MatroidProphet.Bound (2/3913)',listed[0]['proofScope'])
         # Heilbronn (verifier #105): a saving, higher is better. The shown value is rounded down, never up.
         heilbronn=dict(sub,problem='heilbronn-triangle',bound='2/100866719')
         listed=r.other_claims({'direct-issue-81':dict(route='issue',item=self.issue(81),submission=heilbronn,verification=proof)},{},{})['other-heilbronn-triangle']['claims']

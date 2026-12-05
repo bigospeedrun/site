@@ -40,7 +40,9 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
     'heilbronn-triangle':dict(bound='\\eta\\ge {value}',statement='BigOSpeedrun.HeilbronnTriangle.Bound',higher=True),
     'prime-gaps':dict(bound='H_1\\le {value}',statement='BigOSpeedrun.PrimeGaps.Bound'),
     # Verifier #244: Nj selected edges, a whole number; fewer is better (the row's form Nj\le value).
-    'unit-distance-grid':dict(bound='Nj\\le {value}',statement='GridRefinement.Bound.{0}')}
+    'unit-distance-grid':dict(bound='Nj\\le {value}',statement='GridRefinement.Bound.{0}'),
+    # Verifier #249: the fraction c of E[R] >= c E[OPT]; a larger fraction is better, so the shown value is rounded down.
+    'matroid-prophet':dict(bound='\\mathbb{{E}}[R]\\ge {value}\\mathbb{{E}}[\\mathrm{{OPT}}]',statement='OAI.MatroidProphet.Bound',higher=True)}
 # These hosted smoke identities are permanently excluded, even after label edits.
 SMOKE_NUMBERS={1,2}
 # A 'Not verified' report with one of these texts is not the final result of this version: it belongs to an
