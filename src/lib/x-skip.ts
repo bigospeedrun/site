@@ -50,9 +50,18 @@ function exact(score:string):string|undefined {
 }
 // A score for a log line: a long exact rational as a decimal (Heilbronn has 236 digits), other long text cut.
 const shown=(score:string)=>score.length<=40?score:exact(score)?'about '+decimal(exact(score)!):score.slice(0,40)+'...';
+// A hand row whose value is a product and its result, "a\cdot b=c" (unit-distance grid: "8\cdot4=32", Nj with N=8 and
+// j=4), as the result c, the value after the last "=". Only whole numbers whose product is c; anything else is undefined
+// (fail closed, Lead 2026-12-05).
+const PRODUCT=/^\s*([0-9]+(?:\s*\\cdot\s*[0-9]+)+)\s*=\s*([0-9]+)\s*$/;
+export function productValue(score:string):string|undefined {
+ const m=PRODUCT.exec(score);
+ if(!m||!RATIONAL.test(m[2]))return undefined;
+ return m[1].split('\\cdot').reduce((p,f)=>p*BigInt(f.trim()),1n)===BigInt(m[2])?m[2]:undefined;
+}
 // The order of a score against a bar (negative: smaller), or undefined when they cannot be compared.
 function compareToBar(score:string,bar:string):number|undefined {
- const a=exact(score),b=exact(bar);
+ const a=exact(score)??productValue(score),b=exact(bar);
  if(a!==undefined&&b!==undefined)return compare(a,b);
  const da=parseDegreeClaim(score),db=parseDegreeClaim(bar);
  return da&&db?compareDegree(da,db):undefined;

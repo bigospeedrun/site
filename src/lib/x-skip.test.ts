@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {breakthroughBar,otherBreakthroughBar,worseThanBreakthrough,DISCORD_ONLY} from './x-skip.ts';
+import {breakthroughBar,otherBreakthroughBar,productValue,worseThanBreakthrough,DISCORD_ONLY} from './x-skip.ts';
 import {prepare} from './x-posts.ts';
 import type {XEntry,XLog} from './x-posts.ts';
 import type {FeedSnapshot,FeedBoard} from './records-feed.ts';
@@ -119,6 +119,28 @@ test('a decimal score and an A d^p score compare with the bar; a score that cann
  assert.equal(worseThanBreakthrough(lean('other-critical-line-zeros','anthropic','\\tfrac32-\\tfrac{1}{\\sqrt2}\\cot\\tfrac{1}{\\sqrt2}'),snapshot),undefined);
  // Catalan: OpenAI's bound is +infinity, so every finite bound posts.
  assert.equal(worseThanBreakthrough(lean('other-catalan','a','9999'),snapshot),undefined);
+});
+test('a hand row "a\\cdot b=c" compares by c (Lead, 2026-12-05, unit-distance grid); a wrong product stays held back',()=>{
+ assert.equal(productValue('8\\cdot4=32'),'32');
+ assert.equal(productValue('6 \\cdot 5 = 30'),'30');
+ assert.equal(productValue('2\\cdot3\\cdot5=30'),'30');
+ for(const bad of ['8\\cdot4=33','8\\cdot4','x\\cdot4=32','8\\cdot4=32=33','8\\times4=32','8\\cdot4=032','8\\cdot4.5=36'])assert.equal(productValue(bad),undefined,bad);
+ // The bar is OpenAI's Nj = 20 * 5 = 100 (xBar 100), lower is better.
+ assert.deepEqual(otherBreakthroughBar('other-unit-distance-grid'),{score:'100',direction:'lower',same:'20\\cdot5=100'});
+ assert.equal(worseThanBreakthrough(lean('other-unit-distance-grid','max:6\\cdot5=30','6\\cdot5=30'),snapshot),undefined);
+ assert.equal(worseThanBreakthrough(lean('other-unit-distance-grid','rohanarun:8\\cdot4=32','8\\cdot4=32'),snapshot),undefined);
+ assert.equal(worseThanBreakthrough(lean('other-unit-distance-grid','openai','20\\cdot5=100'),snapshot),undefined);
+ assert.match(worseThanBreakthrough(lean('other-unit-distance-grid','a','20\\cdot6=120'),snapshot)!,/is worse than the breakthrough bound 100/);
+ assert.match(worseThanBreakthrough(lean('other-unit-distance-grid','a','8\\cdot4=33'),snapshot)!,/cannot be compared/);
+ // No catch-up: the logged Lean Verified 8\cdot4=32 of verifier #256 (skipped before this rule) is never queued again,
+ // and no other logged key changes.
+ const posts=JSON.parse(readFileSync('data/records-posts.json','utf8')) as XEntry[];
+ const log=JSON.parse(readFileSync('data/x-posts.json','utf8')) as XLog;
+ const k256=JSON.stringify(['other-unit-distance-grid','rohanarun:8\\cdot4=32','8\\cdot4=32','attained'])+':lean';
+ assert.equal(log[k256]?.status,'skipped');
+ const {batch,log:next}=prepare(posts.filter(p=>log[p.key]),log,'2026-12-05T20:00:00Z',post=>worseThanBreakthrough(post,undefined));
+ assert.deepEqual(batch,[]);
+ assert.deepEqual(next[k256],log[k256]);
 });
 test('a breakthrough by OpenAI or Anthropic without a comparable bar holds back every Lean Verified post',()=>{
  const fam=(extra:object)=>[{slug:'row',direction:'higher',baseline:{value:'\\approx1',exactValue:'\\sqrt2/3',bound:'',url:'',date:'2026'},claims:[],...extra}];
