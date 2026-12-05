@@ -635,6 +635,13 @@ def worse_than_classic(doc,bound):
     classic,value=Fraction(base[0]['score']),Fraction(bound)
     return value<classic if doc['score']['direction']=='higher-is-better' else value>classic
 
+SCOPE_BOUND_MAX=60
+def scope_bound(bound,display):
+    """The bound as the proof scope shows it. A short bound shows as is. A long exact fraction (matroid prophet, 2026-12-05:
+    over 1,200 digits) shows as the row's short decimal, and the text says the receipt has the exact value (task 0bc5d185)."""
+    if len(bound)<=SCOPE_BOUND_MAX:return bound
+    return '\\('+display+'\\); the exact fraction is in the receipt'
+
 def other_claims(claims,withdrawn,notes):
     """{'other-<slug>': {'claims': [...]}} for the Lean Verified direct results of Other bounds rows."""
     boards={}
@@ -666,7 +673,7 @@ def other_claims(claims,withdrawn,notes):
             url=item['html_url'],lean=True,evidence='lean-verified',note=note,authors=authors,
             leanNote='Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).',
             # The Other page links 'at commit <sha> of <repo URL>' (src/lib/source-links.ts): keep this form.
-            proofScope='The verifier checked Race.bound : '+row['statement']+' ('+sub['bound']+') at commit '+sub['commit']+' of '+sub['repo_url']+'.',
+            proofScope='The verifier checked Race.bound : '+row['statement']+' ('+scope_bound(sub['bound'],display)+') at commit '+sub['commit']+' of '+sub['repo_url']+'.',
             bound=row['bound'].format(value=shown),receiptPath=proof['receipt_path'],**({'refiledBy':refiled} if refiled else {})))
         # A reviewed upgrade (Lead, 2026-11-08, verifier #187: a port of S. Litsey's own 295 proof to the verifier's
         # toolchain): the result makes that hand claim of the row Lean Verified in place, not a second row (other-merge.ts).
