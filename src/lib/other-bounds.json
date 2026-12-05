@@ -2222,6 +2222,28 @@
         {
           "author": "Max Petersen",
           "handle": "mvp593",
+          "value": "6170610512628979085607329196542925810865476065570334484076752782122092151119800029210411915710420987902673272557753191131593082652875833936383092021739092627910385710894085983988102561634961980801122027727570039477694104133356329894108408404585925146821244018110876602763060710044821570056359605918603862306285770569558524543345506411096533823054195922413804391302572881938463137425561174149593687636643754281921884757849560729726286706661494596308007233880064387973458660268767131793325948535709654911863769481418226260363118384053925474539425102274195488909091965425630500442114258163503738938394711187164548748305613572126646700993649642593987337916177266948248598775822617440531140655865058855915288611874622933125801019922424043520923914477734672561287933144997292832034158371502966007849233837985572549926265523100635239422502917752602582015934055195449785562577365769514500391655245582597314632785034349304364332113330901895745611163907546646763357505483123229999469048859834155142049526236779323410685131943164279968547297033298453699412035393119216747348988740005060624919274203702714750482687335743344507497664155256633381091885261801335714454118953106208243104626093018818950281236277445291070133151373854610087378941839132621311412056649958014628607/12063216024796635564061079998558602230934775532267176219010675347196854448753038492318668310091336641987793035789606081683576511899576033404682235466306789249501328087394649829960209071259491477053691612196188336160145405617554859908035224021744265504497982822664361416343165044539541060463750071366989882890532154467153901541689596471550402504192217988732790852768678029016998482395980872585442871316205252875898569014089944482934319743984536488566356807431935146976832921763464889029863630973510550797241274033364779047494342218777860539851434720175101121867645880167605777700861869807256889890190153557866250194539944218212523187120020468785246309148360107401762275274636489119307220146400918942319816787657444798626679739355011275779800329616795356988368468547768701741572998774991858941485992173196131939828115702246395733148504760471055584190449536939879266177645635537048539729427587006813598518121487374655230908045757956827269679389615736100459550325801229517281437425336750225918334445351658658010473143513447769669243221607908554643078717106948096269168665519099446706021376659787509174411272652912080448051231696374957705512395485898383886700772328650093222478906928613486526577266094674899467326059137557166455357914649334504538581472518255159403853968834560",
+          "display": "\\approx5.1152\\cdot10^{-10}",
+          "date": "2026-12-04T21:52:12Z",
+          "dateSource": "https://github.com/mvp593/math/commit/8bcb2a7144dc3518a5d1db100c395ff67c7fd91d",
+          "dateKind": "first-stated",
+          "url": "https://github.com/mvp593/math/blob/8bcb2a7144dc3518a5d1db100c395ff67c7fd91d/README.md",
+          "lean": true,
+          "leanNote": "Yes. Lean proves the one-sample theorem in the model of OpenAI's comparator (Lean 4.34.1 and Mathlib d13f23b, the pin of our verifier), with a rational score and a one-element control. The audit of the package (TightCorner/RecordAudit.lean) fails the build on any axiom other than propext, Classical.choice and Quot.sound, but the package holds no log of an audit run for this value. We did not rebuild it. No site rerun.",
+          "evidence": "claimed",
+          "note": "Max Petersen retunes the maximum-branch threshold from 23 to 8 out of \\(2^{18}\\) codes and keeps the main-branch mask rates. The fraction is the previous leaderboard fraction times \\(262136/262121\\), about 0.00572% above it. The board gave the MultiAgency swarm's \\(\\approx5.115\\cdot10^{-10}\\) before.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "proofScope": "The supplied Lean code proves the guarantee of the README for an arbitrary finite matroid with one sample per element and a measurable full-seed arrival order, at the exact fraction the previous leaderboard fraction times 262136/262121 (the fraction has 1,261 and 1,271 digits, in improved_fraction.txt). The package is the MultiAgency swarm's exact fraction and Qiuyu Chen's construction (with OpenAI's construction and Ryan Shea's refinements) formalized in Lean by Max Petersen, as for the exact-record package, with a new tuning step. Lean proves the one-sample theorem in the model of OpenAI's comparator (Lean 4.34.1 and Mathlib d13f23b, the pin of our verifier), with a rational score and a one-element control. The audit of the package (TightCorner/RecordAudit.lean) fails the build on any axiom other than propext, Classical.choice and Quot.sound, but the package holds no log of an audit run for this value. We did not rebuild it. No site rerun.",
+          "bound": "\\mathbb{E}[R]\\ge 5.1152\\cdot10^{-10}\\mathbb{E}[\\mathrm{OPT}]"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "mvp593",
           "value": "5356212519872800779666478444503826681827475585366684179883603072222018147943200726017469537775368141095306546406736877581516800903278731323679922214446123243926107056374826119253672787126199349573403081432320083737621482932868526593050882105943588045821240229786825875501702849842945748403027217929518720770511140624653015698151250800058501885573089495011256658095493577540107959506660454681863537961738632566131015609907945525867245860455819590944945802330423307258736424238990574379357784109430464761277457812575949232927511852426040171346735017087291900177507238412601425983101708157275487194664458212005593172113676003392130528118799021883685525615968679179959550265866531725482497595396616750355448964549792731574383215114251932505503433076232856074705766127469802442301650145107716937846403499196072713187983764094856698452628343925505781638480083102799992340877999395867781992282415190441143220091173756275975744201499302267399158946122689049920000209279327449531525878828525314891546844062125183435509343900148909534817634234777891555202880072924032174117743729411942391846319133467010099738518621080900052597525420487696648298639027480548830657058445712475633324281103563374957829880265702196992406770090877467541475796594681800052371454815673158512491047/10470871509523479669605017438748866736451385162007908958101266201366869661517637411332604093159280205245404355065378078901344412328831996995264180384754293068567152779858556052405461473853238602082604319386291475787006212076037618400174574450874022457904249090072665709385867258660321640482535061946547218348981910077489586538186569737305749373638845214220062460203212529186754682719711397404164412302466159496279957904230071811186989537778577672075597708850919707575890976090687523677921631685007158092005425860960628213225089045899182948591045337111987773781116623985481815044348102992698980424685053288227905168860671581408470126420177766905593796340776573224729654938384472555558667087075997641933600971686662085207958013760149787376866686107378369865903830699463233111685362936692933561209841206334242523770804429549871496372902132088876247077310198063815203042196411646158132485143145521914203513729451041200740428183717906526070081710186458935198889682795467221000287685192299196097114298565239715153090688569672664072903116355664625430192326448830947561638401670578319740826554940695557963388984662727685828908469112453463288384759281759797213656270381268280917111691214036506305069066970177812737639019331399620483250669915622349939488718145845478362545244948398080",
           "display": "\\approx5.1153\\cdot10^{-10}",
           "date": "2026-12-04T22:01:50Z",
@@ -2229,16 +2251,16 @@
           "dateKind": "first-stated",
           "url": "https://github.com/mvp593/math/blob/01e3b98c1278d04fc6d9bc0b2b9fa7c7c2633fcf/README.md",
           "lean": true,
-          "leanNote": "Yes. Lean proves the one-sample theorem in the model of OpenAI's comparator (Lean 4.34.1 and Mathlib d13f23b, the pin of our verifier), with a rational score and a one-element control. The audit of the package (TightCorner/RecordAudit.lean) fails the build on any axiom other than propext, Classical.choice and Quot.sound, but the package holds no log of an audit run for this value. We did not rebuild it. No site rerun; a verifier route for this board is not open yet.",
+          "leanNote": "Yes. Lean proves the one-sample theorem in the model of OpenAI's comparator (Lean 4.34.1 and Mathlib d13f23b, the pin of our verifier), with a rational score and a one-element control. The audit of the package (TightCorner/RecordAudit.lean) fails the build on any axiom other than propext, Classical.choice and Quot.sound, but the package holds no log of an audit run for this value. We did not rebuild it. No site rerun. The verifier route for this board is open: the value can be submitted through a verifier issue.",
           "evidence": "claimed",
-          "note": "Max Petersen's fine-grid maximum branch (ratio \\(261/256\\), independent of the phase) lets the threshold fall from 8 to 2 out of \\(2^{18}\\) codes. The fraction is the previous leaderboard fraction times \\(262142/262121\\), about 0.00801% above it. A first step at \\(5.11523\\cdot10^{-10}\\) came about 10 minutes earlier from the same author (one session).",
+          "note": "Max Petersen's fine-grid maximum branch (ratio \\(261/256\\), independent of the phase) lets the threshold fall from 8 to 2 out of \\(2^{18}\\) codes. The fraction is the previous leaderboard fraction times \\(262142/262121\\), about 0.00801% above it. The board had \\(5.1152\\cdot10^{-10}\\) from the same author before.",
           "authors": [
             {
               "name": "Max Petersen",
               "url": "https://github.com/mvp593"
             }
           ],
-          "proofScope": "The supplied Lean code proves the guarantee of the README for an arbitrary finite matroid with one sample per element and a measurable full-seed arrival order, at the exact fraction the previous leaderboard fraction times 262142/262121 (the fraction has 1,264 and 1,274 digits, in improved_fraction.txt). The package is the MultiAgency swarm's exact fraction and Qiuyu Chen's construction (with OpenAI's construction and Ryan Shea's refinements) formalized in Lean by Max Petersen, as for the exact-record package, with a new tuning step. Lean proves the one-sample theorem in the model of OpenAI's comparator (Lean 4.34.1 and Mathlib d13f23b, the pin of our verifier), with a rational score and a one-element control. The audit of the package (TightCorner/RecordAudit.lean) fails the build on any axiom other than propext, Classical.choice and Quot.sound, but the package holds no log of an audit run for this value. We did not rebuild it. No site rerun; a verifier route for this board is not open yet.",
+          "proofScope": "The supplied Lean code proves the guarantee of the README for an arbitrary finite matroid with one sample per element and a measurable full-seed arrival order, at the exact fraction the previous leaderboard fraction times 262142/262121 (the fraction has 1,264 and 1,274 digits, in improved_fraction.txt). The package is the MultiAgency swarm's exact fraction and Qiuyu Chen's construction (with OpenAI's construction and Ryan Shea's refinements) formalized in Lean by Max Petersen, as for the exact-record package, with a new tuning step. Lean proves the one-sample theorem in the model of OpenAI's comparator (Lean 4.34.1 and Mathlib d13f23b, the pin of our verifier), with a rational score and a one-element control. The audit of the package (TightCorner/RecordAudit.lean) fails the build on any axiom other than propext, Classical.choice and Quot.sound, but the package holds no log of an audit run for this value. We did not rebuild it. No site rerun. The verifier route for this board is open: the value can be submitted through a verifier issue.",
           "bound": "\\mathbb{E}[R]\\ge 5.1153\\cdot10^{-10}\\mathbb{E}[\\mathrm{OPT}]"
         }
       ],
@@ -2659,6 +2681,50 @@
         {
           "author": "Max Petersen",
           "handle": "mvp593",
+          "value": "31",
+          "display": "31",
+          "date": "2026-12-04T21:18:22Z",
+          "dateSource": "https://github.com/mvp593/math/commit/78f0c0bc96fd1293ec2d4496035e2ab757e3b24f",
+          "dateKind": "first-stated",
+          "url": "https://github.com/mvp593/math/blob/9e1e196e17b9e961dc25b8816f87eb69d2fcdeea/README.md",
+          "lean": true,
+          "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "evidence": "claimed",
+          "note": "Max Petersen's Lean proof of the sequential residual bound at 31. floration's 33 argument, Rohan Arun's 189 type-sequence count and OpenAI's graph and cuts are the base. New work: a cap on the global rank from the slots before the defective vector, which lowers the score of early pairs, with a branch-and-bound check for at least 48 nondefective slots. The board gave \\(33\\) before. The README says that the Lean formalization and the improvement to 31 were developed with AI assistance.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "proofScope": "The supplied Lean code proves the residual bound \\(R \\le 31d\\) (placed_residual_constant_31 in Sidorenko/ResidualBridge.lean) and its transfer \\(-Dd+R \\le -D+31\\) for \\(D \\ge 31\\) and \\(d \\ge 1\\) (placed_nondirect_exponent_transfer_31) for the 35-vertex, 66-edge counterexample. The README states that the scope is the sequential rank and remainder calculation: its use as an orbit-counting bound inherits the source argument's reduction to these sequences (nondirectness to positive defect, the Lagrangian and center counts, normalization over basis choices), and the count of complete orbit families and the dimension for the full counterexample remain outside the formalization. The README reports only propext, Classical.choice and Quot.sound. It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "bound": "C\\le 31"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "mvp593",
+          "value": "29",
+          "display": "29",
+          "date": "2026-12-04T21:36:28Z",
+          "dateSource": "https://github.com/mvp593/math/commit/6468792e329fecf0d3cc1378166506bf7c1919de",
+          "dateKind": "first-stated",
+          "url": "https://github.com/mvp593/math/blob/6468792e329fecf0d3cc1378166506bf7c1919de/README.md",
+          "lean": true,
+          "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "evidence": "claimed",
+          "note": "Max Petersen's Lean proof of the sequential residual bound at 29. floration's 33 argument, Rohan Arun's 189 type-sequence count and OpenAI's graph and cuts are the base. New work: a new order of the admissible pairs (largest endpoint degree sums first), checked by Lean to permute the pairs of the cuts, and an exact adjusted score for each pair. The board had \\(31\\) from the same author before. The README says that the Lean formalization and the new bounds were developed with AI assistance.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "proofScope": "The supplied Lean code proves the ratio bound \\(2R \\le 57d\\) (placed_residual_ratio_57_2) and the transfer \\(-Dd+R \\le -D+22\\) for \\(D \\ge 29\\) and \\(d \\ge 1\\) (placed_nondirect_exponent_transfer_22), which gives the form \\(-Dd+R \\le -D+C\\) for \\(D \\ge C\\) with \\(C = 29\\) for the 35-vertex, 66-edge counterexample. The README states that the scope is the sequential rank and remainder calculation: its use as an orbit-counting bound inherits the source argument's reduction to these sequences (nondirectness to positive defect, the Lagrangian and center counts, normalization over basis choices), and the count of complete orbit families and the dimension for the full counterexample remain outside the formalization. The README reports only propext, Classical.choice and Quot.sound. It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "bound": "C\\le 29"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "mvp593",
           "value": "28",
           "display": "28",
           "date": "2026-12-04T22:08:35Z",
@@ -2668,7 +2734,7 @@
           "lean": true,
           "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
           "evidence": "claimed",
-          "note": "Max Petersen's Lean proof of the sequential residual bound at 28. floration's 33 argument (rank, reverse counting, branch and bound), Rohan Arun's 189 type-sequence count and OpenAI's graph and cuts are the base. New work: a refined pair order, a smaller charge for a single defect (18) and a budget rule for pairs with a double defect. The same author stated 31 and 29 earlier the same day (one session); the board had \\(33\\) before. The README says that Codex helped to prepare the Lean work.",
+          "note": "Max Petersen's Lean proof of the sequential residual bound at 28. floration's 33 argument (rank, reverse counting, branch and bound), Rohan Arun's 189 type-sequence count and OpenAI's graph and cuts are the base. New work: a refined pair order, a smaller charge for a single defect (18) and a budget rule for pairs with a double defect. The board had \\(29\\) from the same author before. The README says that Codex helped to prepare the Lean work.",
           "authors": [
             {
               "name": "Max Petersen",
