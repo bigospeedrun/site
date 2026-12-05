@@ -288,6 +288,33 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (\\(\\approx7.21442\\cdot10^{-237}\\); the exact fraction is in the receipt) at commit 6189ae976a538f309232e73ad147c351dc2410f2 of https://github.com/darkhipo/heilbronn-triangle-lean.",
           "bound": "\\eta\\ge 7.21442\\cdot10^{-237}",
           "receiptPath": "sources/direct-issue-184-42435729355-1.json"
+        },
+        {
+          "author": "David Niedbala Giraudin (construction) and Max Petersen (Lean formalization)",
+          "handle": "direct-issue-261",
+          "value": "2097152/371240992769",
+          "display": "\\approx5.64903\\cdot10^{-6}",
+          "date": "2026-12-05T22:11:57Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/261",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/261",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of the saving \\(2097152/371240992769\\), about \\(5.649031\\cdot10^{-6}\\), above the \\(1/177022\\) of David Niedbala Giraudin's paper (Hexagon 2611.00095). The mathematics is Giraudin's composite-modulus construction; the README says the Lean formalizes the exponent tuning noted in the paper's remarks. The Lean proof reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov. The verifier checks the board's statement.",
+          "authors": [
+            {
+              "name": "David Niedbala Giraudin (construction)",
+              "url": "https://orcid.org/0009-0009-1526-1178"
+            },
+            {
+              "name": "Max Petersen (Lean formalization)",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (2097152/371240992769) at commit 77772e9766a0d1416d2778de036d2605bb79edfa of https://github.com/mvp593/math.",
+          "bound": "\\eta\\ge 5.64903\\cdot10^{-6}",
+          "receiptPath": "sources/direct-issue-261-47578809177-1.json"
         }
       ]
     },
