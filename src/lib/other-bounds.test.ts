@@ -27,6 +27,21 @@ test('notes, proof scopes and statements hold no <, > or & outside math', () => 
   }
 });
 
+// A backslash outside \( \) or \[ \] is raw LaTeX on the page (board#1: "R \le 28d" showed as text).
+export const rawLatexOutsideMath = (text: string) =>
+  text.replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g, '').match(/\\[A-Za-z]+/g) ?? [];
+
+test('notes, proof scopes and Lean notes hold no raw LaTeX command outside math', () => {
+  assert.deepEqual(rawLatexOutsideMath('\\(R \\le 28d\\) and \\[a \\ge b\\]'), []);
+  assert.deepEqual(rawLatexOutsideMath('R \\le 28d for D \\ge 28'), ['\\le', '\\ge']);
+  for (const row of data.families) {
+    for (const c of row.claims) {
+      const text = [['note', c.note], ['proof scope', c.proofScope], ['Lean note', 'leanNote' in c ? String(c.leanNote ?? '') : '']];
+      for (const [field, value] of text) assert.deepEqual(rawLatexOutsideMath(value), [], `${row.slug} claim ${c.handle} ${c.date} ${field}`);
+    }
+  }
+});
+
 // A row's review repository decides Human Verified: the data holds the pull request and its status,
 // and the stored evidence level must be what classifyOtherEvidence derives from it.
 const reviewed = data.families as {slug: string; reviewRepository?: OtherReviewRepository;
