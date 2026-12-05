@@ -146,8 +146,10 @@ tr:last-child td { border-bottom: 0; }
   .landing td:first-child { display: block; width: auto; margin-bottom: 5px; font-size: 18px; }
   .landing .mobile-bound-label { display: inline; font-size: var(--font-min); color: var(--muted); font-weight: 400; align-self: center; }
   .landing td .katex { font-size: 18px; }
-  /* A bound wider than its column (Integer Factoring's classic bound at 360px) scrolls inside the card, not past its edge. */
-  .landing td.bound > :last-child { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: .2em 0; margin: -.2em 0; }
+  /* A bound wider than its column (Integer Factoring's classic bound at 360px) scrolls inside the card, not past its edge.
+     The 8px padding, cancelled by the negative margin, keeps the focus rings of its links inside the scroll box, which
+     would clip them otherwise (bound link: 3px outline + 4px offset; holder link: 2px + 3px). */
+  .landing td.bound > :last-child { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 8px; margin: -8px; }
   .landing .latest-result { min-width: 0; }
   .landing .latest-cell .mobile-bound-label { align-self: start; }
   .landing .latest-metadata { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 2px; }
