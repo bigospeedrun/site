@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-05T02:09:00Z",
+  "paper": "https://github.com/icekylinx/math-research/blob/f9dfaa55d8380f5b2b8a6fabb8e3eb9a32f31ae1/preprints/min-plus-matrix-multiplication/v1/paper.pdf",
+  "hexagon": "https://hexagonmath.org/2611.01425v1",
+  "publication_date": "2026-11-30T04:15:48Z",
+  "publication_date_basis": "The datePublished of the Hexagon page 2611.01425v1 (2026-11-30 04:15:48; the page shows no time zone, read as UTC), version 1 of the paper. The same files are public on GitHub in Yilin Liu's repository icekylinx/math-research from commit 2fd61dfb (2026-12-03T12:22:28Z). The author sent the result to #submit-a-result on 2026-12-05T00:40:54Z.",
+  "score": "2991627/1000000",
+  "score_relation": "attained",
+  "theorem": "Corollary (All-pairs shortest paths), Section 6, via Theorem 1.1 (Min-plus product)",
+  "model_check": "Corollary (All-pairs shortest paths), Section 6, from Theorem 1.1: all-pairs shortest paths in an n-vertex directed graph with arbitrary finite real edge weights, missing edges and no negative cycles in deterministic O(n^2.991627) time. The real operations are unit-cost exact addition, subtraction and comparison; auxiliary integer operations and indexed memory accesses are charged at bit cost. Polynomially bounded integer weights are a case of this model. The fixed-width program and word-width quantifiers of EndStatement are an algorithmic interpretation, not a checked formal statement equivalence. Source comparison, not a proof check.",
+  "files_not_copied": "The paper is in the author's public repository (CC BY 4.0, Apache-2.0), so the PDF and sources are not copied here. SHA-256 of the files at that commit:",
+  "files": {
+    "paper.pdf": {
+      "sha256": "bfab7462b808d5460ac23bc8780932fdb4ef5c9d807e95d64b7301c05feccd0e",
+      "url": "https://github.com/icekylinx/math-research/blob/f9dfaa55d8380f5b2b8a6fabb8e3eb9a32f31ae1/preprints/min-plus-matrix-multiplication/v1/paper.pdf"
+    },
+    "source/main.tex": {
+      "sha256": "ac7872c0703a0b4ff036388f9b49b96c1471ffa8c5db6fe45b61d381b64e5dc4",
+      "url": "https://github.com/icekylinx/math-research/blob/f9dfaa55d8380f5b2b8a6fabb8e3eb9a32f31ae1/preprints/min-plus-matrix-multiplication/v1/source/main.tex"
+    },
+    "source/anc/verify.py": {
+      "sha256": "6b636f2907a807190aab16605a5f7343dee819c83216c74580b4a3fbbc6bd8fa",
+      "url": "https://github.com/icekylinx/math-research/blob/f9dfaa55d8380f5b2b8a6fabb8e3eb9a32f31ae1/preprints/min-plus-matrix-multiplication/v1/source/anc/verify.py"
+    }
+  },
+  "lean": null,
+  "verification": "Written proof, not peer reviewed. Appendix A gives a rational witness for the inequalities, and anc/verify.py checks it with the Python standard library only (it imports dataclasses and fractions). We read it and ran it once on 2026-12-05: it printed 'Verified dimension conditions and strict savings for O(n^2.991627).' That checks the arithmetic, not the algorithm or the proof. No Lean proof. No Big O Speedrun proof check. Evidence remains Claimed.",
+  "credits": "Yilin Liu (icekylinx). Builds on Alman and Vassilevska Williams (arXiv:2610.06783), Chan, Itakura, Ma and Yu (arXiv:2610.42012v2), Essayag and Zabokritskiy (arXiv:2611.17215v3, O(n^2.9929729)) and Uznański's rectangular matrix multiplication bound (arXiv:2610.10494v2). The paper says the author used OpenAI's GPT-6.2 Astra to develop and review the proofs."
+}
