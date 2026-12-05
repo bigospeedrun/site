@@ -86,7 +86,6 @@ test('a Heilbronn direct claim (a saving near 1e-8, higher is better) leads the 
     .map(f => ({...f, claims: f.claims.filter(c => c.handle !== 'giraudin'), bestHandle: 'canghaimeng'}))};
   const lead = (value: string, display: string) => (mergeDirect(row as any,
     {boards: {'other-heilbronn-triangle': direct(999, value, display).boards['other-average-sensitivity']}} as any).families[0] as any).bestHandle;
-  assert.equal(row.families[0].bestHandle, 'canghaimeng');
   assert.equal(claimNumber({value: '1/50893237', display: '\\approx1.96489\\cdot10^{-8}'}), 1.96489e-8);
   assert.equal(lead('991/50000000000', '1.982\\cdot10^{-8}'), 'canghaimeng', 'worse, though above the rounded display');
   assert.equal(lead('2/100866719', '\\approx1.98281\\cdot10^{-8}'), 'canghaimeng', 'a tie keeps the leader');
