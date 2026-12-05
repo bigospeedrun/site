@@ -81,7 +81,9 @@ test('an integer direct claim on the Catalan row is listed and leads only when i
 
 test('a Heilbronn direct claim (a saving near 1e-8, higher is better) leads the real row only when it is exactly better', () => {
   // The leader canghaimeng is 2/100866719 = 1.98281e-8, shown with 3 digits as \\approx1.98\\cdot10^{-8}.
-  const row = {families: data.families.filter(f => f.slug === 'heilbronn-triangle')};
+  // The row as it stood before Giraudin's 1/177022 (2026-11-04): this test is about a saving near 1e-8.
+  const row = {families: data.families.filter(f => f.slug === 'heilbronn-triangle')
+    .map(f => ({...f, claims: f.claims.filter(c => c.handle !== 'giraudin'), bestHandle: 'canghaimeng'}))};
   const lead = (value: string, display: string) => (mergeDirect(row as any,
     {boards: {'other-heilbronn-triangle': direct(999, value, display).boards['other-average-sensitivity']}} as any).families[0] as any).bestHandle;
   assert.equal(row.families[0].bestHandle, 'canghaimeng');
