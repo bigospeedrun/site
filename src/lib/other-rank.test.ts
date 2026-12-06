@@ -9,6 +9,7 @@ const claim = (display: string, value = display, date = '2026-10-10T00:00:00Z') 
 test('the number of a claim is read from its display, then from its exact value', () => {
   assert.equal(otherClaimNumber(claim('\\approx6.14\\cdot10^{-11}', '1/2')), 6.14e-11);
   assert.equal(otherClaimNumber(claim('2^{-38}', '2^{-38}')), 2 ** -38);
+  assert.equal(otherClaimNumber(claim('6\\cdot5=30', '6\\cdot5=30')), 30);
   assert.equal(otherClaimNumber(claim('\\le0.87488664704', '11/12-\\ell/4')), 0.87488664704);
   assert.equal(otherClaimNumber(claim('10499/12000', '10499/12000')), 10499 / 12000);
   assert.equal(otherClaimNumber(claim('3.762', '1881/500')), 3.762);
@@ -168,4 +169,13 @@ test('a row cell shows a surd value before its decimal display; other claims sho
   assert.equal(shownBound(claim('0.873381966613207519929026778643', T)), '0.873381966613207519929026778643');
   assert.equal(shownBound(claim('\\le0.87488664704', '11/12-\\ell/4')), '\\le0.87488664704');
   assert.equal(shownBound(claim('2', '\\frac{2+\\sqrt{4}}{2}')), '2');
+});
+
+test('unit-distance grid: a derived display ranks by its number, and the higher evidence level comes first on an equal bound', () => {
+  const row = (display: string, evidence: string, date: string) => ({...claim(display, display, date), evidence});
+  const ranked = rankOtherClaims([
+    row('6\\cdot5=30', 'claimed', '2026-10-10T17:14:30Z'), row('8\\cdot4=32', 'claimed', '2026-10-09T00:00:00Z'),
+    row('32', 'lean-verified', '2026-12-05T16:34:55Z'), row('30', 'lean-verified', '2026-12-05T21:36:05Z'),
+  ], 'lower');
+  assert.deepEqual(ranked.map(r => [r.claim.display, r.rank]), [['30', 1], ['6\\cdot5=30', 1], ['32', 3], ['8\\cdot4=32', 3]]);
 });

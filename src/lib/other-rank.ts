@@ -42,6 +42,10 @@ export function otherClaimNumber(claim: Pick<Claim, 'display' | 'value'>): numbe
   if (decimal) return Number(decimal[0]);
   const fraction = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(claim.value);
   if (fraction) return Number(fraction[1]) / Number(fraction[2]);
+  // A display that shows its derivation and ends in "= N" (unit-distance grid "8\\cdot4=32") reads as N; without it the
+  // one such row makes the whole table fall back to the row order, and a Lean 32 outranks a Claimed 30.
+  const derived = /^[^=]*=\s*(\d+)\s*$/.exec(claim.display);
+  if (derived) return Number(derived[1]);
   const whole = /^\s*(\d+)\s*$/.exec(claim.display) ?? /^\s*(\d+)\s*$/.exec(claim.value);
   return whole ? Number(whole[1]) : null;
 }
