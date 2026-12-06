@@ -290,7 +290,7 @@
           "receiptPath": "sources/direct-issue-184-42435729355-1.json"
         },
         {
-          "author": "David Niedbala Giraudin (construction) and Max Petersen (Lean formalization)",
+          "author": "Max Petersen",
           "handle": "direct-issue-261",
           "value": "2097152/371240992769",
           "display": "\\approx5.64903\\cdot10^{-6}",
@@ -300,14 +300,10 @@
           "url": "https://github.com/bigospeedrun/verifier/issues/261",
           "lean": true,
           "evidence": "lean-verified",
-          "note": "Max Petersen's Lean proof of the saving \\(2097152/371240992769\\), about \\(5.649031\\cdot10^{-6}\\), above the \\(1/177022\\) of David Niedbala Giraudin's paper (Hexagon 2611.00095). The mathematics is Giraudin's composite-modulus construction; the README says the Lean formalizes the exponent tuning noted in the paper's remarks. The Lean proof reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov. The verifier checks the board's statement.",
+          "note": "Max Petersen's Lean proof of the saving \\(2097152/371240992769\\), about \\(5.649031\\cdot10^{-6}\\), above the \\(1/177022\\) of David Niedbala Giraudin's paper (Hexagon 2611.00095), which keeps its own Claimed row. The mathematics is Giraudin's composite-modulus construction; the README says the Lean formalizes the exponent tuning noted in the paper's remarks. The Lean proof reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov. The verifier checks the board's statement.",
           "authors": [
             {
-              "name": "David Niedbala Giraudin (construction)",
-              "url": "https://orcid.org/0009-0009-1526-1178"
-            },
-            {
-              "name": "Max Petersen (Lean formalization)",
+              "name": "Max Petersen",
               "url": "https://github.com/mvp593"
             }
           ],
@@ -706,7 +702,7 @@
     "other-unit-distance-grid": {
       "claims": [
         {
-          "author": "Rohan Arun (8×4 refinement) and Max Petersen (Lean formalization)",
+          "author": "Max Petersen",
           "handle": "direct-issue-256",
           "value": "32",
           "display": "32",
@@ -716,28 +712,20 @@
           "url": "https://github.com/bigospeedrun/verifier/issues/256",
           "lean": true,
           "evidence": "lean-verified",
-          "note": "Max Petersen's Lean proof that the final algebraic-grid step holds on the \\(8\\times 4\\) grid (32 edges). The mathematics is Rohan Arun's \\(8\\times 4\\) refinement. The Lean proof is Max Petersen's, with Codex assistance, on OpenAI's planar unit-distance Lean library and the algebraic files of Hrishik Sai Bojnal (verifier pull request 27). The verifier checks the board's statement; the link to OpenAI's no_rectangles is in the package and is not rechecked for each submission.",
+          "note": "Max Petersen's Lean proof that the final algebraic-grid step holds on the \\(8\\times 4\\) grid (32 edges). The mathematics is Rohan Arun's \\(8\\times 4\\) refinement (his pull request 2 on the grid-refinement repository), which keeps its own Claimed row. The Lean proof is Max Petersen's, with Codex assistance, on OpenAI's planar unit-distance Lean library and the algebraic files of Hrishik Sai Bojnal (verifier pull request 27). The verifier checks the board's statement.",
           "authors": [
             {
-              "name": "Rohan Arun (8×4 refinement)",
-              "url": "https://github.com/rohanarun"
-            },
-            {
-              "name": "Max Petersen (Lean formalization)",
+              "name": "Max Petersen",
               "url": "https://github.com/mvp593"
             }
           ],
           "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
           "proofScope": "The verifier checked Race.bound : GridRefinement.Bound.{0} (32) at commit 734f92cc6528ecd88df639946976367fed0b7fda of https://github.com/mvp593/math.",
           "bound": "Nj\\le 32",
-          "receiptPath": "sources/direct-issue-256-47546916763-1.json",
-          "upgrades": {
-            "handle": "rohanarun",
-            "value": "32"
-          }
+          "receiptPath": "sources/direct-issue-256-47546916763-1.json"
         },
         {
-          "author": "Rohan Arun (6×5 construction) and Max Petersen (Lean formalization)",
+          "author": "Max Petersen",
           "handle": "direct-issue-257",
           "value": "30",
           "display": "30",
@@ -747,25 +735,17 @@
           "url": "https://github.com/bigospeedrun/verifier/issues/257",
           "lean": true,
           "evidence": "lean-verified",
-          "note": "Max Petersen's Lean proof that the final algebraic-grid step holds on a \\(6\\times 5\\) grid (30 edges), which beats the \\(8\\times 4\\) grid. The mathematics is Rohan Arun's spanning-tree construction (his pull request 3 on the grid-refinement repository). The Lean proof is Max Petersen's. The verifier checks the board's statement.",
+          "note": "Max Petersen's Lean proof that the final algebraic-grid step holds on a \\(6\\times 5\\) grid (30 edges), which beats the \\(8\\times 4\\) grid. The mathematics is Rohan Arun's spanning-tree construction (his pull request 3 on the grid-refinement repository), which keeps its own Claimed row. The Lean proof is Max Petersen's. The verifier checks the board's statement.",
           "authors": [
             {
-              "name": "Rohan Arun (6×5 construction)",
-              "url": "https://github.com/rohanarun"
-            },
-            {
-              "name": "Max Petersen (Lean formalization)",
+              "name": "Max Petersen",
               "url": "https://github.com/mvp593"
             }
           ],
           "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
           "proofScope": "The verifier checked Race.bound : GridRefinement.Bound.{0} (30) at commit 2fb9d30bf41393b16fc62217a0040aa2a504bf1a of https://github.com/mvp593/math.",
           "bound": "Nj\\le 30",
-          "receiptPath": "sources/direct-issue-257-47572117096-1.json",
-          "upgrades": {
-            "handle": "rohanarun",
-            "value": "30"
-          }
+          "receiptPath": "sources/direct-issue-257-47572117096-1.json"
         }
       ]
     }
