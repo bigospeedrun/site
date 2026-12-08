@@ -618,6 +618,24 @@
           "Max Petersen": "https://github.com/mvp593"
         }
       }
+    },
+    "direct-issue-265": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/246",
+      "text": "A refinement of the Lean Verified proof of verifier issue 246, a port of issue 226 (algorithm: OpenAI; Lean formalization: 4latte and Chiikabu Labs). emre9690 sharpened the time analysis: the block-pattern count and the per-block rounding factor are shown to be subexponential, so the whole-run rate falls to \\(0.4999+5/2^{20}\\) and the stated exponent to 0.49990477. The algorithm and its parameters are unchanged. The README says that Claude Duet by Anthropic assisted the original formalization.",
+      "credit": {
+        "author": "OpenAI (algorithm), 4latte and Chiikabu Labs (Lean formalization) and emre9690 (time analysis)",
+        "names": [
+          "OpenAI",
+          "4latte",
+          "Chiikabu Labs",
+          "emre9690"
+        ],
+        "accounts": {
+          "OpenAI": "https://github.com/openai",
+          "4latte": "https://github.com/pompompur-in",
+          "emre9690": "https://github.com/emre9690"
+        }
+      }
     }
   },
   "withdrawn": {
