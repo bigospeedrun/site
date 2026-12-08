@@ -342,6 +342,39 @@ class DirectImportTests(unittest.TestCase):
             with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
         self.assertEqual((gate.range_end('matroid-prophet'),gate.open_rank('matroid-prophet')),(0,-1))
 
+    def test_van_der_waerden_target_and_reviewed_statement(self):
+        # Verifier #259 (Lead GO 2026-12-08): the coefficient c of W_r(k) > k^(c k floor(log2 r)), c > 0, larger is better
+        # (HIGHER). The route is not open yet (the verifier keeps it in submissions.CLOSED until its maintainer smoke), so
+        # there is no receipt to pin; the target bytes come from the reviewed statement and the verifier's own generator.
+        trust=json.loads((FIXTURES.parent/'direct-trust.json').read_text())
+        profile=trust['profiles']['van-der-waerden']
+        raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
+        self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
+        self.assertEqual((profile['challenge_file'],profile['maximum'],profile['lean_toolchain'],profile['bound_kind']),
+                         ('challenges/other-van-der-waerden/Statement.lean','1000','leanprover/lean4:v4.34.1','coefficient'))
+        self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'VanDerWaerdenStatement.lean')
+        # OpenAI's lakefile and ours both set autoImplicit = false, so the profile keeps the default.
+        self.assertNotIn('source_lean_options',profile)
+        self.assertNotIn('runner',profile)
+        self.assertEqual(gate.PROBLEMS['van-der-waerden'],('other/van-der-waerden',1000))
+        self.assertIn('van-der-waerden',gate.HIGHER)
+        # The statement carries OpenAI's definitions and adds only Bound; it has no theorem and no sorry.
+        text=raw.decode()
+        self.assertIn('def Bound (c : \u211a) : Prop :=',text)
+        self.assertIn('(k : \u211d) ^ ((c : \u211d) * k * (Nat.log 2 r : \u211d)) < (W r k : \u211d)',text)
+        self.assertNotIn('sorry',text)
+        sub=dict(schema_version=1,problem='van-der-waerden',bound='47/400',repo_url='https://github.com/u/p',commit='a'*40,authors=[])
+        generated=gate.challenge_bytes(gate.normalize(sub),raw)
+        self.assertTrue(generated.startswith(raw))
+        self.assertTrue(generated.endswith('theorem Race.bound : BigOSpeedrun.VanDerWaerden.Bound ((47 : \u211a) / 400) := by\n  sorry\n'.encode()))
+        for bound in ['1/9','1/100000','47/400','1','1000','1/'+'9'*1300]:
+            with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
+        # c > 0 strictly (Bound 0 is the trivial 1 < W r k), at most 1300 digits per integer, and the profile range ends the form.
+        for bound in ['0','0/1','1001','1/1'+'0'*1300]:
+            with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        # No Lean Verified row on the board yet, so the gate is the weakest bound of the range: every positive c runs.
+        self.assertEqual((gate.range_end('van-der-waerden'),gate.open_rank('van-der-waerden')),(0,-1))
+
     def test_heilbronn_target_and_reviewed_statement(self):
         # Verifier #105: the saving eta, 0 < eta <= 5/6, and a higher saving is better (HIGHER, as in the verifier).
         # The receipts of the test runs on verifier e5890d5 give the generated challenges: 1/50893237 cc485a03

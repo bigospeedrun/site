@@ -1104,6 +1104,17 @@ class RefreshTests(unittest.TestCase):
         self.assertIn(listed[0]['display'],listed[0]['proofScope'])
         self.assertNotIn(long['bound'][:40],listed[0]['proofScope'])
         self.assertIn(' of '+long['repo_url'],listed[0]['proofScope'])
+        # Van der Waerden (verifier #259): the coefficient c, higher is better. The hand rows of that board show the exact
+        # fraction, so a short exact coefficient shows as it is (no rounding); a long one falls back to the decimal.
+        vdw=dict(sub,problem='van-der-waerden',bound='47/400')
+        listed=r.other_claims({'direct-issue-265':dict(route='issue',item=self.issue(265),submission=vdw,verification=proof)},{},{})['other-van-der-waerden']['claims']
+        self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),
+                         ('direct-issue-265','47/400','47/400','W_r(k)>k^{(47/400)k\\lfloor\\log_2r\\rfloor}'))
+        self.assertIn('BigOSpeedrun.VanDerWaerden.Bound (47/400)',listed[0]['proofScope'])
+        long_c=dict(vdw,bound=str(10**30+7)+'/'+str(10**31+3))
+        listed=r.other_claims({'direct-issue-266':dict(route='issue',item=self.issue(266),submission=long_c,verification=proof)},{},{})['other-van-der-waerden']['claims']
+        self.assertEqual(listed[0]['display'],'\\approx1\\cdot10^{-1}')
+        self.assertIn('1\\cdot10^{-1}',listed[0]['bound'])
         # Heilbronn (verifier #105): a saving, higher is better. The shown value is rounded down, never up.
         heilbronn=dict(sub,problem='heilbronn-triangle',bound='2/100866719')
         listed=r.other_claims({'direct-issue-81':dict(route='issue',item=self.issue(81),submission=heilbronn,verification=proof)},{},{})['other-heilbronn-triangle']['claims']

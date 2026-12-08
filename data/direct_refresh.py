@@ -42,7 +42,12 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
     # Verifier #244: Nj selected edges, a whole number; fewer is better (the row's form Nj\le value).
     'unit-distance-grid':dict(bound='Nj\\le {value}',statement='GridRefinement.Bound.{0}'),
     # Verifier #249: the fraction c of E[R] >= c E[OPT]; a larger fraction is better, so the shown value is rounded down.
-    'matroid-prophet':dict(bound='\\mathbb{{E}}[R]\\ge {value}\\mathbb{{E}}[\\mathrm{{OPT}}]',statement='OAI.MatroidProphet.Bound',higher=True)}
+    'matroid-prophet':dict(bound='\\mathbb{{E}}[R]\\ge {value}\\mathbb{{E}}[\\mathrm{{OPT}}]',statement='OAI.MatroidProphet.Bound',higher=True),
+    # Verifier #259: the coefficient c of W_r(k) > k^{{c k \\lfloor\\log_2 r\\rfloor}}; a larger c is better, so the shown value is rounded down.
+    # Verifier #259: the coefficient c of W_r(k) > k^{{c k floor(log2 r)}}; a larger c is better. The hand rows of this
+    # board show the exact fraction (1/9, 1/25), so a short exact coefficient shows as it is (exact) and a long one
+    # falls back to the rounded-down decimal, as on the other higher-is-better rows.
+    'van-der-waerden':dict(bound='W_r(k)>k^{{({value})k\\lfloor\\log_2r\\rfloor}}',statement='BigOSpeedrun.VanDerWaerden.Bound',higher=True,exact=24)}
 # These hosted smoke identities are permanently excluded, even after label edits.
 SMOKE_NUMBERS={1,2}
 # A 'Not verified' report with one of these texts is not the final result of this version: it belongs to an
@@ -652,6 +657,9 @@ def other_claims(claims,withdrawn,notes):
         require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}',login),'Invalid submitter login')
         row=OTHER[sub['problem']]
         shown,display=display_down(sub['bound']) if row.get('higher') else (display_up(sub['bound']),)*2
+        # A row whose hand claims show the exact fraction (van der Waerden): a short exact bound shows as it is, with no
+        # rounding, so the table compares at a glance. A long one keeps the rounded decimal.
+        if row.get('exact') and len(sub['bound'])<=row['exact']:shown=display=sub['bound']
         note=notes.get(key,{}).get('text','')
         require(not re.search(r'[<>&]',note),'A credit note has a character (< > &) that the page cannot show as text')
         # A reviewed credit (data/direct-notes.json authors, a lead decision): the GitHub logins credited for the

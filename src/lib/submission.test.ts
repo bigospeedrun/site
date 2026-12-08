@@ -33,7 +33,12 @@ test('the Other rows with a submit line are the rows with a reviewed verifier pr
   const boards: Record<string, string> = {dft: 'exact-dft', '3sum': '3sum', apsp: 'apsp', 'subset-sum': 'subset-sum', 'directed-sssp': 'directed-sssp', '3sat': '3sat', dft233: 'exact-dft'};
   // Each Big O board profile has the verifier submit route on its race page.
   for (const [key, slug] of Object.entries(boards)) assert.ok(trust.profiles[key] && verifierProblems.has(slug), key);
-  const other = Object.keys(trust.profiles).filter(key => !(key in boards)).sort();
+  // A reviewed profile whose verifier route is not open yet (the verifier keeps it in submissions.CLOSED until its
+  // maintainer smoke passes): the row has no submit line before the opening commit. Van der Waerden, verifier #259,
+  // 2026-12-08: the statement, the profile and the form option exist; the route does not.
+  const notOpenYet = new Set(['van-der-waerden']);
+  const other = Object.keys(trust.profiles).filter(key => !(key in boards) && !notOpenYet.has(key)).sort();
+  for (const key of notOpenYet) assert.ok(trust.profiles[key] && !(key in verifierOtherRows), key);
   assert.deepEqual(Object.keys(verifierOtherRows).sort(), other);
   assert.deepEqual(other, ['average-sensitivity', 'catalan', 'heilbronn-triangle', 'matroid-prophet', 'prime-gaps', 'snaky', 'unit-distance-grid']);
   assert.equal(verifierIssueUrl, 'https://github.com/bigospeedrun/verifier/issues/new?template=lean-submission.yml');
