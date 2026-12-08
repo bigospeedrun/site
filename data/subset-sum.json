@@ -415,6 +415,55 @@
         "checked_at": "2026-12-04T15:49:04.868482Z",
         "receipt_path": "sources/direct-issue-246-47357602229-1.json"
       }
+    },
+    {
+      "id": "direct-issue-265",
+      "kind": "improvement",
+      "score": "49990477/100000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-08T15:49:29Z",
+      "spec_version": "1",
+      "title": "emre9690 direct subset-sum submission",
+      "authors": [
+        {
+          "name": "OpenAI",
+          "url": "https://github.com/openai"
+        },
+        {
+          "name": "4latte",
+          "url": "https://github.com/pompompur-in"
+        },
+        {
+          "name": "Chiikabu Labs"
+        },
+        {
+          "name": "emre9690",
+          "url": "https://github.com/emre9690"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/issues/246"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/265",
+      "source_commit": "b7d54a1fcdbbac35661f3ee10c52937736abe705",
+      "artifact": {
+        "path": "sources/direct-issue-265-submission.json",
+        "sha256": "db1a8f9c121b00ea188a0051ed34bc17226022a35b63ffb74968dd4b9b338507"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/265",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-08T15:49:29Z",
+      "site_observed_at": "2026-12-08T16:19:38Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/emre9690/math/tree/b7d54a1fcdbbac35661f3ee10c52937736abe705"
+      }
     }
   ],
   "record_metadata": {
@@ -605,7 +654,26 @@
       "refiled_by": "Ported by emre9690",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47357602229",
       "verification": "passed"
+    },
+    "direct-issue-265": {
+      "checked_at": "2026-12-08",
+      "source_url": "https://github.com/emre9690/math/tree/b7d54a1fcdbbac35661f3ee10c52937736abe705",
+      "repo": "emre9690/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-12-08T15:49:29Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/265",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "A refinement of the Lean Verified proof of verifier issue 246, a port of issue 226 (algorithm: OpenAI; Lean formalization: 4latte and Chiikabu Labs). emre9690 sharpened the time analysis: the block-pattern count and the per-block rounding factor are shown to be subexponential, so the whole-run rate falls to \\(0.4999+5/2^{20}\\) and the stated exponent to 0.49990477. The algorithm and its parameters are unchanged. The README says that Claude Duet by Anthropic assisted the original formalization.",
+      "verification": "pending"
     }
   },
-  "updated_at": "2026-12-08T00:20:49Z"
+  "updated_at": "2026-12-08T16:19:38Z"
 }
