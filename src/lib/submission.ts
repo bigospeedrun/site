@@ -21,6 +21,7 @@ export const verifierOtherRows: Readonly<Record<string, {guide?: string}>> = {
   'prime-gaps': {},
   'unit-distance-grid': {},
   'matroid-prophet': {},
+  'van-der-waerden': {},
 };
 
 export function submissionRoute(problem: Pick<Problem, 'slug' | 'repos'>) {
