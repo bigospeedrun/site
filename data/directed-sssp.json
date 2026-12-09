@@ -448,6 +448,49 @@
       }
     },
     {
+      "id": "direct-issue-290",
+      "kind": "improvement",
+      "score": "n log^2 ; n log^3",
+      "score_relation": "attained",
+      "tier": "verified",
+      "submitted_at": "2026-12-09T20:11:51Z",
+      "spec_version": "1",
+      "title": "mvp593 direct directed-sssp submission",
+      "authors": [
+        {
+          "name": "mvp593",
+          "url": "https://github.com/mvp593"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/issues/158"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/290",
+      "source_commit": "e42e51aa484d9c9de68a6f4921058b7f8cf7b4b5",
+      "artifact": {
+        "path": "sources/direct-issue-290-submission.json",
+        "sha256": "f752b10f41862ade97e517949143efbe07c7f9f94119619176438309de7e7afd"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/290",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-09T20:11:51Z",
+      "site_observed_at": "2026-12-09T22:21:33Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/mvp593/math/blob/e42e51aa484d9c9de68a6f4921058b7f8cf7b4b5/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-09T21:33:28.859354Z",
+        "receipt_path": "sources/direct-issue-290-48407328548-1.json"
+      }
+    },
+    {
       "id": "direct-issue-291",
       "kind": "improvement",
       "score": "n log^3 ; n log^4",
@@ -488,6 +531,49 @@
         "state": "passed",
         "checked_at": "2026-12-09T21:03:18.190953Z",
         "receipt_path": "sources/direct-issue-291-48401602098-1.json"
+      }
+    },
+    {
+      "id": "direct-issue-292",
+      "kind": "improvement",
+      "score": "n log^4 ; n log^5",
+      "score_relation": "attained",
+      "tier": "verified",
+      "submitted_at": "2026-12-09T20:11:52Z",
+      "spec_version": "1",
+      "title": "mvp593 direct directed-sssp submission",
+      "authors": [
+        {
+          "name": "mvp593",
+          "url": "https://github.com/mvp593"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/issues/158"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/292",
+      "source_commit": "3294ae38e026f7e47e106363bb6f554794d4b942",
+      "artifact": {
+        "path": "sources/direct-issue-292-submission.json",
+        "sha256": "79ecc79dedc23f8fddd682d287904e863a86a7b06628cb9c0a5f8b59ac729eb8"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/292",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-09T20:11:52Z",
+      "site_observed_at": "2026-12-09T22:21:33Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/mvp593/math/blob/3294ae38e026f7e47e106363bb6f554794d4b942/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-09T21:52:04.158476Z",
+        "receipt_path": "sources/direct-issue-292-48410719069-1.json"
       }
     }
   ],
@@ -662,6 +748,26 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47379291007",
       "verification": "passed"
     },
+    "direct-issue-290": {
+      "checked_at": "2026-12-09",
+      "source_url": "https://github.com/mvp593/math/blob/e42e51aa484d9c9de68a6f4921058b7f8cf7b4b5/Submission.lean",
+      "repo": "mvp593/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "directed-sssp/comparison-addition-sparse/v1",
+      "publication_date": "2026-12-09T20:11:51Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/290",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{2}\\), which gives time \\(n\\log^{3} n\\) with at most \\(n\\log^{2} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs.",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48407328548",
+      "verification": "passed"
+    },
     "direct-issue-291": {
       "checked_at": "2026-12-09",
       "source_url": "https://github.com/mvp593/math/blob/a0fb0908869af2f0780a6b735dd290de71a454a8/Submission.lean",
@@ -681,9 +787,29 @@
       "credit_note": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{3}\\), which gives time \\(n\\log^{4} n\\) with at most \\(n\\log^{3} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48401602098",
       "verification": "passed"
+    },
+    "direct-issue-292": {
+      "checked_at": "2026-12-09",
+      "source_url": "https://github.com/mvp593/math/blob/3294ae38e026f7e47e106363bb6f554794d4b942/Submission.lean",
+      "repo": "mvp593/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "directed-sssp/comparison-addition-sparse/v1",
+      "publication_date": "2026-12-09T20:11:52Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/292",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{4}\\), which gives time \\(n\\log^{5} n\\) with at most \\(n\\log^{4} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs.",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48410719069",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-09T21:20:39Z",
+  "updated_at": "2026-12-09T22:21:33Z",
   "chart": {
     "ticks": [
       "n log^1/4",

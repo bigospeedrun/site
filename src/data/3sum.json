@@ -624,44 +624,6 @@
       }
     },
     {
-      "id": "direct-issue-297",
-      "kind": "improvement",
-      "score": "9601397040923719/5000000000000000",
-      "score_relation": "attained",
-      "tier": "claimed",
-      "submitted_at": "2026-12-09T20:13:55Z",
-      "spec_version": "1",
-      "title": "mvp593 direct 3sum submission",
-      "authors": [
-        {
-          "name": "mvp593",
-          "url": "https://github.com/mvp593"
-        }
-      ],
-      "predecessors": [
-        "https://github.com/bigospeedrun/verifier/issues/229"
-      ],
-      "submission_url": "https://github.com/bigospeedrun/verifier/issues/297",
-      "source_commit": "6b96251ea40fd8dc754527f723998e05340221a6",
-      "artifact": {
-        "path": "sources/direct-issue-297-submission.json",
-        "sha256": "7dd00ef7e0f047c0ac64a13702f4becf85179b4aaa2f926777dd12e12261cb3e"
-      },
-      "evidence": {
-        "paper_url": "https://github.com/bigospeedrun/verifier/issues/297",
-        "theorem": "Race.bound",
-        "certificate_path": null
-      },
-      "dependencies": [],
-      "upstream_status": "open",
-      "upstream_status_at": "2026-12-09T20:13:55Z",
-      "site_observed_at": "2026-12-09T20:19:51Z",
-      "source": {
-        "kind": "repo-artifact",
-        "url": "https://github.com/mvp593/math/tree/6b96251ea40fd8dc754527f723998e05340221a6"
-      }
-    },
-    {
       "id": "direct-issue-31",
       "kind": "improvement",
       "score": "192027945701/100000000000",
@@ -702,6 +664,42 @@
         "state": "passed",
         "checked_at": "2026-10-21T05:44:29.422147Z",
         "receipt_path": "sources/direct-issue-31-39540466007-1.json"
+      }
+    },
+    {
+      "id": "direct-issue-312",
+      "kind": "improvement",
+      "score": "4800698520461859/2500000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-09T21:30:54Z",
+      "spec_version": "1",
+      "title": "mvp593 direct 3sum submission",
+      "authors": [
+        {
+          "name": "mvp593",
+          "url": "https://github.com/mvp593"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/312",
+      "source_commit": "9f6d8a41776849dd4f07553fbf1c598e3bb12bfa",
+      "artifact": {
+        "path": "sources/direct-issue-312-submission.json",
+        "sha256": "f4fd2fdf3f5e0d9298b6cac6b354333fdb57a7bbf4ae2989eedc932e61cde958"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/312",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-09T21:30:54Z",
+      "site_observed_at": "2026-12-09T22:21:33Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/mvp593/math/tree/9f6d8a41776849dd4f07553fbf1c598e3bb12bfa"
       }
     },
     {
@@ -1217,25 +1215,6 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39469071264",
       "verification": "passed"
     },
-    "direct-issue-297": {
-      "checked_at": "2026-12-09",
-      "source_url": "https://github.com/mvp593/math/tree/6b96251ea40fd8dc754527f723998e05340221a6",
-      "repo": "mvp593/math",
-      "site_badge": false,
-      "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
-      "comparison_key": "3sum/word-ram/v1",
-      "publication_date": "2026-12-09T20:13:55Z",
-      "publication_date_precision": "date-time",
-      "publication_date_role": "Submission opened",
-      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/297",
-      "direct_submission": true,
-      "route": "issue",
-      "credit_note": "Max Petersen lowers the proved exponent to 1.9202794081847438 in his Lean Verified 1.9202794081847461 proof (issue 229), Wang-jiong-han's proof as ported in issue 210, by narrowing logarithm intervals and retuning parameters. The weighted cache and every proof step are Wang-jiong-han's, on c0ldzy17's construction with Joshua Wharton's numerical certificates and Hrishik Sai Bojnal's parameter refinements.",
-      "verification": "pending"
-    },
     "direct-issue-31": {
       "checked_at": "2026-12-09",
       "source_url": "https://github.com/fringewidth/3sum-bound/blob/d13cca02e9d682815dc62f9efe4718960a555365/Submission.lean",
@@ -1255,6 +1234,24 @@
       "credit_note": "Hrishik Sai Bojnal lowers the proved exponent to 1.92027945701 with sharper margins in their own Lean Verified 1.920279461 proof. The construction and the proof steps are c0ldzy17's, through Hrishik Sai Bojnal's 1.9203 proof and Joshua Wharton's tighter logarithm and entropy certificates; Hrishik Sai Bojnal changed 16 of the 1201 Lean files of the proof, which hold the margins and the exported bound.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39540466007",
       "verification": "passed"
+    },
+    "direct-issue-312": {
+      "checked_at": "2026-12-09",
+      "source_url": "https://github.com/mvp593/math/tree/9f6d8a41776849dd4f07553fbf1c598e3bb12bfa",
+      "repo": "mvp593/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-09T21:30:54Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/312",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
     },
     "direct-issue-35": {
       "checked_at": "2026-12-09",
@@ -1375,5 +1372,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-09T21:20:39Z"
+  "updated_at": "2026-12-09T22:21:33Z"
 }

@@ -6058,21 +6058,6 @@
             "bound": "O(n log^(1 - 0.0012661185) n)"
           },
           {
-            "id": "direct-issue-307",
-            "score": "1/2",
-            "relation": "strict-upper-bound",
-            "evidence": "Claimed",
-            "authors": [
-              "Max Petersen"
-            ],
-            "bound": "O(n sqrt(log n) e^(2.2076 sqrt(log log n)))",
-            "rateConstant": "9409002501120211902568056984452382989669/4262110802794192620739628339405243827532",
-            "verification": {
-              "state": "pending",
-              "since": "2026-12-09T20:57:16Z"
-            }
-          },
-          {
             "id": "direct-pr-156",
             "score": "31415926535897932384626433/10000000000000000000000000000",
             "relation": "attained",
@@ -6275,7 +6260,7 @@
         "slug": "3sum",
         "name": "3SUM",
         "url": "https://bigospeedrun.com/3sum",
-        "leader": "direct-issue-297",
+        "leader": "direct-issue-312",
         "direction": "lower",
         "records": [
           {
@@ -6401,20 +6386,6 @@
             "bound": "O(n^1.920279461)"
           },
           {
-            "id": "direct-issue-297",
-            "score": "9601397040923719/5000000000000000",
-            "relation": "attained",
-            "evidence": "Claimed",
-            "authors": [
-              "Max Petersen"
-            ],
-            "bound": "O(n^1.9202794081847438)",
-            "verification": {
-              "state": "pending",
-              "since": "2026-12-09T20:13:55Z"
-            }
-          },
-          {
             "id": "direct-issue-31",
             "score": "192027945701/100000000000",
             "relation": "attained",
@@ -6423,6 +6394,20 @@
               "Hrishik Sai Bojnal"
             ],
             "bound": "O(n^1.92027945701)"
+          },
+          {
+            "id": "direct-issue-312",
+            "score": "4800698520461859/2500000000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "O(n^1.9202794081847436)",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-09T21:30:54Z"
+            }
           },
           {
             "id": "direct-issue-35",
@@ -6941,7 +6926,9 @@
           "direct-issue-147",
           "direct-issue-213",
           "direct-issue-247",
-          "direct-issue-291"
+          "direct-issue-290",
+          "direct-issue-291",
+          "direct-issue-292"
         ],
         "recordRows": [
           "directed-sssp-2026"
@@ -7023,6 +7010,16 @@
             "bound": "O(n^(3/2)) for m <= n^(3/2)"
           },
           {
+            "id": "direct-issue-290",
+            "score": "n log^2 ; n log^3",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "O(n log^3 n) for m <= n log^2 n"
+          },
+          {
             "id": "direct-issue-291",
             "score": "n log^3 ; n log^4",
             "relation": "attained",
@@ -7031,6 +7028,16 @@
               "Max Petersen"
             ],
             "bound": "O(n log^4 n) for m <= n log^3 n"
+          },
+          {
+            "id": "direct-issue-292",
+            "score": "n log^4 ; n log^5",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "O(n log^5 n) for m <= n log^4 n"
           }
         ],
         "table": "big-o"
@@ -8326,7 +8333,7 @@
         "slug": "other-average-sensitivity",
         "name": "Average sensitivity",
         "url": "https://bigospeedrun.com/other/average-sensitivity",
-        "leader": "direct-issue-269:797884560802865355879892119868763737/250000000000000000000000000000000000",
+        "leader": "giraudin:1197/500",
         "table": "other-bounds",
         "direction": "lower",
         "records": [
@@ -8507,6 +8514,17 @@
             ],
             "bound": "AS(f) ≤ 3.191539d sqrt(n)",
             "display": "3.191539"
+          },
+          {
+            "id": "giraudin:1197/500",
+            "score": "1197/500",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "David Niedbala Giraudin"
+            ],
+            "bound": "AS(f) ≤ 2.394d sqrt(n)",
+            "display": "2.394"
           },
           {
             "id": "direct-issue-212:353514424368353/110766156451452",
@@ -8734,7 +8752,7 @@
         "slug": "other-van-der-waerden",
         "name": "Van der Waerden numbers",
         "url": "https://bigospeedrun.com/other/van-der-waerden",
-        "leader": "direct-issue-285:94961/800000",
+        "leader": "direct-issue-286:192859/1600000",
         "table": "other-bounds",
         "direction": "higher",
         "records": [
@@ -8858,6 +8876,17 @@
             ],
             "bound": "W_r(k) > k^((94961/800000)k floor(log_2r))",
             "display": "94961/800000"
+          },
+          {
+            "id": "direct-issue-286:192859/1600000",
+            "score": "192859/1600000",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "W_r(k) > k^((192859/1600000)k floor(log_2r))",
+            "display": "192859/1600000"
           }
         ]
       },
@@ -10784,6 +10813,14 @@
     },
     {
       "key": "[\"3sum\",\"direct-issue-297\",\"9601397040923719/5000000000000000\",\"attained\"]:record",
+      "slug": "3sum",
+      "authors": [
+        "Max Petersen"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"3sum\",\"direct-issue-312\",\"4800698520461859/2500000000000000\",\"attained\"]:record",
       "slug": "3sum",
       "authors": [
         "Max Petersen"
