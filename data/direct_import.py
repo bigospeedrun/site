@@ -52,9 +52,13 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             # An Other bounds row (verifier profile van-der-waerden, verifier #259, not open yet): the coefficient c of
             # W_r(k) > k^(c k floor(log2 r)), 0 < c <= 1000 as in the profile. A larger c is better. The upper end is a form
             # sanity limit, not a mathematical gate (Lead, 2026-12-08): a coefficient without a proof fails the build.
-            'van-der-waerden': ('other/van-der-waerden', 1000)}
+            'van-der-waerden': ('other/van-der-waerden', 1000),
+            # An Other bounds row (verifier profile critical-line-zeros, verifier #264, not open yet): the coefficient c of
+            # kappa* >= c (the share of zeta zeros that are simple and on the critical line), 0 < c <= 1 as in the profile.
+            # A larger c is better.
+            'critical-line-zeros': ('other/critical-line-zeros', 1)}
 # Problems where a larger bound is better (a saving), as the verifier's HIGHER: the weakest bound of the range is 0.
-HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet', 'van-der-waerden'}
+HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet', 'van-der-waerden', 'critical-line-zeros'}
 # At most 40 digits per integer of a bound (Lead decision, 2026-10-21, issue #35: a reduced 3SUM bound needed 19).
 # A Heilbronn saving with a full proof can be very small (1/(100000 K) has a 237-digit denominator): 300 (Lead,
 # 2026-11-03, verifier #105), as the verifier's BOUND_DIGITS.
@@ -181,6 +185,12 @@ def normalize(value):
     require(value['problem'] != 'matroid-prophet' or bound > 0, 'Matroid prophet bound must be positive')
     # A van der Waerden coefficient must be positive (verifier ZERO_REFUSED): Bound 0 is the trivial 1 < W r k.
     require(value['problem'] != 'van-der-waerden' or bound > 0, 'Van der Waerden bound must be positive')
+    # A critical-line coefficient must be positive (verifier ZERO_REFUSED): Bound 0 needs no proof (bound_zero).
+    require(value['problem'] != 'critical-line-zeros' or bound > 0, 'Critical-line zeros bound must be positive')
+    # The verifier FLOOR (Reviewer and Lead, 2026-12-09, verifier #264): a critical-line bound must beat Anthropic's Lean
+    # Verified H (maintainer binding, which the gate cannot read): c > H, checked as c >= 0.672500703679412, H rounded UP.
+    require(value['problem'] != 'critical-line-zeros' or bound >= Fraction(672500703679412, 10**15),
+            'Critical-line zeros bound must be at least 0.672500703679412 (above H)')
     require(isinstance(value['repo_url'], str) and re.fullmatch(r'https://github\.com/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}', value['repo_url']), 'Invalid source repository')
     require(isinstance(value['commit'], str) and re.fullmatch(r'[0-9a-f]{40}', value['commit']), 'Invalid source commit')
     authors = value['authors']
@@ -307,6 +317,8 @@ theorem Race.bound : ∃ order solve W, DFTProgram order solve W ∧
         target = f'theorem Race.bound : OAI.MatroidProphet.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == 'van-der-waerden':
         target = f'theorem Race.bound : BigOSpeedrun.VanDerWaerden.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
+    elif submission['problem'] == 'critical-line-zeros':
+        target = f'theorem Race.bound : BigOSpeedrun.CriticalLineZeros.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == 'heilbronn-triangle':
         target = f'theorem Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == '3sat':

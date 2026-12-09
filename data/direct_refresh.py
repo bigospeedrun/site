@@ -47,7 +47,11 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
     # Verifier #259: the coefficient c of W_r(k) > k^{{c k floor(log2 r)}}; a larger c is better. The hand rows of this
     # board show the exact fraction (1/9, 1/25), so a short exact coefficient shows as it is (exact) and a long one
     # falls back to the rounded-down decimal, as on the other higher-is-better rows.
-    'van-der-waerden':dict(bound='W_r(k)>k^{{({value})k\\lfloor\\log_2r\\rfloor}}',statement='BigOSpeedrun.VanDerWaerden.Bound',higher=True,exact=24)}
+    'van-der-waerden':dict(bound='W_r(k)>k^{{({value})k\\lfloor\\log_2r\\rfloor}}',statement='BigOSpeedrun.VanDerWaerden.Bound',higher=True,exact=24),
+    # Verifier #264: the coefficient c of kappa* >= c, 0 < c <= 1; a larger c is better. The rounded-down form
+    # d.ddddd\cdot10^{-1} reads badly for a share below 1, so a short exact fraction shows as it is (exact, as van der
+    # Waerden: 19/27), and a long one falls back to the rounded-down decimal.
+    'critical-line-zeros':dict(bound='\\kappa^{{*}}\\ge {value}',statement='BigOSpeedrun.CriticalLineZeros.Bound',higher=True,exact=24)}
 # These hosted smoke identities are permanently excluded, even after label edits.
 SMOKE_NUMBERS={1,2}
 # A 'Not verified' report with one of these texts is not the final result of this version: it belongs to an

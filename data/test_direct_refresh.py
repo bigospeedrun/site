@@ -1115,6 +1115,16 @@ class RefreshTests(unittest.TestCase):
         listed=r.other_claims({'direct-issue-266':dict(route='issue',item=self.issue(266),submission=long_c,verification=proof)},{},{})['other-van-der-waerden']['claims']
         self.assertEqual(listed[0]['display'],'\\approx1\\cdot10^{-1}')
         self.assertIn('1\\cdot10^{-1}',listed[0]['bound'])
+        # Zeta zeros on the critical line (verifier #264): the coefficient c of kappa* >= c, higher is better. A short exact
+        # fraction shows as it is, a long one as the rounded-down decimal.
+        clz=dict(sub,problem='critical-line-zeros',bound='19/27')
+        listed=r.other_claims({'direct-issue-270':dict(route='issue',item=self.issue(270),submission=clz,verification=proof)},{},{})['other-critical-line-zeros']['claims']
+        self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),
+                         ('direct-issue-270','19/27','19/27','\\kappa^{*}\\ge 19/27'))
+        self.assertIn('BigOSpeedrun.CriticalLineZeros.Bound (19/27)',listed[0]['proofScope'])
+        long_c=dict(clz,bound=str(10**30+7)+'/'+str(10**31+3))
+        listed=r.other_claims({'direct-issue-271':dict(route='issue',item=self.issue(271),submission=long_c,verification=proof)},{},{})['other-critical-line-zeros']['claims']
+        self.assertEqual(listed[0]['display'],'\\approx1\\cdot10^{-1}')
         # Heilbronn (verifier #105): a saving, higher is better. The shown value is rounded down, never up.
         heilbronn=dict(sub,problem='heilbronn-triangle',bound='2/100866719')
         listed=r.other_claims({'direct-issue-81':dict(route='issue',item=self.issue(81),submission=heilbronn,verification=proof)},{},{})['other-heilbronn-triangle']['claims']

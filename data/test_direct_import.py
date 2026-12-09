@@ -375,6 +375,39 @@ class DirectImportTests(unittest.TestCase):
         # No Lean Verified row on the board yet, so the gate is the weakest bound of the range: every positive c runs.
         self.assertEqual((gate.range_end('van-der-waerden'),gate.open_rank('van-der-waerden')),(0,-1))
 
+    def test_critical_line_zeros_target_and_reviewed_statement(self):
+        # Verifier #264 (Lead GO 2026-12-09): the coefficient c of kappa* >= c, 0 < c <= 1, larger is better (HIGHER). The
+        # route is not open yet (the verifier keeps it in submissions.CLOSED until its maintainer smoke), so there is no
+        # receipt to pin; the target bytes come from the reviewed statement and the verifier's own generator.
+        trust=json.loads((FIXTURES.parent/'direct-trust.json').read_text())
+        profile=trust['profiles']['critical-line-zeros']
+        raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
+        self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
+        self.assertEqual((profile['challenge_file'],profile['maximum'],profile['lean_toolchain'],profile['bound_kind']),
+                         ('challenges/other-critical-line-zeros/Statement.lean','1','leanprover/lean4:v4.33.0-rc2','coefficient'))
+        self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'CriticalLineZerosStatement.lean')
+        self.assertEqual(profile['source_lean_options'],{'autoImplicit':True,'maxSynthPendingDepth':3})
+        self.assertNotIn('runner',profile)
+        self.assertEqual(gate.PROBLEMS['critical-line-zeros'],('other/critical-line-zeros',1))
+        self.assertIn('critical-line-zeros',gate.HIGHER)
+        # The statement carries Anthropic's definition layer and adds only Bound.
+        text=raw.decode()
+        self.assertIn('def Bound (c : \u211a) : Prop :=',text)
+        self.assertIn('((c : \u211d) - \u03b5) * (Ncount 0 T : \u211d) \u2264 N0simple 0 T',text)
+        sub=dict(schema_version=1,problem='critical-line-zeros',bound='19/27',repo_url='https://github.com/u/p',commit='a'*40,authors=[])
+        generated=gate.challenge_bytes(gate.normalize(sub),raw)
+        self.assertTrue(generated.startswith(raw))
+        self.assertTrue(generated.endswith('theorem Race.bound : BigOSpeedrun.CriticalLineZeros.Bound ((19 : \u211a) / 27) := by\n  sorry\n'.encode()))
+        for bound in ['19/27','1','27/40','168125175919853/250000000000000']:
+            with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
+        # 0.672500703679412 <= c <= 1 (the verifier FLOOR, H rounded up, so every accepted c beats Anthropic's Lean Verified
+        # H), at most 40 digits per integer.
+        for bound in ['0','0/1','2','28/27','1/1'+'0'*40,'1/2','2/3','672500703679411/1000000000000000','6725007036794113/10000000000000000']:
+            with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        # The gate reads only the claims of the row file; the maintainer binding of Anthropic's row is not one, so the gate
+        # is the weakest bound of the range.
+        self.assertEqual((gate.range_end('critical-line-zeros'),gate.open_rank('critical-line-zeros')),(0,-1))
+
     def test_heilbronn_target_and_reviewed_statement(self):
         # Verifier #105: the saving eta, 0 < eta <= 5/6, and a higher saving is better (HIGHER, as in the verifier).
         # The receipts of the test runs on verifier e5890d5 give the generated challenges: 1/50893237 cc485a03
