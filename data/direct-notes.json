@@ -813,8 +813,8 @@
         }
       }
     },
-    "direct-issue-313": {
-      "text": "Max Petersen's Lean proof at about \\(5.16330\\cdot10^{-10}\\), above his \\(5.11550\\cdot10^{-10}\\) (verifier issue 274). What is new is a phase-restricted branch: the fine-grid maximum branch is taken only in the first 400 of 65536 phases. It formalizes Qiuyu Chen's proof, which uses OpenAI's construction and Ryan Shea's refinements. The verifier checks the board's statement.",
+    "direct-issue-317": {
+      "text": "Max Petersen's Lean proof of the coefficient \\(7949873/64000000\\), above his \\(192859/1600000\\) (verifier issue 286): the same proof with new exponent parameters (dimension exponent \\(1599/3200\\), tail exponent \\(3997/8000\\)) and a sharper short-run scale bound (30 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb).",
       "credit": {
         "author": "Max Petersen",
         "names": [
@@ -825,8 +825,8 @@
         }
       }
     },
-    "direct-issue-314": {
-      "text": "Max Petersen's Lean proof of the coefficient \\(3971953/32000000\\), above his \\(192859/1600000\\) (verifier issue 286): the same proof with new exponent parameters (dimension exponent \\(799/1600\\), tail exponent \\(1997/4000\\)) and a sharper short-run scale bound (30 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb).",
+    "direct-issue-318": {
+      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.58\\), below his \\(267.82628085\\) (verifier issue 236): the same shifted-column proof, with the contour certificate refined from 128 to 4096 cells, the contour radius changed from \\(7/8\\) to \\(225/256\\), and both cell certificates checked by the Lean kernel. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction.",
       "credit": {
         "author": "Max Petersen",
         "names": [
@@ -837,8 +837,20 @@
         }
       }
     },
-    "direct-issue-315": {
-      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.59\\), below his \\(267.82628085\\) (verifier issue 236): the same shifted-column proof, with the contour certificate refined from 128 to 2048 cells, the contour radius changed from \\(7/8\\) to \\(225/256\\), and both cell certificates checked by the Lean kernel. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction.",
+    "direct-issue-319": {
+      "text": "Max Petersen's Lean proof of the coefficient \\(6/\\sqrt{2\\pi}\\approx2.3937\\) with a closer rational above it (40-digit numerator and denominator), about \\(5\\cdot10^{-41}\\) below his first proof of it (verifier issue 311). The mathematics is David Niedbala Giraudin's agent-assisted preprint (Hexagon 2611.00439, with Claude). Max Petersen formalized it on MultiAgency swarm's weighted-grading proof (as ported in issue 212).",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-320": {
+      "text": "Max Petersen's Lean proof at about \\(5.16344\\cdot10^{-10}\\), above his \\(5.11550\\cdot10^{-10}\\) (verifier issue 274). What is new is a phase-restricted branch: the fine-grid maximum branch is taken only in the first 400 of 262144 phases. It formalizes Qiuyu Chen's proof, which uses OpenAI's construction and Ryan Shea's refinements. The verifier checks the board's statement.",
       "credit": {
         "author": "Max Petersen",
         "names": [
@@ -855,24 +867,28 @@
     "direct-pr-44": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed.",
     "direct-pr-46": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed.",
     "direct-issue-283": "Closed as superseded by verifier issue 312, by the same author, before its run.",
-    "direct-issue-287": "Closed as superseded by verifier issue 314, by the same author, before its run.",
-    "direct-issue-288": "Closed as superseded by verifier issue 314, by the same author, before its run.",
-    "direct-issue-298": "Closed as superseded by verifier issue 314, by the same author, before its run.",
-    "direct-issue-289": "Closed as superseded by verifier issue 313, by the same author, before its run.",
-    "direct-issue-284": "Closed as superseded by verifier issue 313, by the same author, after a cancelled run.",
-    "direct-issue-295": "Closed as superseded by verifier issue 313, by the same author, before its run.",
-    "direct-issue-299": "Closed as superseded by verifier issue 314, by the same author, before its run.",
-    "direct-issue-304": "Closed as superseded by verifier issue 314, by the same author, before its run.",
+    "direct-issue-287": "Closed as superseded by verifier issue 317, by the same author, before its run.",
+    "direct-issue-288": "Closed as superseded by verifier issue 317, by the same author, before its run.",
+    "direct-issue-298": "Closed as superseded by verifier issue 317, by the same author, before its run.",
+    "direct-issue-289": "Closed as superseded by verifier issue 320, by the same author, before its run.",
+    "direct-issue-284": "Closed as superseded by verifier issue 320, by the same author, after a cancelled run.",
+    "direct-issue-295": "Closed as superseded by verifier issue 320, by the same author, before its run.",
+    "direct-issue-299": "Closed as superseded by verifier issue 317, by the same author, before its run.",
+    "direct-issue-304": "Closed as superseded by verifier issue 317, by the same author, before its run.",
     "direct-issue-301": "Closed: its rate constant exceeds the form's 40-digit limit.",
     "direct-issue-303": "Closed: its bound exceeds the form's 40-digit limit.",
     "direct-issue-307": "Same constant as josephbebel's Lean Verified verifier issue 241.",
     "direct-issue-297": "Closed as superseded by verifier issue 312, by the same author, before its run.",
-    "direct-issue-300": "Closed as superseded by verifier issue 315, by the same author, before its run.",
-    "direct-issue-308": "Closed as superseded by verifier issue 315, by the same author, before its run.",
+    "direct-issue-300": "Closed as superseded by verifier issue 318, by the same author, before its run.",
+    "direct-issue-308": "Closed as superseded by verifier issue 318, by the same author, before its run.",
     "direct-issue-302": "Closed as superseded by verifier issue 311, by the same author, before its run.",
-    "direct-issue-305": "Closed as superseded by verifier issue 313, by the same author, before its run.",
-    "direct-issue-310": "Closed as superseded by verifier issue 313, by the same author, before its run.",
-    "direct-issue-306": "Closed as superseded by verifier issue 314, by the same author, before its run.",
-    "direct-issue-309": "Closed as superseded by verifier issue 314, by the same author, before its run."
+    "direct-issue-305": "Closed as superseded by verifier issue 320, by the same author, before its run.",
+    "direct-issue-310": "Closed as superseded by verifier issue 320, by the same author, before its run.",
+    "direct-issue-306": "Closed as superseded by verifier issue 317, by the same author, before its run.",
+    "direct-issue-309": "Closed as superseded by verifier issue 317, by the same author, before its run.",
+    "direct-issue-313": "Closed as superseded by verifier issue 320, by the same author, before its run.",
+    "direct-issue-316": "Closed as superseded by verifier issue 320, by the same author, before its run.",
+    "direct-issue-314": "Closed as superseded by verifier issue 317, by the same author, before its run.",
+    "direct-issue-315": "Closed as superseded by verifier issue 318, by the same author, before its run."
   }
 }
