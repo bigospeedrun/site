@@ -8,7 +8,7 @@ untrusted_path() files: submissions/ and auto-research*), and compares it with d
 
 - Without --write it only checks. It prints EQUAL, DIFFERS or none for the entry of COMMIT, and for each --profile NAME
   whether profiles[NAME] equals the verifier's profile of the same name at COMMIT (profiles/direct.json), or equals it except
-  the execution keys (runner, lake_workers_start), which the importer ignores. It also lists the profiles that differ. The
+  the execution keys (EXECUTION_KEYS of direct_import), which the importer ignores. It also lists the profiles that differ. The
   exit code is 0 only when every asked check is equal. A profile whose challenge_sha256 or challenge_file changes gets a WARNING (the statement file in
   data/direct-fixtures must change with it). A reviewer runs this on the pushed commit to check the entry of someone else.
 - With --write it adds the entry of COMMIT at the end of previous_controller_blobs (push order) and replaces
@@ -177,7 +177,7 @@ def main(argv=None, trust_path=TRUST):
         entry, state, parent, profiles = compare(trust, args.clone, commit, args.profile)
         print(f'{commit} {len(entry)} files; entry: {state}')
         for name, (state_of, theirs) in profiles.items():
-            print(f'profile {name}: ' + {'execution': 'equal except execution keys (runner, lake_workers_start)'}.get(state_of, state_of))
+            print(f'profile {name}: ' + {'execution': 'equal except execution keys'}.get(state_of, state_of))
             warning = statement_warning(trust, name, theirs, Path(trust_path).parent / 'direct-fixtures') if state_of == 'differs' else None
             if warning:
                 print(warning)

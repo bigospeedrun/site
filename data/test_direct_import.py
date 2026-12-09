@@ -879,7 +879,7 @@ class DirectImportTests(unittest.TestCase):
         # Lead 2026-12-02 (verifier 2049039): the chain caps and the first nanoda thread count are execution keys. A receipt
         # with other caps or threads, or none, still matches; any other key that differs still rejects.
         for extra in [{'chain':{'max_build_jobs':4,'max_check_jobs':6,'max_hours':30,'segment_parts':5}},{'nanoda_threads_start':2},
-                      {'chain':{'max_check_jobs':4},'nanoda_threads_start':1}]:
+                      {'chain':{'max_check_jobs':4},'nanoda_threads_start':1},{'large_check_swap':True}]:
             env=copy.deepcopy(self.env);env['receipt']['profile'].update(extra)
             with self.subTest(extra=extra):self.assertEqual(self.check(env=env)['decision'],'lean-verified')
         profile=self.env['receipt']['profile']

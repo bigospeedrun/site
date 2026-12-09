@@ -580,7 +580,10 @@ RUNNERS = ('github', 'github-split', 'github-chain')
 # checked: the statement, toolchain, axioms, tools and theorem names must still match, the chain's coverage rule and the
 # caps' ranges stay in the trusted verifier code that the controller blobs pin, and a chain receipt still matches only a
 # chain profile (same_profile). Receipts made before and after a cap change then match one reviewed profile.
-EXECUTION_KEYS = ('runner', 'lake_workers_start', 'chain', 'nanoda_threads_start')
+# The swap size of a split check job ('large_check_swap', verifier f8820f1, Lead 2026-12-09: critical-line zeros smoke v2
+# was OOM-killed with the 16 GiB swap full) is an execution key too: it sets how much disk the check units may page to,
+# not what is checked.
+EXECUTION_KEYS = ('runner', 'lake_workers_start', 'chain', 'nanoda_threads_start', 'large_check_swap')
 LAKE_WORKERS = (4, 3, 2, 1)
 
 def same_profile(actual, reviewed):
