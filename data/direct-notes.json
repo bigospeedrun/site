@@ -757,10 +757,6 @@
         }
       }
     },
-    "direct-issue-297": {
-      "predecessor": "https://github.com/bigospeedrun/verifier/issues/229",
-      "text": "Max Petersen lowers the proved exponent to 1.9202794081847438 in his Lean Verified 1.9202794081847461 proof (issue 229), Wang-jiong-han's proof as ported in issue 210, by narrowing logarithm intervals and retuning parameters. The weighted cache and every proof step are Wang-jiong-han's, on c0ldzy17's construction with Joshua Wharton's numerical certificates and Hrishik Sai Bojnal's parameter refinements."
-    },
     "direct-issue-290": {
       "predecessor": "https://github.com/bigospeedrun/verifier/issues/158",
       "text": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{2}\\), which gives time \\(n\\log^{3} n\\) with at most \\(n\\log^{2} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs."
@@ -780,56 +776,6 @@
     "direct-issue-294": {
       "predecessor": "https://github.com/bigospeedrun/verifier/issues/158",
       "text": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{6}\\), which gives time \\(n\\log^{7} n\\) with at most \\(n\\log^{6} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs."
-    },
-    "direct-issue-300": {
-      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.64\\), below his \\(267.82628085\\) (verifier issue 236): the same shifted-column proof, with the contour certificate refined from 128 to 2048 cells and checked by the Lean kernel. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction.",
-      "credit": {
-        "author": "Max Petersen",
-        "names": [
-          "Max Petersen"
-        ],
-        "accounts": {
-          "Max Petersen": "https://github.com/mvp593"
-        }
-      }
-    },
-    "direct-issue-302": {
-      "predecessor": "https://github.com/bigospeedrun/verifier/issues/212",
-      "text": "A port of MultiAgency swarm's Lean Verified proof, as ported in issue 212, with one constant changed: Max Petersen replaces the coefficient by a 38-digit fraction with a matching 45-digit lower bound for \\(\\pi\\), which lowers it below emre9690's (issue 269), to within \\(10^{-37}\\) of \\(8/\\sqrt{2\\pi}\\). The proof is MultiAgency swarm's, started from Anchen0823's Lean Verified proof; the coupling estimate is due to Prathmesh Lagdive, Vaibhav Aglave and Suraj Damre.",
-      "credit": {
-        "author": "MultiAgency swarm",
-        "names": [
-          "MultiAgency swarm"
-        ],
-        "accounts": {
-          "MultiAgency swarm": "https://github.com/darkhipo"
-        },
-        "refiledBy": "Ported by Max Petersen"
-      }
-    },
-    "direct-issue-305": {
-      "text": "Max Petersen's Lean proof at about \\(5.16274\\cdot10^{-10}\\), above his \\(5.11550\\cdot10^{-10}\\) (verifier issue 274). What is new is a phase-restricted branch: the fine-grid maximum branch is taken only in the first 400 of 16384 phases. It formalizes Qiuyu Chen's proof, which uses OpenAI's construction and Ryan Shea's refinements. The verifier checks the board's statement.",
-      "credit": {
-        "author": "Max Petersen",
-        "names": [
-          "Max Petersen"
-        ],
-        "accounts": {
-          "Max Petersen": "https://github.com/mvp593"
-        }
-      }
-    },
-    "direct-issue-306": {
-      "text": "Max Petersen's Lean proof of the coefficient \\(495499/4000000\\), above his \\(192859/1600000\\) (verifier issue 286): the same proof with new exponent parameters (dimension exponent \\(399/800\\), tail exponent \\(997/2000\\)) and a sharper short-run scale bound (30 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb).",
-      "credit": {
-        "author": "Max Petersen",
-        "names": [
-          "Max Petersen"
-        ],
-        "accounts": {
-          "Max Petersen": "https://github.com/mvp593"
-        }
-      }
     },
     "direct-issue-286": {
       "text": "Max Petersen's Lean proof of the coefficient \\(192859/1600000\\), above his \\(94961/800000\\) (verifier issue 285): the same proof with its parameters retuned (30 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb). The verifier checks the board's statement.",
@@ -854,23 +800,79 @@
           "Max Petersen": "https://github.com/mvp593"
         }
       }
+    },
+    "direct-issue-312": {
+      "text": "Max Petersen lowers the proved exponent to 1.9202794081847436 in his Lean Verified 1.9202794081847461 proof (issue 229), Wang-jiong-han's proof as ported in issue 210, by narrowing logarithm intervals and retuning parameters. The weighted cache and every proof step are Wang-jiong-han's, on c0ldzy17's construction with Joshua Wharton's numerical certificates and Hrishik Sai Bojnal's parameter refinements.",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-313": {
+      "text": "Max Petersen's Lean proof at about \\(5.16330\\cdot10^{-10}\\), above his \\(5.11550\\cdot10^{-10}\\) (verifier issue 274). What is new is a phase-restricted branch: the fine-grid maximum branch is taken only in the first 400 of 65536 phases. It formalizes Qiuyu Chen's proof, which uses OpenAI's construction and Ryan Shea's refinements. The verifier checks the board's statement.",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-314": {
+      "text": "Max Petersen's Lean proof of the coefficient \\(3971953/32000000\\), above his \\(192859/1600000\\) (verifier issue 286): the same proof with new exponent parameters (dimension exponent \\(799/1600\\), tail exponent \\(1997/4000\\)) and a sharper short-run scale bound (30 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb).",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-315": {
+      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.59\\), below his \\(267.82628085\\) (verifier issue 236): the same shifted-column proof, with the contour certificate refined from 128 to 2048 cells, the contour radius changed from \\(7/8\\) to \\(225/256\\), and both cell certificates checked by the Lean kernel. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction.",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
     }
   },
   "withdrawn": {
     "direct-pr-43": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed.",
     "direct-pr-44": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed.",
     "direct-pr-46": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed.",
-    "direct-issue-283": "Closed as superseded by verifier issue 297, by the same author, before its run.",
+    "direct-issue-283": "Closed as superseded by verifier issue 312, by the same author, before its run.",
     "direct-issue-287": "Closed as superseded by verifier issue 299, by the same author, before its run.",
     "direct-issue-288": "Closed as superseded by verifier issue 299, by the same author, before its run.",
     "direct-issue-298": "Closed as superseded by verifier issue 299, by the same author, before its run.",
     "direct-issue-289": "Closed as superseded by verifier issue 295, by the same author, before its run.",
-    "direct-issue-284": "Closed as superseded by verifier issue 305, by the same author, after a cancelled run.",
-    "direct-issue-295": "Closed as superseded by verifier issue 305, by the same author, before its run.",
-    "direct-issue-299": "Closed as superseded by verifier issue 306, by the same author, before its run.",
-    "direct-issue-304": "Closed as superseded by verifier issue 306, by the same author, before its run.",
+    "direct-issue-284": "Closed as superseded by verifier issue 313, by the same author, after a cancelled run.",
+    "direct-issue-295": "Closed as superseded by verifier issue 313, by the same author, before its run.",
+    "direct-issue-299": "Closed as superseded by verifier issue 314, by the same author, before its run.",
+    "direct-issue-304": "Closed as superseded by verifier issue 314, by the same author, before its run.",
     "direct-issue-301": "Closed: its rate constant exceeds the form's 40-digit limit.",
     "direct-issue-303": "Closed: its bound exceeds the form's 40-digit limit.",
-    "direct-issue-307": "Same constant as josephbebel's Lean Verified verifier issue 241."
+    "direct-issue-307": "Same constant as josephbebel's Lean Verified verifier issue 241.",
+    "direct-issue-297": "Closed as superseded by verifier issue 312, by the same author, before its run.",
+    "direct-issue-300": "Closed as superseded by verifier issue 315, by the same author, before its run.",
+    "direct-issue-308": "Closed as superseded by verifier issue 315, by the same author, before its run.",
+    "direct-issue-302": "Closed as superseded by verifier issue 311, by the same author, before its run.",
+    "direct-issue-305": "Closed as superseded by verifier issue 313, by the same author, before its run.",
+    "direct-issue-310": "Closed as superseded by verifier issue 313, by the same author, before its run.",
+    "direct-issue-306": "Closed as superseded by verifier issue 314, by the same author, before its run.",
+    "direct-issue-309": "Closed as superseded by verifier issue 314, by the same author, before its run."
   }
 }
