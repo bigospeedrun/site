@@ -968,43 +968,6 @@
       }
     },
     {
-      "id": "direct-issue-307",
-      "kind": "improvement",
-      "score": "1/2",
-      "score_relation": "strict-upper-bound",
-      "rate_constant": "9409002501120211902568056984452382989669/4262110802794192620739628339405243827532",
-      "tier": "claimed",
-      "submitted_at": "2026-12-09T20:57:16Z",
-      "spec_version": "1",
-      "title": "mvp593 direct dft submission",
-      "authors": [
-        {
-          "name": "mvp593",
-          "url": "https://github.com/mvp593"
-        }
-      ],
-      "predecessors": [],
-      "submission_url": "https://github.com/bigospeedrun/verifier/issues/307",
-      "source_commit": "772d4a32d17d39265e4ce28e837f1f871ca73791",
-      "artifact": {
-        "path": "sources/direct-issue-307-submission.json",
-        "sha256": "b47da11a09628af21b3291087714140d495b9098b0eb49469400ab1fb3db2d63"
-      },
-      "evidence": {
-        "paper_url": "https://github.com/bigospeedrun/verifier/issues/307",
-        "theorem": "Race.bound",
-        "certificate_path": null
-      },
-      "dependencies": [],
-      "upstream_status": "open",
-      "upstream_status_at": "2026-12-09T20:57:16Z",
-      "site_observed_at": "2026-12-09T21:20:39Z",
-      "source": {
-        "kind": "repo-artifact",
-        "url": "https://github.com/mvp593/math/tree/772d4a32d17d39265e4ce28e837f1f871ca73791"
-      }
-    },
-    {
       "id": "direct-pr-156",
       "kind": "improvement",
       "score": "31415926535897932384626433/10000000000000000000000000000",
@@ -2296,24 +2259,6 @@
       "credit_note": "Parker Loflin raises the proved saving to 0.0012661185 with a new helper bank schedule and a fourth-order moment certificate in Hrishik Sai Bojnal's Lean Verified 6327/5000000 proof. The schedule packs all 72 sub-stages into 4,757 banks instead of 4,824. The construction and the other proof steps are canghaimeng's; Parker Loflin changed 27 of the 363 Lean files of the proof, which hold the bank schedule, the moment bound, the rate certificate and the saving constants.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39515983587",
       "verification": "passed"
-    },
-    "direct-issue-307": {
-      "checked_at": "2026-12-09",
-      "source_url": "https://github.com/mvp593/math/tree/772d4a32d17d39265e4ce28e837f1f871ca73791",
-      "repo": "mvp593/math",
-      "site_badge": false,
-      "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
-      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
-      "publication_date": "2026-12-09T20:57:16Z",
-      "publication_date_precision": "date-time",
-      "publication_date_role": "Submission opened",
-      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/307",
-      "direct_submission": true,
-      "route": "issue",
-      "verification": "pending"
     },
     "direct-pr-156": {
       "checked_at": "2026-12-09",
