@@ -724,6 +724,34 @@
           "Max Petersen": "https://github.com/mvp593"
         }
       }
+    },
+    "direct-issue-281": {
+      "text": "Max Petersen's Lean proof at about \\(5.15160\\cdot10^{-10}\\), above his \\(5.11550\\cdot10^{-10}\\) (verifier issue 274): the same fine-grid maximum branch with retuned parameters (1024 phases, a 1-in-\\(2^{16}\\) branch, \\(\\kappa=164\\)). It formalizes Qiuyu Chen's proof, which uses OpenAI's construction and Ryan Shea's refinements. The verifier checks the board's statement.",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-282": {
+      "text": "Max Petersen's Lean proof of the coefficient \\(47431/400000\\), above his \\(94089/800000\\) (verifier issue 279). What is new is a decoupling of the tail and rich parts: a separate parameter \\(\\tau\\) takes the place of \\(\\gamma\\) in the tail estimate. The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb).",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-283": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/277",
+      "text": "Max Petersen lowers the proved exponent to 1.9202794081847448 by retuning the ternary profile, cut and Gibbs parameters in his Lean Verified 1.9202794081847452 proof (issue 277), Wang-jiong-han's proof as ported in issue 210. The weighted cache and every proof step are Wang-jiong-han's, on c0ldzy17's construction with Joshua Wharton's numerical certificates and Hrishik Sai Bojnal's parameter refinements."
     }
   },
   "withdrawn": {
