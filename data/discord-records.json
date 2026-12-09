@@ -6058,6 +6058,21 @@
             "bound": "O(n log^(1 - 0.0012661185) n)"
           },
           {
+            "id": "direct-issue-307",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Claimed",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "O(n sqrt(log n) e^(2.2076 sqrt(log log n)))",
+            "rateConstant": "9409002501120211902568056984452382989669/4262110802794192620739628339405243827532",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-09T20:57:16Z"
+            }
+          },
+          {
             "id": "direct-pr-156",
             "score": "31415926535897932384626433/10000000000000000000000000000",
             "relation": "attained",
@@ -6384,20 +6399,6 @@
               "Hrishik Sai Bojnal"
             ],
             "bound": "O(n^1.920279461)"
-          },
-          {
-            "id": "direct-issue-283",
-            "score": "2400349260230931/1250000000000000",
-            "relation": "attained",
-            "evidence": "Claimed",
-            "authors": [
-              "Max Petersen"
-            ],
-            "bound": "O(n^1.9202794081847448)",
-            "verification": {
-              "state": "pending",
-              "since": "2026-12-09T15:06:06Z"
-            }
           },
           {
             "id": "direct-issue-297",
@@ -6939,7 +6940,8 @@
           "directed-sssp-2026",
           "direct-issue-147",
           "direct-issue-213",
-          "direct-issue-247"
+          "direct-issue-247",
+          "direct-issue-291"
         ],
         "recordRows": [
           "directed-sssp-2026"
@@ -7019,6 +7021,16 @@
               "emre9690"
             ],
             "bound": "O(n^(3/2)) for m <= n^(3/2)"
+          },
+          {
+            "id": "direct-issue-291",
+            "score": "n log^3 ; n log^4",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "O(n log^4 n) for m <= n log^3 n"
           }
         ],
         "table": "big-o"
