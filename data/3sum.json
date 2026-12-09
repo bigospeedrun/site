@@ -581,6 +581,42 @@
       }
     },
     {
+      "id": "direct-issue-277",
+      "kind": "improvement",
+      "score": "4800698520461863/2500000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-09T14:09:21Z",
+      "spec_version": "1",
+      "title": "mvp593 direct 3sum submission",
+      "authors": [
+        {
+          "name": "mvp593",
+          "url": "https://github.com/mvp593"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/277",
+      "source_commit": "0eb87c83783e9bd7791079b1815f907560928019",
+      "artifact": {
+        "path": "sources/direct-issue-277-submission.json",
+        "sha256": "015b56a577170210458215ec4af32ff4c731ab2103750b710f41479d49b54132"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/277",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-09T14:09:21Z",
+      "site_observed_at": "2026-12-09T14:20:34Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/mvp593/math/tree/0eb87c83783e9bd7791079b1815f907560928019"
+      }
+    },
+    {
       "id": "direct-issue-28",
       "kind": "improvement",
       "score": "1920279461/1000000000",
@@ -1159,6 +1195,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39443948000",
       "verification": "passed"
     },
+    "direct-issue-277": {
+      "checked_at": "2026-12-09",
+      "source_url": "https://github.com/mvp593/math/tree/0eb87c83783e9bd7791079b1815f907560928019",
+      "repo": "mvp593/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-09T14:09:21Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/277",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-28": {
       "checked_at": "2026-12-09",
       "source_url": "https://github.com/fringewidth/3sum-bound/blob/e1d4a6a0c21a7a08bece69a4ffb2c6bae0a28f32/Submission.lean",
@@ -1318,5 +1372,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-09T00:21:08Z"
+  "updated_at": "2026-12-09T14:20:34Z"
 }
