@@ -311,6 +311,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (2097152/371240992769) at commit 77772e9766a0d1416d2778de036d2605bb79edfa of https://github.com/mvp593/math.",
           "bound": "\\eta\\ge 5.64903\\cdot10^{-6}",
           "receiptPath": "sources/direct-issue-261-47578809177-1.json"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "direct-issue-280",
+          "value": "2097152/324810202369",
+          "display": "\\approx6.45654\\cdot10^{-6}",
+          "date": "2026-12-09T14:29:55Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/280",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/280",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of the saving \\(2097152/324810202369\\), about \\(6.456545\\cdot10^{-6}\\), above his \\(5.649031\\cdot10^{-6}\\) (verifier issue 261). What is new is a changed top-digit design in David Niedbala Giraudin's composite-modulus construction (Hexagon 2611.00095): \\(\\kappa\\) goes from 7 to 6, with \\(k=1260\\). The Lean proof reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov. The verifier checks the board's statement.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (2097152/324810202369) at commit 7b13fa9ff8b6bceb53260fb383b868663eaf5586 of https://github.com/mvp593/math.",
+          "bound": "\\eta\\ge 6.45654\\cdot10^{-6}",
+          "receiptPath": "sources/direct-issue-280-48353402480-1-lean.json"
         }
       ]
     },
