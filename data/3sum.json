@@ -662,6 +662,42 @@
       }
     },
     {
+      "id": "direct-issue-297",
+      "kind": "improvement",
+      "score": "9601397040923719/5000000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-09T20:13:55Z",
+      "spec_version": "1",
+      "title": "mvp593 direct 3sum submission",
+      "authors": [
+        {
+          "name": "mvp593",
+          "url": "https://github.com/mvp593"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/297",
+      "source_commit": "6b96251ea40fd8dc754527f723998e05340221a6",
+      "artifact": {
+        "path": "sources/direct-issue-297-submission.json",
+        "sha256": "7dd00ef7e0f047c0ac64a13702f4becf85179b4aaa2f926777dd12e12261cb3e"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/297",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-09T20:13:55Z",
+      "site_observed_at": "2026-12-09T20:19:51Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/mvp593/math/tree/6b96251ea40fd8dc754527f723998e05340221a6"
+      }
+    },
+    {
       "id": "direct-issue-31",
       "kind": "improvement",
       "score": "192027945701/100000000000",
@@ -1236,6 +1272,24 @@
       "credit_note": "Max Petersen lowers the proved exponent to 1.9202794081847448 by retuning the ternary profile, cut and Gibbs parameters in his Lean Verified 1.9202794081847452 proof (issue 277), Wang-jiong-han's proof as ported in issue 210. The weighted cache and every proof step are Wang-jiong-han's, on c0ldzy17's construction with Joshua Wharton's numerical certificates and Hrishik Sai Bojnal's parameter refinements.",
       "verification": "pending"
     },
+    "direct-issue-297": {
+      "checked_at": "2026-12-09",
+      "source_url": "https://github.com/mvp593/math/tree/6b96251ea40fd8dc754527f723998e05340221a6",
+      "repo": "mvp593/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-09T20:13:55Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/297",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-31": {
       "checked_at": "2026-12-09",
       "source_url": "https://github.com/fringewidth/3sum-bound/blob/d13cca02e9d682815dc62f9efe4718960a555365/Submission.lean",
@@ -1375,5 +1429,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-09T16:21:25Z"
+  "updated_at": "2026-12-09T20:19:51Z"
 }

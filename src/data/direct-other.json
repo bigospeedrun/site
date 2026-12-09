@@ -934,6 +934,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.VanDerWaerden.Bound (47431/400000) at commit b18ff4dcceaeb0cd00d633ff8c2aaa5118ddcc34 of https://github.com/mvp593/math.",
           "bound": "W_r(k)>k^{(47431/400000)k\\lfloor\\log_2r\\rfloor}",
           "receiptPath": "sources/direct-issue-282-48375673289-1.json"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "direct-issue-285",
+          "value": "94961/800000",
+          "display": "94961/800000",
+          "date": "2026-12-09T18:35:24Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/285",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/285",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of the coefficient \\(94961/800000\\), above his \\(47431/400000\\) (verifier issue 282): the same proof with its parameters retuned (17 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb). The verifier checks the board's statement.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.VanDerWaerden.Bound (94961/800000) at commit 06cbd931b34f55fa4e95ed67c0bc3f4e181cc2a3 of https://github.com/mvp593/math.",
+          "bound": "W_r(k)>k^{(94961/800000)k\\lfloor\\log_2r\\rfloor}",
+          "receiptPath": "sources/direct-issue-285-48387908258-1.json"
         }
       ]
     }

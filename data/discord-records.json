@@ -6260,7 +6260,7 @@
         "slug": "3sum",
         "name": "3SUM",
         "url": "https://bigospeedrun.com/3sum",
-        "leader": "direct-issue-283",
+        "leader": "direct-issue-297",
         "direction": "lower",
         "records": [
           {
@@ -6397,6 +6397,20 @@
             "verification": {
               "state": "pending",
               "since": "2026-12-09T15:06:06Z"
+            }
+          },
+          {
+            "id": "direct-issue-297",
+            "score": "9601397040923719/5000000000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "O(n^1.9202794081847438)",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-09T20:13:55Z"
             }
           },
           {
@@ -8708,7 +8722,7 @@
         "slug": "other-van-der-waerden",
         "name": "Van der Waerden numbers",
         "url": "https://bigospeedrun.com/other/van-der-waerden",
-        "leader": "direct-issue-282:47431/400000",
+        "leader": "direct-issue-285:94961/800000",
         "table": "other-bounds",
         "direction": "higher",
         "records": [
@@ -8821,6 +8835,17 @@
             ],
             "bound": "W_r(k) > k^((47431/400000)k floor(log_2r))",
             "display": "47431/400000"
+          },
+          {
+            "id": "direct-issue-285:94961/800000",
+            "score": "94961/800000",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "W_r(k) > k^((94961/800000)k floor(log_2r))",
+            "display": "94961/800000"
           }
         ]
       },
@@ -10718,6 +10743,14 @@
     },
     {
       "key": "[\"3sum\",\"direct-issue-283\",\"2400349260230931/1250000000000000\",\"attained\"]:record",
+      "slug": "3sum",
+      "authors": [
+        "Max Petersen"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"3sum\",\"direct-issue-297\",\"9601397040923719/5000000000000000\",\"attained\"]:record",
       "slug": "3sum",
       "authors": [
         "Max Petersen"
