@@ -685,10 +685,6 @@
         }
       }
     },
-    "direct-issue-277": {
-      "predecessor": "https://github.com/bigospeedrun/verifier/issues/229",
-      "text": "Max Petersen lowers the proved exponent to 1.9202794081847452 with tighter logarithm intervals in his Lean Verified 1.9202794081847461 proof (issue 229), Wang-jiong-han's proof as ported in issue 210. The weighted cache and every proof step are Wang-jiong-han's, on c0ldzy17's construction with Joshua Wharton's numerical certificates and Hrishik Sai Bojnal's parameter refinements; Max Petersen changed 5 of the 1091 Lean files of the proof and the entry file."
-    },
     "direct-issue-278": {
       "text": "Max Petersen's Lean proof of the coefficient \\(147/1250\\), above his \\(1881/16000\\) (verifier issue 275): the same proof with its parameters retuned (16 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb). The verifier checks the board's statement.",
       "credit": {
@@ -725,18 +721,6 @@
         }
       }
     },
-    "direct-issue-281": {
-      "text": "Max Petersen's Lean proof at about \\(5.15160\\cdot10^{-10}\\), above his \\(5.11550\\cdot10^{-10}\\) (verifier issue 274): the same fine-grid maximum branch with retuned parameters (1024 phases, a 1-in-\\(2^{16}\\) branch, \\(\\kappa=164\\)). It formalizes Qiuyu Chen's proof, which uses OpenAI's construction and Ryan Shea's refinements. The verifier checks the board's statement.",
-      "credit": {
-        "author": "Max Petersen",
-        "names": [
-          "Max Petersen"
-        ],
-        "accounts": {
-          "Max Petersen": "https://github.com/mvp593"
-        }
-      }
-    },
     "direct-issue-282": {
       "text": "Max Petersen's Lean proof of the coefficient \\(47431/400000\\), above his \\(94089/800000\\) (verifier issue 279). What is new is a decoupling of the tail and rich parts: a separate parameter \\(\\tau\\) takes the place of \\(\\gamma\\) in the tail estimate. The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb).",
       "credit": {
@@ -748,10 +732,6 @@
           "Max Petersen": "https://github.com/mvp593"
         }
       }
-    },
-    "direct-issue-283": {
-      "predecessor": "https://github.com/bigospeedrun/verifier/issues/277",
-      "text": "Max Petersen lowers the proved exponent to 1.9202794081847448 by retuning the ternary profile, cut and Gibbs parameters in his Lean Verified 1.9202794081847452 proof (issue 277), Wang-jiong-han's proof as ported in issue 210. The weighted cache and every proof step are Wang-jiong-han's, on c0ldzy17's construction with Joshua Wharton's numerical certificates and Hrishik Sai Bojnal's parameter refinements."
     },
     "direct-issue-285": {
       "text": "Max Petersen's Lean proof of the coefficient \\(94961/800000\\), above his \\(47431/400000\\) (verifier issue 282): the same proof with its parameters retuned (17 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb). The verifier checks the board's statement.",
@@ -804,11 +784,38 @@
           "Max Petersen": "https://github.com/mvp593"
         }
       }
+    },
+    "direct-issue-290": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/158",
+      "text": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{2}\\), which gives time \\(n\\log^{3} n\\) with at most \\(n\\log^{2} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs."
+    },
+    "direct-issue-291": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/158",
+      "text": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{3}\\), which gives time \\(n\\log^{4} n\\) with at most \\(n\\log^{3} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs."
+    },
+    "direct-issue-292": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/158",
+      "text": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{4}\\), which gives time \\(n\\log^{5} n\\) with at most \\(n\\log^{4} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs."
+    },
+    "direct-issue-293": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/158",
+      "text": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{5}\\), which gives time \\(n\\log^{6} n\\) with at most \\(n\\log^{5} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs."
+    },
+    "direct-issue-294": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/158",
+      "text": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{6}\\), which gives time \\(n\\log^{7} n\\) with at most \\(n\\log^{6} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs."
     }
   },
   "withdrawn": {
     "direct-pr-43": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed.",
     "direct-pr-44": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed.",
-    "direct-pr-46": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed."
+    "direct-pr-46": "Withdrawn by its submitter on 2026-10-23 (verifier PR #46 thread): the files are Halit Ziya KARTAL's PR #41 with only the exponent constants changed.",
+    "direct-issue-283": "Closed as superseded by verifier issue 297, by the same author, before its run.",
+    "direct-issue-286": "Closed as superseded by verifier issue 299, by the same author, before its run.",
+    "direct-issue-287": "Closed as superseded by verifier issue 299, by the same author, before its run.",
+    "direct-issue-288": "Closed as superseded by verifier issue 299, by the same author, before its run.",
+    "direct-issue-298": "Closed as superseded by verifier issue 299, by the same author, before its run.",
+    "direct-issue-289": "Closed as superseded by verifier issue 295, by the same author, before its run.",
+    "direct-issue-284": "Closed as superseded by verifier issue 289, by the same author, after a cancelled run."
   }
 }

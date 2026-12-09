@@ -624,44 +624,6 @@
       }
     },
     {
-      "id": "direct-issue-283",
-      "kind": "improvement",
-      "score": "2400349260230931/1250000000000000",
-      "score_relation": "attained",
-      "tier": "claimed",
-      "submitted_at": "2026-12-09T15:06:06Z",
-      "spec_version": "1",
-      "title": "mvp593 direct 3sum submission",
-      "authors": [
-        {
-          "name": "mvp593",
-          "url": "https://github.com/mvp593"
-        }
-      ],
-      "predecessors": [
-        "https://github.com/bigospeedrun/verifier/issues/277"
-      ],
-      "submission_url": "https://github.com/bigospeedrun/verifier/issues/283",
-      "source_commit": "ac9dd1216e52853537604d972eefbc66439b764e",
-      "artifact": {
-        "path": "sources/direct-issue-283-submission.json",
-        "sha256": "d1e3fa9fe0b3acb4d46ff0e50085c5cf1f4b1f75ed67c70265cdbdacf7d41f56"
-      },
-      "evidence": {
-        "paper_url": "https://github.com/bigospeedrun/verifier/issues/283",
-        "theorem": "Race.bound",
-        "certificate_path": null
-      },
-      "dependencies": [],
-      "upstream_status": "open",
-      "upstream_status_at": "2026-12-09T15:06:06Z",
-      "site_observed_at": "2026-12-09T15:20:07Z",
-      "source": {
-        "kind": "repo-artifact",
-        "url": "https://github.com/mvp593/math/tree/ac9dd1216e52853537604d972eefbc66439b764e"
-      }
-    },
-    {
       "id": "direct-issue-297",
       "kind": "improvement",
       "score": "9601397040923719/5000000000000000",
@@ -1252,25 +1214,6 @@
       "credit_note": "Hrishik Sai Bojnal lowers the proved exponent to 1.920279461 with sharper margins in the exponent constants of Joshua Wharton's Lean Verified 1.9202796 proof. The construction and the proof steps are c0ldzy17's, through Hrishik Sai Bojnal's 1.9203 proof and Joshua Wharton's tighter logarithm and entropy certificates; Hrishik Sai Bojnal changed 16 of the 1201 Lean files of the proof, which hold the margins and the exported bound.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39469071264",
       "verification": "passed"
-    },
-    "direct-issue-283": {
-      "checked_at": "2026-12-09",
-      "source_url": "https://github.com/mvp593/math/tree/ac9dd1216e52853537604d972eefbc66439b764e",
-      "repo": "mvp593/math",
-      "site_badge": false,
-      "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
-      "comparison_key": "3sum/word-ram/v1",
-      "publication_date": "2026-12-09T15:06:06Z",
-      "publication_date_precision": "date-time",
-      "publication_date_role": "Submission opened",
-      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/283",
-      "direct_submission": true,
-      "route": "issue",
-      "credit_note": "Max Petersen lowers the proved exponent to 1.9202794081847448 by retuning the ternary profile, cut and Gibbs parameters in his Lean Verified 1.9202794081847452 proof (issue 277), Wang-jiong-han's proof as ported in issue 210. The weighted cache and every proof step are Wang-jiong-han's, on c0ldzy17's construction with Joshua Wharton's numerical certificates and Hrishik Sai Bojnal's parameter refinements.",
-      "verification": "pending"
     },
     "direct-issue-297": {
       "checked_at": "2026-12-09",
