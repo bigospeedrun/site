@@ -6928,7 +6928,9 @@
           "direct-issue-247",
           "direct-issue-290",
           "direct-issue-291",
-          "direct-issue-292"
+          "direct-issue-292",
+          "direct-issue-293",
+          "direct-issue-294"
         ],
         "recordRows": [
           "directed-sssp-2026"
@@ -7038,6 +7040,26 @@
               "Max Petersen"
             ],
             "bound": "O(n log^5 n) for m <= n log^4 n"
+          },
+          {
+            "id": "direct-issue-293",
+            "score": "n log^5 ; n log^6",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "O(n log^6 n) for m <= n log^5 n"
+          },
+          {
+            "id": "direct-issue-294",
+            "score": "n log^6 ; n log^7",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "O(n log^7 n) for m <= n log^6 n"
           }
         ],
         "table": "big-o"
