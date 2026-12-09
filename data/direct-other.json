@@ -911,6 +911,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.VanDerWaerden.Bound (94089/800000) at commit ff0fd7dbeebcc3d4ae296a327f9e178ad9001bef of https://github.com/mvp593/math.",
           "bound": "W_r(k)>k^{(94089/800000)k\\lfloor\\log_2r\\rfloor}",
           "receiptPath": "sources/direct-issue-279-48347036203-1.json"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "direct-issue-282",
+          "value": "47431/400000",
+          "display": "47431/400000",
+          "date": "2026-12-09T15:02:33Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/282",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/282",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of the coefficient \\(47431/400000\\), above his \\(94089/800000\\) (verifier issue 279). What is new is a decoupling of the tail and rich parts: a separate parameter \\(\\tau\\) takes the place of \\(\\gamma\\) in the tail estimate. The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb).",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.VanDerWaerden.Bound (47431/400000) at commit b18ff4dcceaeb0cd00d633ff8c2aaa5118ddcc34 of https://github.com/mvp593/math.",
+          "bound": "W_r(k)>k^{(47431/400000)k\\lfloor\\log_2r\\rfloor}",
+          "receiptPath": "sources/direct-issue-282-48375673289-1.json"
         }
       ]
     }
