@@ -334,6 +334,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (2097152/324810202369) at commit 7b13fa9ff8b6bceb53260fb383b868663eaf5586 of https://github.com/mvp593/math.",
           "bound": "\\eta\\ge 6.45654\\cdot10^{-6}",
           "receiptPath": "sources/direct-issue-280-48353402480-1.json"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "direct-issue-296",
+          "value": "1099511627776/170294010177543425",
+          "display": "\\approx6.45654\\cdot10^{-6}",
+          "date": "2026-12-09T20:13:55Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/296",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/296",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of the saving \\(1099511627776/170294010177543425\\), about \\(6.456549\\cdot10^{-6}\\), above his \\(6.456545\\cdot10^{-6}\\) (verifier issue 280): the same proof, with the general theorem of issue 280 applied at a saving closer to its limit \\(2/309763\\). The mathematics is David Niedbala Giraudin's composite-modulus construction (Hexagon 2611.00095). The verifier checks the board's statement.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (1099511627776/170294010177543425) at commit 4315e58d6e24c3d3e484d64ab30359fdd4a496e5 of https://github.com/mvp593/math.",
+          "bound": "\\eta\\ge 6.45654\\cdot10^{-6}",
+          "receiptPath": "sources/direct-issue-296-48428941485-1.json"
         }
       ]
     },
@@ -412,6 +435,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.AverageSensitivity.Bound (\\(3.191539\\); the exact fraction is in the receipt) at commit ea247fa679fce923ec1ac70395cb009c63b37f05 of https://github.com/emre9690/math.",
           "bound": "\\mathrm{AS}(f)\\le 3.191539d\\sqrt n",
           "receiptPath": "sources/direct-issue-269-48218385259-1.json"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "direct-issue-311",
+          "value": "2992067103010745084549595449507864013569/1250000000000000000000000000000000000000",
+          "display": "2.393654",
+          "date": "2026-12-09T21:30:50Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/311",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/311",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of the coefficient \\(6/\\sqrt{2\\pi}\\approx2.3937\\) (a 40-digit rational just above it), below the \\(8/\\sqrt{2\\pi}\\approx3.1915\\) of the earlier Lean Verified rows. The mathematics is David Niedbala Giraudin's agent-assisted preprint (Hexagon 2611.00439, with Claude), with an edge comparison with constant \\(3/2\\) in place of \\(2\\) in OpenAI's weighted-grading argument. Max Petersen formalized it on MultiAgency swarm's weighted-grading proof (as ported in issue 212).",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.AverageSensitivity.Bound (\\(2.393654\\); the exact fraction is in the receipt) at commit 1e9f7cd64b1038e29a7f01f6fbc9a48c8433d344 of https://github.com/mvp593/math.",
+          "bound": "\\mathrm{AS}(f)\\le 2.393654d\\sqrt n",
+          "receiptPath": "sources/direct-issue-311-48433709478-1.json"
         },
         {
           "author": "Anchen0823",
