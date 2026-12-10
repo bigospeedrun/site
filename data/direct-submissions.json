@@ -1,14 +1,69 @@
 {
   "schema_version": 1,
   "entries": {
-    "direct-issue-320": {
+    "direct-issue-328": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "average-sensitivity",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "c6e50acae5465a7fa4532baee548691b19f281f0",
+        "bound": "2897974596273751591829527916713147278065/1210690843697024035061543980228025590093",
+        "authors": []
+      }
+    },
+    "direct-issue-326": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "bca770d235e891cfa4f7e40911107f7daeb7d502",
+        "bound": "960139704092371426224159088170913167/500000000000000000000000000000000000",
+        "authors": []
+      }
+    },
+    "direct-issue-325": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "van-der-waerden",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "b742754aa5ff0049cb339f19c60819f600a00505",
+        "bound": "2086619192323/16777216000000",
+        "authors": []
+      }
+    },
+    "direct-issue-324": {
       "route": "issue",
       "submission": {
         "schema_version": 1,
         "problem": "matroid-prophet",
         "repo_url": "https://github.com/mvp593/math",
-        "commit": "0bad504a9208449904e79707561895fc6cc1c154",
-        "bound": "516344597157/1000000000000000000000",
+        "commit": "6582dddfa7dfd60413c6360a41ad4776099ccc75",
+        "bound": "258267698409/500000000000000000000",
+        "authors": []
+      }
+    },
+    "direct-issue-323": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "heilbronn-triangle",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "c1dec534ec5d856f7b76aa8d92d8623c99c93e89",
+        "bound": "4611686018427387904/714254471769520018650107",
+        "authors": []
+      }
+    },
+    "direct-issue-322": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "catalan",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "94924db672c16f75f3b685a5c983bbd2c19e9b82",
+        "bound": "13373/50",
         "authors": []
       }
     },
@@ -21,6 +76,37 @@
         "commit": "55f332d62d249f4d39a25bc1ff1b1bef1b9c608b",
         "bound": "2897974596273751591829527916713147278065/1210690843697024035061543980228025590093",
         "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-319-cc5e4d1ba35885ab3eb30baa9d4ee7f019ab8d06731b5f4138d81292e517285b",
+        "problem_id": "other/average-sensitivity",
+        "score": "2897974596273751591829527916713147278065/1210690843697024035061543980228025590093",
+        "score_relation": "attained",
+        "source_commit": "55f332d62d249f4d39a25bc1ff1b1bef1b9c608b",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48527307710",
+        "checked_at": "2026-12-10T10:52:16.310249Z",
+        "issue_created_at": "2026-12-09T22:52:48Z",
+        "issue_updated_at_at_verification": "2026-12-09T22:53:00Z",
+        "issue_updated_at_at_import": "2026-12-10T10:52:57Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-319-48527307710-1.json",
+        "receipt_sha256": "89b9273d43d8f4a79d8a77f95fa041edf77e2648ce2e1559aafc39213141b747",
+        "policy_hash": "6989bd96a8734a242c11bfffc8cf5d035ad9c78c344ab681009c297f562065e8",
+        "result_artifact_id": 16394954542,
+        "controller_fingerprint": "d54c326dfc88ac2365c104f007650f31ac8bf33a2155775ef5982d1708d6e4ed",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
       }
     },
     "direct-issue-318": {
@@ -32,6 +118,37 @@
         "commit": "369c9808fab1a56336f23a4a9f44b8b8c62fa654",
         "bound": "13379/50",
         "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain",
+        "id": "direct-318-013a48e82b51dc034ef89539105196ecebe48bdffbc1c99bf397930a27e3d4db",
+        "problem_id": "other/catalan",
+        "score": "13379/50",
+        "score_relation": "attained",
+        "source_commit": "369c9808fab1a56336f23a4a9f44b8b8c62fa654",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48455214941",
+        "checked_at": "2026-12-10T10:32:52.521503Z",
+        "issue_created_at": "2026-12-09T22:52:44Z",
+        "issue_updated_at_at_verification": "2026-12-09T22:52:51Z",
+        "issue_updated_at_at_import": "2026-12-10T10:33:09Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-318-48455214941-1.json",
+        "receipt_sha256": "f82a31ee29ac2ef4cf675243823489e3b779530b9bb96dfa2228aa190643abc2",
+        "policy_hash": "6989bd96a8734a242c11bfffc8cf5d035ad9c78c344ab681009c297f562065e8",
+        "result_artifact_id": 16393434822,
+        "controller_fingerprint": "d54c326dfc88ac2365c104f007650f31ac8bf33a2155775ef5982d1708d6e4ed",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
       }
     },
     "direct-issue-317": {
@@ -9016,6 +9133,92 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-318:013a48e82b51dc034ef89539105196ecebe48bdffbc1c99bf397930a27e3d4db": {
+      "key": "direct-issue-318",
+      "submission": {
+        "schema_version": 1,
+        "problem": "catalan",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "369c9808fab1a56336f23a4a9f44b8b8c62fa654",
+        "bound": "13379/50",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain",
+        "id": "direct-318-013a48e82b51dc034ef89539105196ecebe48bdffbc1c99bf397930a27e3d4db",
+        "problem_id": "other/catalan",
+        "score": "13379/50",
+        "score_relation": "attained",
+        "source_commit": "369c9808fab1a56336f23a4a9f44b8b8c62fa654",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48455214941",
+        "checked_at": "2026-12-10T10:32:52.521503Z",
+        "issue_created_at": "2026-12-09T22:52:44Z",
+        "issue_updated_at_at_verification": "2026-12-09T22:52:51Z",
+        "issue_updated_at_at_import": "2026-12-10T10:33:09Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-318-48455214941-1.json",
+        "receipt_sha256": "f82a31ee29ac2ef4cf675243823489e3b779530b9bb96dfa2228aa190643abc2",
+        "policy_hash": "6989bd96a8734a242c11bfffc8cf5d035ad9c78c344ab681009c297f562065e8",
+        "result_artifact_id": 16393434822,
+        "controller_fingerprint": "d54c326dfc88ac2365c104f007650f31ac8bf33a2155775ef5982d1708d6e4ed",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-issue-319:cc5e4d1ba35885ab3eb30baa9d4ee7f019ab8d06731b5f4138d81292e517285b": {
+      "key": "direct-issue-319",
+      "submission": {
+        "schema_version": 1,
+        "problem": "average-sensitivity",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "55f332d62d249f4d39a25bc1ff1b1bef1b9c608b",
+        "bound": "2897974596273751591829527916713147278065/1210690843697024035061543980228025590093",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-319-cc5e4d1ba35885ab3eb30baa9d4ee7f019ab8d06731b5f4138d81292e517285b",
+        "problem_id": "other/average-sensitivity",
+        "score": "2897974596273751591829527916713147278065/1210690843697024035061543980228025590093",
+        "score_relation": "attained",
+        "source_commit": "55f332d62d249f4d39a25bc1ff1b1bef1b9c608b",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48527307710",
+        "checked_at": "2026-12-10T10:52:16.310249Z",
+        "issue_created_at": "2026-12-09T22:52:48Z",
+        "issue_updated_at_at_verification": "2026-12-09T22:53:00Z",
+        "issue_updated_at_at_import": "2026-12-10T10:52:57Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-319-48527307710-1.json",
+        "receipt_sha256": "89b9273d43d8f4a79d8a77f95fa041edf77e2648ce2e1559aafc39213141b747",
+        "policy_hash": "6989bd96a8734a242c11bfffc8cf5d035ad9c78c344ab681009c297f562065e8",
+        "result_artifact_id": 16394954542,
+        "controller_fingerprint": "d54c326dfc88ac2365c104f007650f31ac8bf33a2155775ef5982d1708d6e4ed",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -9298,6 +9501,11 @@
       "version": "8f39c730d542f28f614f05814bb849b80977c2db8c6021eae2eee95dce697e5e",
       "updated_at": "2026-12-09T23:01:56Z",
       "claimed_only": false
+    },
+    "320": {
+      "version": "e77cd42f14d15374671bd764105789c3590c77511d9fb1f869b8c22ab96bb7c5",
+      "updated_at": "2026-12-10T10:32:10Z",
+      "claimed_only": false
     }
   },
   "not_verified_cache": {
@@ -9466,19 +9674,39 @@
       "updated_at": "2026-12-09T23:01:56Z",
       "not_verified": false
     },
-    "318": {
-      "version": "013a48e82b51dc034ef89539105196ecebe48bdffbc1c99bf397930a27e3d4db",
-      "updated_at": "2026-12-10T02:17:45Z",
-      "not_verified": false
-    },
-    "319": {
-      "version": "cc5e4d1ba35885ab3eb30baa9d4ee7f019ab8d06731b5f4138d81292e517285b",
-      "updated_at": "2026-12-09T22:53:00Z",
-      "not_verified": false
-    },
     "320": {
       "version": "e77cd42f14d15374671bd764105789c3590c77511d9fb1f869b8c22ab96bb7c5",
-      "updated_at": "2026-12-09T22:53:01Z",
+      "updated_at": "2026-12-10T10:32:10Z",
+      "not_verified": false
+    },
+    "322": {
+      "version": "7f385af2303875a13e09cf520a051ad7deba7beb631c499338778beecd8253c6",
+      "updated_at": "2026-12-10T11:14:57Z",
+      "not_verified": false
+    },
+    "323": {
+      "version": "9c91597c4d63cb49af526ed2489a37d211f925af0e8f07a5fb44f86e0bd026f6",
+      "updated_at": "2026-12-10T10:26:57Z",
+      "not_verified": false
+    },
+    "324": {
+      "version": "0c6dd3387ccaed7b0fe853dc043ae4ce169038537ccb276e0d0418eaad67fbde",
+      "updated_at": "2026-12-10T10:27:11Z",
+      "not_verified": false
+    },
+    "325": {
+      "version": "cec3e18718d0db55dd63d9401dada116d604ab0d14f652066690f1a7b7b69e6e",
+      "updated_at": "2026-12-10T10:27:07Z",
+      "not_verified": false
+    },
+    "326": {
+      "version": "ac913934a35cd558150a3520f46cb05d2fbf196712b538e1fd517163ac22d4a3",
+      "updated_at": "2026-12-10T10:27:08Z",
+      "not_verified": false
+    },
+    "328": {
+      "version": "0b0db3bebf85d93d70b1d8986c4edcccd9d4c07610a687b01d444b9a935a88d7",
+      "updated_at": "2026-12-10T11:14:28Z",
       "not_verified": false
     }
   }

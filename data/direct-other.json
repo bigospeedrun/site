@@ -105,6 +105,29 @@
           "receiptPath": "sources/direct-issue-236-46937233327-1.json"
         },
         {
+          "author": "Max Petersen",
+          "handle": "direct-issue-318",
+          "value": "13379/50",
+          "display": "267.58",
+          "date": "2026-12-09T22:52:44Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/318",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/318",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.58\\), below his \\(267.82628085\\) (verifier issue 236): the same shifted-column proof, with the contour certificate refined from 128 to 4096 cells, the contour radius changed from \\(7/8\\) to \\(225/256\\), and both cell certificates checked by the Lean kernel. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Catalan.Bound (13379/50) at commit 369c9808fab1a56336f23a4a9f44b8b8c62fa654 of https://github.com/mvp593/math.",
+          "bound": "\\mu(G)\\le 267.58",
+          "receiptPath": "sources/direct-issue-318-48455214941-1.json"
+        },
+        {
           "author": "1337isnot1337",
           "handle": "direct-issue-87",
           "value": "6602911/12500",
@@ -458,6 +481,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.AverageSensitivity.Bound (\\(2.393654\\); the exact fraction is in the receipt) at commit 1e9f7cd64b1038e29a7f01f6fbc9a48c8433d344 of https://github.com/mvp593/math.",
           "bound": "\\mathrm{AS}(f)\\le 2.393654d\\sqrt n",
           "receiptPath": "sources/direct-issue-311-48433709478-1.json"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "direct-issue-319",
+          "value": "2897974596273751591829527916713147278065/1210690843697024035061543980228025590093",
+          "display": "2.393654",
+          "date": "2026-12-09T22:52:48Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/319",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/319",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of the coefficient \\(6/\\sqrt{2\\pi}\\approx2.3937\\) with a closer rational above it (40-digit numerator and denominator), about \\(5\\cdot10^{-41}\\) below his first proof of it (verifier issue 311). The mathematics is David Niedbala Giraudin's agent-assisted preprint (Hexagon 2611.00439, with Claude). Max Petersen formalized it on MultiAgency swarm's weighted-grading proof (as ported in issue 212).",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.AverageSensitivity.Bound (\\(2.393654\\); the exact fraction is in the receipt) at commit 55f332d62d249f4d39a25bc1ff1b1bef1b9c608b of https://github.com/mvp593/math.",
+          "bound": "\\mathrm{AS}(f)\\le 2.393654d\\sqrt n",
+          "receiptPath": "sources/direct-issue-319-48527307710-1.json"
         },
         {
           "author": "Anchen0823",
