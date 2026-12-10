@@ -902,7 +902,7 @@
           "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
           "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (258267698409/500000000000000000000) at commit 6582dddfa7dfd60413c6360a41ad4776099ccc75 of https://github.com/mvp593/math.",
           "bound": "\\mathbb{E}[R]\\ge 5.16535\\cdot10^{-10}\\mathbb{E}[\\mathrm{OPT}]",
-          "receiptPath": "sources/direct-issue-324-48549180992-1-lean.json"
+          "receiptPath": "sources/direct-issue-324-48549180992-1.json"
         }
       ]
     },
@@ -1141,6 +1141,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.VanDerWaerden.Bound (7949873/64000000) at commit c83ca26f2ec474d753f4d25ec2e7551dbaa0e12a of https://github.com/mvp593/math.",
           "bound": "W_r(k)>k^{(7949873/64000000)k\\lfloor\\log_2r\\rfloor}",
           "receiptPath": "sources/direct-issue-317-48451209921-1.json"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "direct-issue-325",
+          "value": "2086619192323/16777216000000",
+          "display": "\\approx1.24372\\cdot10^{-1}",
+          "date": "2026-12-10T10:26:55Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/325",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/325",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of the coefficient \\(2086619192323/16777216000000\\), above his \\(7949873/64000000\\) (verifier issue 317): the same proof with its parameters retuned (30 of its 139 Lean files change). The ideas come from the refinement repositories of DaysSky and Rohan Arun. The Lean proof is Max Petersen's, on OpenAI's Lean model and proof development (openai/math 1581d4cb).",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.VanDerWaerden.Bound (2086619192323/16777216000000) at commit b742754aa5ff0049cb339f19c60819f600a00505 of https://github.com/mvp593/math.",
+          "bound": "W_r(k)>k^{(1.24372\\cdot10^{-1})k\\lfloor\\log_2r\\rfloor}",
+          "receiptPath": "sources/direct-issue-325-48560112952-1.json"
         }
       ]
     }
