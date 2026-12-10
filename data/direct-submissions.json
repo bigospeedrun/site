@@ -1,6 +1,17 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-330": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "critical-line-zeros",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "49832176e074330be9d9339073703871e7d887d9",
+        "bound": "19/27",
+        "authors": []
+      }
+    },
     "direct-issue-329": {
       "route": "issue",
       "submission": {
@@ -10,6 +21,37 @@
         "commit": "71da1e95621808c0743e6dfc696e972b4cbe438c",
         "bound": "17",
         "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-329-43de21c73a958d1a8f5b1f7c881ffa90823f462bad61aa11f3ae3f02f7fa0e81",
+        "problem_id": "other/snaky",
+        "score": "17",
+        "score_relation": "attained",
+        "source_commit": "71da1e95621808c0743e6dfc696e972b4cbe438c",
+        "source_url": "https://github.com/pumpkinhe4d/snaky-17",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "pumpkinhe4d",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48586598791",
+        "checked_at": "2026-12-10T17:57:44.247822Z",
+        "issue_created_at": "2026-12-10T15:57:19Z",
+        "issue_updated_at_at_verification": "2026-12-10T15:57:41Z",
+        "issue_updated_at_at_import": "2026-12-10T17:58:54Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-329-48586598791-1.json",
+        "receipt_sha256": "dcba6503d6853247b4ffa05cc54cd29759c300fff5e99dfae199132ef65828f1",
+        "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
+        "result_artifact_id": 16435337387,
+        "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
       }
     },
     "direct-issue-326": {
@@ -9504,6 +9546,49 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-329:43de21c73a958d1a8f5b1f7c881ffa90823f462bad61aa11f3ae3f02f7fa0e81": {
+      "key": "direct-issue-329",
+      "submission": {
+        "schema_version": 1,
+        "problem": "snaky",
+        "repo_url": "https://github.com/pumpkinhe4d/snaky-17",
+        "commit": "71da1e95621808c0743e6dfc696e972b4cbe438c",
+        "bound": "17",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-329-43de21c73a958d1a8f5b1f7c881ffa90823f462bad61aa11f3ae3f02f7fa0e81",
+        "problem_id": "other/snaky",
+        "score": "17",
+        "score_relation": "attained",
+        "source_commit": "71da1e95621808c0743e6dfc696e972b4cbe438c",
+        "source_url": "https://github.com/pumpkinhe4d/snaky-17",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "pumpkinhe4d",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48586598791",
+        "checked_at": "2026-12-10T17:57:44.247822Z",
+        "issue_created_at": "2026-12-10T15:57:19Z",
+        "issue_updated_at_at_verification": "2026-12-10T15:57:41Z",
+        "issue_updated_at_at_import": "2026-12-10T17:58:54Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-329-48586598791-1.json",
+        "receipt_sha256": "dcba6503d6853247b4ffa05cc54cd29759c300fff5e99dfae199132ef65828f1",
+        "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
+        "result_artifact_id": 16435337387,
+        "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -9979,9 +10064,9 @@
       "updated_at": "2026-12-10T11:21:47Z",
       "not_verified": false
     },
-    "329": {
-      "version": "43de21c73a958d1a8f5b1f7c881ffa90823f462bad61aa11f3ae3f02f7fa0e81",
-      "updated_at": "2026-12-10T15:58:04Z",
+    "330": {
+      "version": "8ae26f6e53d9ba86a73b14c82226b2849ad0a32d1151fd8f30274e24619402f0",
+      "updated_at": "2026-12-10T18:17:34Z",
       "not_verified": false
     }
   }

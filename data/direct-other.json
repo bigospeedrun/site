@@ -261,6 +261,29 @@
             "handle": "gotrevor",
             "value": "18"
           }
+        },
+        {
+          "author": "Alex Lipkinz",
+          "handle": "direct-issue-329",
+          "value": "17",
+          "display": "17",
+          "date": "2026-12-10T15:57:19Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/329",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/329",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Alex Lipkinz's Lean proof that Maker forces a Snaky by the 17th Maker move, below the verified 18 (verifier issue 240). What is new is a 10,802-card strategy that opens with a different fifth move, searched and assembled with OpenAI Codex. It reuses the game model, the card soundness proofs and the plane argument of the 18-move package by Nándor Sieben, Trevor Morris and MultiAgency swarm.",
+          "authors": [
+            {
+              "name": "Alex Lipkinz",
+              "url": "https://github.com/pumpkinhe4d"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Snaky.Bound (17) at commit 71da1e95621808c0743e6dfc696e972b4cbe438c of https://github.com/pumpkinhe4d/snaky-17.",
+          "bound": "\\text{Maker moves}\\le 17",
+          "receiptPath": "sources/direct-issue-329-48586598791-1.json"
         }
       ]
     },
