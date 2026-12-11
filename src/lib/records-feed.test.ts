@@ -627,7 +627,7 @@ test('the closed Quasi-Riemann race posts nothing: the leader is Lean Verified a
 });
 
 // The 19/27 row takes the lead of the critical-line race (Nil 2026-11-21, ask 176b7090; Lead: by design it posts, so its event is NOT reserved).
-const criticalRow=(withBui:boolean):OtherRow=>({slug:'critical-line-zeros',name:'Zeta zeros on the critical line',direction:'higher',bestHandle:withBui?'bui-heath-brown-alpoge':'bhattacharjee-bhattacharya',claims:[
+const criticalRow=(withBui:boolean):OtherRow=>({slug:'critical-line-zeros',name:'Simple zeta zeros on the critical line',direction:'higher',bestHandle:withBui?'bui-heath-brown-alpoge':'bhattacharjee-bhattacharya',claims:[
  fixedClaim('bhattacharjee-bhattacharya','\\tfrac{3125}{3112}\\bigl(H-\\tfrac{7}{3200}\\bigr)','\\approx0.6731134','\\kappa^{*}\\ge 0.673113','claimed','2026-10-19T17:39:00Z',['Deep Bhattacharjee','Ushashi Bhattacharya']),
  ...(withBui?[fixedClaim('bui-heath-brown-alpoge','\\tfrac{19}{27}','\\approx0.7037037','\\kappa^{*}\\ge 0.703703','claimed','2026-11-20T21:51:07Z',['H. M. Bui','D. R. Heath-Brown','Levent Alpöge'])]:[])]});
 test('the 19/27 row of the critical-line race is the one planned post, as a new claim',()=>{
@@ -636,8 +636,8 @@ test('the 19/27 row of the critical-line race is the one planned post, as a new 
  const next=both(otherFeedBoard(criticalRow(true)));
  const first=plan(initial,next,[]);
  assert.deepEqual(first.messages.map(m=>m.key),[key]);
- assert.equal(first.messages[0].content,'**New claim** | **Zeta zeros on the critical line** | `kappa^(*) ≥ 0.703703` | by H. M. Bui, D. R. Heath-Brown and Levent Alpöge | Claimed | [bigospeedrun.com/other/critical-line-zeros](https://bigospeedrun.com/other/critical-line-zeros)');
- assert.equal(first.messages[0].x_text,'New claim!\n\nProblem: Zeta zeros on the critical line\nNew value: kappa^(*) ≥ 0.703703\nPlayers: H. M. Bui, D. R. Heath-Brown, Levent Alpöge\nStatus: Claimed (not verified)');
+ assert.equal(first.messages[0].content,'**New claim** | **Simple zeta zeros on the critical line** | `kappa^(*) ≥ 0.703703` | by H. M. Bui, D. R. Heath-Brown and Levent Alpöge | Claimed | [bigospeedrun.com/other/critical-line-zeros](https://bigospeedrun.com/other/critical-line-zeros)');
+ assert.equal(first.messages[0].x_text,'New claim!\n\nProblem: Simple zeta zeros on the critical line\nNew value: kappa^(*) ≥ 0.703703\nPlayers: H. M. Bui, D. R. Heath-Brown, Levent Alpöge\nStatus: Claimed (not verified)');
  // After the planner has posted it, the next run posts nothing: the key is reserved by then, not before.
  assert(!initial.reserved.includes(key),'not reserved before the post');
  assert.deepEqual(plan(first.state,next,[]).messages,[]);

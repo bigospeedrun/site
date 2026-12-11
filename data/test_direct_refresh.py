@@ -1115,7 +1115,7 @@ class RefreshTests(unittest.TestCase):
         listed=r.other_claims({'direct-issue-266':dict(route='issue',item=self.issue(266),submission=long_c,verification=proof)},{},{})['other-van-der-waerden']['claims']
         self.assertEqual(listed[0]['display'],'\\approx1\\cdot10^{-1}')
         self.assertIn('1\\cdot10^{-1}',listed[0]['bound'])
-        # Zeta zeros on the critical line (verifier #264): the coefficient c of kappa* >= c, higher is better. A short exact
+        # Simple zeta zeros on the critical line (verifier #264): the coefficient c of kappa* >= c, higher is better. A short exact
         # fraction shows as it is, a long one as the rounded-down decimal.
         clz=dict(sub,problem='critical-line-zeros',bound='19/27')
         listed=r.other_claims({'direct-issue-270':dict(route='issue',item=self.issue(270),submission=clz,verification=proof)},{},{})['other-critical-line-zeros']['claims']

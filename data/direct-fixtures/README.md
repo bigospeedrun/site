@@ -120,7 +120,7 @@ MatroidProphetStatement.lean.
 Van der Waerden numbers (challenges/other-van-der-waerden/Statement.lean, sha256 4dc45e6d, verifier #259, 2026-12-08) is
 VanDerWaerdenStatement.lean. Its route is not open yet: the verifier keeps it in submissions.CLOSED until the
 maintainer smoke passes, so there is no receipt to replay here and the row shows no submit line.
-Zeta zeros on the critical line (challenges/other-critical-line-zeros/Statement.lean, sha256 1a523ee6, verifier #264,
+Simple zeta zeros on the critical line (challenges/other-critical-line-zeros/Statement.lean, sha256 1a523ee6, verifier #264,
 2026-12-09) is CriticalLineZerosStatement.lean. Its route is not open yet: the verifier keeps it in submissions.CLOSED
 until the maintainer smoke passes, so there is no receipt to replay here and the row shows no submit line.
 
