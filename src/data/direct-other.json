@@ -128,6 +128,29 @@
           "receiptPath": "sources/direct-issue-318-48455214941-1.json"
         },
         {
+          "author": "Max Petersen",
+          "handle": "direct-issue-332",
+          "value": "13373/50",
+          "display": "267.46",
+          "date": "2026-12-11T00:19:10Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/332",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/332",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.46\\), below his \\(267.58\\) (verifier issue 318): the same shifted-column proof, with a refined contour certificate and tighter certified bounds for the gas energies of the intercept cap. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction. It resubmits verifier issue 322, which ran out of build memory, with its certificates in smaller Lean modules.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Catalan.Bound (13373/50) at commit a7a813020a65b22e80684b32212131f2e489c385 of https://github.com/mvp593/math.",
+          "bound": "\\mu(G)\\le 267.46",
+          "receiptPath": "sources/direct-issue-332-48760022137-1.json"
+        },
+        {
           "author": "1337isnot1337",
           "handle": "direct-issue-87",
           "value": "6602911/12500",
