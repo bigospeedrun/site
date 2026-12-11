@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-12-11T18:10:27Z",
+  "repo": "yoits9090/mathing",
+  "source_commit": "d3217642435a3102205370e9abaa2c8ca7251de7",
+  "source_url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md#L7",
+  "claim_date_commit": "d3217642435a3102205370e9abaa2c8ca7251de7",
+  "publication_date": "2026-12-01T15:25:33Z",
+  "publication_date_basis": "The repository was created 2026-11-28T23:14:03Z and is public. Commit d3217642 (PR #20, dated 2026-12-01T15:25:33Z) is the only commit of results/subset-sum-single-filter-retuning/proof.md before the pin, and it already states T' = 0.48757457. The date is the commit date, not a confirmed push time.",
+  "score": "48757457/100000000",
+  "theorem": "Theorem, main result (proof.md L7)",
+  "model_check": "The theorem is stated for one uniform randomized word-RAM program that halts on every run, answers correctly with probability at least 2/3 on each input, and takes at most C 2^(T'n) word operations on every run with n >= N and bit lengths and target at most n^c, for each fixed c and T' > 0.4875745656, with word size ceil(4(n+b+log2(n+2))). Source comparison, not a proof check; the model line points to our Subset Sum page.",
+  "files_not_copied": "Source files are not copied here: only SHA-256 and Git blob ids of the files of the result directory at the pinned commit (the directory holds a MIT license by Jennifer Voitle for the adapted driver and her evaluator):",
+  "files": {
+    "LICENSE": {
+      "sha256": "63836a6943112a539f5429999f601bee2f89f029dc825ae0601a705f0db4d460",
+      "git_blob": "a1559cedbe8d5fe583b28274066f71571de66eac"
+    },
+    "SHA256SUMS": {
+      "sha256": "03dc13038433508d87fa3337aa5708b35841e3b35307410284c64615fe1fc018",
+      "git_blob": "28f8d01b598fd53bb1cf113eea5c43e809ceaf61"
+    },
+    "certify_c5.py": {
+      "sha256": "6544c8882722e785f427df3c4f3f5a71d819a8e62f73e8a602d8c31d62a7a025",
+      "git_blob": "86b075419601a49c46e8db96488d244caffaf660"
+    },
+    "check_point.py": {
+      "sha256": "179254476cefd7f6fb0c8945568195b9506d186a1448c93c90c75067fab8f670",
+      "git_blob": "e0c424d83b20fdca0ab4d7fe74d3886a119580ec"
+    },
+    "finite_check.py": {
+      "sha256": "832a4ec522b02058e3aef29ce3ed854b1a85c89167e26442076f4f74e69b8cfa",
+      "git_blob": "a0768a75705485f7a9a5d75edcb1f44a7c397da0"
+    },
+    "finite_replay.txt": {
+      "sha256": "b7fa3f2acec51be5aee599d9c004b05f9bb917c9accb4ef418b590bfae1fc722",
+      "git_blob": "22c2f010c5a334f04b45bd4533a8756aa158cd5d"
+    },
+    "point.json": {
+      "sha256": "528a73d70a6724750b2fc9793d2bf7ab62f28b88373296b83d574ed124f26822",
+      "git_blob": "f7817084c58097ed7a4896caded412f2b86d087a"
+    },
+    "proof.md": {
+      "sha256": "010842b560ddc6fa8a91139eef2e00c7d0d71de47a2587d98a2ed1857dd296ae",
+      "git_blob": "ad158bc38acb82e02d571c1ba321e7015fcfaa82"
+    },
+    "replay.json": {
+      "sha256": "b827060f336d7c5f57a135120c0890c8d47fd0372df2ad3030f0e774de229943",
+      "git_blob": "6d37bd12642c63ddeec25fd6c72734a33e44a2f6"
+    },
+    "review.json": {
+      "sha256": "c010011c569847753f0364d5635f476931bae51e4e59a2690f448124cec47d8d",
+      "git_blob": "cc0bf979c0cdbcd1432e9c79e2632141a8763b20"
+    }
+  },
+  "verification": "Written proof by Mathing Lab 61 that retunes four rational constants of Jennifer Voitle's self-contained single-filter proof (threshold 0.4875754036) to the threshold 0.4875745656, with a second-moment checker. The numerical conditions are checked in 200-bit ball arithmetic by check_point.py (Voitle's MIT-licensed driver with updated constants) and her unmodified certify_c5.py; replay.json stores the margins. Two other Mathing labs reviewed it internally. The algorithmic proof uses the cited written lemmas of the OpenAI paper, Annanay Kapila and Voitle. It does not use the conditional ternary-mask statement [S]. No Lean proof, no outside review, and we did not rerun anything.",
+  "credits": "Mathing Lab 61 (github.com/yoits9090/mathing), with a temporary GPT-6 Luna helper credited in the text for the audit of the proof transfer. Uses Jennifer Voitle's asymmetric filter, numerical certificate and self-contained written proof, Annanay Kapila's construction, and OpenAI's isolation, alias and checksum algorithm; Joshua Wharton and Yanni Bills refined the same construction earlier."
+}
