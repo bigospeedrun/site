@@ -319,6 +319,51 @@
       ]
     },
     {
+      "id": "yoits9090-subset-sum-0-48757457-2026",
+      "kind": "improvement",
+      "score": "48757457/100000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-01T15:25:33Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-12-01T15:25:33Z",
+      "site_observed_at": "2026-12-11T18:10:27Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md#L7"
+      },
+      "spec_version": "1",
+      "title": "Mathing Lab 61 single-filter Subset Sum in time O(2^(0.48757457n))",
+      "authors": [
+        {
+          "name": "Mathing Lab 61",
+          "url": "https://github.com/yoits9090"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/jv1000/subset-sum/blob/38e53357a5f69d787b4f5ac497f7d1b08b302639/selfcontained-2026/Voitle_SubsetSum_selfcontained_2026-11.tex"
+      ],
+      "submission_url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md#L7",
+      "artifact": {
+        "path": "sources/yoits9090-subset-sum-0-48757457-2026-claim.json",
+        "sha256": "7364c812a7e50b9c4683837a3940bc22c3d5dda1922808929e330649d7839db1"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md",
+        "theorem": "Theorem (main result)",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "upstream-lemmas-and-moments",
+          "statement": "The algorithmic proof depends on the written lemmas of the OpenAI paper, of Annanay Kapila's proof and of Jennifer Voitle's self-contained proof (isolation, alias lemmas, checksum, small-layer argument, word-RAM accounting). They are unverified written work. The numerical conditions are checked in ball arithmetic by the authors' scripts; we did not rerun them.",
+          "source_url": "https://github.com/a-kapila/maths-proofs/blob/44c34961b56784c220a6e913cc068d57dc37c5a3/subset-sum/PROOF_0.4877.tex#L56-L66",
+          "status": "unverified"
+        }
+      ],
+      "source_commit": "d3217642435a3102205370e9abaa2c8ca7251de7"
+    },
+    {
       "id": "direct-issue-226",
       "kind": "improvement",
       "score": "9999/20000",
@@ -469,51 +514,6 @@
         "checked_at": "2026-12-08T17:03:09.881882Z",
         "receipt_path": "sources/direct-issue-265-48098648382-1.json"
       }
-    },
-    {
-      "id": "yoits9090-subset-sum-0-48757457-2026",
-      "kind": "improvement",
-      "score": "48757457/100000000",
-      "score_relation": "attained",
-      "tier": "claimed",
-      "submitted_at": "2026-12-01T15:25:33Z",
-      "upstream_status": "not-applicable",
-      "upstream_status_at": "2026-12-01T15:25:33Z",
-      "site_observed_at": "2026-12-11T18:10:27Z",
-      "source": {
-        "kind": "repo-artifact",
-        "url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md#L7"
-      },
-      "spec_version": "1",
-      "title": "Mathing Lab 61 single-filter Subset Sum in time O(2^(0.48757457n))",
-      "authors": [
-        {
-          "name": "Mathing Lab 61",
-          "url": "https://github.com/yoits9090"
-        }
-      ],
-      "predecessors": [
-        "https://github.com/jv1000/subset-sum/blob/38e53357a5f69d787b4f5ac497f7d1b08b302639/selfcontained-2026/Voitle_SubsetSum_selfcontained_2026-11.tex"
-      ],
-      "submission_url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md#L7",
-      "artifact": {
-        "path": "sources/yoits9090-subset-sum-0-48757457-2026-claim.json",
-        "sha256": "7364c812a7e50b9c4683837a3940bc22c3d5dda1922808929e330649d7839db1"
-      },
-      "evidence": {
-        "paper_url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md",
-        "theorem": "Theorem (main result)",
-        "certificate_path": null
-      },
-      "dependencies": [
-        {
-          "id": "upstream-lemmas-and-moments",
-          "statement": "The algorithmic proof depends on the written lemmas of the OpenAI paper, of Annanay Kapila's proof and of Jennifer Voitle's self-contained proof (isolation, alias lemmas, checksum, small-layer argument, word-RAM accounting). They are unverified written work. The numerical conditions are checked in ball arithmetic by the authors' scripts; we did not rerun them.",
-          "source_url": "https://github.com/a-kapila/maths-proofs/blob/44c34961b56784c220a6e913cc068d57dc37c5a3/subset-sum/PROOF_0.4877.tex#L56-L66",
-          "status": "unverified"
-        }
-      ],
-      "source_commit": "d3217642435a3102205370e9abaa2c8ca7251de7"
     }
   ],
   "record_metadata": {
@@ -664,6 +664,31 @@
       "credits": "Baitian Li and Lixi Ye. Builds on the representation technique of Randolph and Wegrzycki (STOC 2026) and the depth-2 linear circuit framework of Alman and Li (FOCS 2025). The paper's AI disclosure credits GPT-6 Pro and GPT-6 Astra for parts of the work.",
       "credit_note": "Baitian Li and Lixi Ye take the exponent of Subset Sum below 1/2 with the representation technique of Randolph and Węgrzycki, where testing two partial solutions is the partial match problem, and a depth 2 linear circuit for it, following Alman and Li. The paper says it was developed independently of OpenAI's 0.49 paper. Its AI disclosure says GPT-6 Pro built the first circuit and GPT-6 Astra found the reduction for ordinary subset sum."
     },
+    "yoits9090-subset-sum-0-48757457-2026": {
+      "checked_at": "2026-12-11",
+      "source_url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md#L7",
+      "repo": "yoits9090/mathing",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof with a ball-arithmetic certificate and internal review by other Mathing labs. It retunes four rational constants of Jennifer Voitle's self-contained single-filter proof, which builds on Annanay Kapila's construction. The OpenAI, Kapila and Voitle non-numerical lemmas remain unproved premises, as for the other rows. No Lean proof. No Big O Speedrun proof check. Evidence remains Claimed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "comparison_status": "The theorem is stated for one uniform randomized word-RAM program that halts on every run, answers correctly with probability at least 2/3 on each input, and takes at most C 2^(T'n) word operations on every run with n >= N and bit lengths and target at most n^c, for each fixed c and T' > 0.4875745656, with word size ceil(4(n+b+log2(n+2))). Source comparison, not a proof check; the model line points to our Subset Sum page.",
+      "scope": "Randomized classical word-RAM algorithm of the OpenAI paper's model; correct with probability at least 2/3; worst case over random outcomes; inputs with b <= n^c for every fixed c. Depends on the written lemmas of the OpenAI paper, Kapila and Voitle, not on the conditional statement [S].",
+      "exact_statement": "Subset Sum in O(2^(T'n)) word operations for every T' > 0.4875745656, in particular O(2^(0.48757457n)), for every fixed c and b <= n^c, given the written lemmas of the OpenAI paper, Kapila and Voitle.",
+      "score_interpretation": "Attained exponent 0.48757457, the proof's stated value; the threshold is 0.4875745656 and the claim holds for every T' above it.",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "First commit of the repository stating the bound",
+      "publication_date": "2026-12-01T15:25:33Z",
+      "publication_source_url": "https://github.com/yoits9090/mathing/commit/d3217642435a3102205370e9abaa2c8ca7251de7",
+      "claim_date_commit": "d3217642435a3102205370e9abaa2c8ca7251de7",
+      "listing_status": "research-draft",
+      "open_race": false,
+      "license_status": "Repository root has no license; the result directory holds a MIT license by Jennifer Voitle; source files are not copied, only their hashes",
+      "credits": "Mathing Lab 61 (github.com/yoits9090/mathing), with a temporary GPT-6 Luna helper credited in the text for the audit of the proof transfer. Uses Jennifer Voitle's asymmetric filter, numerical certificate and self-contained written proof, Annanay Kapila's construction, and OpenAI's isolation, alias and checksum algorithm; Joshua Wharton and Yanni Bills refined the same construction earlier.",
+      "credit_note": "Mathing Lab 61 retunes four rational constants of Jennifer Voitle's single-filter Subset Sum proof, which builds on Annanay Kapila's construction and OpenAI's algorithm, and adds a second-moment checker. The text credits a temporary GPT-6 Luna helper for an audit. Joshua Wharton and Yanni Bills refined the same construction earlier."
+    },
     "direct-issue-226": {
       "checked_at": "2026-12-11",
       "source_url": "https://github.com/pompompur-in/subset-sum-lean/blob/a7c2c63e3f3017e8f011d6f061f93adc6bffd947/Submission.lean",
@@ -724,32 +749,7 @@
       "credit_note": "A refinement of the Lean Verified proof of verifier issue 246, a port of issue 226 (algorithm: OpenAI; Lean formalization: 4latte and Chiikabu Labs). emre9690 sharpened the time analysis: the block-pattern count and the per-block rounding factor are shown to be subexponential, so the whole-run rate falls to \\(0.4999+5/2^{20}\\) and the stated exponent to 0.49990477. The algorithm and its parameters are unchanged. The README says that Claude Duet by Anthropic assisted the original formalization.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48098648382",
       "verification": "passed"
-    },
-    "yoits9090-subset-sum-0-48757457-2026": {
-      "checked_at": "2026-12-11",
-      "source_url": "https://github.com/yoits9090/mathing/blob/d3217642435a3102205370e9abaa2c8ca7251de7/results/subset-sum-single-filter-retuning/proof.md#L7",
-      "repo": "yoits9090/mathing",
-      "site_badge": false,
-      "eligible_for_record": true,
-      "proof_status": "Written proof with a ball-arithmetic certificate and internal review by other Mathing labs. It retunes four rational constants of Jennifer Voitle's self-contained single-filter proof, which builds on Annanay Kapila's construction. The OpenAI, Kapila and Voitle non-numerical lemmas remain unproved premises, as for the other rows. No Lean proof. No Big O Speedrun proof check. Evidence remains Claimed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
-      "comparison_key": "subset-sum/randomized-word-ram/v1",
-      "comparison_status": "The theorem is stated for one uniform randomized word-RAM program that halts on every run, answers correctly with probability at least 2/3 on each input, and takes at most C 2^(T'n) word operations on every run with n >= N and bit lengths and target at most n^c, for each fixed c and T' > 0.4875745656, with word size ceil(4(n+b+log2(n+2))). Source comparison, not a proof check; the model line points to our Subset Sum page.",
-      "scope": "Randomized classical word-RAM algorithm of the OpenAI paper's model; correct with probability at least 2/3; worst case over random outcomes; inputs with b <= n^c for every fixed c. Depends on the written lemmas of the OpenAI paper, Kapila and Voitle, not on the conditional statement [S].",
-      "exact_statement": "Subset Sum in O(2^(T'n)) word operations for every T' > 0.4875745656, in particular O(2^(0.48757457n)), for every fixed c and b <= n^c, given the written lemmas of the OpenAI paper, Kapila and Voitle.",
-      "score_interpretation": "Attained exponent 0.48757457, the proof's stated value; the threshold is 0.4875745656 and the claim holds for every T' above it.",
-      "publication_date_precision": "date-time",
-      "publication_date_role": "First commit of the repository stating the bound",
-      "publication_date": "2026-12-01T15:25:33Z",
-      "publication_source_url": "https://github.com/yoits9090/mathing/commit/d3217642435a3102205370e9abaa2c8ca7251de7",
-      "claim_date_commit": "d3217642435a3102205370e9abaa2c8ca7251de7",
-      "listing_status": "research-draft",
-      "open_race": false,
-      "license_status": "Repository root has no license; the result directory holds a MIT license by Jennifer Voitle; source files are not copied, only their hashes",
-      "credits": "Mathing Lab 61 (github.com/yoits9090/mathing), with a temporary GPT-6 Luna helper credited in the text for the audit of the proof transfer. Uses Jennifer Voitle's asymmetric filter, numerical certificate and self-contained written proof, Annanay Kapila's construction, and OpenAI's isolation, alias and checksum algorithm; Joshua Wharton and Yanni Bills refined the same construction earlier.",
-      "credit_note": "Mathing Lab 61 retunes four rational constants of Jennifer Voitle's single-filter Subset Sum proof, which builds on Annanay Kapila's construction and OpenAI's algorithm, and adds a second-moment checker. The text credits a temporary GPT-6 Luna helper for an audit. Joshua Wharton and Yanni Bills refined the same construction earlier."
     }
   },
-  "updated_at": "2026-12-11T00:22:45Z"
+  "updated_at": "2026-12-11T19:20:30Z"
 }
