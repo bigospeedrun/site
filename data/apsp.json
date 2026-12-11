@@ -757,6 +757,42 @@
       }
     },
     {
+      "id": "direct-pr-339",
+      "kind": "improvement",
+      "score": "14956759739477/5000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-11T21:21:11Z",
+      "spec_version": "1",
+      "title": "josephbebel direct apsp submission",
+      "authors": [
+        {
+          "name": "josephbebel",
+          "url": "https://github.com/josephbebel"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/pull/339",
+      "source_commit": "cd625e321d23c402208c93ed6c66a7ee12c0db4f",
+      "artifact": {
+        "path": "sources/direct-pr-339-submission.json",
+        "sha256": "e49104e362f74a93deff45e9e8da5f05dead902ba7ffd3dbfd78976aebe3e26e"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/pull/339",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-11T21:21:11Z",
+      "site_observed_at": "2026-12-11T22:19:30Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bigospeedrun/verifier/tree/cd625e321d23c402208c93ed6c66a7ee12c0db4f/submissions/apsp/josephbebel-apsp-2991351"
+      }
+    },
+    {
       "id": "direct-pr-6",
       "kind": "improvement",
       "score": "2995561/1000000",
@@ -1142,6 +1178,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/47347159120",
       "verification": "passed"
     },
+    "direct-pr-339": {
+      "checked_at": "2026-12-11",
+      "source_url": "https://github.com/bigospeedrun/verifier/tree/cd625e321d23c402208c93ed6c66a7ee12c0db4f/submissions/apsp/josephbebel-apsp-2991351",
+      "repo": "bigospeedrun/verifier",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "apsp/word-ram/v1",
+      "publication_date": "2026-12-11T21:21:11Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/339",
+      "direct_submission": true,
+      "route": "pull_request",
+      "verification": "pending"
+    },
     "direct-pr-6": {
       "checked_at": "2026-12-11",
       "source_url": "https://github.com/bigospeedrun/verifier/blob/a6e77d9a122e9e3137afbf2e1ac310b2032447f4/submissions/apsp/ldct-apsp-2995561/Submission.lean",
@@ -1163,5 +1217,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-11T00:22:45Z"
+  "updated_at": "2026-12-11T22:19:30Z"
 }
