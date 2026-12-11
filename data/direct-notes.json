@@ -849,18 +849,6 @@
         }
       }
     },
-    "direct-issue-322": {
-      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.46\\), below his \\(267.58\\) (verifier issue 318): the same shifted-column proof, with a refined contour certificate and tighter certified bounds for the gas energies of the intercept cap, all checked by the Lean kernel. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction.",
-      "credit": {
-        "author": "Max Petersen",
-        "names": [
-          "Max Petersen"
-        ],
-        "accounts": {
-          "Max Petersen": "https://github.com/mvp593"
-        }
-      }
-    },
     "direct-issue-323": {
       "text": "Max Petersen's Lean proof of the saving \\(4611686018427387904/714254471769520018650107\\), about \\(6.456642\\cdot10^{-6}\\), above his \\(6.456549\\cdot10^{-6}\\) (verifier issue 296). What is new is a smaller lift box: the lift multiplicity loses a factor \\(r^3\\), which moves the limit of the exponent tuning from \\(2/309763\\) to \\(4/619517\\). The mathematics is David Niedbala Giraudin's composite-modulus construction (Hexagon 2611.00095). The verifier checks the board's statement.",
       "credit": {
@@ -951,6 +939,18 @@
           "lsernau": "https://github.com/lsernau"
         },
         "refiledBy": "Ported by Max Petersen"
+      }
+    },
+    "direct-issue-332": {
+      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 267.46\\), below his \\(267.58\\) (verifier issue 318): the same shifted-column proof, with a refined contour certificate and tighter certified bounds for the gas energies of the intercept cap. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction. It resubmits verifier issue 322, which ran out of build memory, with its certificates in smaller Lean modules.",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
       }
     }
   },
