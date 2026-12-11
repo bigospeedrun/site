@@ -24,7 +24,7 @@
       },
       "verification": {
         "decision": "lean-verified",
-        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
         "id": "direct-330-8ae26f6e53d9ba86a73b14c82226b2849ad0a32d1151fd8f30274e24619402f0",
         "problem_id": "other/critical-line-zeros",
         "score": "19/27",
@@ -32,23 +32,23 @@
         "source_commit": "49832176e074330be9d9339073703871e7d887d9",
         "source_url": "https://github.com/mvp593/math",
         "authors": [],
-        "workflow_conclusion": null,
+        "workflow_conclusion": "success",
         "issue_submitter": "mvp593",
         "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48614344362",
-        "checked_at": "2026-12-10T22:55:55.623836Z",
+        "checked_at": "2026-12-11T00:02:56.284616Z",
         "issue_created_at": "2026-12-10T16:36:57Z",
         "issue_updated_at_at_verification": "2026-12-10T16:37:17Z",
-        "issue_updated_at_at_import": "2026-12-10T22:56:03Z",
+        "issue_updated_at_at_import": "2026-12-11T00:03:26Z",
         "derivation_hold": false,
         "review_required": [
           "authorship",
           "first publication date",
           "historical record eligibility"
         ],
-        "receipt_path": "sources/direct-issue-330-48614344362-1-lean.json",
-        "receipt_sha256": "c4d0d4e0cfe9ea70fd7763a61e6e720fa7506e93f3cc38d67ee9f0df41ec90ff",
+        "receipt_path": "sources/direct-issue-330-48614344362-1.json",
+        "receipt_sha256": "f7367ecf30cc2a4129f8dbba1be5b466b1d7ea538e86c1db10fe453a4d6502ca",
         "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
-        "result_artifact_id": 16465637653,
+        "result_artifact_id": 16470236587,
         "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
         "pr_identity": null,
         "source_file": "Submission.lean"
@@ -9631,6 +9631,49 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-330:8ae26f6e53d9ba86a73b14c82226b2849ad0a32d1151fd8f30274e24619402f0": {
+      "key": "direct-issue-330",
+      "submission": {
+        "schema_version": 1,
+        "problem": "critical-line-zeros",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "49832176e074330be9d9339073703871e7d887d9",
+        "bound": "19/27",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-330-8ae26f6e53d9ba86a73b14c82226b2849ad0a32d1151fd8f30274e24619402f0",
+        "problem_id": "other/critical-line-zeros",
+        "score": "19/27",
+        "score_relation": "attained",
+        "source_commit": "49832176e074330be9d9339073703871e7d887d9",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48614344362",
+        "checked_at": "2026-12-11T00:02:56.284616Z",
+        "issue_created_at": "2026-12-10T16:36:57Z",
+        "issue_updated_at_at_verification": "2026-12-10T16:37:17Z",
+        "issue_updated_at_at_import": "2026-12-11T00:03:26Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-330-48614344362-1.json",
+        "receipt_sha256": "f7367ecf30cc2a4129f8dbba1be5b466b1d7ea538e86c1db10fe453a4d6502ca",
+        "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
+        "result_artifact_id": 16470236587,
+        "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -10108,7 +10151,7 @@
     },
     "331": {
       "version": "1fd60f072fed2ef838a115446abffaf3bda6adf00892d902d65ee4783ef45f7b",
-      "updated_at": "2026-12-10T22:04:09Z",
+      "updated_at": "2026-12-11T00:17:33Z",
       "not_verified": false
     }
   }
