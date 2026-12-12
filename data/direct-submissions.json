@@ -1,6 +1,28 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-346": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "catalan",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "722f1ab0f56c6fd5df578bf0de72a1441e0eb1f0",
+        "bound": "32356/125",
+        "authors": []
+      }
+    },
+    "direct-issue-345": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "subset-sum",
+        "repo_url": "https://github.com/pompompur-in/subset-sum-lean",
+        "commit": "392d1a014c04e12a4f71064bb87fcd86ae67816b",
+        "bound": "4941/10000",
+        "authors": []
+      }
+    },
     "direct-issue-344": {
       "route": "issue",
       "submission": {
@@ -57,7 +79,7 @@
       },
       "verification": {
         "decision": "lean-verified",
-        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
         "id": "direct-340-06e0e391532fcc7df6460dfac14af870d40b0dbd2691866d3a554b623ed51e3b",
         "problem_id": "3sum/word-ram",
         "score": "1920279408184742288404000000000000007/1000000000000000000000000000000000000",
@@ -65,23 +87,23 @@
         "source_commit": "ca44739cbd0950b0a5d05ed8ceee35f23902052f",
         "source_url": "https://github.com/noah-stokes/3sum-improved-bound",
         "authors": [],
-        "workflow_conclusion": null,
+        "workflow_conclusion": "success",
         "issue_submitter": "noah-stokes",
         "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
-        "checked_at": "2026-12-12T06:55:17.465252Z",
+        "checked_at": "2026-12-12T07:06:00.038664Z",
         "issue_created_at": "2026-12-12T01:33:25Z",
         "issue_updated_at_at_verification": "2026-12-12T01:33:39Z",
-        "issue_updated_at_at_import": "2026-12-12T06:55:25Z",
+        "issue_updated_at_at_import": "2026-12-12T16:35:43Z",
         "derivation_hold": false,
         "review_required": [
           "authorship",
           "first publication date",
           "historical record eligibility"
         ],
-        "receipt_path": "sources/direct-issue-340-48938053799-1-lean.json",
-        "receipt_sha256": "6809574abce527aff50d4de47053a14e3e26a04fb5e0ccab931c37b53393586f",
+        "receipt_path": "sources/direct-issue-340-48938053799-1.json",
+        "receipt_sha256": "85381267a372733bbfb867b10762007862da34c2dc8db9180a1d7e7380adcab2",
         "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
-        "result_artifact_id": 16610565919,
+        "result_artifact_id": 16626343709,
         "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
         "pr_identity": null,
         "source_file": "Submission.lean"
@@ -96,6 +118,37 @@
         "commit": "21da3fe28fd94cf17c3ce9a97dc41f953c84f646",
         "bound": "13371/50",
         "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain",
+        "id": "direct-338-36721f9bae59c12ae96b7893b4018423e46d4f03c4429d2bdf1ae89d36a59120",
+        "problem_id": "other/catalan",
+        "score": "13371/50",
+        "score_relation": "attained",
+        "source_commit": "21da3fe28fd94cf17c3ce9a97dc41f953c84f646",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
+        "checked_at": "2026-12-12T16:35:23.986537Z",
+        "issue_created_at": "2026-12-11T20:37:17Z",
+        "issue_updated_at_at_verification": "2026-12-11T20:37:31Z",
+        "issue_updated_at_at_import": "2026-12-12T16:35:44Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-338-48938053799-1.json",
+        "receipt_sha256": "e7678fc6d63e4fc15a474d42a5ec2595ea73c8614ca2f0b1068eec9b396050bd",
+        "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
+        "result_artifact_id": 16626074265,
+        "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
       }
     },
     "direct-issue-337": {
@@ -191,17 +244,6 @@
         "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
         "pr_identity": null,
         "source_file": "Submission.lean"
-      }
-    },
-    "direct-issue-334": {
-      "route": "issue",
-      "submission": {
-        "schema_version": 1,
-        "problem": "critical-line-zeros",
-        "repo_url": "https://github.com/mvp593/math",
-        "commit": "e6bdc0ec3885030c8252e9ee065df4998f408bf9",
-        "bound": "35669/50000",
-        "authors": []
       }
     },
     "direct-issue-332": {
@@ -4104,13 +4146,13 @@
       },
       "verification": {
         "decision": "lean-verified",
-        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
-        "checked_at": "2026-12-12T09:42:08.657530Z",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "checked_at": "2026-12-12T10:55:05.026301Z",
         "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
-        "receipt_path": "sources/direct-pr-339-48938053799-1-lean.json",
-        "receipt_sha256": "9eab43c8c4f22e2e44621f81e097ecccda2fd26156d30bbc058152be1a3970bd",
+        "receipt_path": "sources/direct-pr-339-48938053799-1-final.json",
+        "receipt_sha256": "9275cbc3a92bd12e2275ebe43822bf5b4280a3f7418d2acb3e9350e7c6b5fae3",
         "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
-        "result_artifact_id": 16620935933,
+        "result_artifact_id": 16626404880,
         "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
         "pr_identity": {
           "number": 339,
@@ -10152,6 +10194,123 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-338:36721f9bae59c12ae96b7893b4018423e46d4f03c4429d2bdf1ae89d36a59120": {
+      "key": "direct-issue-338",
+      "submission": {
+        "schema_version": 1,
+        "problem": "catalan",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "21da3fe28fd94cf17c3ce9a97dc41f953c84f646",
+        "bound": "13371/50",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain",
+        "id": "direct-338-36721f9bae59c12ae96b7893b4018423e46d4f03c4429d2bdf1ae89d36a59120",
+        "problem_id": "other/catalan",
+        "score": "13371/50",
+        "score_relation": "attained",
+        "source_commit": "21da3fe28fd94cf17c3ce9a97dc41f953c84f646",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
+        "checked_at": "2026-12-12T16:35:23.986537Z",
+        "issue_created_at": "2026-12-11T20:37:17Z",
+        "issue_updated_at_at_verification": "2026-12-11T20:37:31Z",
+        "issue_updated_at_at_import": "2026-12-12T16:35:44Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-338-48938053799-1.json",
+        "receipt_sha256": "e7678fc6d63e4fc15a474d42a5ec2595ea73c8614ca2f0b1068eec9b396050bd",
+        "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
+        "result_artifact_id": 16626074265,
+        "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-issue-340:06e0e391532fcc7df6460dfac14af870d40b0dbd2691866d3a554b623ed51e3b": {
+      "key": "direct-issue-340",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/noah-stokes/3sum-improved-bound",
+        "commit": "ca44739cbd0950b0a5d05ed8ceee35f23902052f",
+        "bound": "1920279408184742288404000000000000007/1000000000000000000000000000000000000",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-340-06e0e391532fcc7df6460dfac14af870d40b0dbd2691866d3a554b623ed51e3b",
+        "problem_id": "3sum/word-ram",
+        "score": "1920279408184742288404000000000000007/1000000000000000000000000000000000000",
+        "score_relation": "attained",
+        "source_commit": "ca44739cbd0950b0a5d05ed8ceee35f23902052f",
+        "source_url": "https://github.com/noah-stokes/3sum-improved-bound",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "noah-stokes",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
+        "checked_at": "2026-12-12T07:06:00.038664Z",
+        "issue_created_at": "2026-12-12T01:33:25Z",
+        "issue_updated_at_at_verification": "2026-12-12T01:33:39Z",
+        "issue_updated_at_at_import": "2026-12-12T16:35:43Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-340-48938053799-1.json",
+        "receipt_sha256": "85381267a372733bbfb867b10762007862da34c2dc8db9180a1d7e7380adcab2",
+        "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
+        "result_artifact_id": 16626343709,
+        "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-pr-339:5942c9c16719133ce0c6d705b16d3127974945c2f0446a7347bd8a0c13cd0cdd": {
+      "key": "direct-pr-339",
+      "submission": {
+        "schema_version": 1,
+        "problem": "apsp",
+        "bound": "14956759739477/5000000000000",
+        "repo_url": "https://github.com/bigospeedrun/verifier",
+        "commit": "67ce594507220b1a6a5e410cf1fcd5623fa9944c",
+        "authors": [],
+        "source_subdir": "submissions/apsp/josephbebel-apsp-2991351"
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "checked_at": "2026-12-12T10:55:05.026301Z",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
+        "receipt_path": "sources/direct-pr-339-48938053799-1-final.json",
+        "receipt_sha256": "9275cbc3a92bd12e2275ebe43822bf5b4280a3f7418d2acb3e9350e7c6b5fae3",
+        "policy_hash": "ded4894c7bd3b1938a644a2cbbaf05fe9bc74cfa8a307d10768c6504cb298fe9",
+        "result_artifact_id": 16626404880,
+        "controller_fingerprint": "6ad1ffa6fed05991984f16ac873cd3fb3c8f09d9962393134564118aed1c136e",
+        "pr_identity": {
+          "number": 339,
+          "head": "67ce594507220b1a6a5e410cf1fcd5623fa9944c",
+          "changed_files_sha256": "2bc30e5dfc9b418766521ae9d4ea3fe4ef68436b3cdad309719294cb3853c96e",
+          "controller": "13bae9f151ee20cbba962d033333c52c78b091cd"
+        },
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -10445,6 +10604,11 @@
       "updated_at": "2026-12-10T11:21:47Z",
       "claimed_only": false
     },
+    "334": {
+      "version": "58df0a6553e8d2542ad31cf6af097d65e94d3696ac87a28e5599dabb11d5f68b",
+      "updated_at": "2026-12-12T16:23:26Z",
+      "claimed_only": false
+    },
     "336": {
       "version": "15def2480260e94a90154d5ddff72b5eeafe335fa4c745ed04d559106ef40a1b",
       "updated_at": "2026-12-12T05:47:35Z",
@@ -10634,7 +10798,7 @@
     },
     "334": {
       "version": "58df0a6553e8d2542ad31cf6af097d65e94d3696ac87a28e5599dabb11d5f68b",
-      "updated_at": "2026-12-12T13:38:26Z",
+      "updated_at": "2026-12-12T16:23:26Z",
       "not_verified": false
     },
     "336": {
@@ -10642,14 +10806,9 @@
       "updated_at": "2026-12-12T05:47:35Z",
       "not_verified": false
     },
-    "338": {
-      "version": "36721f9bae59c12ae96b7893b4018423e46d4f03c4429d2bdf1ae89d36a59120",
-      "updated_at": "2026-12-12T05:47:45Z",
-      "not_verified": false
-    },
     "341": {
       "version": "5dc501e54f3ce42446183c87f5a123400f6941bd7b86cf2a035f52786eadd618",
-      "updated_at": "2026-12-12T07:45:56Z",
+      "updated_at": "2026-12-12T17:16:33Z",
       "not_verified": false
     },
     "342": {
@@ -10665,6 +10824,16 @@
     "344": {
       "version": "0c57fec80de87b46a1e06ca99abb22b2c34ce512661a594e0d48f3ed401d9902",
       "updated_at": "2026-12-12T16:15:47Z",
+      "not_verified": false
+    },
+    "345": {
+      "version": "2336d9e4de70387866181cb0c2718f2879685933abd1a4815bcff106c3a6b272",
+      "updated_at": "2026-12-12T16:47:40Z",
+      "not_verified": false
+    },
+    "346": {
+      "version": "51d8484a2fd63188fb809348efa59913a91c79136e568ea99e9ab7d56cad8bdd",
+      "updated_at": "2026-12-12T16:56:44Z",
       "not_verified": false
     }
   }

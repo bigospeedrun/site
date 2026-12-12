@@ -514,6 +514,49 @@
         "checked_at": "2026-12-08T17:03:09.881882Z",
         "receipt_path": "sources/direct-issue-265-48098648382-1.json"
       }
+    },
+    {
+      "id": "direct-issue-345",
+      "kind": "improvement",
+      "score": "4941/10000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-12T16:23:41Z",
+      "spec_version": "1",
+      "title": "pompompur-in direct subset-sum submission",
+      "authors": [
+        {
+          "name": "OpenAI",
+          "url": "https://github.com/openai"
+        },
+        {
+          "name": "4latte",
+          "url": "https://github.com/pompompur-in"
+        },
+        {
+          "name": "Chiikabu Labs"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/345",
+      "source_commit": "392d1a014c04e12a4f71064bb87fcd86ae67816b",
+      "artifact": {
+        "path": "sources/direct-issue-345-submission.json",
+        "sha256": "d60d07c2a1ff5880a3f10804e651fb6e6aa1905698efa1c4c0fa33cb4f055531"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/345",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-12T16:23:41Z",
+      "site_observed_at": "2026-12-12T17:20:14Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/pompompur-in/subset-sum-lean/tree/392d1a014c04e12a4f71064bb87fcd86ae67816b"
+      }
     }
   ],
   "record_metadata": {
@@ -749,7 +792,26 @@
       "credit_note": "A refinement of the Lean Verified proof of verifier issue 246, a port of issue 226 (algorithm: OpenAI; Lean formalization: 4latte and Chiikabu Labs). emre9690 sharpened the time analysis: the block-pattern count and the per-block rounding factor are shown to be subexponential, so the whole-run rate falls to \\(0.4999+5/2^{20}\\) and the stated exponent to 0.49990477. The algorithm and its parameters are unchanged. The README says that Claude Duet by Anthropic assisted the original formalization.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48098648382",
       "verification": "passed"
+    },
+    "direct-issue-345": {
+      "checked_at": "2026-12-12",
+      "source_url": "https://github.com/pompompur-in/subset-sum-lean/tree/392d1a014c04e12a4f71064bb87fcd86ae67816b",
+      "repo": "pompompur-in/subset-sum-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-12-12T16:23:41Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/345",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "OpenAI's algorithm from its paper \"Subset Sum in Time \\(O(2^{0.49n})\\)\" of 4 October 2026, in the Lean formalization by 4latte and Chiikabu Labs (verifier issue 226), with its parameters retuned for the exponent \\(4941/10000\\): target 0.494, a wider alias block, blocks of size \\(n/50\\) and re-optimized score tables. It is below the Lean Verified 0.49990477 of issue 265, whose sharper time analysis by emre9690 the proof cites. Claude Duet by Anthropic assisted.",
+      "verification": "pending"
     }
   },
-  "updated_at": "2026-12-12T00:21:31Z"
+  "updated_at": "2026-12-12T17:20:14Z"
 }
