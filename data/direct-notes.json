@@ -953,22 +953,6 @@
         }
       }
     },
-    "direct-issue-334": {
-      "text": "A Lean proof that, under the Riemann hypothesis, at least \\(71338/100000\\) of the zeta zeros are simple: Kristian Muri Knausgård's certificate (Riemann.fail knausgard-rh-localised-simple-71338, with Claude) from his paper “Distinct zeros of the Riemann zeta function beyond \\(6/7\\)”. The Riemann hypothesis is proved by lsernau's compact Lean edition (with Anthropic colleagues and Claude) of Levent Alpöge's proof. This is the certificate's full bound, above the \\(276640/392159\\) of issue 331.",
-      "credit": {
-        "author": "Kristian Muri Knausgård, Levent Alpöge and lsernau",
-        "names": [
-          "Kristian Muri Knausgård",
-          "Levent Alpöge",
-          "lsernau"
-        ],
-        "accounts": {
-          "Kristian Muri Knausgård": "https://github.com/kristianmk",
-          "lsernau": "https://github.com/lsernau"
-        },
-        "refiledBy": "Ported by Max Petersen"
-      }
-    },
     "direct-issue-337": {
       "text": "Alex Lipkinz's Lean proof at about \\(1.0327\\cdot10^{-9}\\), above Max Petersen's Lean Verified \\(5.16535\\cdot10^{-10}\\) (verifier issue 324), prepared with OpenAI Codex. It formalizes Mathing Lab 56's written parity-sensitive guard bound (yoits9090/mathing) with retuned parameters, 0.61% above Mathing Lab 56's \\(1.0263\\cdot10^{-9}\\). It builds on that proof, which formalizes Qiuyu Chen's proof with OpenAI's construction, Ryan Shea's refinements and MultiAgency swarm's rational certificate.",
       "credit": {
@@ -1064,6 +1048,22 @@
           "Max Petersen": "https://github.com/mvp593"
         }
       }
+    },
+    "direct-issue-344": {
+      "text": "A Lean proof that, under the Riemann hypothesis, at least \\(143002679/200000000\\) of the zeta zeros are simple: Kristian Muri Knausgård's Titan20 certificate (Riemann.fail knausgard-rh-titan20-simple, \\(0.715013292\\), with Gemini), with Max Petersen's extension of its detectors to degree 16 (\\(+1.4\\cdot10^{-7}\\) relative). The Riemann hypothesis is proved by lsernau's compact Lean edition (with Anthropic colleagues and Claude) of Levent Alpöge's proof. It beats issue 331 (\\(276640/392159\\)).",
+      "credit": {
+        "author": "Kristian Muri Knausgård, Levent Alpöge and lsernau",
+        "names": [
+          "Kristian Muri Knausgård",
+          "Levent Alpöge",
+          "lsernau"
+        ],
+        "accounts": {
+          "Kristian Muri Knausgård": "https://github.com/kristianmk",
+          "lsernau": "https://github.com/lsernau"
+        },
+        "refiledBy": "Ported by Max Petersen"
+      }
     }
   },
   "withdrawn": {
@@ -1095,6 +1095,7 @@
     "direct-issue-314": "Closed as superseded by verifier issue 317, by the same author, before its run.",
     "direct-issue-315": "Closed as superseded by verifier issue 318, by the same author, before its run.",
     "direct-issue-320": "Closed as superseded by verifier issue 324, by the same author, before its run.",
-    "direct-issue-328": "Closed as a duplicate of verifier issue 319, by the same author, with the same bound."
+    "direct-issue-328": "Closed as a duplicate of verifier issue 319, by the same author, with the same bound.",
+    "direct-issue-334": "Closed as superseded by verifier issue 344, by the same author, before a completed run."
   }
 }
