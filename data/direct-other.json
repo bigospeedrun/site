@@ -949,6 +949,29 @@
           "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (258267698409/500000000000000000000) at commit 6582dddfa7dfd60413c6360a41ad4776099ccc75 of https://github.com/mvp593/math.",
           "bound": "\\mathbb{E}[R]\\ge 5.16535\\cdot10^{-10}\\mathbb{E}[\\mathrm{OPT}]",
           "receiptPath": "sources/direct-issue-324-48549180992-1.json"
+        },
+        {
+          "author": "Alex Lipkinz",
+          "handle": "direct-issue-337",
+          "value": "103270889/100000000000000000",
+          "display": "\\approx1.0327\\cdot10^{-9}",
+          "date": "2026-12-11T17:39:05Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/337",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/337",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Alex Lipkinz's Lean proof at about \\(1.0327\\cdot10^{-9}\\), above Max Petersen's Lean Verified \\(5.16535\\cdot10^{-10}\\) (verifier issue 324), prepared with OpenAI Codex. It formalizes Mathing Lab 56's written parity-sensitive guard bound (yoits9090/mathing) with retuned parameters, 0.61% above Mathing Lab 56's \\(1.0263\\cdot10^{-9}\\). It builds on that proof, which formalizes Qiuyu Chen's proof with OpenAI's construction, Ryan Shea's refinements and MultiAgency swarm's rational certificate.",
+          "authors": [
+            {
+              "name": "Alex Lipkinz",
+              "url": "https://github.com/pumpkinhe4d"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (103270889/100000000000000000) at commit 08ac49aa722c7b0c1dad0e58017bd65711a04505 of https://github.com/pumpkinhe4d/osmpi_103270889_10_9.",
+          "bound": "\\mathbb{E}[R]\\ge 1.0327\\cdot10^{-9}\\mathbb{E}[\\mathrm{OPT}]",
+          "receiptPath": "sources/direct-issue-337-48870734047-1.json"
         }
       ]
     },
