@@ -790,6 +790,42 @@
       }
     },
     {
+      "id": "direct-issue-343",
+      "kind": "improvement",
+      "score": "1920279408184742288378697551909589123/1000000000000000000000000000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-12T10:49:04Z",
+      "spec_version": "1",
+      "title": "mvp593 direct 3sum submission",
+      "authors": [
+        {
+          "name": "Max Petersen",
+          "url": "https://github.com/mvp593"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/343",
+      "source_commit": "fd0fc5b2e98dc1e883091d412f8273239c80d432",
+      "artifact": {
+        "path": "sources/direct-issue-343-submission.json",
+        "sha256": "ae7006efd1c333076c9da240d8f0f68fb7e3448ffb6fe5edbde2fcca07f333ac"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/343",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-12T10:49:04Z",
+      "site_observed_at": "2026-12-12T11:19:22Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/mvp593/math/tree/fd0fc5b2e98dc1e883091d412f8273239c80d432"
+      }
+    },
+    {
       "id": "direct-issue-35",
       "kind": "improvement",
       "score": "4800698571997281331/2500000000000000000",
@@ -1382,6 +1418,25 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
       "verification": "passed"
     },
+    "direct-issue-343": {
+      "checked_at": "2026-12-12",
+      "source_url": "https://github.com/mvp593/math/tree/fd0fc5b2e98dc1e883091d412f8273239c80d432",
+      "repo": "mvp593/math",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-12T10:49:04Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/343",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Max Petersen lowers the exponent to 1.920279408184742288378697551909589123 in Noah Stokes' Lean Verified 1.920279408184742288404000000000000007 proof (issue 340), built on its certificate and kernel-checked logarithm interval evaluator, with narrower intervals. That proof refines Max Petersen's (issue 326), on Wang-jiong-han's weighted cache and interval tools, c0ldzy17's construction with floration's refinements, Joshua Wharton's certificates and Hrishik Sai Bojnal's parameter refinements.",
+      "verification": "pending"
+    },
     "direct-issue-35": {
       "checked_at": "2026-12-12",
       "source_url": "https://github.com/proof-factory/3sum-bound/blob/8af82141280754b0c46d3dacb926426265da6f99/Submission.lean",
@@ -1501,5 +1556,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-12T10:20:16Z"
+  "updated_at": "2026-12-12T11:19:22Z"
 }
