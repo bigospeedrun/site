@@ -995,6 +995,29 @@
           "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (103270889/100000000000000000) at commit 08ac49aa722c7b0c1dad0e58017bd65711a04505 of https://github.com/pumpkinhe4d/osmpi_103270889_10_9.",
           "bound": "\\mathbb{E}[R]\\ge 1.0327\\cdot10^{-9}\\mathbb{E}[\\mathrm{OPT}]",
           "receiptPath": "sources/direct-issue-337-48870734047-1.json"
+        },
+        {
+          "author": "Max Petersen",
+          "handle": "direct-issue-341",
+          "value": "1/50000",
+          "display": "2\\cdot10^{-5}",
+          "date": "2026-12-12T07:45:43Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/341",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/341",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Max Petersen's Lean proof at \\(1/50000\\), about 19,000 times Alex Lipkinz's Lean Verified \\(1.0327\\cdot10^{-9}\\) (verifier issue 337). It is a new route: the analysis compares the policy with a trimmed benchmark that need not be independent, with a geometric decay of candidate overload and a change of measure. It builds on his formalization of Qiuyu Chen's proof with OpenAI's construction, Ryan Shea's refinements, Mathing Lab 56's guard accounting and MultiAgency swarm's scalar certificate.",
+          "authors": [
+            {
+              "name": "Max Petersen",
+              "url": "https://github.com/mvp593"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (1/50000) at commit 855ea0e197591d04fc7efe7f9074ae95ec56560e of https://github.com/mvp593/math.",
+          "bound": "\\mathbb{E}[R]\\ge 2\\cdot10^{-5}\\mathbb{E}[\\mathrm{OPT}]",
+          "receiptPath": "sources/direct-issue-341-48999654710-1.json"
         }
       ]
     },

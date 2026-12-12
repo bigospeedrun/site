@@ -520,7 +520,7 @@
       "kind": "improvement",
       "score": "4941/10000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-12T16:23:41Z",
       "spec_version": "1",
       "title": "pompompur-in direct subset-sum submission",
@@ -555,7 +555,12 @@
       "site_observed_at": "2026-12-12T17:20:14Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/pompompur-in/subset-sum-lean/tree/392d1a014c04e12a4f71064bb87fcd86ae67816b"
+        "url": "https://github.com/pompompur-in/subset-sum-lean/blob/392d1a014c04e12a4f71064bb87fcd86ae67816b/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-12T17:55:11.933826Z",
+        "receipt_path": "sources/direct-issue-345-48999654710-1.json"
       }
     }
   ],
@@ -795,13 +800,13 @@
     },
     "direct-issue-345": {
       "checked_at": "2026-12-12",
-      "source_url": "https://github.com/pompompur-in/subset-sum-lean/tree/392d1a014c04e12a4f71064bb87fcd86ae67816b",
+      "source_url": "https://github.com/pompompur-in/subset-sum-lean/blob/392d1a014c04e12a4f71064bb87fcd86ae67816b/Submission.lean",
       "repo": "pompompur-in/subset-sum-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "subset-sum/randomized-word-ram/v1",
       "publication_date": "2026-12-12T16:23:41Z",
       "publication_date_precision": "date-time",
@@ -810,8 +815,9 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "OpenAI's algorithm from its paper \"Subset Sum in Time \\(O(2^{0.49n})\\)\" of 4 October 2026, in the Lean formalization by 4latte and Chiikabu Labs (verifier issue 226), with its parameters retuned for the exponent \\(4941/10000\\): target 0.494, a wider alias block, blocks of size \\(n/50\\) and re-optimized score tables. It is below the Lean Verified 0.49990477 of issue 265, whose sharper time analysis by emre9690 the proof cites. Claude Duet by Anthropic assisted.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48999654710",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-12T17:20:14Z"
+  "updated_at": "2026-12-12T18:20:24Z"
 }
