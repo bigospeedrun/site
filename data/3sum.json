@@ -753,7 +753,7 @@
       "kind": "improvement",
       "score": "1920279408184742288404000000000000007/1000000000000000000000000000000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-12T01:33:25Z",
       "spec_version": "1",
       "title": "noah-stokes direct 3sum submission",
@@ -781,7 +781,12 @@
       "site_observed_at": "2026-12-12T02:21:24Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/noah-stokes/3sum-improved-bound/tree/ca44739cbd0950b0a5d05ed8ceee35f23902052f"
+        "url": "https://github.com/noah-stokes/3sum-improved-bound/blob/ca44739cbd0950b0a5d05ed8ceee35f23902052f/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-12T06:55:17.465252Z",
+        "receipt_path": "sources/direct-issue-340-48938053799-1-lean.json"
       }
     },
     {
@@ -1359,13 +1364,13 @@
     },
     "direct-issue-340": {
       "checked_at": "2026-12-12",
-      "source_url": "https://github.com/noah-stokes/3sum-improved-bound/tree/ca44739cbd0950b0a5d05ed8ceee35f23902052f",
+      "source_url": "https://github.com/noah-stokes/3sum-improved-bound/blob/ca44739cbd0950b0a5d05ed8ceee35f23902052f/Submission.lean",
       "repo": "noah-stokes/3sum-improved-bound",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-12T01:33:25Z",
       "publication_date_precision": "date-time",
@@ -1374,7 +1379,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Noah Stokes lowers the exponent to 1.920279408184742288404000000000000007 in Max Petersen's Lean Verified 1.9202794081847428525 proof (issue 326) with a new certificate (retuned probabilities, costs, threshold and tilt, weights scaled by \\(10^{24}\\)) and a kernel-checked logarithm interval evaluator. The base is Wang-jiong-han's weighted cache and interval tools, on c0ldzy17's construction with floration's refinements, Joshua Wharton's certificates and Hrishik Sai Bojnal's parameter refinements.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
+      "verification": "passed"
     },
     "direct-issue-35": {
       "checked_at": "2026-12-12",
@@ -1495,5 +1501,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-12T07:19:24Z"
+  "updated_at": "2026-12-12T10:20:16Z"
 }
