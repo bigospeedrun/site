@@ -794,7 +794,7 @@
       "kind": "improvement",
       "score": "1920279408184742288378697551909589123/1000000000000000000000000000000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-12T18:57:26Z",
       "spec_version": "1",
       "title": "mvp593 direct 3sum submission",
@@ -822,7 +822,12 @@
       "site_observed_at": "2026-12-12T19:21:21Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/mvp593/math/tree/38f05b9eeec5ea9491bd31ed9270068eb155f87e"
+        "url": "https://github.com/mvp593/math/blob/38f05b9eeec5ea9491bd31ed9270068eb155f87e/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-12T20:08:29.652472Z",
+        "receipt_path": "sources/direct-issue-347-49014208585-1.json"
       }
     },
     {
@@ -1420,13 +1425,13 @@
     },
     "direct-issue-347": {
       "checked_at": "2026-12-12",
-      "source_url": "https://github.com/mvp593/math/tree/38f05b9eeec5ea9491bd31ed9270068eb155f87e",
+      "source_url": "https://github.com/mvp593/math/blob/38f05b9eeec5ea9491bd31ed9270068eb155f87e/Submission.lean",
       "repo": "mvp593/math",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-12T18:57:26Z",
       "publication_date_precision": "date-time",
@@ -1435,7 +1440,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Max Petersen lowers the exponent to 1.920279408184742288378697551909589123 in Noah Stokes' Lean Verified 1.920279408184742288404000000000000007 proof (issue 340), built on its certificate and kernel-checked logarithm interval evaluator, with narrower intervals. That proof refines Max Petersen's (issue 326), on Wang-jiong-han's weighted cache and interval tools, c0ldzy17's construction with floration's refinements, Joshua Wharton's certificates and Hrishik Sai Bojnal's parameter refinements.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49014208585",
+      "verification": "passed"
     },
     "direct-issue-35": {
       "checked_at": "2026-12-12",
@@ -1556,5 +1562,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-12T19:21:21Z"
+  "updated_at": "2026-12-12T20:20:23Z"
 }

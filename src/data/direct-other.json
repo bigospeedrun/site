@@ -472,6 +472,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (4611686018427387904/714254471769520018650107) at commit c1dec534ec5d856f7b76aa8d92d8623c99c93e89 of https://github.com/mvp593/math.",
           "bound": "\\eta\\ge 6.45664\\cdot10^{-6}",
           "receiptPath": "sources/direct-issue-323-48543965760-1.json"
+        },
+        {
+          "author": "4latte",
+          "handle": "direct-issue-350",
+          "value": "1/37779",
+          "display": "\\approx2.64697\\cdot10^{-5}",
+          "date": "2026-12-12T19:07:58Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/350",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/350",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "4latte's Lean proof of the saving \\(1/37779\\), about \\(2.6469\\cdot10^{-5}\\), above Max Petersen's Lean Verified \\(6.456642\\cdot10^{-6}\\) (verifier issue 323). It changes that formalization of David Niedbala Giraudin's construction (Hexagon 2611.00095) in two new steps of the ray-collision bound: the slab-cap factor stays in the lift mass, and ray partners are counted by residue classes. It reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov.",
+          "authors": [
+            {
+              "name": "4latte",
+              "url": "https://github.com/pompompur-in"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (1/37779) at commit e07d0c84a2182dc6a0146a272970716b7da43f21 of https://github.com/pompompur-in/heilbronn-lean.",
+          "bound": "\\eta\\ge 2.64697\\cdot10^{-5}",
+          "receiptPath": "sources/direct-issue-350-49014208585-1.json"
         }
       ]
     },
