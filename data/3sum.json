@@ -749,6 +749,42 @@
       }
     },
     {
+      "id": "direct-issue-340",
+      "kind": "improvement",
+      "score": "1920279408184742288404000000000000007/1000000000000000000000000000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-12T01:33:25Z",
+      "spec_version": "1",
+      "title": "noah-stokes direct 3sum submission",
+      "authors": [
+        {
+          "name": "noah-stokes",
+          "url": "https://github.com/noah-stokes"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/340",
+      "source_commit": "ca44739cbd0950b0a5d05ed8ceee35f23902052f",
+      "artifact": {
+        "path": "sources/direct-issue-340-submission.json",
+        "sha256": "969f5d50a67aed70f22ad460b03c626416d2bf1d12ea8bd6cae6b0196ffab9f0"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/340",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-12T01:33:25Z",
+      "site_observed_at": "2026-12-12T02:21:24Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/noah-stokes/3sum-improved-bound/tree/ca44739cbd0950b0a5d05ed8ceee35f23902052f"
+      }
+    },
+    {
       "id": "direct-issue-35",
       "kind": "improvement",
       "score": "4800698571997281331/2500000000000000000",
@@ -1321,6 +1357,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48565892821",
       "verification": "passed"
     },
+    "direct-issue-340": {
+      "checked_at": "2026-12-12",
+      "source_url": "https://github.com/noah-stokes/3sum-improved-bound/tree/ca44739cbd0950b0a5d05ed8ceee35f23902052f",
+      "repo": "noah-stokes/3sum-improved-bound",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-12T01:33:25Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/340",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-35": {
       "checked_at": "2026-12-12",
       "source_url": "https://github.com/proof-factory/3sum-bound/blob/8af82141280754b0c46d3dacb926426265da6f99/Submission.lean",
@@ -1440,5 +1494,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-12T00:21:31Z"
+  "updated_at": "2026-12-12T02:21:24Z"
 }
