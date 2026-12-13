@@ -687,6 +687,30 @@ class DirectImportTests(unittest.TestCase):
         self.assertFalse(gate.same_profile({'a':1},{'a':1,'runner':'github-chain'}))
         self.assertTrue(gate.same_profile({'a':1,'runner':'github-chain'},{'a':1,'runner':'github-chain'}))
 
+    def test_nanoda_not_run_profile_is_admitted_only_when_both_profiles_turn_nanoda_off(self):
+        # Verifier task 8a7e3fa9 (Lead, 2026-12-13): critical-line zeros has 'nanoda': false, so the verifier runs no nanoda
+        # pass and writes nanoda incomplete (not_run_profile). The row says so plainly: "nanoda not run (profile)".
+        self.env['receipt']['kernels']['nanoda']={'status':'incomplete','reason':'not_run_profile'}
+        for theorem in self.env['receipt']['theorems'].values():theorem['nanoda_kernel']='incomplete'
+        self.assertEqual(self.check()['decision'],'pending')
+        # Only the receipt says nanoda false: not admitted (the reviewed profile must say it too).
+        env=copy.deepcopy(self.env);env['receipt']['profile']['nanoda']=False
+        self.assertEqual(self.check(env=env)['decision'],'pending')
+        # Only the reviewed profile says it: not admitted either.
+        self.trust[self.revision]['profiles']['dft']['nanoda']=False
+        self.assertEqual(self.check()['decision'],'pending')
+        verdict=self.check(env=env)
+        self.assertEqual((verdict['decision'],verdict['reason']),('lean-verified','Lean and permitted-axiom audit passed; nanoda not run (profile)'))
+        # The key is an execution key: a receipt from before it (nanoda ran and passed) still matches the reviewed profile.
+        env2=copy.deepcopy(self.env);env2['receipt']['kernels']['nanoda']={'status':'passed'}
+        for theorem in env2['receipt']['theorems'].values():theorem['nanoda_kernel']='passed'
+        self.assertEqual(self.check(env=env2)['decision'],'lean-verified')
+        # Its only value is false.
+        for value in [True,'false',0,None]:
+            env3=copy.deepcopy(env);env3['receipt']['profile']['nanoda']=value
+            with self.subTest(value=value),self.assertRaises(gate.Rejected):self.check(env=env3)
+        self.assertIn('nanoda',gate.EXECUTION_KEYS)
+
     def test_an_axiom_audit_that_ran_out_of_time_after_lean_passed_is_a_timeout(self):
         # Lead, 2026-11-02: our time limit, not a verdict. The verifier records the audit's systemd result, no reason.
         def stopped(audit,**change):

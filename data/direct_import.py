@@ -481,6 +481,12 @@ def chain_receipt(receipt):
     profile = receipt.get('profile')
     return isinstance(profile, dict) and profile.get('runner') == 'github-chain'
 
+def nanoda_off(receipt, reviewed):
+    """The receipt's profile and the reviewed profile both turn the advisory nanoda pass off ('nanoda': false): the
+    verifier then writes nanoda incomplete (not_run_profile) and starts no nanoda unit (verifier task 8a7e3fa9)."""
+    actual = receipt.get('profile')
+    return isinstance(actual, dict) and actual.get('nanoda') is False and isinstance(reviewed, dict) and reviewed.get('nanoda') is False
+
 def proof_verdict(receipt):
     """A kernel rejected the proof, or the audit reported a forbidden axiom: a verdict, never a time or chain stop."""
     kernels = receipt.get('kernels') if isinstance(receipt.get('kernels'), dict) else {}
@@ -583,13 +589,19 @@ RUNNERS = ('github', 'github-split', 'github-chain')
 # The swap size of a split check job ('large_check_swap', verifier f8820f1, Lead 2026-12-09: critical-line zeros smoke v2
 # was OOM-killed with the 16 GiB swap full) is an execution key too: it sets how much disk the check units may page to,
 # not what is checked.
-EXECUTION_KEYS = ('runner', 'lake_workers_start', 'chain', 'nanoda_threads_start', 'large_check_swap')
+# The nanoda switch ('nanoda': false, verifier task 8a7e3fa9, Lead 2026-12-13: critical-line zeros) is an execution key
+# too: it turns the advisory nanoda pass off, not a check that Lean Verified needs. Receipts made before it (nanoda ran)
+# and after it then match one reviewed profile. Its only value is false (same_profile), and a receipt's nanoda counts as
+# not run only when the reviewed profile has it as well (nanoda_off).
+EXECUTION_KEYS = ('runner', 'lake_workers_start', 'chain', 'nanoda_threads_start', 'large_check_swap', 'nanoda')
 LAKE_WORKERS = (4, 3, 2, 1)
 
 def same_profile(actual, reviewed):
     if not isinstance(actual, dict) or actual.get('runner', 'github') not in RUNNERS:
         return False
     if 'lake_workers_start' in actual and (type(actual['lake_workers_start']) is not int or actual['lake_workers_start'] not in LAKE_WORKERS):
+        return False
+    if 'nanoda' in actual and actual['nanoda'] is not False:
         return False
     if (actual.get('runner') == 'github-chain') != (reviewed.get('runner') == 'github-chain'):
         return False
@@ -625,7 +637,7 @@ def validate_proof(submission, receipt, trust, revision, run_url, allow_timeout=
     if allow_timeout and chain_stopped(receipt):
         require(receipt.get('theorem_names') == names and set(receipt.get('theorems', {})) == set(names), 'Missing or unexpected theorem targets')
         return 'chain', CHAIN_REASON, completion_time(receipt)
-    return validate_kernel_receipt(receipt, names)
+    return validate_kernel_receipt(receipt, names, profile)
 
 
 def setup_outcome(submission, receipt, profile, base, revision, run_url):
@@ -644,8 +656,9 @@ def setup_outcome(submission, receipt, profile, base, revision, run_url):
     return 'setup', SETUP_REASON, completion_time(receipt)
 
 
-def validate_kernel_receipt(receipt, names):
-    """Shared Lean, permitted-axiom and advisory-kernel evidence policy."""
+def validate_kernel_receipt(receipt, names, reviewed=None):
+    """Shared Lean, permitted-axiom and advisory-kernel evidence policy. reviewed: the reviewed profile, which must turn
+    nanoda off too before a nanoda that did not run (not_run_profile) is admitted."""
     require(receipt.get('theorem_names') == names and set(receipt.get('theorems', {})) == set(names), 'Missing or unexpected theorem targets')
     checked_at = completion_time(receipt)
     audit = receipt.get('axiom_audit', {})
@@ -660,7 +673,9 @@ def validate_kernel_receipt(receipt, names):
     nanoda = kernels.get('nanoda', {})
     nanoda_state = nanoda.get('status')
     # not_run_chain: a check chain runs no nanoda pass (verifier scripts/chain.py); admitted only for a chain receipt.
-    incomplete = ('out_of_memory', 'timeout', 'disk_limit', 'total_deadline') + (('not_run_chain',) if chain_receipt(receipt) else ())
+    # not_run_profile: a profile with 'nanoda': false runs no nanoda pass; admitted only when the reviewed profile has it too.
+    incomplete = ('out_of_memory', 'timeout', 'disk_limit', 'total_deadline') + (('not_run_chain',) if chain_receipt(receipt) else ()) \
+        + (('not_run_profile',) if nanoda_off(receipt, reviewed) else ())
     decision, reason = 'pending', 'Verification incomplete or ambiguous'
     if nanoda_state == 'rejected' or any(receipt['theorems'][name].get('nanoda_kernel') == 'rejected' for name in names):
         decision, reason = 'blocked', 'Nanoda rejected the proof; escalate to Lead'
@@ -670,7 +685,8 @@ def validate_kernel_receipt(receipt, names):
         elif nanoda_state == 'passed' and all(receipt['theorems'][name].get('nanoda_kernel') == 'passed' for name in names):
             decision, reason = 'lean-verified', 'Lean and nanoda passed; permitted-axiom audit passed'
         elif nanoda_state == 'incomplete' and nanoda.get('reason') in incomplete and all(receipt['theorems'][name].get('nanoda_kernel') == 'incomplete' for name in names):
-            decision, reason = 'lean-verified', 'Lean and permitted-axiom audit passed; nanoda incomplete: ' + nanoda['reason']
+            decision, reason = 'lean-verified', 'Lean and permitted-axiom audit passed; ' + (
+                'nanoda not run (profile)' if nanoda['reason'] == 'not_run_profile' else 'nanoda incomplete: ' + nanoda['reason'])
     return decision, reason, checked_at
 
 

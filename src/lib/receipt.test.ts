@@ -91,6 +91,24 @@ test('a first-stage receipt shows nanoda as not finished, never as passed', () =
   assert.deepEqual([bare.leanKernel, bare.nanoda, bare.axioms.status], ['passed', 'pending', 'passed']);
 });
 
+test('a nanoda pass that the verifier did not run says so, with why, never "not finished"', () => {
+  // A check chain (3-SAT #205): the verifier runs no nanoda pass and writes nanoda incomplete (not_run_chain).
+  const path = 'sources/direct-issue-205-43694265500-1.json';
+  const receipt = publicJson(path), chain = receiptView(receipt, publicJson(receipt.source_receipt_path), path);
+  assert.equal(receipt.description, 'Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain');
+  assert.deepEqual([chain.leanKernel, chain.nanoda, chain.nanodaNotRun], ['passed', 'not_run', 'chain']);
+  // A profile with nanoda false (critical-line zeros, verifier task 8a7e3fa9): not_run_profile, in the structured source
+  // and in the one-line result of a receipt that has no structured fields.
+  const source = {envelope: {receipt: {kernels: {lean: {status: 'passed'}, nanoda: {status: 'incomplete', reason: 'not_run_profile'}}}}};
+  const profile = receiptView({status: 'passed', description: 'Lean and permitted-axiom audit passed; nanoda not run (profile)'}, source, 'sources/x.json');
+  assert.deepEqual([profile.nanoda, profile.nanodaNotRun], ['not_run', 'profile']);
+  const bare = receiptView({status: 'passed', description: 'Lean and permitted-axiom audit passed; nanoda not run (profile)'}, undefined, 'sources/x.json');
+  assert.deepEqual([bare.leanKernel, bare.nanoda, bare.nanodaNotRun], ['passed', 'not_run', 'profile']);
+  // Any other incomplete reason (out of memory, time) is still a check that did not finish.
+  const oom = receiptView({status: 'passed'}, {envelope: {receipt: {kernels: {nanoda: {status: 'incomplete', reason: 'out_of_memory'}}}}}, 'sources/x.json');
+  assert.deepEqual([oom.nanoda, oom.nanodaNotRun], ['pending', undefined]);
+});
+
 test('the one-line result is read clause by clause and only for a receipt with no structured fields', () => {
   const view = (description: string, extra = {}) => receiptView({status: 'passed', description, ...extra}, undefined, 'sources/x.json');
   assert.deepEqual([view('Lean and nanoda passed; permitted-axiom audit passed').leanKernel, view('Lean and nanoda passed; permitted-axiom audit passed').nanoda], ['passed', 'passed']);

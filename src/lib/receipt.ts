@@ -3,7 +3,8 @@
 // full envelope), maintainer reruns of results from the OpenAI release (a binding plus the run), and
 // older hand-written receipts. Every field is optional; the page shows only what the receipt says.
 
-export type CheckState = 'passed' | 'failed' | 'pending';
+// 'not_run': the verifier did not run this check on purpose (nanoda only: a check chain, or a profile that turns nanoda off).
+export type CheckState = 'passed' | 'failed' | 'pending' | 'not_run';
 
 export interface ReceiptView {
   passed: boolean;
@@ -20,6 +21,8 @@ export interface ReceiptView {
   // undefined when the receipt does not say.
   leanKernel?: CheckState;
   nanoda?: CheckState;
+  // Why nanoda did not run, when nanoda is 'not_run': the problem's verifier profile turns it off, or a check chain ran.
+  nanodaNotRun?: 'profile' | 'chain';
   // True only when the receipt itself names Comparator (an exit code, an acceptance reason or its scope text).
   comparator: boolean;
   axioms: {status?: CheckState; reported: string[]; allowed: string[]};
@@ -43,7 +46,7 @@ const status = (value: unknown): CheckState | undefined => {
 // 'Lean and nanoda passed; permitted-axiom audit passed', 'Lean and permitted-axiom audit passed; nanoda
 // advisory check pending', 'Lean failed; nanoda passed'. A clause that is not recognised says nothing.
 function fromDescription(description: string | undefined) {
-  const found: {lean?: CheckState; nanoda?: CheckState; axioms?: CheckState} = {};
+  const found: {lean?: CheckState; nanoda?: CheckState; nanodaNotRun?: 'profile' | 'chain'; axioms?: CheckState} = {};
   for (const clause of (description ?? '').split(/;\s*/)) {
     const c = clause.trim().toLowerCase();
     if (c === 'lean and nanoda passed') { found.lean = 'passed'; found.nanoda = 'passed'; }
@@ -53,6 +56,8 @@ function fromDescription(description: string | undefined) {
     else if (c === 'nanoda passed') found.nanoda = 'passed';
     else if (c === 'nanoda failed') found.nanoda = 'failed';
     else if (/^nanoda (advisory )?check pending$/.test(c)) found.nanoda = 'pending';
+    else if (c === 'nanoda not run (profile)') { found.nanoda = 'not_run'; found.nanodaNotRun = 'profile'; }
+    else if (c === 'nanoda incomplete: not_run_chain') { found.nanoda = 'not_run'; found.nanodaNotRun = 'chain'; }
     else if (c === 'permitted-axiom audit passed') found.axioms = 'passed';
     else if (c === 'permitted-axiom audit failed') found.axioms = 'failed';
   }
@@ -74,7 +79,10 @@ export function receiptView(receipt: Json, source: Json | undefined, path: strin
   const structured = Boolean(verifying?.kernels) || [receipt.lean_kernel, receipt.nanoda, receipt.second_kernel].some(v => v !== undefined);
   const words = structured ? {} : fromDescription(description);
   const lean = status(pick(verifying?.kernels?.lean?.status, receipt.lean_kernel)) ?? words.lean;
-  const nanoda = status(pick(verifying?.kernels?.nanoda?.status, receipt.nanoda, receipt.second_kernel?.state)) ?? words.nanoda;
+  // The verifier writes a nanoda pass that it did not run as incomplete with a reason (not_run_profile, not_run_chain).
+  const nanodaReason = text(verifying?.kernels?.nanoda?.reason);
+  const nanodaNotRun = structured ? ({not_run_profile: 'profile', not_run_chain: 'chain'} as const)[nanodaReason as 'not_run_profile'] : words.nanodaNotRun;
+  const nanoda = nanodaNotRun ? 'not_run' : status(pick(verifying?.kernels?.nanoda?.status, receipt.nanoda, receipt.second_kernel?.state)) ?? words.nanoda;
   const reportedByTheorem: Json = pick(verifying?.axiom_audit?.reported_axioms, receipt.axiom_audit) ?? {};
   const reported = [...new Set(Object.values(reportedByTheorem).flatMap(list))];
   const axiomStatus = status(verifying?.axiom_audit?.status) ?? (structured ? undefined : words.axioms);
@@ -104,6 +112,7 @@ export function receiptView(receipt: Json, source: Json | undefined, path: strin
     toolchain: text(pick(profile?.lean_toolchain, verifying?.request?.lean_toolchain)),
     leanKernel: lean,
     nanoda,
+    nanodaNotRun,
     comparator: receipt.comparator_exit_code === 0 || verifying?.kernels?.lean?.reason === 'comparator_acceptance' || /\bcomparator\b/i.test(`${receipt.scope ?? ''} ${description ?? ''}`),
     axioms: {status: axiomStatus, reported, allowed: list(profile?.permitted_axioms)},
     links: {

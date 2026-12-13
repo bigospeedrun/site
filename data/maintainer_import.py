@@ -94,7 +94,7 @@ def validate_maintainer(raw, artifact, run, binding, config, statement):
             # A root is a directory or a single module file (the roots check above allows both).
             require(all(any(path == root+'.lean' or path.startswith(root+'/') for path in sources) for root in dep['source_roots']),
                     'Missing staged dependency source hashes')
-    decision, reason, checked_at = validate_kernel_receipt(receipt, profile['theorem_names'])
+    decision, reason, checked_at = validate_kernel_receipt(receipt, profile['theorem_names'], profile)
     return dict(decision=decision, reason=reason, checked_at=checked_at, stage=stage,
                 receipt_url=url, receipt_sha256=sha(files['receipt.json']))
 
