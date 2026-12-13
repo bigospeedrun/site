@@ -107,6 +107,9 @@ test('a nanoda pass that the verifier did not run says so, with why, never "not 
   // Any other incomplete reason (out of memory, time) is still a check that did not finish.
   const oom = receiptView({status: 'passed'}, {envelope: {receipt: {kernels: {nanoda: {status: 'incomplete', reason: 'out_of_memory'}}}}}, 'sources/x.json');
   assert.deepEqual([oom.nanoda, oom.nanodaNotRun], ['pending', undefined]);
+  // A not_run reason counts only with status incomplete: a rejected nanoda still reads as "did not accept".
+  const rejected = receiptView({status: 'failed'}, {envelope: {receipt: {kernels: {nanoda: {status: 'rejected', reason: 'not_run_profile'}}}}}, 'sources/x.json');
+  assert.deepEqual([rejected.nanoda, rejected.nanodaNotRun], ['failed', undefined]);
 });
 
 test('the one-line result is read clause by clause and only for a receipt with no structured fields', () => {

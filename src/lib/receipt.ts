@@ -80,7 +80,8 @@ export function receiptView(receipt: Json, source: Json | undefined, path: strin
   const words = structured ? {} : fromDescription(description);
   const lean = status(pick(verifying?.kernels?.lean?.status, receipt.lean_kernel)) ?? words.lean;
   // The verifier writes a nanoda pass that it did not run as incomplete with a reason (not_run_profile, not_run_chain).
-  const nanodaReason = text(verifying?.kernels?.nanoda?.reason);
+  // Only an incomplete status counts: a rejected nanoda with such a reason still shows "did not accept".
+  const nanodaReason = verifying?.kernels?.nanoda?.status === 'incomplete' ? text(verifying?.kernels?.nanoda?.reason) : undefined;
   const nanodaNotRun = structured ? ({not_run_profile: 'profile', not_run_chain: 'chain'} as const)[nanodaReason as 'not_run_profile'] : words.nanodaNotRun;
   const nanoda = nanodaNotRun ? 'not_run' : status(pick(verifying?.kernels?.nanoda?.status, receipt.nanoda, receipt.second_kernel?.state)) ?? words.nanoda;
   const reportedByTheorem: Json = pick(verifying?.axiom_audit?.reported_axioms, receipt.axiom_audit) ?? {};
