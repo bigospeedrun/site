@@ -874,6 +874,42 @@
       }
     },
     {
+      "id": "direct-issue-355",
+      "kind": "improvement",
+      "score": "1920279408184742288378697309659424323/1000000000000000000000000000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-13T02:34:44Z",
+      "spec_version": "1",
+      "title": "pompompur-in direct 3sum submission",
+      "authors": [
+        {
+          "name": "4latte",
+          "url": "https://github.com/pompompur-in"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/355",
+      "source_commit": "056632bcc20687ef4afb7aafefbbaf4c982adb52",
+      "artifact": {
+        "path": "sources/direct-issue-355-submission.json",
+        "sha256": "afdb6d6dffc2bd09b616690de8a8d855da95ddb29babea78cf44182c1f9c1f9e"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/355",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-13T02:34:44Z",
+      "site_observed_at": "2026-12-13T03:19:41Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/pompompur-in/3sum-lean/tree/056632bcc20687ef4afb7aafefbbaf4c982adb52"
+      }
+    },
+    {
       "id": "direct-issue-4",
       "kind": "improvement",
       "score": "981/500",
@@ -1463,6 +1499,25 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39660258427",
       "verification": "passed"
     },
+    "direct-issue-355": {
+      "checked_at": "2026-12-13",
+      "source_url": "https://github.com/pompompur-in/3sum-lean/tree/056632bcc20687ef4afb7aafefbbaf4c982adb52",
+      "repo": "pompompur-in/3sum-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-13T02:34:44Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/355",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "4latte lowers the exponent to 1.920279408184742288378697309659424323 in Max Petersen's Lean Verified proof (issue 347) with a lower cut parameter and retuned certificate numbers. That proof builds on Noah Stokes' certificate and logarithm interval evaluator (issue 340), on Wang-jiong-han's weighted cache and interval tools, c0ldzy17's construction with floration's refinements, Joshua Wharton's certificates and Hrishik Sai Bojnal's parameter refinements. Claude Duet by Anthropic assisted.",
+      "verification": "pending"
+    },
     "direct-issue-4": {
       "checked_at": "2026-12-13",
       "source_url": "https://github.com/c0ldzy17/three-sum-lean/blob/2b639655e07421b9ac743de9090459bab473a7c0/Submission.lean",
@@ -1562,5 +1617,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-13T00:20:22Z"
+  "updated_at": "2026-12-13T03:19:41Z"
 }

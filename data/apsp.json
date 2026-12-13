@@ -798,6 +798,42 @@
       }
     },
     {
+      "id": "direct-pr-356",
+      "kind": "improvement",
+      "score": "29913519478949/10000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-13T02:44:48Z",
+      "spec_version": "1",
+      "title": "xgbtxy direct apsp submission",
+      "authors": [
+        {
+          "name": "xgbtxy",
+          "url": "https://github.com/xgbtxy"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/pull/356",
+      "source_commit": "3e027326ab63db7b262e20e1780b91754c9d0ab6",
+      "artifact": {
+        "path": "sources/direct-pr-356-submission.json",
+        "sha256": "a0c8c78bcd3f9e18f083a707ae4feb543dd136471a42e229eae265dd6747777d"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/pull/356",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-13T02:44:48Z",
+      "site_observed_at": "2026-12-13T03:19:41Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bigospeedrun/verifier/tree/3e027326ab63db7b262e20e1780b91754c9d0ab6/submissions/apsp/xgbtxy-phase-reserve"
+      }
+    },
+    {
       "id": "direct-pr-6",
       "kind": "improvement",
       "score": "2995561/1000000",
@@ -1203,6 +1239,25 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48938053799",
       "verification": "passed"
     },
+    "direct-pr-356": {
+      "checked_at": "2026-12-13",
+      "source_url": "https://github.com/bigospeedrun/verifier/tree/3e027326ab63db7b262e20e1780b91754c9d0ab6/submissions/apsp/xgbtxy-phase-reserve",
+      "repo": "bigospeedrun/verifier",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "apsp/word-ram/v1",
+      "publication_date": "2026-12-13T02:44:48Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/356",
+      "direct_submission": true,
+      "route": "pull_request",
+      "credit_note": "xgbtxy lowers the exponent to \\(2.9913519478949\\) in josephbebel's Lean Verified proof (PR 339). New: one reserve shared by all phases, the smallest margin over a finite pool of phase savings, in place of the fixed \\(1/(4\\cdot10^{12})\\). The base composes results of Essayag and Zabokritskiy, Yilin Liu, Uznański, Ruhollah Majdoddin, shresh and Joshua Wharton on Anthropic's formalization of Josh Alman and Virginia Vassilevska Williams. Prepared with OpenAI Codex (GPT-6).",
+      "verification": "pending"
+    },
     "direct-pr-6": {
       "checked_at": "2026-12-13",
       "source_url": "https://github.com/bigospeedrun/verifier/blob/a6e77d9a122e9e3137afbf2e1ac310b2032447f4/submissions/apsp/ldct-apsp-2995561/Submission.lean",
@@ -1224,5 +1279,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-13T00:20:22Z"
+  "updated_at": "2026-12-13T03:19:41Z"
 }
