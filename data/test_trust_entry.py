@@ -144,6 +144,22 @@ class TrustEntryTests(unittest.TestCase):
         self.assertEqual(self.run_tool(third, '--write', '--profile', 'p1')[0], 0)
         self.assertEqual(json.loads(self.trust_path.read_text())['profiles']['p1'], {'k': 1, 'runner': 'github-chain'})
 
+    def test_nanoda_switched_off_or_on_writes_the_nanoda_key_alone(self):
+        # The importer admits a receipt with nanoda not run by profile only when the trust profile also says nanoda false
+        # (direct_import.nanoda_off, task 8a7e3fa9). The other execution keys stay as the trust file has them.
+        second = self.commit({'profiles/direct.json': json.dumps({'profiles': {'p1': {'k': 1, 'nanoda': False, 'runner': 'github-split'},
+                                                                               'p2': {'k': 2}}})}, 'two')
+        code, out, _ = self.run_tool(second, '--profile', 'p1')
+        self.assertEqual((code, 'nanoda is switched on or off' in out), (1, True))
+        code, out, _ = self.run_tool(second, '--write', '--profile', 'p1')
+        self.assertEqual((code, 'profiles p1 (nanoda key only)' in out), (0, True))
+        self.assertEqual(json.loads(self.trust_path.read_text())['profiles']['p1'], {'k': 1, 'nanoda': False})
+        self.assertIn('profile p1: equal except execution keys\n', self.run_tool(second, '--profile', 'p1')[1])
+        # Switched on again (the key removed): the trust profile loses the key.
+        third = self.commit({'profiles/direct.json': json.dumps({'profiles': {'p1': {'k': 1, 'runner': 'github-split'}, 'p2': {'k': 2}}})}, 'three')
+        self.assertEqual(self.run_tool(third, '--write', '--profile', 'p1')[0], 0)
+        self.assertEqual(json.loads(self.trust_path.read_text())['profiles']['p1'], {'k': 1})
+
     def test_a_changed_statement_hash_warns_and_says_what_the_fixture_has(self):
         # Reviewer note c (task 8bc66e6b): direct_refresh stops with "Reviewed statement hash mismatch" when direct-fixtures
         # does not have the bytes of challenge_sha256.

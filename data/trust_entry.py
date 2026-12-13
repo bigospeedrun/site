@@ -75,10 +75,14 @@ def verifier_profiles(clone, commit):
 
 def profile_state(ours, theirs):
     """equal, execution (the importer's same_profile accepts the trust profile: only EXECUTION_KEYS differ, and the check chain
-    is not switched on or off) or differs. The importer's rule is the rule here, so the two cannot drift."""
+    is not switched on or off), nanoda (as execution, but nanoda is switched on or off) or differs. The importer's rule is the
+    rule here, so the two cannot drift. nanoda is an execution key for the receipt, but the importer admits a receipt with
+    nanoda not run by profile only when the trust profile also says nanoda false (direct_import.nanoda_off, task 8a7e3fa9)."""
     if ours == theirs:
         return 'equal'
-    return 'execution' if same_profile(theirs, ours) else 'differs'
+    if not same_profile(theirs, ours):
+        return 'differs'
+    return 'nanoda' if ours.get('nanoda', True) != theirs.get('nanoda', True) else 'execution'
 
 
 def statement_warning(trust, name, theirs, fixtures):
@@ -110,7 +114,7 @@ def profile_differences(trust, clone, commit):
     only the trust file has (a site-only profile such as dft233)."""
     theirs = verifier_profiles(clone, commit)
     states = {name: profile_state(trust['profiles'][name], theirs[name]) for name in theirs if name in trust['profiles']}
-    return ([n for n, s in states.items() if s == 'differs'], [n for n, s in states.items() if s == 'execution'],
+    return ([n for n, s in states.items() if s in ('differs', 'nanoda')], [n for n, s in states.items() if s == 'execution'],
             [n for n in theirs if n not in trust['profiles']], [n for n in trust['profiles'] if n not in theirs])
 
 
@@ -177,7 +181,8 @@ def main(argv=None, trust_path=TRUST):
         entry, state, parent, profiles = compare(trust, args.clone, commit, args.profile)
         print(f'{commit} {len(entry)} files; entry: {state}')
         for name, (state_of, theirs) in profiles.items():
-            print(f'profile {name}: ' + {'execution': 'equal except execution keys'}.get(state_of, state_of))
+            print(f'profile {name}: ' + {'execution': 'equal except execution keys',
+                                         'nanoda': 'equal except execution keys, but nanoda is switched on or off'}.get(state_of, state_of))
             warning = statement_warning(trust, name, theirs, Path(trust_path).parent / 'direct-fixtures') if state_of == 'differs' else None
             if warning:
                 print(warning)
@@ -191,10 +196,13 @@ def main(argv=None, trust_path=TRUST):
         if state == 'none':
             trust['previous_controller_blobs'][commit] = entry
         for name, (state_of, theirs) in profiles.items():
-            if state_of != 'execution':  # the importer ignores the execution keys: the trust file keeps its own (Lead, 2026-11-02)
+            if state_of == 'nanoda':  # the trust file keeps its other execution keys, and takes the verifier's nanoda key alone
+                kept = {k: v for k, v in trust['profiles'][name].items() if k != 'nanoda'}
+                trust['profiles'][name] = {**kept, **({'nanoda': theirs['nanoda']} if 'nanoda' in theirs else {})}
+            elif state_of != 'execution':  # the importer ignores the execution keys: the trust file keeps its own (Lead, 2026-11-02)
                 trust['profiles'][name] = theirs
         Path(trust_path).write_text(json.dumps(trust, indent=2, ensure_ascii=False) + '\n')
-        written = [n for n, (s_, _) in profiles.items() if s_ != 'execution']
+        written = [n + (' (nanoda key only)' if s_ == 'nanoda' else '') for n, (s_, _) in profiles.items() if s_ != 'execution']
         print('written: ' + ('entry' if state == 'none' else 'no new entry (equal)') + (f', profiles {", ".join(written)}' if written else ''))
         print('--- commit message facts ---')
         print('\n'.join(message_facts(trust, args.clone, entry, commit, parent)))
