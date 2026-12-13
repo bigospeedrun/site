@@ -1414,6 +1414,37 @@
           "bound": "\\kappa^{*}\\ge 276640/392159",
           "receiptPath": "sources/direct-issue-331-48680174803-1.json",
           "refiledBy": "Ported by Max Petersen"
+        },
+        {
+          "author": "Kristian Muri Knausgård, Levent Alpöge and lsernau",
+          "handle": "direct-issue-348",
+          "value": "143002679/200000000",
+          "display": "143002679/200000000",
+          "date": "2026-12-12T19:02:49Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/348",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/348",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "A Lean proof that, under the Riemann hypothesis, at least \\(143002679/200000000\\) of the zeta zeros are simple: Kristian Muri Knausgård's Titan20 certificate (Riemann.fail knausgard-rh-titan20-simple, \\(0.715013292\\), with Gemini), with Max Petersen's extension of its detectors to degree 16 (\\(+1.4\\cdot10^{-7}\\) relative). The Riemann hypothesis is proved by lsernau's compact Lean edition (with Anthropic colleagues and Claude) of Levent Alpöge's proof. It beats issue 331 (\\(276640/392159\\)).",
+          "authors": [
+            {
+              "name": "Kristian Muri Knausgård",
+              "url": "https://github.com/kristianmk"
+            },
+            {
+              "name": "Levent Alpöge"
+            },
+            {
+              "name": "lsernau",
+              "url": "https://github.com/lsernau"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.CriticalLineZeros.Bound (143002679/200000000) at commit 5dc3114e38a97735dd11f41f25ff7be99323d1c7 of https://github.com/mvp593/math.",
+          "bound": "\\kappa^{*}\\ge 143002679/200000000",
+          "receiptPath": "sources/direct-issue-348-49024319793-1-lean.json",
+          "refiledBy": "Ported by Max Petersen"
         }
       ]
     }

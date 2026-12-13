@@ -910,6 +910,42 @@
       }
     },
     {
+      "id": "direct-issue-357",
+      "kind": "improvement",
+      "score": "191979/100000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-13T04:46:17Z",
+      "spec_version": "1",
+      "title": "HtBest direct 3sum submission",
+      "authors": [
+        {
+          "name": "Tao He",
+          "url": "https://github.com/HtBest"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/357",
+      "source_commit": "9b0d229f6eacd1619711d93566b55174b3b48526",
+      "artifact": {
+        "path": "sources/direct-issue-357-submission.json",
+        "sha256": "09b5adee384f4bdebb4180b2c4d1992b28b9491c4122873e372530627585b45a"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/357",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-13T04:46:17Z",
+      "site_observed_at": "2026-12-13T05:20:36Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/HtBest/3sum-bound/tree/9b0d229f6eacd1619711d93566b55174b3b48526"
+      }
+    },
+    {
       "id": "direct-issue-4",
       "kind": "improvement",
       "score": "981/500",
@@ -1518,6 +1554,25 @@
       "credit_note": "4latte lowers the exponent to 1.920279408184742288378697309659424323 in Max Petersen's Lean Verified proof (issue 347) with a lower cut parameter and retuned certificate numbers. That proof builds on Noah Stokes' certificate and logarithm interval evaluator (issue 340), on Wang-jiong-han's weighted cache and interval tools, c0ldzy17's construction with floration's refinements, Joshua Wharton's certificates and Hrishik Sai Bojnal's parameter refinements. Claude Duet by Anthropic assisted.",
       "verification": "pending"
     },
+    "direct-issue-357": {
+      "checked_at": "2026-12-13",
+      "source_url": "https://github.com/HtBest/3sum-bound/tree/9b0d229f6eacd1619711d93566b55174b3b48526",
+      "repo": "HtBest/3sum-bound",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-13T04:46:17Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/357",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Tao He proves 3SUM in time \\(O(n^{1.91979})\\), below the Lean Verified \\(1.92028\\) of Max Petersen's proof (issue 347), with a new 14-letter alphabet in \\(\\mathbb{Z}^2\\) and a new one-letter transform, whose identity Lean checks for all \\(14^3\\) letter triples. It keeps the reduction of that proof, c0ldzy17's ternary construction (issues 4 and 14), and caches as in Wang-jiong-han's weighted cache (issue 92), on Anthropic's word-RAM formalization of Josh Alman and Virginia Vassilevska Williams.",
+      "verification": "pending"
+    },
     "direct-issue-4": {
       "checked_at": "2026-12-13",
       "source_url": "https://github.com/c0ldzy17/three-sum-lean/blob/2b639655e07421b9ac743de9090459bab473a7c0/Submission.lean",
@@ -1617,5 +1672,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-13T03:19:41Z"
+  "updated_at": "2026-12-13T05:20:36Z"
 }
