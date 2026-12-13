@@ -542,6 +542,59 @@
       ]
     },
     {
+      "id": "icekylinx-apsp-sparse-listing-2026",
+      "kind": "improvement",
+      "score": "28543/10000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-13T12:16:44Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-12-13T12:16:44Z",
+      "site_observed_at": "2026-12-13T14:11:00Z",
+      "source": {
+        "kind": "paper",
+        "url": "https://hexagonmath.org/2612.01673v1"
+      },
+      "spec_version": "1",
+      "title": "Yilin Liu deterministic APSP in time O(n^2.8543)",
+      "authors": [
+        {
+          "name": "Yilin Liu",
+          "url": "https://github.com/icekylinx"
+        }
+      ],
+      "predecessors": [
+        "https://arxiv.org/abs/2610.06783",
+        "https://arxiv.org/abs/2610.42012v2",
+        "https://arxiv.org/abs/2611.17215v3",
+        "https://hexagonmath.org/2611.01425v1"
+      ],
+      "submission_url": "https://github.com/icekylinx/math-research/tree/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1",
+      "artifact": {
+        "path": "sources/icekylinx-apsp-2-8543-claim.json",
+        "sha256": "59d2731b58d32b3f2177a7a18402efa041afa8f597d171966c483663ec5b20c5"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/icekylinx/math-research/blob/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1/paper.pdf",
+        "theorem": "Theorem 1.1 (deterministic, integers) and Corollary (Shortest paths)",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "written-proof-running-time",
+          "statement": "The running-time bound rests on the written proof; its rational certificate checks the numerical inequalities only. No Lean proof. No site rerun.",
+          "source_url": "https://github.com/icekylinx/math-research/blob/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1/paper.pdf",
+          "status": "unverified"
+        },
+        {
+          "id": "zhou-spectral-duality",
+          "statement": "The sparse product costs use H. Zhou's spectral duality and its CAT(0) realization (arXiv:2611.38525v3, Theorems 2.15 and 3.15), a preprint.",
+          "source_url": "https://arxiv.org/abs/2611.38525v3",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
       "id": "direct-issue-211",
       "kind": "improvement",
       "score": "149778035661233/50000000000000",
@@ -1338,6 +1391,30 @@
       "credit_note": "Li Xuanji proves APSP in time \\(O(n^{2.995561})\\) on the word RAM of Anthropic's statement by extending Anthropic's Lean formalization of the Josh Alman and Virginia Vassilevska Williams result with deterministic prime-by-prime filtering, two-digit residue lifting and batched tensor slots. The file header says it was prepared with Claude.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/38193262568",
       "verification": "passed"
+    },
+    "icekylinx-apsp-sparse-listing-2026": {
+      "checked_at": "2026-12-13",
+      "source_url": "https://github.com/icekylinx/math-research/blob/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1/paper.pdf",
+      "repo": "icekylinx/math-research",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof, not peer reviewed (Hexagon 2612.01673v1); the paper credits GPT-6.3 Astra with developing and reviewing the proofs. A Python script checks the paper's rational witnesses for the rate inequalities; the algorithm and its proof are not formalised. No Big O Speedrun proof check. Evidence remains Claimed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "apsp/word-ram/v1",
+      "comparison_status": "Theorem 1.1, first row: min-plus product with witnesses of two n x n integer matrices with entries in [-V,V], V=n^O(1), in deterministic O(n^2.8543) time on a word RAM with Theta(log n)-bit words. Corollary (Shortest paths): all-pairs shortest-path distances in a directed graph without negative cycles satisfy the same bound in the same model (missing edges get weight 8nW, path sums stay polynomially bounded, logarithmically many squarings). Deterministic, so it also counts on the randomized APSP board. The paper's Las Vegas and real-input rows are not used. The fixed-width program and word-width quantifiers of EndStatement are an algorithmic interpretation, not a checked formal statement equivalence. Source comparison, not a proof check.",
+      "scope": "Directed integer weights of polynomial magnitude, no negative cycles, all-pairs distances; deterministic worst case.",
+      "exact_statement": "Deterministic O(n^2.8543) all-pairs shortest paths in directed graphs without negative cycles with integer weights in [-V,V], V=n^O(1), on a word RAM with Theta(log n)-bit words.",
+      "score_interpretation": "Attained exponent 2.8543 = 28543/10000: O(n^2.8543), the strict rate margins of the proof absorb the subpolynomial terms.",
+      "publication_date_precision": "date-time",
+      "publication_date": "2026-12-13T12:16:44Z",
+      "publication_source_url": "https://hexagonmath.org/2612.01673v1",
+      "publication_date_role": "Hexagon deposit of version 1 (the page shows no time zone, read as UTC)",
+      "listing_status": "research-draft",
+      "open_race": false,
+      "license_status": "Paper CC BY 4.0 and repository Apache-2.0 (README and repository metadata); files are not copied, only their hashes",
+      "credits": "Yilin Liu (icekylinx). Builds on Alman and Vassilevska Williams (arXiv:2610.06783), Chan, Itakura, Ma and Yu (arXiv:2610.42012v2), Essayag and Zabokritskiy (arXiv:2611.17215v3) and his own Hexagon 2611.01425v1, and cites Guruswami, Umans and Vadhan's expanders, H. Zhou's spectral duality (arXiv:2611.38525v3) and OpenAI's exact matrix multiplication exponents. The paper says the author used OpenAI's GPT-6.3 Astra to develop and review the proofs.",
+      "credit_note": "Agent-assisted: Yilin Liu, with GPT-6.3 Astra, which the paper credits with developing and reviewing the proofs. Deposited 2026-12-13. The exponent falls to 2.8543, from the Lean Verified 2.9913519478949 (xgbtxy, verifier PR 356) and his own claimed 2.991627: the algorithm counts modular matches with ordinary matrix products and lists the few spurious ones."
     }
   },
   "updated_at": "2026-12-13T13:20:11Z"

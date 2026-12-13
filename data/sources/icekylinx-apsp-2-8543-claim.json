@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-13T14:11:00Z",
+  "paper": "https://github.com/icekylinx/math-research/blob/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1/paper.pdf",
+  "hexagon": "https://hexagonmath.org/2612.01673v1",
+  "publication_date": "2026-12-13T12:16:44Z",
+  "publication_date_basis": "The datePublished of the Hexagon page 2612.01673v1 (2026-12-13 12:16:44; the page shows no time zone, read as UTC), version 1 of the paper. The same files are public on GitHub in Yilin Liu's repository icekylinx/math-research from commit 92e7d7a5 (2026-12-13T12:43:59Z).",
+  "score": "28543/10000",
+  "score_relation": "attained",
+  "theorem": "Theorem 1.1 (Min-plus product), deterministic row for integers in [-V,V], V=n^O(1), with Corollary (Shortest paths), Section 10",
+  "model_check": "Theorem 1.1, first row: min-plus product with witnesses of two n x n integer matrices with entries in [-V,V], V=n^O(1), in deterministic O(n^2.8543) time on a word RAM with Theta(log n)-bit words. Corollary (Shortest paths): all-pairs shortest-path distances in a directed graph without negative cycles satisfy the same bound in the same model (missing edges get weight 8nW, path sums stay polynomially bounded, logarithmically many squarings). Deterministic, so it also counts on the randomized APSP board. The paper's Las Vegas and real-input rows are not used. The fixed-width program and word-width quantifiers of EndStatement are an algorithmic interpretation, not a checked formal statement equivalence. Source comparison, not a proof check.",
+  "files_not_copied": "The paper is in the author's public repository (CC BY 4.0, Apache-2.0), so the PDF and sources are not copied here. SHA-256 of the files at that commit:",
+  "files": {
+    "paper.pdf": {
+      "sha256": "7d3ea15e3700c570f14599787873baa0eada6056decadb1f6cff318a546d6f6a",
+      "url": "https://github.com/icekylinx/math-research/blob/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1/paper.pdf"
+    },
+    "source/main.tex": {
+      "sha256": "d48fc37bdddd85f184696ae7bc7aac9524daf2596dc22d008ce81423713b537c",
+      "url": "https://github.com/icekylinx/math-research/blob/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1/source/main.tex"
+    },
+    "source/anc/verify.py": {
+      "sha256": "45dcce9e0883c0e21e687478c96db9d7a90e0ccf344c3cfe8f78ac6dd698059d",
+      "url": "https://github.com/icekylinx/math-research/blob/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1/source/anc/verify.py"
+    },
+    "source/anc/parameters.json": {
+      "sha256": "922dd0d91622a9d3bc6382b91f0ab42901980d83a2c7ecc6b05bde2453ed822f",
+      "url": "https://github.com/icekylinx/math-research/blob/92e7d7a525fef0277b74e428cb209ffed1fae54e/preprints/min-plus-sparse-modular-listing/v1/source/anc/parameters.json"
+    }
+  },
+  "lean": null,
+  "verification": "Written proof, not peer reviewed. Appendix F gives rational witnesses for the rate inequalities (parameters.json), and anc/verify.py checks them with the Python standard library only (json, collections, decimal, fractions, functools, itertools, math, pathlib; it reads only parameters.json and prints). We read all of it and ran it once on 2026-12-13 in an empty directory: it printed 'Integer 2.8543, Las Vegas real 2.8543, deterministic real 2.8549.' and 'PASS' (672 single-chart endpoint tests, 17,916 measured charges, maximum 2.854827). That checks the arithmetic, not the algorithm or the proof. No Lean proof. No Big O Speedrun proof check. Evidence remains Claimed.",
+  "credits": "Yilin Liu (icekylinx). Builds on Alman and Vassilevska Williams (arXiv:2610.06783), Chan, Itakura, Ma and Yu (arXiv:2610.42012v2), Essayag and Zabokritskiy (arXiv:2611.17215v3) and his own Hexagon 2611.01425v1, and cites Guruswami, Umans and Vadhan's expanders, H. Zhou's spectral duality (arXiv:2611.38525v3) and OpenAI's exact matrix multiplication exponents. The paper says the author used OpenAI's GPT-6.3 Astra to develop and review the proofs."
+}
