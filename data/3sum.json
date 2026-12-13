@@ -1153,8 +1153,8 @@
         "certificate_path": null
       },
       "dependencies": [],
-      "upstream_status": "open",
-      "upstream_status_at": "2026-12-13T13:27:18Z",
+      "upstream_status": "merged",
+      "upstream_status_at": "2026-12-13T21:03:14Z",
       "site_observed_at": "2026-12-13T14:20:58Z",
       "source": {
         "kind": "repo-artifact",
@@ -1706,7 +1706,7 @@
       "source_url": "https://github.com/bigospeedrun/verifier/tree/cc0cfb90958c3d878d78286116fb9e37efd1932c/submissions/3sum/xgbtxy-width-budget",
       "repo": "bigospeedrun/verifier",
       "site_badge": false,
-      "eligible_for_record": false,
+      "eligible_for_record": true,
       "proof_status": "Submitted bound; independent verification has not passed.",
       "upstream_tier": "claimed",
       "site_tier": "claimed",
@@ -1717,6 +1717,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/361",
       "direct_submission": true,
       "route": "pull_request",
+      "credit_note": "xgbtxy proves 3SUM in time \\(O(n^{1.9197829})\\), below the Lean Verified \\(1.91979\\) of Tao He's proof (issue 357), which it keeps unchanged. New: the digit width is chosen after the input size parameter. The base keeps c0ldzy17's ternary construction (issues 4 and 14) and caches as in Wang-jiong-han's weighted cache (issue 92), on Anthropic's word-RAM formalization of Josh Alman and Virginia Vassilevska Williams. Prepared with OpenAI Codex (GPT-6).",
       "verification": "pending"
     },
     "direct-pr-52": {
@@ -1738,5 +1739,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-13T14:20:58Z"
+  "updated_at": "2026-12-13T21:20:31Z"
 }

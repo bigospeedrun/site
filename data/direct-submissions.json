@@ -23,17 +23,6 @@
         "authors": []
       }
     },
-    "direct-issue-359": {
-      "route": "issue",
-      "submission": {
-        "schema_version": 1,
-        "problem": "catalan",
-        "repo_url": "https://github.com/mvp593/math",
-        "commit": "2a688de7e7140fe8d2df9a367034764cc4052d79",
-        "bound": "323538101/1250000",
-        "authors": []
-      }
-    },
     "direct-issue-357": {
       "route": "issue",
       "submission": {
@@ -4461,13 +4450,13 @@
       },
       "verification": {
         "decision": "lean-verified",
-        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
-        "checked_at": "2026-12-13T15:47:51.611381Z",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "checked_at": "2026-12-13T16:51:02.344932Z",
         "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49111354857",
-        "receipt_path": "sources/direct-pr-358-49111354857-1-lean.json",
-        "receipt_sha256": "e9424bee9c88a3cb882358c82fc1f7d8543c785875f19f1930572dca5262974c",
+        "receipt_path": "sources/direct-pr-358-49111354857-1-final.json",
+        "receipt_sha256": "5bc4f39d8d32656e295c3cfe0b043ad64fa8d47ebcb31de3da33271c600fce5e",
         "policy_hash": "97d452c2951038cb160e476ae0f4fc9c5486df729cbae6e440f676a76019a15b",
-        "result_artifact_id": 16693792130,
+        "result_artifact_id": 16695334668,
         "controller_fingerprint": "05030d937ce78f69e7f4083d1ca4b9a87cd924f5556c464320defcf72e98c2f1",
         "pr_identity": {
           "number": 358,
@@ -11061,6 +11050,80 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-pr-358:f91f6a20077265c654a663ecba6f2d65e09250f933f2d04affbb782152353656": {
+      "key": "direct-pr-358",
+      "submission": {
+        "schema_version": 1,
+        "problem": "apsp",
+        "bound": "2991351881891369/1000000000000000",
+        "repo_url": "https://github.com/bigospeedrun/verifier",
+        "commit": "b4576bd223b23d8094339c9c9df68e4964a648e2",
+        "authors": [],
+        "source_subdir": "submissions/apsp/josephbebel-apsp-rebalanced"
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "checked_at": "2026-12-13T16:51:02.344932Z",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49111354857",
+        "receipt_path": "sources/direct-pr-358-49111354857-1-final.json",
+        "receipt_sha256": "5bc4f39d8d32656e295c3cfe0b043ad64fa8d47ebcb31de3da33271c600fce5e",
+        "policy_hash": "97d452c2951038cb160e476ae0f4fc9c5486df729cbae6e440f676a76019a15b",
+        "result_artifact_id": 16695334668,
+        "controller_fingerprint": "05030d937ce78f69e7f4083d1ca4b9a87cd924f5556c464320defcf72e98c2f1",
+        "pr_identity": {
+          "number": 358,
+          "head": "b4576bd223b23d8094339c9c9df68e4964a648e2",
+          "changed_files_sha256": "881ed8e3611f24a255d60d0d40c78647bbd941743921d9d1f42431a5cc769120",
+          "controller": "198f9975ee1eff8a5e23f341ecbd33ac4144aee5"
+        },
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-issue-359:bbdf0ac011c21c4c2c86b420d641b04e41c2ff637e5e605258416da658d566be": {
+      "key": "direct-issue-359",
+      "submission": {
+        "schema_version": 1,
+        "problem": "catalan",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "2a688de7e7140fe8d2df9a367034764cc4052d79",
+        "bound": "323538101/1250000",
+        "authors": []
+      },
+      "decision": "pending",
+      "evidence": {
+        "decision": "pending",
+        "reason": "Verification incomplete or ambiguous",
+        "id": "direct-359-bbdf0ac011c21c4c2c86b420d641b04e41c2ff637e5e605258416da658d566be",
+        "problem_id": "other/catalan",
+        "score": "323538101/1250000",
+        "score_relation": "attained",
+        "source_commit": "2a688de7e7140fe8d2df9a367034764cc4052d79",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49111354857",
+        "checked_at": "2026-12-13T20:37:17.690463Z",
+        "issue_created_at": "2026-12-13T12:13:31Z",
+        "issue_updated_at_at_verification": "2026-12-13T12:13:48Z",
+        "issue_updated_at_at_import": "2026-12-13T20:37:41Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-359-49111354857-1.json",
+        "receipt_sha256": "9a7f6193cc7803dfd79d365fbe73b119ea4a2ec36f809eab5f8643a1ed3fc964",
+        "policy_hash": "97d452c2951038cb160e476ae0f4fc9c5486df729cbae6e440f676a76019a15b",
+        "result_artifact_id": 16695856628,
+        "controller_fingerprint": "05030d937ce78f69e7f4083d1ca4b9a87cd924f5556c464320defcf72e98c2f1",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -11578,12 +11641,12 @@
     },
     "359": {
       "version": "bbdf0ac011c21c4c2c86b420d641b04e41c2ff637e5e605258416da658d566be",
-      "updated_at": "2026-12-13T12:47:53Z",
-      "not_verified": false
+      "updated_at": "2026-12-13T20:37:41Z",
+      "not_verified": true
     },
     "360": {
       "version": "e56a1b355a9ecaac5011842469579f8b6a0bf8dfd6a886ead803e92219664da3",
-      "updated_at": "2026-12-13T12:14:11Z",
+      "updated_at": "2026-12-13T20:47:43Z",
       "not_verified": false
     },
     "362": {
