@@ -1080,18 +1080,6 @@
         "refiledBy": "Ported by Max Petersen"
       }
     },
-    "direct-issue-349": {
-      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 258.848\\), below his \\(267.42\\) (verifier issue 338), by a new route: bordered determinants over sets of atom labels with a common vanishing polynomial, a changed residual basis, Chebyshev row and column corrections with integer square certificates, and a sharper bound on the Clausen tail. It builds on S. Litsey's 270 Lean development (his repository at commit 79135dad; his 295 proof is verifier issue 187), on OpenAI's determinant construction.",
-      "credit": {
-        "author": "Max Petersen",
-        "names": [
-          "Max Petersen"
-        ],
-        "accounts": {
-          "Max Petersen": "https://github.com/mvp593"
-        }
-      }
-    },
     "direct-issue-350": {
       "text": "4latte's Lean proof of the saving \\(1/37779\\), about \\(2.6469\\cdot10^{-5}\\), above Max Petersen's Lean Verified \\(6.456642\\cdot10^{-6}\\) (verifier issue 323). It changes that formalization of David Niedbala Giraudin's construction (Hexagon 2611.00095) in two new steps of the ray-collision bound: the slab-cap factor stays in the lift mass, and ray partners are counted by residue classes. It reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov.",
       "credit": {
@@ -1138,6 +1126,36 @@
         "accounts": {
           "Tao He": "https://github.com/HtBest"
         }
+      }
+    },
+    "direct-issue-359": {
+      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 258.8305\\), below his \\(267.42\\) (issue 338), by a new route: bordered determinants over sets of atom labels with a common vanishing polynomial, a changed residual basis, Chebyshev row and column corrections with integer square certificates, and a sharper Clausen tail bound. It builds on S. Litsey's 270 development (at 79135dad; his 295 proof is issue 187), on OpenAI's determinant construction. Issue 349 (\\(258.848\\)) was this route over the size limit.",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-360": {
+      "text": "A Lean proof that, under the Riemann hypothesis, at least \\(178753653264253/250000000000000\\) of the zeta zeros are simple: Kristian Muri Knausgård's Titan20 certificate (with Gemini), re-rounded by Rafał Wiktorowicz (NovaraX), and Max Petersen's detector extension to degree 40. The Riemann hypothesis is proved by lsernau's compact Lean edition (with Anthropic colleagues and Claude) of Levent Alpöge's proof. It improves issue 348 (\\(143002679/200000000\\)).",
+      "credit": {
+        "author": "Kristian Muri Knausgård, Rafał Wiktorowicz, Levent Alpöge and lsernau",
+        "names": [
+          "Kristian Muri Knausgård",
+          "Rafał Wiktorowicz",
+          "Levent Alpöge",
+          "lsernau"
+        ],
+        "accounts": {
+          "Kristian Muri Knausgård": "https://github.com/kristianmk",
+          "Rafał Wiktorowicz": "https://github.com/onlypositivetravelvibes-dotcom",
+          "lsernau": "https://github.com/lsernau"
+        },
+        "refiledBy": "Ported by Max Petersen"
       }
     }
   },
