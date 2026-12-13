@@ -1126,6 +1126,42 @@
       }
     },
     {
+      "id": "direct-pr-361",
+      "kind": "improvement",
+      "score": "76033/39605",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-13T13:27:18Z",
+      "spec_version": "1",
+      "title": "xgbtxy direct 3sum submission",
+      "authors": [
+        {
+          "name": "xgbtxy",
+          "url": "https://github.com/xgbtxy"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/pull/361",
+      "source_commit": "cc0cfb90958c3d878d78286116fb9e37efd1932c",
+      "artifact": {
+        "path": "sources/direct-pr-361-submission.json",
+        "sha256": "8821139a1f23ebc847e9320057bf701f9911556e461161ea268cd35a0045961c"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/pull/361",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-13T13:27:18Z",
+      "site_observed_at": "2026-12-13T14:20:58Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bigospeedrun/verifier/tree/cc0cfb90958c3d878d78286116fb9e37efd1932c/submissions/3sum/xgbtxy-width-budget"
+      }
+    },
+    {
       "id": "direct-pr-52",
       "kind": "improvement",
       "score": "2499/1250",
@@ -1665,6 +1701,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/41500988477",
       "verification": "passed"
     },
+    "direct-pr-361": {
+      "checked_at": "2026-12-13",
+      "source_url": "https://github.com/bigospeedrun/verifier/tree/cc0cfb90958c3d878d78286116fb9e37efd1932c/submissions/3sum/xgbtxy-width-budget",
+      "repo": "bigospeedrun/verifier",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-13T13:27:18Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/361",
+      "direct_submission": true,
+      "route": "pull_request",
+      "verification": "pending"
+    },
     "direct-pr-52": {
       "checked_at": "2026-12-13",
       "source_url": "https://github.com/bigospeedrun/verifier/tree/bd34f8f4464a844a361e64c38f2fa08f1add53a6/submissions/3sum/darkhipo-avw-lean",
@@ -1684,5 +1738,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-13T13:20:11Z"
+  "updated_at": "2026-12-13T14:20:58Z"
 }
