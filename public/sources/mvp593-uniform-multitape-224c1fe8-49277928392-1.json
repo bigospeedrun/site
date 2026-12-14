@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checked_at": "2026-12-14T16:32:34.275640Z",
+  "description": "Lean and nanoda passed; permitted-axiom audit passed",
+  "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49277928392",
+  "verifier_commit": "489d199f69feddc38251f1178561cfd805a4ea2c",
+  "upstream_commit": "224c1fe8b061bbec4d823eed8bffd802318bfe35",
+  "source_commit": "224c1fe8b061bbec4d823eed8bffd802318bfe35",
+  "statement_sha256": "f33209cc42ad7b7102ecd8bf06a000ff27aaaf0b6966e5e58a4cd4a66ca2858c",
+  "targets": [
+    "uniform_bound"
+  ],
+  "score": "1/2",
+  "score_relation": "strict-upper-bound",
+  "scope": "Comparator rebuild of Max Petersen's Lean proof (mvp593/math 224c1fe8) of the theorem uniform_bound against OpenAI's statement UniformWorstCaseSpec: a byte copy of OpenAI's statement file at 92b516ef (sha256 29701b0c) plus the target theorem uniform_bound, a doc comment and a sorry stub (file sha256 f33209cc). The statement gives worst-case time n(1+ln n)^(1/2+d(n)) with d(n) -> 0, so every fixed kappa < 1/2; kappa = 1/2 is not claimed.",
+  "artifact_path": "sources/mvp593-uniform-multitape-224c1fe8-49277928392-1.zip",
+  "artifact_sha256": "945f02b5db1a8c9ff8419693a1f3a48ae292bb211700348d00e5aab967b1b7bc",
+  "source_receipt_path": "sources/mvp593-uniform-multitape-224c1fe8-49277928392-1-source.json"
+}

@@ -150,6 +150,49 @@
       }
     },
     {
+      "id": "mvp593-uniform-multitape-224c1fe8",
+      "kind": "improvement",
+      "score": "1/2",
+      "tier": "verified",
+      "submitted_at": "2026-12-14T11:28:51Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-12-14T11:28:51Z",
+      "site_observed_at": "2026-12-14T16:32:34Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/mvp593/math/blob/224c1fe8b061bbec4d823eed8bffd802318bfe35/Submission.lean"
+      },
+      "spec_version": "1",
+      "title": "Max Petersen uniform multitape multiplication: every fixed κ < 1/2 (verifier#363)",
+      "authors": [
+        {
+          "name": "Max Petersen",
+          "url": "https://github.com/mvp593"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/build/intro.tex"
+      ],
+      "artifact": {
+        "path": "sources/mvp593-uniform-multitape-224c1fe8-Submission.lean",
+        "sha256": "b43aa54205d667e34c7f3508b14a7a94857c88a53ecf14baff3c78878460b999"
+      },
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/363",
+      "evidence": {
+        "paper_url": "https://github.com/mvp593/math/tree/224c1fe8b061bbec4d823eed8bffd802318bfe35",
+        "theorem": "uniform_bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "source_commit": "224c1fe8b061bbec4d823eed8bffd802318bfe35",
+      "score_relation": "strict-upper-bound",
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-14T16:32:34.275640Z",
+        "receipt_path": "sources/mvp593-uniform-multitape-224c1fe8-49277928392-1.json"
+      }
+    },
+    {
       "id": "crocswap-frozen-154",
       "kind": "improvement",
       "score": "1/22835963083295358096932575511191922182123945984",
@@ -74156,6 +74199,32 @@
       "upstream_tier": "claimed",
       "site_tier": "verified",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/45546103830"
+    },
+    "mvp593-uniform-multitape-224c1fe8": {
+      "checked_at": "2026-12-14",
+      "source_url": "https://github.com/mvp593/math/tree/224c1fe8b061bbec4d823eed8bffd802318bfe35",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "record_eligibility_note": "Eligible as a Lean proof of OpenAI's pinned statement in the same fixed-multitape model. It ties OpenAI's November 24 row: equal bound and the same evidence level, so the earlier row ranks first.",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed. We rebuilt Max Petersen's Lean proof with Comparator on GitHub Actions (bigospeedrun/verifier run 49277928392, a test run at verifier commit 489d199f): Lean's kernel and nanoda accept the theorem uniform_bound against OpenAI's statement UniformWorstCaseSpec (a byte copy of OpenAI's statement file at commit 92b516ef plus the target theorem uniform_bound, a doc comment and a sorry stub), toolchain Lean 4.34.1, with only the axioms propext, Classical.choice and Quot.sound. The statement gives every fixed kappa < 1/2, not kappa = 1/2.",
+      "comparison_key": "integer-multiplication/v1",
+      "comparison_status": "Same statement as OpenAI's November 24 row (UniformWorstCaseSpec, byte copy at 92b516ef), so the same check against this board's model applies: every fixed kappa < 1/2 gives O(n (log n)^(1-kappa)).",
+      "scope": "Correct for every positive length n; one machine for all n; for all large n, worst-case time at most n(1+log n)^(1/2+d(n)) for one fixed d(n) that tends to 0; at most O(n) tape cells. Unconditional.",
+      "exact_statement": "One deterministic multitape Turing machine multiplies two n-bit integers in worst-case time n(1+log n)^(1/2+o(1)). Therefore O(n (log n)^(1-kappa)) for each fixed kappa < 1/2. The value kappa = 1/2 is not claimed.",
+      "credits": "Max Petersen.",
+      "credit_note": "Max Petersen's Lean proof of OpenAI's November 24 statement, by a separate route. Max Petersen's Lean also states an explicit rate, worst-case time \\(O(n\\sqrt{\\log n}\\,e^{C(\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3}})\\) for some \\(C\\gt 0\\), in the author's own definition SharpWorstCaseSpec. That statement is not part of this board's statement, and we did not check it against a pinned statement. The proof builds on OpenAI's NearSquareRoot development, its patched PrimeNumberTheoremAnd and StrongPNT files and its other dependencies.",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Commit of the rerun source on github.com/mvp593/math, not scientific priority",
+      "publication_date": "2026-12-14T11:28:51Z",
+      "publication_source_url": "https://github.com/mvp593/math/tree/224c1fe8b061bbec4d823eed8bffd802318bfe35",
+      "listing_status": "published-repository",
+      "open_race": false,
+      "observed_pr_count": 0,
+      "submission_rules": "Filed in bigospeedrun/verifier issue 363; maintainer rerun on a measure branch (no public route for this board).",
+      "notes_url": "https://github.com/bigospeedrun/verifier/issues/363",
+      "upstream_tier": "claimed",
+      "site_tier": "verified",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49277928392"
     }
   },
   "updated_at": "2026-12-14T02:17:27Z"
