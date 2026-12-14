@@ -544,6 +544,10 @@ class DirectImportTests(unittest.TestCase):
                 continue
             jobs+=[job(number,'build','completed','success' if split and number==7 else 'skipped'),job(number,'pr_verify','completed','skipped'),
                    job(number,'verify',status,conclusion)]
+            # Every real run lists the chain jobs of each matrix entry, skipped when the issue is no chain (run 49357724016).
+            jobs+=[job(number,name,'completed','skipped') for name in
+                   ['chain_build1','chain_build2','chain_build3','chain_build4','chain_export','chain_check1','chain_check2','chain_check3',
+                    'chain_check4','chain_check5','chain_check6','chain_final']]
             if status=='completed':jobs.append(job(number,'report','completed',conclusion))
         return jobs
 
@@ -563,6 +567,17 @@ class DirectImportTests(unittest.TestCase):
         with self.assertRaises(gate.Rejected):self.check(run=running,jobs=both)
         # Without the jobs, an unfinished run stays unadmitted, as before.
         with self.assertRaises(gate.Rejected):self.check(run=running)
+        # Run 49357724016 (Reviewer, 2026-12-14): the real job list of a passed split issue, with the new build jobs and every
+        # chain job skipped, is admitted while another issue's job still runs (the skipped chain jobs made it a chain before).
+        real=[dict(id=100+i,name='check (7, submitter, issue, true) / '+name,status='completed',conclusion=c,run_id=123,run_attempt=2,head_sha=self.revision)
+              for i,(name,c) in enumerate([('build','success'),('chain_build1','skipped'),('pr_verify','skipped'),('chain_build2','skipped'),
+                                           ('chain_build3','skipped'),('chain_build4','skipped'),('chain_export','skipped'),('chain_check1','skipped'),
+                                           ('chain_check2','skipped'),('chain_check3','skipped'),('chain_check6','skipped'),('chain_check4','skipped'),
+                                           ('chain_check5','skipped'),('chain_final','skipped'),('build2','success'),('build3','success'),
+                                           ('verify','success'),('build4','skipped')])]
+        real.append(dict(id=200,name='report (7, submitter, issue, true)',status='completed',conclusion='success',run_id=123,run_attempt=2,head_sha=self.revision))
+        other=[j for j in self.jobs() if j['name'].startswith('check (8') and j['name'].endswith('/ verify')]
+        self.assertEqual(self.check(run=running,jobs=[self.jobs()[0],*real,*other])['decision'],'lean-verified')
         # A check chain: chain_final and report succeeded, each other leg succeeded or was skipped (verify is skipped).
         for top_report in [False,True]:
             self.assertEqual(self.check(run=running,jobs=self.jobs(chain=True,top_report=top_report))['decision'],'lean-verified')

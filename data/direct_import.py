@@ -363,7 +363,9 @@ def own_jobs_finished(jobs, run, number):
             if int(issue) == number and route == 'issue':
                 require(kind not in own, 'Duplicate job of the issue')
                 own[kind] = job
-    chain = any(name.startswith('chain_') for name in own)
+    # A check chain runs chain_build1; every other run lists the chain_* jobs too, as skipped (Reviewer, 2026-12-14: run
+    # 49357724016, a passed split run, was refused here because its skipped chain_* jobs made it a chain).
+    chain = any(name.startswith('chain_') and job.get('conclusion') != 'skipped' for name, job in own.items())
     required = {'chain_final', 'report'} if chain else {'verify', 'report'}
     require(required <= own.keys(), 'Missing job of the issue')
     for name, job in own.items():
