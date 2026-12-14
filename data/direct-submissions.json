@@ -4438,13 +4438,13 @@
       },
       "verification": {
         "decision": "lean-verified",
-        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
-        "checked_at": "2026-12-13T21:02:51.206006Z",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "checked_at": "2026-12-13T21:06:08.171648Z",
         "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49161785215",
-        "receipt_path": "sources/direct-pr-361-49161785215-1-lean.json",
-        "receipt_sha256": "a7186b213d0e656d9c1f7815f4b302c89e02eee395f08d1c98e5feae6ce1596d",
+        "receipt_path": "sources/direct-pr-361-49161785215-1-final.json",
+        "receipt_sha256": "a5af7a2f05f41533a486c38b52d27e55e4cd9b6a1e190b049286b689373f27aa",
         "policy_hash": "f009b2d265abe58f33522094ef3eca29df13df4f9583ba39c5fb2b423a9a8c9a",
-        "result_artifact_id": 16711510550,
+        "result_artifact_id": 16715677555,
         "controller_fingerprint": "6e8a44774311e6287c3bd90ec5c190bd529bf2b6acec2b36af33797a5856f6c3",
         "pr_identity": {
           "number": 361,
@@ -11140,6 +11140,37 @@
         "result_artifact_id": 16695856628,
         "controller_fingerprint": "05030d937ce78f69e7f4083d1ca4b9a87cd924f5556c464320defcf72e98c2f1",
         "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-pr-361:74f6f1ad2a8f42a4c259270b7d7ff44bb846da1e3db9431619029f77110daf8a": {
+      "key": "direct-pr-361",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "bound": "76033/39605",
+        "repo_url": "https://github.com/bigospeedrun/verifier",
+        "commit": "cc0cfb90958c3d878d78286116fb9e37efd1932c",
+        "authors": [],
+        "source_subdir": "submissions/3sum/xgbtxy-width-budget"
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "checked_at": "2026-12-13T21:06:08.171648Z",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49161785215",
+        "receipt_path": "sources/direct-pr-361-49161785215-1-final.json",
+        "receipt_sha256": "a5af7a2f05f41533a486c38b52d27e55e4cd9b6a1e190b049286b689373f27aa",
+        "policy_hash": "f009b2d265abe58f33522094ef3eca29df13df4f9583ba39c5fb2b423a9a8c9a",
+        "result_artifact_id": 16715677555,
+        "controller_fingerprint": "6e8a44774311e6287c3bd90ec5c190bd529bf2b6acec2b36af33797a5856f6c3",
+        "pr_identity": {
+          "number": 361,
+          "head": "cc0cfb90958c3d878d78286116fb9e37efd1932c",
+          "changed_files_sha256": "f200acbff3c87b404f6597b4da6b974943e8296df3654b4f88dd1291e0955636",
+          "controller": "58471a6d2ed4d21dd164257763db1fffd358d271"
+        },
         "source_file": "Submission.lean"
       }
     }
