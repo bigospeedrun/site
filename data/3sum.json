@@ -1130,7 +1130,7 @@
       "kind": "improvement",
       "score": "76033/39605",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-13T13:27:18Z",
       "spec_version": "1",
       "title": "xgbtxy direct 3sum submission",
@@ -1158,7 +1158,12 @@
       "site_observed_at": "2026-12-13T14:20:58Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/bigospeedrun/verifier/tree/cc0cfb90958c3d878d78286116fb9e37efd1932c/submissions/3sum/xgbtxy-width-budget"
+        "url": "https://github.com/bigospeedrun/verifier/blob/cc0cfb90958c3d878d78286116fb9e37efd1932c/submissions/3sum/xgbtxy-width-budget/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-13T21:02:51.206006Z",
+        "receipt_path": "sources/direct-pr-361-49161785215-1-lean.json"
       }
     },
     {
@@ -1703,13 +1708,13 @@
     },
     "direct-pr-361": {
       "checked_at": "2026-12-14",
-      "source_url": "https://github.com/bigospeedrun/verifier/tree/cc0cfb90958c3d878d78286116fb9e37efd1932c/submissions/3sum/xgbtxy-width-budget",
+      "source_url": "https://github.com/bigospeedrun/verifier/blob/cc0cfb90958c3d878d78286116fb9e37efd1932c/submissions/3sum/xgbtxy-width-budget/Submission.lean",
       "repo": "bigospeedrun/verifier",
       "site_badge": false,
       "eligible_for_record": true,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-13T13:27:18Z",
       "publication_date_precision": "date-time",
@@ -1718,7 +1723,8 @@
       "direct_submission": true,
       "route": "pull_request",
       "credit_note": "xgbtxy proves 3SUM in time \\(O(n^{1.9197829})\\), below the Lean Verified \\(1.91979\\) of Tao He's proof (issue 357), which it keeps unchanged. New: the digit width is chosen after the input size parameter. The base keeps c0ldzy17's ternary construction (issues 4 and 14) and caches as in Wang-jiong-han's weighted cache (issue 92), on Anthropic's word-RAM formalization of Josh Alman and Virginia Vassilevska Williams. Prepared with OpenAI Codex (GPT-6).",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49161785215",
+      "verification": "passed"
     },
     "direct-pr-52": {
       "checked_at": "2026-12-14",
@@ -1739,5 +1745,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-14T00:22:16Z"
+  "updated_at": "2026-12-14T02:19:47Z"
 }
