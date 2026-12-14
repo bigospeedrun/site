@@ -16,6 +16,10 @@ export const closedBoards: Record<string, ClosedBoardStatus> = {
   },
 };
 
+// A closed Big O race leaves the open Big O table of the landing page for its Closed races group, as a closed Other bounds
+// race does (Nil, 2026-11-20). Only the first model of a race carries the closed line, so only that landing row moves.
+export const isClosedBoard = (row: {slug: string; modelId?: string}): boolean => row.modelId === undefined && Object.hasOwn(closedBoards, row.slug);
+
 // A short factual note under the board title, for a race that is not closed. Same text form as a closed line. A note has no label.
 // exact-dft (Lead, 2026-11-25): OpenAI's linear-circuit result bounds our kappa from above and leaves the race open.
 export const boardNotices: Record<string, string> = {

@@ -1,10 +1,14 @@
 ---
 import data from '../lib/other-bounds-data';
 import LandingTable from './LandingTable.astro';
+import type {ComponentProps} from 'astro/types';
 import {otherBoundLeader} from '../lib/other-leader';
 import {baselineClaim, isOpenAIBaseline} from '../lib/other-table';
 import {routeEvidenceUrl, isClosedRace, closedRaceRule} from '../lib/other-route';
 import {otherReviewPrUrl, type EvidenceLevel, type OtherClaimReview, type OtherReviewRepository} from '../lib/evidence';
+// The closed Big O races (index.astro): their rows keep the classic bound column of the Big O table.
+interface Props {closedBigO?: ComponentProps<typeof LandingTable>['rows']}
+const {closedBigO=[]}=Astro.props;
 // A race with a closedStatus has a result that cannot be improved; it leaves the open list for its own group (Nil, 2026-11-20).
 const toRow=(f:(typeof data.families)[number])=>{
   const best=otherBoundLeader(f)!;
@@ -31,8 +35,9 @@ const closedRows=data.families.filter(isClosedRace).map(toRow);
   <h2 id="other-bounds">Other bounds</h2>
   <LandingTable rows={rows} label="Other bounds" />
 </section>
-{closedRows.length>0&&<section aria-labelledby="closed-races">
+{(closedBigO.length>0||closedRows.length>0)&&<section aria-labelledby="closed-races">
   <h2 id="closed-races">Closed races</h2>
   <p>{closedRaceRule}</p>
-  <LandingTable rows={closedRows} label="Closed races" />
+  {closedBigO.length>0&&<LandingTable rows={closedBigO} label="Closed Big O races" classic />}
+  {closedRows.length>0&&<LandingTable rows={closedRows} label="Closed Other bounds races" />}
 </section>}

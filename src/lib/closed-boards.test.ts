@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {closedBoards, boardNotices, closedBoardLinks, closedBoardText} from './closed-boards.ts';
+import {closedBoards, boardNotices, closedBoardLinks, closedBoardText, isClosedBoard} from './closed-boards.ts';
 import {closedBoardHtml} from './closed-boards-html.ts';
 import {createKnowledge} from './chat-knowledge.ts';
 import type {Problem} from './types.ts';
@@ -58,6 +58,19 @@ test('the chat knowledge marks the matrix multiplication board as closed, and no
   const rows = createKnowledge(['3sum', 'matrix-multiplication', 'exact-dft'].map(problem), '2026-11-25').problems;
   assert.deepEqual(rows.filter(r => 'closed' in r).map(r => r.path), ['/matrix-multiplication']);
   assert.equal(rows.find(r => r.path === '/matrix-multiplication')?.closed, closedBoardText(closedBoards['matrix-multiplication']));
+});
+
+// Discord #matrix-multiplication, 2026-12-14: the board said "Race closed!" but the landing page kept it in the open Big O
+// table. The landing page (index.astro) moves each row that isClosedBoard marks to the Closed races group.
+test('the landing page moves the matrix multiplication row, and no other Big O row, to the Closed races group', () => {
+  const index = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  const slugs = [...index.matchAll(/\{slug:'([a-z0-9-]+)'(?:, modelId:'([a-z0-9-]+)')?/g)].map(([, slug, modelId]) => ({slug, ...(modelId ? {modelId} : {})}));
+  assert(slugs.length >= 10, 'the landing rows are found');
+  assert.deepEqual(slugs.filter(isClosedBoard).map(r => r.slug), ['matrix-multiplication']);
+  assert.equal(isClosedBoard({slug: 'matrix-multiplication', modelId: 'other-model'}), false, 'only the first model row moves');
+  assert.equal(isClosedBoard({slug: 'toString'}), false);
+  assert.match(index, /const rows=allRows\.filter\(row=>!isClosedBoard\(row\)\)/);
+  assert.match(index, /<OtherBounds closedBigO=\{allRows\.filter\(isClosedBoard\)\}/);
 });
 
 // Lead, 2026-11-25: OpenAI's linear-circuit Fourier result is a note on the exact-dft board, not a row and not a closed line.

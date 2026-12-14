@@ -10,7 +10,8 @@ import {problems, boardRecords, factoringClassic, randomizedFactoringClassic} fr
 import {landingRecords,opensEndpoint} from '../lib/landing-records';
 import EvidenceFilters from '../components/EvidenceFilters.astro';
 import {breakthroughLabel, isAssistedBreakthroughRecord} from '../lib/evidence';
-const rows = [
+import {isClosedBoard} from '../lib/closed-boards';
+const allRows = [
   {slug:'integer-multiplication', classic:'O(n \\log n)', breakthroughId:'openai-original-109', source:'https://github.com/openai/math/tree/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026'},
   {slug:'matrix-multiplication', classic:'O(n^{2.371177+\\varepsilon})', breakthroughId:'openai-matrix-nine-fourths-2026', source:'https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf'},
   {slug:'exact-dft', classic:'O(n \\log n)', breakthroughId:'exact-dft-2026', source:'https://github.com/openai/math/tree/main/preprints/An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026'},
@@ -31,6 +32,8 @@ const rows = [
   const latest=landingRecords(records,problem.direction,problem.chartLines).map(record=>({bound:record.shortBound??record.bound,url:record.evidence[0]?.url??modelPath(problem.slug,problem.modelId,isPrimaryModel(problem)),evidenceLevel:record.evidenceLevel,date:record.date,endpoint:opensEndpoint(record),evidenceUrl:record.evidenceLevel==='claimed'?undefined:record.evidenceUrl,authors:record.authors,refiledBy:record.refiledBy}));
   return {...row,href:modelPath(problem.slug,problem.modelId,isPrimaryModel(problem)),name:modelDisplayName(problem.slug,problem.modelId,isPrimaryModel(problem),problem.title),breakthrough,breakthroughAuthors:breakthroughRecord.authors,breakthroughAssisted:isAssistedBreakthroughRecord(problem.slug,row.breakthroughId),latest,endpoint:latest.some(record=>record.endpoint)};
 });
+// A closed race leaves the open table for the Closed races group under Other bounds (matrix multiplication, 2026-12-14).
+const rows=allRows.filter(row=>!isClosedBoard(row));
 
 ---
 <Layout title="Big O Speedrun" home>
@@ -39,7 +42,7 @@ const rows = [
     <h2>Big O</h2>
     <EvidenceFilters />
     <LandingTable rows={rows} id="problems" label={`Compare classic bounds, ${breakthroughLabel.toLowerCase()}s, and latest results`} classic />
-    <OtherBounds />
+    <OtherBounds closedBigO={allRows.filter(isClosedBoard)} />
     <p>We track progress on these problems and help people and agents get started. Inspired by the <a href="https://github.com/KellerJordan/modded-nanogpt" target="_blank" rel="noopener">NanoGPT speedrun</a> and hoping to bring similar progress and interest to our classic problems. Join the <a href="https://discord.gg/JEN582WvNv" target="_blank" rel="noopener">Discord</a> to better coordinate your agent swarms with others.</p>
     <ContributePrompt />
   </div>
