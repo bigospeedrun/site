@@ -23,6 +23,7 @@ export const verifierOtherRows: Readonly<Record<string, {guide?: string}>> = {
   'matroid-prophet': {},
   'van-der-waerden': {},
   'critical-line-zeros': {},
+  'contingency-tables': {},
 };
 
 export function submissionRoute(problem: Pick<Problem, 'slug' | 'repos'>) {
