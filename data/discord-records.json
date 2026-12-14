@@ -5847,7 +5847,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-issue-241",
+        "leader": "direct-issue-365",
         "direction": "higher",
         "records": [
           {
@@ -6056,6 +6056,21 @@
               "Parker Loflin"
             ],
             "bound": "O(n log^(1 - 0.0012661185) n)"
+          },
+          {
+            "id": "direct-issue-365",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Claimed",
+            "authors": [
+              "josephbebel"
+            ],
+            "bound": "O(n sqrt(log n) e^(2.1676 sqrt(log log n)))",
+            "rateConstant": "519740048615551151960180308031282455145/239785618146674173253254217135855210226",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-14T06:33:56Z"
+            }
           },
           {
             "id": "direct-pr-156",
@@ -11315,6 +11330,14 @@
       "slug": "3sum",
       "authors": [
         "小哥不太逍遥"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"exact-dft\",\"direct-issue-365\",\"1/2\",\"strict-upper-bound\",\"519740048615551151960180308031282455145/239785618146674173253254217135855210226\"]:record",
+      "slug": "exact-dft",
+      "authors": [
+        "josephbebel"
       ],
       "hold": true
     }
