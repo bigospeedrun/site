@@ -67,6 +67,37 @@ test('a Lean Verified direct submission joins its row and leads only when it is 
   assert.equal((mergeDirect(lower as any, direct(60, '1881/500', '3.762') as any).families[0] as any).bestHandle, 'c');
 });
 
+// Contingency tables (verifier #321): every claim of the row has the form A d^p ("80{,}000d^{17}"), which has no single
+// number. A direct claim of that form is listed, and it leads only when it is better by p, then A; a tie keeps the leader,
+// and the higher evidence level of the tied claims leads (otherBoundLeader).
+test('an A d^p direct claim on the contingency tables row is listed and leads only when it is better', () => {
+  const ct = {families: [{slug: 'contingency-tables', direction: 'lower', bestHandle: 'EcoDataLab', claims: [
+    {handle: 'EcoDataLab', value: '80{,}000d^{17}', display: '80{,}000d^{17}', date: '2026-10-08T22:47:00-07:00', evidence: 'claimed', url: 'https://example.org/e'}]}]};
+  const on = (...claims: [number, string, string, string][]) => ({boards: {'other-contingency-tables': {claims: claims.map(([n, value, display, date]) =>
+    ({...direct(n, value, display).boards['other-average-sensitivity'].claims[0], date}))}}});
+  // (a) 20400 d^17 is listed and leads over EcoDataLab's 80000 d^17.
+  let merged = mergeDirect(ct as any, on([372, '20400', '20{,}400d^{17}', '2026-12-14T03:00:00Z']) as any).families[0] as any;
+  assert.deepEqual(merged.claims.map((c: any) => c.handle), ['EcoDataLab', 'direct-issue-372']);
+  assert.equal(merged.bestHandle, 'direct-issue-372');
+  assert.equal((otherBoundLeader(merged) as any).handle, 'direct-issue-372');
+  // (b) a later, worse import does not take the lead; a later, better one does.
+  merged = mergeDirect(ct as any, on([372, '20400', '20{,}400d^{17}', '2026-12-14T03:00:00Z'], [380, '30000', '30{,}000d^{17}', '2026-12-15T03:00:00Z']) as any).families[0] as any;
+  assert.equal(merged.claims.length, 3);
+  assert.equal(merged.bestHandle, 'direct-issue-372');
+  merged = mergeDirect(ct as any, on([372, '20400', '20{,}400d^{17}', '2026-12-14T03:00:00Z'], [381, '40799/2', '20{,}399.5d^{17}', '2026-12-15T03:00:00Z']) as any).families[0] as any;
+  assert.equal(merged.bestHandle, 'direct-issue-381');
+  // (c) an equal A keeps the leader by hand, and the Lean Verified claim of the tie leads the row.
+  merged = mergeDirect(ct as any, on([373, '80000', '80{,}000d^{17}', '2026-12-14T03:00:00Z']) as any).families[0] as any;
+  assert.equal(merged.bestHandle, 'EcoDataLab');
+  assert.equal((otherBoundLeader(merged) as any).handle, 'direct-issue-373');
+  // A larger exponent never leads, whatever A is.
+  merged = mergeDirect(ct as any, on([374, '1', '1d^{18}', '2026-12-14T03:00:00Z']) as any).families[0] as any;
+  assert.equal(merged.bestHandle, 'EcoDataLab');
+  // A claim that is neither a number nor A d^p is still refused.
+  merged = mergeDirect(ct as any, on([375, 'A', 'Ad^{17}', '2026-12-14T03:00:00Z']) as any).families[0] as any;
+  assert.deepEqual(merged.claims.map((c: any) => c.handle), ['EcoDataLab']);
+});
+
 // Catalan (opened 2026-10-27): the hand rows and a direct integer bound are whole numbers ("590", "1091").
 test('an integer direct claim on the Catalan row is listed and leads only when it is lower', () => {
   const catalan = {families: [{slug: 'catalan', direction: 'lower', bestHandle: 'slitsey', claims: [

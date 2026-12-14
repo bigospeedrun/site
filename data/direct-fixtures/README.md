@@ -123,6 +123,9 @@ maintainer smoke passes, so there is no receipt to replay here and the row shows
 Simple zeta zeros on the critical line (challenges/other-critical-line-zeros/Statement.lean, sha256 1a523ee6, verifier #264,
 2026-12-09) is CriticalLineZerosStatement.lean. Its route is not open yet: the verifier keeps it in submissions.CLOSED
 until the maintainer smoke passes, so there is no receipt to replay here and the row shows no submit line.
+Contingency-table sampling (challenges/other-contingency-tables/Statement.lean, sha256 bf346962, verifier #321, 2026-12-13)
+is ContingencyTablesStatement.lean. Its route opens with the verifier opening commit after the maintainer runs (#351 to
+#354, all test_only, never imported), so there is no receipt to replay here yet.
 
 Live 3-SAT chain replay checked on 2026-11-15: verifier #205, run
 https://github.com/bigospeedrun/verifier/actions/runs/43694265500 at verifier f5e8aee (OpenAI's proof ported by

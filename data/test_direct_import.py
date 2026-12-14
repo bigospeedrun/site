@@ -408,6 +408,40 @@ class DirectImportTests(unittest.TestCase):
         # is the weakest bound of the range.
         self.assertEqual((gate.range_end('critical-line-zeros'),gate.open_rank('critical-line-zeros')),(0,-1))
 
+    def test_contingency_tables_target_and_reviewed_statement(self):
+        # Verifier #321 (Nil opened the route 2026-12-12, ask 7deb7b20): the constant A of the inverse spectral gap bound
+        # A d^17, 0 < A <= 80000, smaller is better. The maintainer runs (#351 to #354) are test_only and never imported, so
+        # there is no receipt to pin; the target bytes come from the reviewed statement and the verifier's own generator.
+        trust=json.loads((FIXTURES.parent/'direct-trust.json').read_text())
+        profile=trust['profiles']['contingency-tables']
+        raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
+        self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
+        self.assertTrue(profile['challenge_sha256'].startswith('bf346962'))
+        self.assertEqual((profile['challenge_file'],profile['maximum'],profile['lean_toolchain'],profile['bound_kind']),
+                         ('challenges/other-contingency-tables/Statement.lean','80000','leanprover/lean4:v4.34.1','coefficient'))
+        self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'ContingencyTablesStatement.lean')
+        self.assertNotIn('source_lean_options',profile)
+        self.assertNotIn('runner',profile)
+        self.assertEqual(gate.PROBLEMS['contingency-tables'],('other/contingency-tables',80000))
+        self.assertNotIn('contingency-tables',gate.HIGHER)
+        text=raw.decode()
+        self.assertIn('def Bound (A : \u211a) : Prop :=',text)
+        sub=dict(schema_version=1,problem='contingency-tables',bound='20400',repo_url='https://github.com/u/p',commit='a'*40,authors=[])
+        generated=gate.challenge_bytes(gate.normalize(sub),raw)
+        self.assertTrue(generated.startswith(raw))
+        # The smoke receipts (#351 to #354, verifier 58471a6 and 6a7355f) give generated_challenge_sha256 81cf74bc for 20400.
+        self.assertTrue(generated.endswith('theorem Race.bound : BigOSpeedrun.ContingencyTables.Bound ((20400 : \u211a) / 1) := by\n  sorry\n'.encode()))
+        self.assertTrue(gate.sha(generated).startswith('81cf74bc'))
+        for bound in ['20400','80000','1','40799/2','1/'+'9'*40]:
+            with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
+        # 0 < A <= 80000 (Bound 0 is false: not_bound_zero), at most 40 digits per integer. (The verifier form refuses an
+        # unreduced fraction; the importer stores the reduced value: 40800/2 is 20400.)
+        self.assertEqual(gate.normalize(dict(sub,bound='40800/2'))['bound'],'20400')
+        for bound in ['0','0/1','80001','160001/2','1/1'+'0'*40]:
+            with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        # EcoDataLab's row is Claimed, so no Lean Verified claim gates yet: the gate is the end of the range.
+        self.assertEqual((gate.range_end('contingency-tables'),gate.open_rank('contingency-tables')),(80000,1))
+
     def test_heilbronn_target_and_reviewed_statement(self):
         # Verifier #105: the saving eta, 0 < eta <= 5/6, and a higher saving is better (HIGHER, as in the verifier).
         # The receipts of the test runs on verifier e5890d5 give the generated challenges: 1/50893237 cc485a03

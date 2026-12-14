@@ -5,7 +5,7 @@
 // of a row is the newest claim of its best handle, so a prove2.me claim that beats the
 // current leader by more than the display precision becomes the best handle.
 import {classifyOtherEvidence, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
-import {compareExactValues, exactNumber, otherClaimNumber, parseExact, type Exact} from './other-rank.ts';
+import {compareDegree, compareExactValues, exactNumber, otherClaimNumber, parseDegreeClaim, parseExact, type Exact} from './other-rank.ts';
 import {receiptPageUrl} from './receipt.ts';
 export const OTHER_EPSILON = 0.00001;
 
@@ -16,6 +16,9 @@ type Family = {slug: string; direction: string; bestHandle: string; claims: Clai
 // the Heilbronn rows), the first decimal of the display ("\ge 2.032083"), an exact fraction value ("380/187")
 // or a whole number ("590"). The first decimal alone read 1.98 for 1.98e-8.
 export const claimNumber = otherClaimNumber;
+// A claim the row order can read: a number, or an A d^p claim ("20{,}400d^{17}", the contingency tables row, verifier #321),
+// which has no single number and ranks by p, then A (other-rank.ts parseDegreeClaim).
+const ranked = (claim: Pick<Claim, 'display' | 'value'>) => claimNumber(claim) !== null || parseDegreeClaim(claim.display) !== null;
 
 // The exact value of a claim when it is a plain fraction or whole number ("2/100866719", every direct claim) or a
 // \frac{a\pm b\sqrt{c}}{d} (quasi-Riemann #129; other-rank.ts parseExact) that agrees with the number of its display to
@@ -42,7 +45,7 @@ const plain = (text: unknown) => typeof text === 'string' && !/[<>&]/.test(text)
 const valid = (claim: Claim & {note?: unknown; proofScope?: unknown; leanNote?: unknown; authors?: {name?: unknown}[]}) => typeof claim?.handle === 'string' && claim.handle.startsWith('prove2me-') &&
   plain(claim.note) && plain(claim.proofScope) && plain(claim.leanNote) && Array.isArray(claim.authors) && claim.authors.every(a => plain(a?.name)) &&
   /^https:\/\/prove2\.me\/theorems\/[0-9a-f-]{36}$/.test(claim.url) && ['claimed', 'lean-verified'].includes(claim.evidence) &&
-  Number.isFinite(Date.parse(claim.date)) && claimNumber(claim) !== null;
+  Number.isFinite(Date.parse(claim.date)) && ranked(claim);
 
 // A direct submission to the verifier (data/direct_refresh.py, data/direct-other.json): only a final Lean
 // Verified result is listed, as a claim with the handle of its issue that links the issue.
@@ -50,7 +53,7 @@ const validDirect = (claim: Claim & {note?: unknown; proofScope?: unknown; leanN
   typeof claim?.handle === 'string' && /^direct-issue-[1-9][0-9]*$/.test(claim.handle) &&
   claim.url === 'https://github.com/bigospeedrun/verifier/issues/' + claim.handle.slice('direct-issue-'.length) &&
   claim.evidence === 'lean-verified' && plain(claim.note) && plain(claim.proofScope) && plain(claim.leanNote) &&
-  Array.isArray(claim.authors) && claim.authors.every(a => plain(a?.name)) && Number.isFinite(Date.parse(claim.date)) && claimNumber(claim) !== null;
+  Array.isArray(claim.authors) && claim.authors.every(a => plain(a?.name)) && Number.isFinite(Date.parse(claim.date)) && ranked(claim);
 
 // `person` names an author the way the Big O boards do (GitHub display name, avatar, X handle); the claims by
 // hand and the prove2.me claims keep the names they have.
@@ -120,6 +123,13 @@ function mergeImported<D extends {families: Family[]}>(data: D, state: {boards?:
     let leader: Claim | undefined = claims.findLast(c => c.handle === family.bestHandle);
     let best = family.bestHandle;
     for (const claim of imported) {
+      // Two A d^p claims compare by p, then A, in the row direction; a tie keeps the leader. An A d^p claim and a claim
+      // with a number do not compare: the leader stays.
+      const degree = parseDegreeClaim(claim.display), leaderDegree = leader ? parseDegreeClaim(leader.display) : null;
+      if (leader && (degree || leaderDegree)) {
+        if (degree && leaderDegree && sign * compareDegree(degree, leaderDegree) > 0) { best = claim.handle; leader = claim; }
+        continue;
+      }
       const number = claimNumber(claim)!;
       const leaderNumber = leader ? claimNumber(leader) : null;
       const exact = exactValue(claim), leaderExact = leader ? exactValue(leader) : null;

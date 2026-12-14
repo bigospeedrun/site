@@ -1125,6 +1125,16 @@ class RefreshTests(unittest.TestCase):
         long_c=dict(clz,bound=str(10**30+7)+'/'+str(10**31+3))
         listed=r.other_claims({'direct-issue-271':dict(route='issue',item=self.issue(271),submission=long_c,verification=proof)},{},{})['other-critical-line-zeros']['claims']
         self.assertEqual(listed[0]['display'],'\\approx1\\cdot10^{-1}')
+        # Contingency-table sampling (verifier #321): the constant A of gap^-1 <= A d^17, lower is better. The display has the
+        # A d^p form of the row's claims (80{,}000d^{17}), so src/lib/other-rank.ts ranks it by p, then A; A is rounded up.
+        ct=dict(sub,problem='contingency-tables',bound='20400')
+        listed=r.other_claims({'direct-issue-372':dict(route='issue',item=self.issue(372),submission=ct,verification=proof)},{},{})['other-contingency-tables']['claims']
+        self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),
+                         ('direct-issue-372','20400','20{,}400d^{17}','\\mathrm{gap}^{-1}\\le 20{,}400d^{17}'))
+        self.assertIn('BigOSpeedrun.ContingencyTables.Bound (20400)',listed[0]['proofScope'])
+        for bound,display in [('40799/2','20{,}399.5d^{17}'),('1/3','0.333334d^{17}'),('999','999d^{17}'),('1000','1{,}000d^{17}'),
+                              ('80000','80{,}000d^{17}'),('123457/1000000','0.123457d^{17}')]:
+            with self.subTest(bound=bound):self.assertEqual(r.degree_display(bound,17),display)
         # Heilbronn (verifier #105): a saving, higher is better. The shown value is rounded down, never up.
         heilbronn=dict(sub,problem='heilbronn-triangle',bound='2/100866719')
         listed=r.other_claims({'direct-issue-81':dict(route='issue',item=self.issue(81),submission=heilbronn,verification=proof)},{},{})['other-heilbronn-triangle']['claims']

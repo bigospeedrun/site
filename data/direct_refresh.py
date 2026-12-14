@@ -51,7 +51,11 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
     # Verifier #264: the coefficient c of kappa* >= c, 0 < c <= 1; a larger c is better. The rounded-down form
     # d.ddddd\cdot10^{-1} reads badly for a share below 1, so a short exact fraction shows as it is (exact, as van der
     # Waerden: 19/27), and a long one falls back to the rounded-down decimal.
-    'critical-line-zeros':dict(bound='\\kappa^{{*}}\\ge {value}',statement='BigOSpeedrun.CriticalLineZeros.Bound',higher=True,exact=24)}
+    'critical-line-zeros':dict(bound='\\kappa^{{*}}\\ge {value}',statement='BigOSpeedrun.CriticalLineZeros.Bound',higher=True,exact=24),
+    # Verifier #321: the constant A of gap^{-1} <= A d^{17}; a smaller A is better, so the shown value is rounded up. The
+    # row's claims have the form A d^p (80{,}000d^{17}), ranked by p, then A (src/lib/other-rank.ts parseDegreeClaim),
+    # so the display is A in that form with the fixed exponent (degree).
+    'contingency-tables':dict(bound='\\mathrm{{gap}}^{{-1}}\\le {value}',statement='BigOSpeedrun.ContingencyTables.Bound',degree=17)}
 # These hosted smoke identities are permanently excluded, even after label edits.
 SMOKE_NUMBERS={1,2}
 # A 'Not verified' report with one of these texts is not the final result of this version: it belongs to an
@@ -617,6 +621,13 @@ def display_up(bound,places=6):
     text=f'{scaled//10**places}.{scaled%10**places:0{places}d}'.rstrip('0')
     return text+'0' if text.endswith('.') else text
 
+def degree_display(bound,degree):
+    """A d^p in the form of the contingency tables claims (80{,}000d^{17}): A rounded up as display_up, its whole part in
+    groups of three digits."""
+    whole,dot,fraction=display_up(bound).partition('.')
+    groups=[whole[max(0,i-3):i] for i in range(len(whole),0,-3)][::-1]
+    return '{,}'.join(groups)+dot+fraction+'d^{'+str(degree)+'}'
+
 def display_down(bound,digits=6):
     """(shown, display) of a higher-is-better bound, in the row's form d.ddddd\\cdot10^{e}: the shown value is
     rounded down to `digits` significant digits, so it never claims more than the proof; the display adds
@@ -664,6 +675,8 @@ def other_claims(claims,withdrawn,notes):
         # A row whose hand claims show the exact fraction (van der Waerden): a short exact bound shows as it is, with no
         # rounding, so the table compares at a glance. A long one keeps the rounded decimal.
         if row.get('exact') and len(sub['bound'])<=row['exact']:shown=display=sub['bound']
+        # A row of A d^p claims (contingency tables): the rounded-up A with thousands groups, then d^{p}.
+        if row.get('degree'):shown=display=degree_display(sub['bound'],row['degree'])
         note=notes.get(key,{}).get('text','')
         require(not re.search(r'[<>&]',note),'A credit note has a character (< > &) that the page cannot show as text')
         # A reviewed credit (data/direct-notes.json authors, a lead decision): the GitHub logins credited for the
