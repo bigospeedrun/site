@@ -3362,10 +3362,32 @@
           ],
           "proofScope": "No Lean proof is supplied by the author. The proof is the paper on Hexagon, which says the finite identities are checked by exact computation in the ancillary files; we have not checked them. The paper builds on OpenAI's construction and on work by Ivan Blinov and the Euler team.",
           "bound": "\\eta>5.64\\cdot10^{-6}"
+        },
+        {
+          "author": "André Röhrig",
+          "handle": "AndreRoehrig",
+          "value": "1/6549",
+          "display": "\\approx1.52695\\cdot10^{-4}",
+          "date": "2026-12-13T23:07:15Z",
+          "dateSource": "https://github.com/AndreRoehrig/optimization-constants-certificates/commit/62175c59917db493592e9d084855860cce069bb8",
+          "dateKind": "first-stated",
+          "url": "https://github.com/AndreRoehrig/optimization-constants-certificates/blob/62175c59917db493592e9d084855860cce069bb8/PROOF.md",
+          "lean": true,
+          "leanNote": "Yes, in the author's own repository: Submission.lean proves the bound on the supremum, with exact checks in verify.py. The author calls the verification local and pending independent review, and it has not run through our verifier.",
+          "evidence": "claimed",
+          "note": "The construction shortens the digit window of David Niedbala Giraudin's composite modulus to 219 positions, with the row shifts \\((0,38,1)\\), on Max Petersen's 540-position Lean formalization (verifier issue 362). The author states the supremum \\(1/6548\\); this row takes the fixed saving \\(1/6549\\), at \\(\\gamma=13095/13097\\), because a supremum is not itself an admissible saving. The entry is also in the optimization problems list (teorth/optimizationproblems pull request 795).",
+          "authors": [
+            {
+              "name": "André Röhrig",
+              "url": "https://github.com/AndreRoehrig"
+            }
+          ],
+          "proofScope": "The Lean proof is the author's own and covers the bound on the supremum; the author reports local verification only, pending independent review. We have not run it. The construction assumes the estimates of the earlier composite-modulus work it builds on.",
+          "bound": "\\eta>1.52695\\cdot10^{-4}"
         }
       ],
       "repos": [],
-      "bestHandle": "giraudin"
+      "bestHandle": "AndreRoehrig"
     },
     {
       "family": "268",
