@@ -6071,16 +6071,12 @@
             "id": "direct-issue-365",
             "score": "1/2",
             "relation": "strict-upper-bound",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "josephbebel"
             ],
             "bound": "O(n sqrt(log n) e^(2.1676 sqrt(log log n)))",
-            "rateConstant": "519740048615551151960180308031282455145/239785618146674173253254217135855210226",
-            "verification": {
-              "state": "pending",
-              "since": "2026-12-14T06:33:56Z"
-            }
+            "rateConstant": "519740048615551151960180308031282455145/239785618146674173253254217135855210226"
           },
           {
             "id": "direct-pr-156",
@@ -6222,16 +6218,12 @@
             "id": "direct-pr-367",
             "score": "1/2",
             "relation": "strict-upper-bound",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "Halit Ziya KARTAL"
             ],
             "bound": "O(n sqrt(log n) e^(0.0001 sqrt(log log n)))",
-            "rateConstant": "1/10000",
-            "verification": {
-              "state": "pending",
-              "since": "2026-12-14T11:59:51Z"
-            }
+            "rateConstant": "1/10000"
           },
           {
             "id": "direct-pr-37",
@@ -9526,7 +9518,7 @@
         "slug": "other-heilbronn-triangle",
         "name": "Heilbronn triangle",
         "url": "https://bigospeedrun.com/other/heilbronn-triangle",
-        "leader": "direct-issue-362:2305843009213693952/37303928203059140787811",
+        "leader": "direct-issue-366:1/6519",
         "table": "other-bounds",
         "direction": "higher",
         "records": [
@@ -9727,6 +9719,17 @@
             ],
             "bound": "η ≥ 6.18123·10^(-5)",
             "display": "\\approx6.18123\\cdot10^{-5}"
+          },
+          {
+            "id": "direct-issue-366:1/6519",
+            "score": "1/6519",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "η ≥ 1.53397·10^(-4)",
+            "display": "\\approx1.53397\\cdot10^{-4}"
           }
         ]
       },
@@ -11286,7 +11289,12 @@
     "[\"3sum\",\"direct-pr-361\",\"76033/39605\",\"attained\"]:record",
     "[\"3sum\",\"direct-pr-361\",\"76033/39605\",\"attained\"]:lean",
     "[\"other-heilbronn-triangle\",\"direct-issue-362:2305843009213693952/37303928203059140787811\",\"2305843009213693952/37303928203059140787811\",\"attained\"]:lean",
-    "[\"integer-multiplication\",\"mvp593-uniform-multitape-224c1fe8\",\"1/2\",\"strict-upper-bound\"]:lean"
+    "[\"integer-multiplication\",\"mvp593-uniform-multitape-224c1fe8\",\"1/2\",\"strict-upper-bound\"]:lean",
+    "[\"exact-dft\",\"direct-issue-365\",\"1/2\",\"strict-upper-bound\",\"519740048615551151960180308031282455145/239785618146674173253254217135855210226\"]:lean",
+    "[\"exact-dft\",\"direct-issue-365\",\"1/2\",\"strict-upper-bound\",\"519740048615551151960180308031282455145/239785618146674173253254217135855210226\"]:record",
+    "[\"exact-dft\",\"direct-pr-367\",\"1/2\",\"strict-upper-bound\",\"1/10000\"]:lean",
+    "[\"exact-dft\",\"direct-pr-367\",\"1/2\",\"strict-upper-bound\",\"1/10000\"]:record",
+    "[\"other-heilbronn-triangle\",\"direct-issue-366:1/6519\",\"1/6519\",\"attained\"]:lean"
   ],
   "deferred": [
     {
@@ -11356,22 +11364,6 @@
       "slug": "3sum",
       "authors": [
         "小哥不太逍遥"
-      ],
-      "hold": true
-    },
-    {
-      "key": "[\"exact-dft\",\"direct-issue-365\",\"1/2\",\"strict-upper-bound\",\"519740048615551151960180308031282455145/239785618146674173253254217135855210226\"]:record",
-      "slug": "exact-dft",
-      "authors": [
-        "josephbebel"
-      ],
-      "hold": true
-    },
-    {
-      "key": "[\"exact-dft\",\"direct-pr-367\",\"1/2\",\"strict-upper-bound\",\"1/10000\"]:record",
-      "slug": "exact-dft",
-      "authors": [
-        "Halit Ziya KARTAL"
       ],
       "hold": true
     }

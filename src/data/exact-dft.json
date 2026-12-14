@@ -973,7 +973,7 @@
       "score": "1/2",
       "score_relation": "strict-upper-bound",
       "rate_constant": "519740048615551151960180308031282455145/239785618146674173253254217135855210226",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-14T06:33:56Z",
       "spec_version": "1",
       "title": "josephbebel direct dft submission",
@@ -1001,7 +1001,12 @@
       "site_observed_at": "2026-12-14T07:21:08Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/josephbebel/exact-dft-quantitative-proof/tree/96cf5ad12ff5c6d7b252624aa708ad9899cfdab8"
+        "url": "https://github.com/josephbebel/exact-dft-quantitative-proof/blob/96cf5ad12ff5c6d7b252624aa708ad9899cfdab8/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-14T18:51:44.889884Z",
+        "receipt_path": "sources/direct-issue-365-49345689961-1.json"
       }
     },
     {
@@ -1564,7 +1569,7 @@
       "score": "1/2",
       "score_relation": "strict-upper-bound",
       "rate_constant": "1/10000",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-14T11:59:51Z",
       "spec_version": "1",
       "title": "HalitZiyaKARTAL direct dft submission",
@@ -1592,7 +1597,12 @@
       "site_observed_at": "2026-12-14T12:19:48Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/bigospeedrun/verifier/tree/d618465480b544b68a06073c71b26d2d83210803/submissions/dft/halitziyakartal-halitziyav9-prelogception2"
+        "url": "https://github.com/bigospeedrun/verifier/blob/d618465480b544b68a06073c71b26d2d83210803/submissions/dft/halitziyakartal-halitziyav9-prelogception2/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-14T17:30:02.546448Z",
+        "receipt_path": "sources/direct-pr-367-49345689961-1-final.json"
       }
     },
     {
@@ -2336,13 +2346,13 @@
     },
     "direct-issue-365": {
       "checked_at": "2026-12-14",
-      "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof/tree/96cf5ad12ff5c6d7b252624aa708ad9899cfdab8",
+      "source_url": "https://github.com/josephbebel/exact-dft-quantitative-proof/blob/96cf5ad12ff5c6d7b252624aa708ad9899cfdab8/Submission.lean",
       "repo": "josephbebel/exact-dft-quantitative-proof",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
       "publication_date": "2026-12-14T06:33:56Z",
       "publication_date_precision": "date-time",
@@ -2350,7 +2360,8 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/365",
       "direct_submission": true,
       "route": "issue",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49345689961",
+      "verification": "passed"
     },
     "direct-pr-156": {
       "checked_at": "2026-12-14",
@@ -2612,13 +2623,13 @@
     },
     "direct-pr-367": {
       "checked_at": "2026-12-14",
-      "source_url": "https://github.com/bigospeedrun/verifier/tree/d618465480b544b68a06073c71b26d2d83210803/submissions/dft/halitziyakartal-halitziyav9-prelogception2",
+      "source_url": "https://github.com/bigospeedrun/verifier/blob/d618465480b544b68a06073c71b26d2d83210803/submissions/dft/halitziyakartal-halitziyav9-prelogception2/Submission.lean",
       "repo": "bigospeedrun/verifier",
       "site_badge": false,
       "eligible_for_record": true,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
       "publication_date": "2026-12-14T11:59:51Z",
       "publication_date_precision": "date-time",
@@ -2627,7 +2638,8 @@
       "direct_submission": true,
       "route": "pull_request",
       "credit_note": "Halit Ziya KARTAL's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C=\\frac{1}{10000}\\), below josephbebel's Lean Verified \\(C\\approx 2.2076\\) (issue 241). The tree proves the stronger \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^3)\\), which gives every \\(C\\gt 0\\). It is a new tree of 20 Lean files on OpenAI's model and reuses some OpenAI code. The credits file dates from PR 228; the author calls it stale. Written with AI help (Claude and DeepSeek).",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49345689961",
+      "verification": "passed"
     },
     "direct-pr-37": {
       "checked_at": "2026-12-14",
@@ -2750,5 +2762,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-14T18:21:16Z"
+  "updated_at": "2026-12-14T19:19:53Z"
 }
