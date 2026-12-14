@@ -4,7 +4,8 @@ import {readFileSync, existsSync} from 'node:fs';
 import {closedBoards, boardNotices, closedBoardLinks, closedBoardText, isClosedBoard} from './closed-boards.ts';
 import {closedBoardHtml} from './closed-boards-html.ts';
 import {createKnowledge} from './chat-knowledge.ts';
-import type {Problem} from './types.ts';
+import type {Problem, RecordEntry} from './types.ts';
+import {landingRecords, closedLandingRecords} from './landing-records.ts';
 
 const matrix = JSON.parse(readFileSync(new URL('../data/matrix-multiplication.json', import.meta.url), 'utf8'));
 // Sign of (score - 1/2), exact: the score is a/b or a decimal.
@@ -71,6 +72,19 @@ test('the landing page moves the matrix multiplication row, and no other Big O r
   assert.equal(isClosedBoard({slug: 'toString'}), false);
   assert.match(index, /const rows=allRows\.filter\(row=>!isClosedBoard\(row\)\)/);
   assert.match(index, /<OtherBounds closedBigO=\{allRows\.filter\(isClosedBoard\)\}/);
+  assert.match(index, /const latest=\(isClosedBoard\(row\)\?closedLandingRecords\(records,problem\.direction\):landingRecords\(/);
+});
+
+// Reviewer point on 49a28c5c (Lead, 2026-12-14): the closed row's Latest shows the row that closed the race, with its
+// evidence level, even when it is the breakthrough row that landingRecords leaves out (the open table shows a dash).
+test('a closed race shows its leading row in Latest, the breakthrough row too', () => {
+  const record = (id: string, score: string, evidenceLevel: RecordEntry['evidenceLevel'], extra: Partial<RecordEntry> = {}) =>
+    ({id, score, evidenceLevel, date: '2026-10-10T22:29:27Z', repoId: 0, dateLabel: 'Source date', ...extra}) as RecordEntry;
+  const rows = [record('later-claim', '23/10', 'claimed', {date: '2026-11-01T00:00:00Z'}), record('nine-fourths', '9/4', 'lean-verified', {isBreakthrough: true})];
+  assert.deepEqual(landingRecords(rows, 'lower-is-better').map(r => r.id), ['later-claim']);
+  assert.deepEqual(closedLandingRecords(rows, 'lower-is-better').map(r => [r.id, r.evidenceLevel]), [['nine-fourths', 'lean-verified']]);
+  assert.deepEqual(landingRecords([rows[1]], 'lower-is-better'), []);
+  assert.deepEqual(closedLandingRecords([], 'lower-is-better'), []);
 });
 
 // Lead, 2026-11-25: OpenAI's linear-circuit Fourier result is a note on the exact-dft board, not a row and not a closed line.

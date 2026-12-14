@@ -12,6 +12,11 @@ export function landingRecords(records:RecordEntry[],direction:string,lines:Char
   seen.add(record.evidenceLevel);return true;
  });
 }
+// A closed race (closed-boards.ts) shows its leading row in Latest, with its evidence level, even when that row is the
+// breakthrough: the visitor sees the result that closed the race (Lead, 2026-12-14, Reviewer point on 49a28c5c).
+export function closedLandingRecords(records:RecordEntry[],direction:string):RecordEntry[]{
+ return ranked(records,direction).slice(0,1).map(row=>row.record);
+}
 // A landing bound is an open endpoint (its card says "holds for every fixed epsilon > 0, the exact endpoint is excluded")
 // when its row is a strict upper bound. A DFT rate row is an open 1/2 too, but its bound states the rate C itself
 // (Nil, Ask 97536155), so it has no endpoint note, as on the board table and the chart (josephbebel's C about 2.2076,
