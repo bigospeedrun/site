@@ -983,7 +983,9 @@
           "url": "https://github.com/josephbebel"
         }
       ],
-      "predecessors": [],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/issues/241"
+      ],
       "submission_url": "https://github.com/bigospeedrun/verifier/issues/365",
       "source_commit": "96cf5ad12ff5c6d7b252624aa708ad9899cfdab8",
       "artifact": {
@@ -2360,6 +2362,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/365",
       "direct_submission": true,
       "route": "issue",
+      "credit_note": "josephbebel's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C\\approx 2.1676\\), a 39-digit rational just above \\(C_\\infty\\approx 2.16751968959886\\), below the Lean Verified \\(C\\approx 2.2076\\) (issue 241). It keeps the Boolean-cube construction of that proof and adds an exact-mass selector with a 150-row price certificate checked in the kernel. Credits as in that proof, with OpenAI Codex and Anthropic Claude assistance.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49345689961",
       "verification": "passed"
     },
@@ -2637,7 +2640,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/367",
       "direct_submission": true,
       "route": "pull_request",
-      "credit_note": "Halit Ziya KARTAL's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C=\\frac{1}{10000}\\), below josephbebel's Lean Verified \\(C\\approx 2.2076\\) (issue 241). The tree proves the stronger \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^3)\\), which gives every \\(C\\gt 0\\). It is a new tree of 20 Lean files on OpenAI's model and reuses some OpenAI code. The credits file dates from PR 228; the author calls it stale. Written with AI help (Claude and DeepSeek).",
+      "credit_note": "Halit Ziya KARTAL's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C=\\frac{1}{10000}\\), below josephbebel's Lean Verified \\(C\\approx 2.1676\\) (issue 365). The tree proves the stronger \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^3)\\), which gives every \\(C\\gt 0\\). It is a new tree of 20 Lean files on OpenAI's model and reuses some OpenAI code. The credits file dates from PR 228; the author calls it stale. Written with Claude, DeepSeek and ChatGPT.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49345689961",
       "verification": "passed"
     },
@@ -2762,5 +2765,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-14T19:19:53Z"
+  "updated_at": "2026-12-14T21:19:34Z"
 }
