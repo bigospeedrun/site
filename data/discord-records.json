@@ -5847,7 +5847,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-issue-365",
+        "leader": "direct-pr-367",
         "direction": "higher",
         "records": [
           {
@@ -6207,6 +6207,21 @@
               "Nil Mamano"
             ],
             "bound": "O(n log^(1 - 0.0010221076) n)"
+          },
+          {
+            "id": "direct-pr-367",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Claimed",
+            "authors": [
+              "Halit Ziya KARTAL"
+            ],
+            "bound": "O(n sqrt(log n) e^(0.0001 sqrt(log log n)))",
+            "rateConstant": "1/10000",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-14T11:59:51Z"
+            }
           },
           {
             "id": "direct-pr-37",
@@ -11338,6 +11353,14 @@
       "slug": "exact-dft",
       "authors": [
         "josephbebel"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"exact-dft\",\"direct-pr-367\",\"1/2\",\"strict-upper-bound\",\"1/10000\"]:record",
+      "slug": "exact-dft",
+      "authors": [
+        "Halit Ziya KARTAL"
       ],
       "hold": true
     }
