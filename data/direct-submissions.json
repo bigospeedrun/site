@@ -1,6 +1,17 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-370": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "contingency-tables",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "eb66b445949673b6b6aa45a71adef6bac916e491",
+        "bound": "20400",
+        "authors": []
+      }
+    },
     "direct-issue-369": {
       "route": "issue",
       "submission": {
@@ -11303,6 +11314,49 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-360:e56a1b355a9ecaac5011842469579f8b6a0bf8dfd6a886ead803e92219664da3": {
+      "key": "direct-issue-360",
+      "submission": {
+        "schema_version": 1,
+        "problem": "critical-line-zeros",
+        "repo_url": "https://github.com/mvp593/math",
+        "commit": "0fe909c8388e379dcc07603111b69d4c2cd1aa5a",
+        "bound": "178753653264253/250000000000000",
+        "authors": []
+      },
+      "decision": "timeout",
+      "evidence": {
+        "decision": "timeout",
+        "reason": "The proof check ran out of time; this is not a verdict on the proof",
+        "id": "direct-360-e56a1b355a9ecaac5011842469579f8b6a0bf8dfd6a886ead803e92219664da3",
+        "problem_id": "other/critical-line-zeros",
+        "score": "178753653264253/250000000000000",
+        "score_relation": "attained",
+        "source_commit": "0fe909c8388e379dcc07603111b69d4c2cd1aa5a",
+        "source_url": "https://github.com/mvp593/math",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "mvp593",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49225767824",
+        "checked_at": "2026-12-14T17:14:53.769983Z",
+        "issue_created_at": "2026-12-13T12:13:49Z",
+        "issue_updated_at_at_verification": "2026-12-13T20:47:43Z",
+        "issue_updated_at_at_import": "2026-12-14T17:15:31Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-360-49225767824-1.json",
+        "receipt_sha256": "608f8516bf7036594fc5f2ea2466c7dae4fb945d14c5365607b358d4f0e719ac",
+        "policy_hash": "ca14335138ab6e03f067e54419a36a4b2b2dfcb7845c409b16e95604acf5fedf",
+        "result_artifact_id": 16787686372,
+        "controller_fingerprint": "96098717bd43655f96a2e673bbbd16fadb1552863ef5c914c965ace4ac840224",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -11823,11 +11877,6 @@
       "updated_at": "2026-12-14T06:46:11Z",
       "not_verified": true
     },
-    "360": {
-      "version": "e56a1b355a9ecaac5011842469579f8b6a0bf8dfd6a886ead803e92219664da3",
-      "updated_at": "2026-12-14T12:05:29Z",
-      "not_verified": false
-    },
     "365": {
       "version": "e3d14c6f7994bad1eb792f3d8f0b9341e0f338e3b28f548f54904e26b10108ba",
       "updated_at": "2026-12-14T09:50:10Z",
@@ -11846,6 +11895,11 @@
     "369": {
       "version": "d922c17e6bfb4122898a12998947cfcad02adb72bf8fd4e8e3dcd760bc4224de",
       "updated_at": "2026-12-14T15:51:12Z",
+      "not_verified": false
+    },
+    "370": {
+      "version": "f70c487b1c7db6b707db0b061216de308feedbf01586a0b4eeac750f7b2ca6ba",
+      "updated_at": "2026-12-14T16:45:43Z",
       "not_verified": false
     }
   }
