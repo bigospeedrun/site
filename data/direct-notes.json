@@ -1195,7 +1195,7 @@
       }
     },
     "direct-pr-367": {
-      "text": "Halit Ziya KARTAL's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C=\\frac{1}{10000}\\), below josephbebel's Lean Verified \\(C\\approx 2.2076\\) (issue 241). The tree proves the stronger \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^3)\\), which gives every \\(C\\gt 0\\). It is a new tree of 20 Lean files on OpenAI's model and reuses some OpenAI code. The credits file dates from PR 228; the author calls it stale. Written with AI help (Claude and DeepSeek).",
+      "text": "Halit Ziya KARTAL's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C=\\frac{1}{10000}\\), below josephbebel's Lean Verified \\(C\\approx 2.1676\\) (issue 365). The tree proves the stronger \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^3)\\), which gives every \\(C\\gt 0\\). It is a new tree of 20 Lean files on OpenAI's model and reuses some OpenAI code. The credits file dates from PR 228; the author calls it stale. Written with Claude, DeepSeek and ChatGPT.",
       "credit": {
         "author": "Halit Ziya KARTAL",
         "names": [
@@ -1203,6 +1203,44 @@
         ],
         "accounts": {
           "Halit Ziya KARTAL": "https://github.com/HalitZiyaKARTAL"
+        }
+      }
+    },
+    "direct-issue-365": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/241",
+      "text": "josephbebel's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C\\approx 2.1676\\), a 39-digit rational just above \\(C_\\infty\\approx 2.16751968959886\\), below the Lean Verified \\(C\\approx 2.2076\\) (issue 241). It keeps the Boolean-cube construction of that proof and adds an exact-mass selector with a 150-row price certificate checked in the kernel. Credits as in that proof, with OpenAI Codex and Anthropic Claude assistance.",
+      "credit": {
+        "author": "josephbebel",
+        "names": [
+          "josephbebel"
+        ],
+        "accounts": {
+          "josephbebel": "https://github.com/josephbebel"
+        }
+      }
+    },
+    "direct-issue-366": {
+      "predecessor": "https://github.com/bigospeedrun/verifier/issues/362",
+      "text": "Max Petersen's Lean proof of the saving \\(1/6519\\), about \\(1.53397\\cdot10^{-4}\\), above the Lean Verified \\(6.18123\\cdot10^{-5}\\) (verifier issue 362). New: the shift of the third row goes, so the digit window of David Niedbala Giraudin's construction (Hexagon 2611.00095) falls to 218 positions, after André Röhrig's shortening to 219. It keeps 4latte's ray-partner counting (verifier issue 350), and reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov.",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-369": {
+      "text": "Nikita Lebedev's Lean proof of the coefficient \\(5/\\sqrt{2\\pi}\\), five sixths of David Niedbala Giraudin's \\(6/\\sqrt{2\\pi}\\) (Max Petersen's Lean proof, issue 311), by a reflected grading argument. The Lean modifies Max Petersen's (mvp593/math at 55f332d6), on OpenAI's weighted grading, Giraudin's distance-two analysis, Anchen0823's Lean work and the coupling bound of Prathmesh Lagdive, Vaibhav Aglave and Suraj Damre. Developed with OpenAI Codex.",
+      "credit": {
+        "author": "Nikita Lebedev",
+        "names": [
+          "Nikita Lebedev"
+        ],
+        "accounts": {
+          "Nikita Lebedev": "https://github.com/NLebedev"
         }
       }
     }
