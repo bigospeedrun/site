@@ -956,6 +956,42 @@
       }
     },
     {
+      "id": "direct-issue-375",
+      "kind": "improvement",
+      "score": "126398285000000001/65840191000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-15T02:10:33Z",
+      "spec_version": "1",
+      "title": "pompompur-in direct 3sum submission",
+      "authors": [
+        {
+          "name": "pompompur-in",
+          "url": "https://github.com/pompompur-in"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/375",
+      "source_commit": "7c46b72dbc4830cde8478c96ea02170d5542808c",
+      "artifact": {
+        "path": "sources/direct-issue-375-submission.json",
+        "sha256": "f8afb436e8a7613dcca4667da5d9b38dfbb0f6eaf0935a1e6ee430a7021ad2d1"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/375",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-15T02:10:33Z",
+      "site_observed_at": "2026-12-15T02:19:49Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/pompompur-in/3sum-lean/tree/7c46b72dbc4830cde8478c96ea02170d5542808c"
+      }
+    },
+    {
       "id": "direct-issue-4",
       "kind": "improvement",
       "score": "981/500",
@@ -1626,6 +1662,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49083588453",
       "verification": "passed"
     },
+    "direct-issue-375": {
+      "checked_at": "2026-12-15",
+      "source_url": "https://github.com/pompompur-in/3sum-lean/tree/7c46b72dbc4830cde8478c96ea02170d5542808c",
+      "repo": "pompompur-in/3sum-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-15T02:10:33Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/375",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-4": {
       "checked_at": "2026-12-15",
       "source_url": "https://github.com/c0ldzy17/three-sum-lean/blob/2b639655e07421b9ac743de9090459bab473a7c0/Submission.lean",
@@ -1745,5 +1799,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-15T00:21:37Z"
+  "updated_at": "2026-12-15T02:19:49Z"
 }
