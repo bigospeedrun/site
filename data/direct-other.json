@@ -174,7 +174,7 @@
           "receiptPath": "sources/direct-issue-338-48938053799-1.json"
         },
         {
-          "author": "mvp593",
+          "author": "Max Petersen",
           "handle": "direct-issue-368",
           "value": "323538101/1250000",
           "display": "258.830481",
@@ -184,10 +184,10 @@
           "url": "https://github.com/bigospeedrun/verifier/issues/368",
           "lean": true,
           "evidence": "lean-verified",
-          "note": "",
+          "note": "Max Petersen's Lean proof of \\(\\mu(G)\\le 258.8305\\), below the author's \\(267.42\\) (issue 338), by a new route: bordered determinants over sets of atom labels with a common vanishing polynomial, a new residual basis, Chebyshev row and column corrections with integer square certificates, and a sharper Clausen tail bound. It uses S. Litsey's 270 development (at 79135dad; the 295 proof is issue 187), on OpenAI's determinant construction. Issue 349 (\\(258.848\\)) was this route over the size limit.",
           "authors": [
             {
-              "name": "mvp593",
+              "name": "Max Petersen",
               "url": "https://github.com/mvp593"
             }
           ],
@@ -566,7 +566,7 @@
           "receiptPath": "sources/direct-issue-366-49345689961-1.json"
         },
         {
-          "author": "pompompur-in",
+          "author": "4latte",
           "handle": "direct-issue-374",
           "value": "1/5379",
           "display": "\\approx1.85908\\cdot10^{-4}",
@@ -576,10 +576,10 @@
           "url": "https://github.com/bigospeedrun/verifier/issues/374",
           "lean": true,
           "evidence": "lean-verified",
-          "note": "",
+          "note": "4latte's Lean proof of the saving \\(1/5379\\), about \\(1.85908\\cdot10^{-4}\\), above Max Petersen's Lean Verified \\(1.53397\\cdot10^{-4}\\) (verifier issue 366). New: the degree-zero control term goes, so the digit window of David Niedbala Giraudin's construction (Hexagon 2611.00095) falls from 218 to 180 positions. It modifies Max Petersen's formalization, keeps André Röhrig's short-list design, and reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov. Claude assisted.",
           "authors": [
             {
-              "name": "pompompur-in",
+              "name": "4latte",
               "url": "https://github.com/pompompur-in"
             }
           ],
@@ -1566,7 +1566,7 @@
     "other-contingency-tables": {
       "claims": [
         {
-          "author": "mvp593",
+          "author": "Max Petersen",
           "handle": "direct-issue-370",
           "value": "20400",
           "display": "20{,}400d^{17}",
@@ -1576,10 +1576,10 @@
           "url": "https://github.com/bigospeedrun/verifier/issues/370",
           "lean": true,
           "evidence": "lean-verified",
-          "note": "",
+          "note": "Max Petersen's Lean proof that the chain of the trusted statement satisfies \\(\\mathrm{gap}^{-1}\\le 20{,}400\\,d^{17}\\), below EcoDataLab's \\(80{,}000\\,d^{17}\\), by a tighter constant in the ideal-chain estimate. It builds on EcoDataLab's Lean development, which builds on result #115 of OpenAI's mathematics repository (exact uniform sampling of contingency tables).",
           "authors": [
             {
-              "name": "mvp593",
+              "name": "Max Petersen",
               "url": "https://github.com/mvp593"
             }
           ],

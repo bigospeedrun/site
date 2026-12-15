@@ -1012,13 +1012,13 @@
       "kind": "improvement",
       "score": "126398285000000001/65840191000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-15T02:10:33Z",
       "spec_version": "1",
       "title": "pompompur-in direct 3sum submission",
       "authors": [
         {
-          "name": "pompompur-in",
+          "name": "4latte",
           "url": "https://github.com/pompompur-in"
         }
       ],
@@ -1040,7 +1040,12 @@
       "site_observed_at": "2026-12-15T02:19:49Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/pompompur-in/3sum-lean/tree/7c46b72dbc4830cde8478c96ea02170d5542808c"
+        "url": "https://github.com/pompompur-in/3sum-lean/blob/7c46b72dbc4830cde8478c96ea02170d5542808c/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-15T12:36:26.152055Z",
+        "receipt_path": "sources/direct-issue-375-49537970520-1.json"
       }
     },
     {
@@ -1740,13 +1745,13 @@
     },
     "direct-issue-375": {
       "checked_at": "2026-12-15",
-      "source_url": "https://github.com/pompompur-in/3sum-lean/tree/7c46b72dbc4830cde8478c96ea02170d5542808c",
+      "source_url": "https://github.com/pompompur-in/3sum-lean/blob/7c46b72dbc4830cde8478c96ea02170d5542808c/Submission.lean",
       "repo": "pompompur-in/3sum-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-15T02:10:33Z",
       "publication_date_precision": "date-time",
@@ -1754,7 +1759,9 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/375",
       "direct_submission": true,
       "route": "issue",
-      "verification": "pending"
+      "credit_note": "4latte's proof keeps xgbtxy's (verifier PR 361), which builds on Tao He's solver (issue 357) and Max Petersen's substrate. The new part is a finer rate grid: the cover is built at \\(l=2m\\) instead of \\(l=120m\\), and every rate constant is recomputed from its own certificate, a gain of \\(8.9\\times 10^{-6}\\) in the exponent. No lemma or definition is added. Lean checks the whole solver, its correctness and running time, on Anthropic's formalization. Claude assisted.",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49537970520",
+      "verification": "passed"
     },
     "direct-issue-4": {
       "checked_at": "2026-12-15",
@@ -1875,5 +1882,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-15T03:20:29Z"
+  "updated_at": "2026-12-15T13:21:29Z"
 }
