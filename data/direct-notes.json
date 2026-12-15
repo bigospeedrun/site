@@ -1128,18 +1128,6 @@
         }
       }
     },
-    "direct-issue-359": {
-      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 258.8305\\), below his \\(267.42\\) (issue 338), by a new route: bordered determinants over sets of atom labels with a common vanishing polynomial, a changed residual basis, Chebyshev row and column corrections with integer square certificates, and a sharper Clausen tail bound. It builds on S. Litsey's 270 development (at 79135dad; his 295 proof is issue 187), on OpenAI's determinant construction. Issue 349 (\\(258.848\\)) was this route over the size limit.",
-      "credit": {
-        "author": "Max Petersen",
-        "names": [
-          "Max Petersen"
-        ],
-        "accounts": {
-          "Max Petersen": "https://github.com/mvp593"
-        }
-      }
-    },
     "direct-issue-360": {
       "text": "A Lean proof that, under the Riemann hypothesis, at least \\(178753653264253/250000000000000\\) of the zeta zeros are simple: Kristian Muri Knausgård's Titan20 certificate (with Gemini), re-rounded by Rafał Wiktorowicz (NovaraX), and Max Petersen's detector extension to degree 40. The Riemann hypothesis is proved by lsernau's compact Lean edition (with Anthropic colleagues and Claude) of Levent Alpöge's proof. It improves issue 348 (\\(143002679/200000000\\)).",
       "credit": {
@@ -1241,6 +1229,54 @@
         ],
         "accounts": {
           "Nikita Lebedev": "https://github.com/NLebedev"
+        }
+      }
+    },
+    "direct-issue-368": {
+      "text": "Max Petersen's Lean proof of \\(\\mu(G)\\le 258.8305\\), below the author's \\(267.42\\) (issue 338), by a new route: bordered determinants over sets of atom labels with a common vanishing polynomial, a new residual basis, Chebyshev row and column corrections with integer square certificates, and a sharper Clausen tail bound. It uses S. Litsey's 270 development (at 79135dad; the 295 proof is issue 187), on OpenAI's determinant construction. Issue 349 (\\(258.848\\)) was this route over the size limit.",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-370": {
+      "text": "Max Petersen's Lean proof that the chain of the trusted statement satisfies \\(\\mathrm{gap}^{-1}\\le 20{,}400\\,d^{17}\\), below EcoDataLab's \\(80{,}000\\,d^{17}\\), by a tighter constant in the ideal-chain estimate. It builds on EcoDataLab's Lean development, which builds on result #115 of OpenAI's mathematics repository (exact uniform sampling of contingency tables).",
+      "credit": {
+        "author": "Max Petersen",
+        "names": [
+          "Max Petersen"
+        ],
+        "accounts": {
+          "Max Petersen": "https://github.com/mvp593"
+        }
+      }
+    },
+    "direct-issue-374": {
+      "text": "4latte's Lean proof of the saving \\(1/5379\\), about \\(1.85908\\cdot10^{-4}\\), above Max Petersen's Lean Verified \\(1.53397\\cdot10^{-4}\\) (verifier issue 366). New: the degree-zero control term goes, so the digit window of David Niedbala Giraudin's construction (Hexagon 2611.00095) falls from 218 to 180 positions. It modifies Max Petersen's formalization, keeps André Röhrig's short-list design, and reuses parts of OpenAI's Heilbronn development and a lemma by Ivan Blinov. Claude assisted.",
+      "credit": {
+        "author": "4latte",
+        "names": [
+          "4latte"
+        ],
+        "accounts": {
+          "4latte": "https://github.com/pompompur-in"
+        }
+      }
+    },
+    "direct-issue-375": {
+      "text": "4latte's proof keeps xgbtxy's (verifier PR 361), which builds on Tao He's solver (issue 357) and Max Petersen's substrate. The new part is a finer rate grid: the cover is built at \\(l=2m\\) instead of \\(l=120m\\), and every rate constant is recomputed from its own certificate, a gain of \\(8.9\\times 10^{-6}\\) in the exponent. No lemma or definition is added. Lean checks the whole solver, its correctness and running time, on Anthropic's formalization. Claude assisted.",
+      "credit": {
+        "author": "4latte",
+        "names": [
+          "4latte"
+        ],
+        "accounts": {
+          "4latte": "https://github.com/pompompur-in"
         }
       }
     }
