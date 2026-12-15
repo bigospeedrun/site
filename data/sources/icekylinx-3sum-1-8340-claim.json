@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-15T02:10:00Z",
+  "paper": "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/preprints/3sum-min-plus-convolution/v1/paper.pdf",
+  "hexagon": "https://hexagonmath.org/2612.02029v1",
+  "publication_date": "2026-12-14T18:31:39Z",
+  "publication_date_basis": "The datePublished of the Hexagon page 2612.02029v1 (2026-12-14 18:31:39; the page shows no time zone, read as UTC), version 1 of the paper (dated 14 December 2026). The same files are public on GitHub in Yilin Liu's repository icekylinx/math-research from commit 96d8506e (2026-12-15T00:43:53Z). The author sent the result to #submit-a-result on 2026-12-15T00:49:03Z.",
+  "score": "917/500",
+  "score_relation": "attained",
+  "theorem": "Theorem 1.1, item 1 (3SUM, with its last sentence: three distinct positions in a single list), in the real computation model of Appendix A",
+  "model_check": "Theorem 1.1: deterministic O(n^1.8340) time to decide 3SUM and return a witness, and the bound also holds for three distinct positions in a single list (Section 4, step 'Distinct positions': two bit positions of the indices give three distinct two-bit patterns for the three roles, O(log^2 n) calls). The rate convention (Section 2) is O(n^(r+eps)) for every fixed eps > 0; the largest nominal rate is 183399743/10^8 (Appendix F), below 1.8340, so the stated O(n^1.8340) is attained with slack. The theorem is in a real RAM (Appendix A): a discrete processor with Theta(log n)-bit words, and exact real registers with copy, add and compare only; indexed access, control and auxiliary integer operations are charged. For our board (integers of magnitude at most n^k, word RAM): Appendix A, 'Size invariant', states one polynomial in n that bounds the mass (number of input terms, before cancellation) of every real register at every step, independent of the input values. With integer inputs of magnitude at most n^k, each register then holds an integer of O(log n) bits, which is a constant number of words, so each real operation is O(1) word operations. The largest stated masses are fixed powers (||W||_1 < n^1820 in the 3SUM fit, Appendix B.1; n^1830 in Appendix D.2 for convolution; scales such as n^4000 and n^6000 there are on the discrete processor), so the word count per number stays a constant. The markers (Section 2: linear forms whose consecutive values are more than n^200 apart) depend on the spread of the input values, not on register mass: with integers of magnitude at most n^k only O(1) markers exist, and the theorem's bound holds for all real inputs, so it covers that case. The paper does not state the integer word-RAM corollary itself; it is in the author's submission and README. The fixed-width program and word-width quantifiers of EndStatement are an algorithmic interpretation, not a checked formal statement equivalence. Source comparison, not a proof check.",
+  "files_not_copied": "The paper is in the author's public repository (CC BY 4.0), so the PDF and sources are not copied here. SHA-256 of the files at that commit (they match the author's preprints/SHA256SUMS):",
+  "files": {
+    "paper.pdf": {
+      "sha256": "450236055224f48db07262f18bb1ea100872aabbfa21c98b5839d078af8a7345",
+      "url": "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/preprints/3sum-min-plus-convolution/v1/paper.pdf"
+    },
+    "source/main.tex": {
+      "sha256": "ec7a4dcd1e7727a6a30e03216e65e01b53278121139f5ecda39223685a0ff614",
+      "url": "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/preprints/3sum-min-plus-convolution/v1/source/main.tex"
+    },
+    "source/anc/verify.py": {
+      "sha256": "e9d5cd5db9c3fef1eca1f120880a9820a294f9421a15497d9bd072b50b88be8d",
+      "url": "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/preprints/3sum-min-plus-convolution/v1/source/anc/verify.py"
+    }
+  },
+  "lean": null,
+  "verification": "Written proof, not peer reviewed. Appendix F describes anc/verify.py: it checks the rate bounds and six geometric subdivisions, and it compiles embedded C++ kernels with g++. We did not run it. The author's README says a full run ends with 'Exact nominal rate 183399743/100000000' and 'PASS 1.8340'. No Lean proof. No Big O Speedrun proof check. Evidence remains Claimed.",
+  "credits": "Yilin Liu (icekylinx). Builds on Alman and Vassilevska Williams (arXiv:2610.06783), Chan, Itakura, Ma and Yu (arXiv:2610.42012v2) and the author's own Hexagon 2612.01673v1 (sparse modular listing), and cites Guruswami, Umans and Vadhan's expanders, H. Zhou's spectral geometry (arXiv:2611.38525v3) and OpenAI's exact matrix multiplication exponents. The paper says the author used OpenAI's GPT-6.3 Astra to develop and review the proofs."
+}

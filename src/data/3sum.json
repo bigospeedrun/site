@@ -1237,6 +1237,58 @@
         "kind": "repo-artifact",
         "url": "https://github.com/bigospeedrun/verifier/tree/bd34f8f4464a844a361e64c38f2fa08f1add53a6/submissions/3sum/darkhipo-avw-lean"
       }
+    },
+    {
+      "id": "icekylinx-3sum-2026",
+      "kind": "improvement",
+      "score": "917/500",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-14T18:31:39Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-12-14T18:31:39Z",
+      "site_observed_at": "2026-12-15T02:10:00Z",
+      "source": {
+        "kind": "paper",
+        "url": "https://hexagonmath.org/2612.02029v1"
+      },
+      "spec_version": "1",
+      "title": "Yilin Liu deterministic 3SUM in time O(n^1.8340)",
+      "authors": [
+        {
+          "name": "Yilin Liu",
+          "url": "https://github.com/icekylinx"
+        }
+      ],
+      "predecessors": [
+        "https://arxiv.org/abs/2610.06783",
+        "https://arxiv.org/abs/2610.42012v2",
+        "https://hexagonmath.org/2612.01673v1"
+      ],
+      "submission_url": "https://github.com/icekylinx/math-research/tree/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/preprints/3sum-min-plus-convolution/v1",
+      "artifact": {
+        "path": "sources/icekylinx-3sum-1-8340-claim.json",
+        "sha256": "938c99332b7b4956f73c1a082d4cdbb79638ae35179924ab41b8e6f7e4014a14"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/preprints/3sum-min-plus-convolution/v1/paper.pdf",
+        "theorem": "Theorem 1.1, item 1 (3SUM)",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "written-proof-running-time",
+          "statement": "The running-time bound rests on the written proof; its certificate program checks the exponent bounds and subdivisions only, and we did not run it (it compiles C++). No Lean proof. No site rerun.",
+          "source_url": "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/preprints/3sum-min-plus-convolution/v1/paper.pdf",
+          "status": "unverified"
+        },
+        {
+          "id": "zhou-spectral-duality",
+          "statement": "One lemma uses H. Zhou's price-preserving CAT(0) realization (arXiv:2611.38525v3, Theorems 2.15 and 3.15), a preprint.",
+          "source_url": "https://arxiv.org/abs/2611.38525v3",
+          "status": "unverified"
+        }
+      ]
     }
   ],
   "record_metadata": {
@@ -1797,6 +1849,30 @@
       "direct_submission": true,
       "route": "pull_request",
       "verification": "pending"
+    },
+    "icekylinx-3sum-2026": {
+      "checked_at": "2026-12-15",
+      "source_url": "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/preprints/3sum-min-plus-convolution/v1/paper.pdf",
+      "repo": "icekylinx/math-research",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof, not peer reviewed (Hexagon 2612.02029v1); the paper credits GPT-6.3 Astra with developing and reviewing the proofs. A certificate program checks the exponent bounds; we did not run it, because it compiles C++. The algorithm and its proof are not formalised. No Big O Speedrun proof check. Evidence remains Claimed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "comparison_status": "Theorem 1.1 (3SUM, including three distinct positions in a single list; Section 4, step 'Distinct positions'): deterministic O(n^1.8340) in the paper's real model (Appendix A: exact real copy, addition and comparison at unit cost; Theta(log n)-bit discrete words; auxiliary integer work charged). Polynomially bounded integers are a case. By the paper's size invariant (Appendix A), every real register is a sum of at most a fixed polynomial number of inputs (named masses n^1820 in the 3SUM fit, Appendix B.1, and n^1830 in Appendix D.2), so on the board's word RAM each real operation is a fixed number of word operations. The transfer rests on that size invariant, which the paper states with an itemized justification, not a full proof; the named places are fixed powers, and the invariant was not re-proved for every step. The fixed-width program and word-width quantifiers of EndStatement are an algorithmic interpretation, not a checked formal statement equivalence. Source comparison, not a proof check.",
+      "scope": "Integer 3SUM with inputs of polynomial magnitude, decided with a witness; deterministic worst case.",
+      "exact_statement": "Deterministic O(n^1.8340) 3SUM on real inputs with copy, addition and comparison on real registers (Appendix A); integer inputs of polynomial magnitude are a case.",
+      "score_interpretation": "Attained exponent 1.8340 = 917/500: O(n^1.8340); the largest nominal rate of the certificate is 183399743/10^8, below 1.8340.",
+      "publication_date_precision": "date-time",
+      "publication_date": "2026-12-14T18:31:39Z",
+      "publication_source_url": "https://hexagonmath.org/2612.02029v1",
+      "publication_date_role": "Hexagon deposit of version 1 (the page shows no time zone, read as UTC)",
+      "listing_status": "research-draft",
+      "open_race": false,
+      "license_status": "Paper CC BY 4.0 (README); files are not copied, only their hashes",
+      "credits": "Yilin Liu (icekylinx). Builds on Alman and Vassilevska Williams (arXiv:2610.06783), Chan, Itakura, Ma and Yu (arXiv:2610.42012v2) and the author's own Hexagon 2612.01673v1 (sparse modular listing), and cites Guruswami, Umans and Vadhan's expanders, H. Zhou's spectral geometry (arXiv:2611.38525v3) and OpenAI's exact matrix multiplication exponents. The paper says the author used OpenAI's GPT-6.3 Astra to develop and review the proofs.",
+      "credit_note": "Agent-assisted: Yilin Liu, with GPT-6.3 Astra, which the paper credits with developing and reviewing the proofs. Deposited 2026-12-14. The exponent falls to 1.8340, from the Lean Verified 1.9197829 (xgbtxy, verifier PR 361): the algorithm reduces 3SUM to sparse modular listing on short integers, with a cost that depends on the total number of solutions."
     }
   },
   "updated_at": "2026-12-15T02:19:49Z"
