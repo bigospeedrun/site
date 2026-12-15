@@ -3508,6 +3508,28 @@
           ],
           "proofScope": "A written proof for all input sizes (Theorem 1 of the paired-phase paper, version 0.2.1), prepared with substantial AI assistance (OpenAI Codex), that the author has not had reviewed by other people. No Lean proof is supplied. The finite certificates cover only parts of the construction, not the running-time theorem. The problem and the machine are those of our statement (CLAIM.json of the paper).",
           "bound": "O(n \\log^{1301/1302} n)"
+        },
+        {
+          "author": "OpenAI Codex",
+          "handle": "openai-codex",
+          "agent": true,
+          "value": "1/2",
+          "display": "O(n\\log^{1/2+\\varepsilon}n)",
+          "date": "2026-12-15T19:34:48Z",
+          "dateSource": "https://github.com/LSpinoti/f2-polymult/commit/3007cbd3a7a15572c85fa1e6e12c1abf82864ac0",
+          "dateKind": "first-stated",
+          "url": "https://github.com/LSpinoti/f2-polymult/blob/3007cbd3a7a15572c85fa1e6e12c1abf82864ac0/paper.pdf",
+          "lean": false,
+          "leanNote": "No. The paper and README say that there is no end-to-end formal verification.",
+          "evidence": "claimed",
+          "note": "Requested and submitted by Luka Spinoti; the source asserts no human authorship. The paper (Theorem 1) gives one deterministic multitape machine that multiplies two binary polynomials of \\(n\\) coefficient bits in \\(O(n\\log^{1/2+\\varepsilon}n)\\) for every fixed \\(\\varepsilon\\gt 0\\), on the machine of our statement, so every fixed \\(\\kappa\\lt 1/2\\). It does not claim \\(\\kappa=1/2\\). It uses the interchange theorem (Theorem 2.1) of OpenAI's preprint on integer multiplication on tapes and the finite Fourier program of OpenAI's preprint on finite Fourier transforms (Theorem 5.1 at radix three, Lemmas 6.2 to 6.4, Section 7), both of 24 November 2026. It adds the head-movement accounting on tapes and one machine for all \\(\\varepsilon\\). It does not use Árpád Csizmadia's earlier claim.",
+          "authors": [
+            {
+              "name": "OpenAI Codex"
+            }
+          ],
+          "proofScope": "A written proof that the paper and README say OpenAI Codex generated, with no independent human review and no formal proof. Its interchange step is a theorem inside OpenAI's integer-multiplication-on-tapes result, whose main theorem is Lean Verified on our Integer multiplication board. Its finite Fourier parts are steps of the proofs in OpenAI's finite Fourier preprint, not its Lean-checked circuit bounds, and Section 7 of that preprint is outside OpenAI's Lean scope. The repository's checks.py tests finite identities only, and we have not run it.",
+          "bound": "O(n\\log^{1/2+\\varepsilon}n)"
         }
       ],
       "repos": [
@@ -3517,7 +3539,7 @@
           "note": "The preprints, their proof sources and the author's notes on what is checked."
         }
       ],
-      "bestHandle": "arpcs"
+      "bestHandle": "openai-codex"
     },
     {
       "slug": "explicit-circuit-lower-bound",
