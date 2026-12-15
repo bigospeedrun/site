@@ -1,0 +1,11 @@
+{
+  "number": 8140,
+  "html_url": "https://github.com/CrocSwap/integer-mult-bounds/pull/8140",
+  "title": "Padding for bit reversal with a diagonal between two convolutions",
+  "body": "This addresses the [intermediate-diagonal question in the bit-reversal handoff](https://github.com/CrocSwap/integer-mult-bounds/discussions/1166#discussioncomment-20066769). The diagonal can have full shift displacement. Bounding the number of changes and the largest multiplicity of its consecutive ratios gives a necessary padding bound.\n\nFor ordinary bit reversal on $N=2^h$ positions written as two contiguous Toeplitz convolutions with an arbitrary diagonal in between, equal widths fail for $h\\ge12$. For $h\\ge18$ the intermediate width is at least $N+2^{\\lfloor h/2\\rfloor}/16$ over any field, including for a diagonal with zeros. Constant-factor expansion remains open. No change to κ or the selected construction.\n\nThe package contains the written proof, a standalone Lean proof of the matrix argument with the target-specific hypotheses stated explicitly, and an exact Python replay. The Lean module uses 4.36.0 and a pinned Mathlib revision independently of the existing formal project. The carry and cycle arguments for the bit permutation are written out in the README.\n\nThe package runner, source history check, independent Lean kernel replay and optimized Python run passed locally. The finite tests include 17,057 small-field triples and padded positive and negative controls.\n\nThe question and preceding displacement argument are credited to Nick Petalas. OpenAI Codex (GPT-6) developed this contribution.\n",
+  "created_at": "2026-12-15T08:13:20Z",
+  "updated_at": "2026-12-15T08:13:28Z",
+  "closed_at": null,
+  "merged_at": null,
+  "state": "open"
+}
