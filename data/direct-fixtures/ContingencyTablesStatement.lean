@@ -2724,21 +2724,21 @@ noncomputable def feasibleChain (r : I → ℕ) (c : J → ℕ)
 end Math115.IdealOracleScales
 end
 
-/-! The race statement (Big O Speedrun). `Bound A` says: for all finite linearly ordered index types, all natural
+/-! The race statement (Big O Speedrun). `Bound p A` says: for all finite linearly ordered index types, all natural
 margins `r`, `c` with equal totals, and every real function `H` on the states of EcoDataLab's feasible ideal chain,
-the variance of `H` is at most `A * d^17` times its energy, where `d = dimensionAllowance = 10 + (m+1)(n+1)`. So the
-inverse spectral gap of the chain is at most `A * d^17`. EcoDataLab proves `Bound 80000`
-(Math115.IdealRepairRefinement.feasibleChain_poincare_d17_refined). The exponent 17 is fixed; a submission lowers `A`. -/
+the variance of `H` is at most `A * d^p` times its energy, where `d = dimensionAllowance = 10 + (m+1)(n+1)`. So the
+inverse spectral gap of the chain is at most `A * d^p`. EcoDataLab proves `Bound 17 80000`
+(Math115.IdealRepairRefinement.feasibleChain_poincare_d17_refined). A submission lowers `p`, then `A` (verifier #371). -/
 namespace BigOSpeedrun.ContingencyTables
 
 open OAI.ContingencyTables OAI.CommonBasesFPRAS OAI.ContingencyTables.CompletionCounts
 open Math115.IdealOracleScales
 open scoped BigOperators
 
-def Bound (A : ℚ) : Prop :=
+def Bound (p : ℕ) (A : ℚ) : Prop :=
   ∀ {I J : Type} [Fintype I] [Fintype J] [LinearOrder I] [LinearOrder J]
     (r : I → ℕ) (c : J → ℕ) (htotal : ∑ i, r i = ∑ j, c j) (H : IdealStates r c → ℝ),
     (feasibleChain r c htotal).variance H ≤
-      ((A : ℝ) * (dimensionAllowance (I := I) (J := J) : ℝ) ^ 17) * (feasibleChain r c htotal).energy H
+      ((A : ℝ) * (dimensionAllowance (I := I) (J := J) : ℝ) ^ p) * (feasibleChain r c htotal).energy H
 
 end BigOSpeedrun.ContingencyTables

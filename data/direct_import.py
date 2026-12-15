@@ -57,9 +57,10 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             # kappa* >= c (the share of zeta zeros that are simple and on the critical line), 0 < c <= 1 as in the profile.
             # A larger c is better.
             'critical-line-zeros': ('other/critical-line-zeros', 1),
-            # An Other bounds row (verifier profile contingency-tables, verifier #321): the constant A of the inverse spectral
-            # gap bound A d^17 of EcoDataLab's feasible ideal chain (the exponent 17 is fixed), 0 < A <= 80000 as in the
-            # profile (80000 is EcoDataLab's own Lean bound). A smaller A is better.
+            # An Other bounds row (verifier profile contingency-tables, verifier #321 and #371): the inverse spectral gap
+            # bound A d^p of EcoDataLab's feasible ideal chain, written "A*d^p" or a bare "A" (p = 17); see ct_bound. The
+            # maximum is A at p = 17 (80000 is EcoDataLab's own Lean bound): the range ends at 80000 d^17. A smaller p is
+            # better, then a smaller A.
             'contingency-tables': ('other/contingency-tables', 80000)}
 # Problems where a larger bound is better (a saving), as the verifier's HIGHER: the weakest bound of the range is 0.
 HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet', 'van-der-waerden', 'critical-line-zeros'}
@@ -71,6 +72,14 @@ HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet', 'van-der-waerd
 # A van der Waerden coefficient of a full proof can be as long (Lead, 2026-12-08, verifier #259): 1300 there too.
 BOUND_DIGITS = {'heilbronn-triangle': 300, 'matroid-prophet': 1300, 'van-der-waerden': 1300}
 MAX_BYTES = 2_000_000
+
+# Contingency tables (verifier #371, Lead 2026-12-14), as the verifier's submissions.ct_bound: the trusted statement is
+# Bound p A, the inverse gap bound A d^p. The bound is "A*d^p" or a bare "A", which keeps its meaning from #321: p = 17
+# (CT_DEGREE). p is a whole number from 0 to 17 without leading zeros; A is a reduced rational with the digit limit of the
+# problem, and positive in the "A*d^p" form (a bare "0" parses; normalize refuses it). The bound text is the normal form.
+CT = 'contingency-tables'
+CT_DEGREE = 17
+CT_FORM = re.compile(r'(?P<a>[^*]+)\*d\^(?P<p>0|[1-9][0-9]?)')
 
 # Exact DFT rate rows (Nil, Ask 97536155, 2026-12-02; verifier#237), as the verifier's submissions.RATE: the bound
 # "sqrtloglog:C" states work O(n sqrt(log n) e^{C sqrt(log log n)}) for one program. That is n log^{1/2+o(1)} n, so the
@@ -164,6 +173,16 @@ def board_score(submission):
         return str(RATE_SCORE), 'strict-upper-bound', str(rate)
     return submission['bound'], 'attained', None
 
+def ct_bound(text):
+    """(p, A) of a contingency-tables bound text ("A" or "A*d^p"), as the verifier's ct_bound."""
+    digits = BOUND_DIGITS.get(CT, 40)
+    match = CT_FORM.fullmatch(text) if isinstance(text, str) else None
+    a, p = (match['a'], int(match['p'])) if match else (text, CT_DEGREE)
+    require(isinstance(a, str) and re.fullmatch(rf'(?:0|[1-9][0-9]{{0,{digits - 1}}})(?:/[1-9][0-9]{{0,{digits - 1}}})?', a)
+            and str(Fraction(a)) == a and not (match and Fraction(a) == 0), 'Invalid contingency tables bound')
+    require(p <= CT_DEGREE, 'Bound outside model range')
+    return p, Fraction(a)
+
 def normalize(value):
     fields = {'schema_version', 'problem', 'bound', 'repo_url', 'commit', 'authors'}
     require(isinstance(value, dict) and fields <= value.keys() and not value.keys()-fields-{'entrypoint'}, 'Invalid submission fields')
@@ -174,9 +193,14 @@ def normalize(value):
     rate = dft_rate(value)
     # A digit limit per integer of the bound, as the verifier's bound_digits. A rate bound (RATE) is already in normal form.
     digits = BOUND_DIGITS.get(value['problem'], 40)
-    require(rate is not None or isinstance(value['bound'], str) and re.fullmatch(rf'(?:0|[1-9][0-9]{{0,{digits - 1}}})(?:/[1-9][0-9]{{0,{digits - 1}}})?', value['bound']), 'Invalid rational bound')
-    bound = RATE_SCORE if rate is not None else Fraction(value['bound'])
-    require(0 <= bound <= PROBLEMS[value['problem']][1], 'Bound outside model range')
+    if value['problem'] == CT:
+        # "A" or "A*d^p" (ct_bound); the range ends at (CT_DEGREE, maximum) in lexicographic order. bound is A.
+        p, bound = ct_bound(value['bound'])
+        require((p, bound) <= (CT_DEGREE, Fraction(PROBLEMS[CT][1])), 'Bound outside model range')
+    else:
+        require(rate is not None or isinstance(value['bound'], str) and re.fullmatch(rf'(?:0|[1-9][0-9]{{0,{digits - 1}}})(?:/[1-9][0-9]{{0,{digits - 1}}})?', value['bound']), 'Invalid rational bound')
+        bound = RATE_SCORE if rate is not None else Fraction(value['bound'])
+        require(0 <= bound <= PROBLEMS[value['problem']][1], 'Bound outside model range')
     # A Snaky bound counts Maker moves (verifier submissions.validate_submission): a whole number, no fraction.
     require(value['problem'] != 'snaky' or bound.denominator == 1, 'Snaky bound must be a whole number of Maker moves')
     # A prime gap is a whole number (verifier submissions.WHOLE), no fraction.
@@ -205,7 +229,7 @@ def normalize(value):
     require(entrypoint in ('Race.bound', 'dft233'), 'Unsupported entrypoint')
     if entrypoint == 'dft233':
         require(value['problem'] == 'dft' and rate is None and bound == Fraction('47171/62500000'), 'Legacy bound mismatch')
-    result = dict(value, bound=value['bound'] if rate is not None else str(bound))
+    result = dict(value, bound=value['bound'] if rate is not None or value['problem'] == CT else str(bound))
     if entrypoint == 'Race.bound':
         result.pop('entrypoint', None)
     return result
@@ -294,6 +318,12 @@ theorem Race.bound :
   sorry
 '''
         return base + ('\n-- Big O Speedrun exact-bound target; generated from validated integers.\n' + target).encode()
+    if submission['problem'] == CT:
+        # As the verifier's challenge_source (verifier #371): Bound p A.
+        p, a = ct_bound(submission['bound'])
+        n, d = a.as_integer_ratio()
+        target = f'theorem Race.bound : BigOSpeedrun.ContingencyTables.Bound {p} (({n} : ℚ) / {d}) := by\n  sorry\n'
+        return base + ('\n-- Big O Speedrun exact-bound target; generated from validated integers.\n' + target).encode()
     n, d = Fraction(submission['bound']).as_integer_ratio()
     if submission['problem'] == 'dft':
         target = f'''open OAI.PowerSaving Filter Asymptotics
@@ -325,8 +355,6 @@ theorem Race.bound : ∃ order solve W, DFTProgram order solve W ∧
         target = f'theorem Race.bound : BigOSpeedrun.VanDerWaerden.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == 'critical-line-zeros':
         target = f'theorem Race.bound : BigOSpeedrun.CriticalLineZeros.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
-    elif submission['problem'] == 'contingency-tables':
-        target = f'theorem Race.bound : BigOSpeedrun.ContingencyTables.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == 'heilbronn-triangle':
         target = f'theorem Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == '3sat':
@@ -777,6 +805,11 @@ def qualifies_for_run(submission, record_gate):
         lines = [(sssp.parse_function(l['function']), sssp.density(l['up_to'])) for l in record_gate['lean_lines']]
         return sssp.qualifies(sssp.parse(submission['bound']), [sssp.parse(p['score']) for p in record_gate['lean_verified']], lines)
     require(type(record_gate.get('any_lean_verified_at_bound')) is bool, 'Missing leader evidence')
+    if submission['problem'] == CT:
+        # As the verifier (#371): (p, A) lexicographic; the record names the exponent of its best claim ('degree').
+        require(re.fullmatch(r'0|[1-9][0-9]?', str(record_gate.get('degree'))), 'Current record has no exponent')
+        candidate, current = ct_bound(submission['bound']), (int(record_gate['degree']), Fraction(record_gate['score']))
+        return not record_gate['any_lean_verified_at_bound'] if candidate == current else candidate < current
     rate = dft_rate(submission)
     candidate = (RATE_SCORE, open_rank('dft'), (1, -rate_rounded(rate))) if rate is not None else (Fraction(submission['bound']), 0, (0, 0))
     current = (Fraction(record_gate['score']), open_rank(submission['problem']) if record_gate['score_relation'] == 'strict-upper-bound' else 0,

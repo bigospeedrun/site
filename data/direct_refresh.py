@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from direct_github import GitHub, GitHubError
 from direct_import import (REPOSITORY, PROBLEMS, Rejected, require, read_json, sha,
-    canonical, parse_body, is_test_submission, validate_result, statement_fixture, board_score)
+    canonical, parse_body, is_test_submission, validate_result, statement_fixture, board_score, ct_bound)
 from pr_record_binding import apply_bindings, SLUGS
 from refresh import is_silent_draft
 from direct_pr import PREFIX, archive_members, inspect_pr, validate_pr_result
@@ -52,10 +52,14 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
     # d.ddddd\cdot10^{-1} reads badly for a share below 1, so a short exact fraction shows as it is (exact, as van der
     # Waerden: 19/27), and a long one falls back to the rounded-down decimal.
     'critical-line-zeros':dict(bound='\\kappa^{{*}}\\ge {value}',statement='BigOSpeedrun.CriticalLineZeros.Bound',higher=True,exact=24),
-    # Verifier #321: the constant A of gap^{-1} <= A d^{17}; a smaller A is better, so the shown value is rounded up. The
-    # row's claims have the form A d^p (80{,}000d^{17}), ranked by p, then A (src/lib/other-rank.ts parseDegreeClaim),
-    # so the display is A in that form with the fixed exponent (degree).
-    'contingency-tables':dict(bound='\\mathrm{{gap}}^{{-1}}\\le {value}',statement='BigOSpeedrun.ContingencyTables.Bound',degree=17)}
+    # Verifier #321 and #371: gap^{-1} <= A d^p, the bound "A*d^p" or a bare "A" (p = 17; direct_import.ct_bound); a
+    # smaller A is better, so the shown value is rounded up. The row's claims have the form A d^p (80{,}000d^{17}), ranked
+    # by p, then A (src/lib/other-rank.ts parseDegreeClaim), so the display is A in that form with the exponent of the bound.
+    'contingency-tables':dict(bound='\\mathrm{{gap}}^{{-1}}\\le {value}',statement='BigOSpeedrun.ContingencyTables.Bound',degree=True)}
+# The contingency-tables statement of #321, def Bound (A : Q) with d ^ 17 (verifier #371 made it Bound p A). A result
+# checked on it, or imported before results kept their statement hash, has the proof scope "Bound (A)"; every later
+# bare A was checked as Bound 17 A (Reviewer and Lead, 2026-12-14).
+CT_STATEMENT_321='bf346962bf677c8ec16a78c68966c3efbc1a12e97a903852349f9084b5f39b4e'
 # These hosted smoke identities are permanently excluded, even after label edits.
 SMOKE_NUMBERS={1,2}
 # A 'Not verified' report with one of these texts is not the final result of this version: it belongs to an
@@ -360,7 +364,11 @@ class Importer:
             description=verdict['reason'],receipt_url=verdict['receipt_url'],
             artifact_path=prefix+'.zip',artifact_sha256=sha(zipped.getvalue()),source_receipt_path=prefix+'-source.json')
         self.files[prefix+'.json']=json_bytes(summary)
-        return dict(**verdict,receipt_path=prefix+'.json',receipt_sha256=sha(self.files[prefix+'.json']),policy_hash=self.policy_hash,result_artifact_id=artifact.get('id'),
+        # A contingency-tables result keeps the statement hash of its run (verifier #371): other_claims names the exponent
+        # of a bare A in the proof scope only for a run on the new statement (CT_STATEMENT_321).
+        ct=verdict.get('problem_id')==PROBLEMS['contingency-tables'][0] and isinstance(env.get('challenge'),dict)
+        return dict(**verdict,**({'challenge_sha256':env['challenge'].get('sha256')} if ct else {}),
+                    receipt_path=prefix+'.json',receipt_sha256=sha(self.files[prefix+'.json']),policy_hash=self.policy_hash,result_artifact_id=artifact.get('id'),
                     controller_fingerprint=sha(canonical(self.trust[run['head_sha']]['controller_blobs']).encode()) if run.get('head_sha') in self.trust else None,
                     pr_identity=dict(number=env.get('request',{}).get('pr_number'), head=env.get('request',{}).get('head_sha'),
                         changed_files_sha256=env.get('request',{}).get('changed_files_sha256'), controller=run.get('head_sha')) if env.get('route')=='pull_request' else None,
@@ -671,12 +679,20 @@ def other_claims(claims,withdrawn,notes):
         item=claim['item'];login=item['user']['login']
         require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}',login),'Invalid submitter login')
         row=OTHER[sub['problem']]
-        shown,display=display_down(sub['bound']) if row.get('higher') else (display_up(sub['bound']),)*2
+        statement=row['statement']
+        if row.get('degree'):
+            # A row of A d^p claims (contingency tables): the rounded-up A with thousands groups, then d^{p}. A bound with
+            # its exponent ("A*d^p", verifier #371), or a bare A checked on the new statement, shows the statement's
+            # exponent p in the proof scope (Bound p (A)); a bare A checked on the #321 statement keeps "Bound (A)".
+            p,a=ct_bound(sub['bound']);shown=display=degree_display(str(a),p)
+            # An absent hash means the #321 statement: every issue result after this code stores it (evidence). A PR result
+            # never does (its verdict has no problem_id); the PR route admits no Other board today. If it ever does, change this.
+            if '*' in sub['bound'] or proof.get('challenge_sha256',CT_STATEMENT_321)!=CT_STATEMENT_321:statement+=' '+str(p)
+        else:
+            shown,display=display_down(sub['bound']) if row.get('higher') else (display_up(sub['bound']),)*2
         # A row whose hand claims show the exact fraction (van der Waerden): a short exact bound shows as it is, with no
         # rounding, so the table compares at a glance. A long one keeps the rounded decimal.
         if row.get('exact') and len(sub['bound'])<=row['exact']:shown=display=sub['bound']
-        # A row of A d^p claims (contingency tables): the rounded-up A with thousands groups, then d^{p}.
-        if row.get('degree'):shown=display=degree_display(sub['bound'],row['degree'])
         note=notes.get(key,{}).get('text','')
         require(not re.search(r'[<>&]',note),'A credit note has a character (< > &) that the page cannot show as text')
         # A reviewed credit (data/direct-notes.json authors, a lead decision): the GitHub logins credited for the
@@ -698,7 +714,7 @@ def other_claims(claims,withdrawn,notes):
             url=item['html_url'],lean=True,evidence='lean-verified',note=note,authors=authors,
             leanNote='Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).',
             # The Other page links 'at commit <sha> of <repo URL>' (src/lib/source-links.ts): keep this form.
-            proofScope='The verifier checked Race.bound : '+row['statement']+' ('+scope_bound(sub['bound'],display)+') at commit '+sub['commit']+' of '+sub['repo_url']+'.',
+            proofScope='The verifier checked Race.bound : '+statement+' ('+scope_bound(str(a) if row.get('degree') else sub['bound'],display)+') at commit '+sub['commit']+' of '+sub['repo_url']+'.',
             bound=row['bound'].format(value=shown),receiptPath=proof['receipt_path'],**({'refiledBy':refiled} if refiled else {})))
         # A reviewed upgrade (Lead, 2026-11-08, verifier #187: a port of S. Litsey's own 295 proof to the verifier's
         # toolchain): the result makes that hand claim of the row Lean Verified in place, not a second row (other-merge.ts).

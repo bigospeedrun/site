@@ -37,6 +37,48 @@ class RefreshTests(unittest.TestCase):
                     html_url=f'https://github.com/bigospeedrun/verifier/issues/{number}',user={'login':'alice'},
                     created_at='2026-10-10T10:00:00Z',**kwargs)
 
+    def test_an_imported_contingency_row_survives_the_exponent_switch(self):
+        # Verifier #371 (Lead, 2026-12-14): the statement becomes Bound p A, so the contingency-tables challenge_sha256 and
+        # the trust file change. A row imported BEFORE the switch (#370, "Bound 20400") must stay Lean Verified: verify()
+        # keeps the prior verification for the same submission when its run controller is still approved, and never
+        # validates that receipt again. Reviewer's conditions: (1) the parser of the refresh reads the real #370 body form
+        # into the same dict; (3) the old controller stays in previous_controller_blobs; and the row still shows A d^17.
+        # (2), the final result imported before the switch, is the order of the pushes, not code.
+        body=('### Problem\n\ncontingency-tables\n\n### Repository URL\n\nhttps://github.com/mvp593/math\n\n'
+              '### Commit SHA\n\neb66b445949673b6b6aa45a71adef6bac916e491\n\n### Bound\n\n20400')
+        sub=dict(schema_version=1,problem='contingency-tables',bound='20400',repo_url='https://github.com/mvp593/math',
+                 commit='eb66b445949673b6b6aa45a71adef6bac916e491',authors=[])
+        self.assertEqual(d.parse_body(body),sub)
+        item=dict(self.issue(370),title='[Lean submission] contingency-tables 20400',body=body,user={'login':'mvp593'},
+                  created_at='2026-12-14T16:45:19Z')
+        before=json.loads((ROOT/'direct-trust.json').read_text())
+        old_controller={'scripts/submissions.py':dict(sha='1'*40,mode='100644')}
+        fingerprint=d.sha(d.canonical(old_controller).encode())
+        def run(keep_old_controller):
+            temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);root=Path(temp.name)
+            # The trust file after the switch: another statement hash, another current controller, the old one kept or not.
+            after=copy.deepcopy(before)
+            after['profiles']['contingency-tables']['challenge_sha256']='c'*64
+            after['controller_blobs']={'scripts/submissions.py':dict(sha='2'*40,mode='100644')}
+            after['previous_controller_blobs']={k:v for k,v in after.get('previous_controller_blobs',{}).items() if v!=old_controller}
+            if keep_old_controller:after['previous_controller_blobs']['1'*40]=old_controller
+            (root/'direct-trust.json').write_text(json.dumps(after))
+            receipt=b'{"status": "passed"}\n';(root/'sources').mkdir();(root/'sources/direct-issue-370.json').write_bytes(receipt)
+            proof=dict(decision='lean-verified',policy_hash=d.sha(d.canonical(before).encode()),controller_fingerprint=fingerprint,
+                       receipt_path='sources/direct-issue-370.json',receipt_sha256=d.sha(receipt),result_artifact_id=7)
+            importer=r.Importer(DiscoveryAPI([item]),root)
+            self.assertNotEqual(importer.policy_hash,proof['policy_hash'])
+            return importer.verify(importer.discover(),dict(entries={'direct-issue-370':dict(submission=sub,verification=proof)})),proof
+        claims,proof=run(True)
+        self.assertEqual(claims['direct-issue-370']['submission'],sub)
+        self.assertEqual(claims['direct-issue-370']['verification'],proof)
+        listed=r.other_claims(claims,{},{})['other-contingency-tables']['claims']
+        self.assertEqual((listed[0]['value'],listed[0]['display'],listed[0]['evidence']),('20400','20{,}400d^{17}','lean-verified'))
+        self.assertIn('BigOSpeedrun.ContingencyTables.Bound (20400) at commit',listed[0]['proofScope'])
+        # Control: without the old controller in the approved set, the row loses its verification.
+        claims,_=run(False)
+        self.assertNotIn('verification',claims['direct-issue-370'])
+
     def test_controller_trust_ignores_submissions_and_auto_research_only(self):
         blobs=json.loads((ROOT/'direct-trust.json').read_text())['controller_blobs']
         def importer(extra):
@@ -739,6 +781,11 @@ class RefreshTests(unittest.TestCase):
         first=importer.evidence(*args);saved=dict(importer.files)
         self.assertEqual(first,importer.evidence(*args))
         self.assertEqual(saved,importer.files)
+        self.assertNotIn('challenge_sha256',first)
+        # A contingency-tables result keeps the statement hash of its run (verifier #371), which the proof scope reads.
+        ct=dict(verdict,problem_id='other/contingency-tables');env=dict(challenge=dict(sha256='c'*64))
+        self.assertEqual(importer.evidence('direct-issue-5',env,dict(id=1,run_attempt=1),{},{},b'result',b'proof',ct)['challenge_sha256'],'c'*64)
+        self.assertNotIn('challenge_sha256',importer.evidence('direct-issue-5',env,dict(id=1,run_attempt=1),{},{},b'result',b'proof',verdict))
 
     def test_final_rejection_survives_expiry_restart_and_late_early_pass(self):
         importer=r.Importer(DiscoveryAPI())
@@ -1135,6 +1182,21 @@ class RefreshTests(unittest.TestCase):
         for bound,display in [('40799/2','20{,}399.5d^{17}'),('1/3','0.333334d^{17}'),('999','999d^{17}'),('1000','1{,}000d^{17}'),
                               ('80000','80{,}000d^{17}'),('123457/1000000','0.123457d^{17}')]:
             with self.subTest(bound=bound):self.assertEqual(r.degree_display(bound,17),display)
+        # Verifier #371: a bound "A*d^p" shows its own exponent, ranks by it (other-rank.ts), and the proof scope names the
+        # statement's arguments Bound p (A). A bare A keeps p = 17; its proof scope says "Bound (A)" only for a run on the
+        # #321 statement (or a result imported before results kept the hash), else "Bound 17 (A)" (Lead, 2026-12-14).
+        for challenge,scope in [(None,'Bound (20400)'),(r.CT_STATEMENT_321,'Bound (20400)'),('c32cad0f'+'0'*56,'Bound 17 (20400)')]:
+            with self.subTest(challenge=challenge):
+                checked=dict(proof,**({'challenge_sha256':challenge} if challenge else {}))
+                listed=r.other_claims({'direct-issue-372':dict(route='issue',item=self.issue(372),submission=ct,verification=checked)},{},{})['other-contingency-tables']['claims']
+                self.assertEqual(listed[0]['display'],'20{,}400d^{17}')
+                self.assertIn('BigOSpeedrun.ContingencyTables.'+scope+' at commit',listed[0]['proofScope'])
+        for bound,display,scope in [('3/2*d^5','1.5d^{5}','Bound 5 (3/2)'),('80001*d^16','80{,}001d^{16}','Bound 16 (80001)'),
+                                    ('20400*d^17','20{,}400d^{17}','Bound 17 (20400)'),('1*d^0','1d^{0}','Bound 0 (1)')]:
+            with self.subTest(bound=bound):
+                listed=r.other_claims({'direct-issue-373':dict(route='issue',item=self.issue(373),submission=dict(ct,bound=bound),verification=proof)},{},{})['other-contingency-tables']['claims']
+                self.assertEqual((listed[0]['value'],listed[0]['display'],listed[0]['bound']),(bound,display,'\\mathrm{gap}^{-1}\\le '+display))
+                self.assertIn('BigOSpeedrun.ContingencyTables.'+scope+' at commit',listed[0]['proofScope'])
         # Heilbronn (verifier #105): a saving, higher is better. The shown value is rounded down, never up.
         heilbronn=dict(sub,problem='heilbronn-triangle',bound='2/100866719')
         listed=r.other_claims({'direct-issue-81':dict(route='issue',item=self.issue(81),submission=heilbronn,verification=proof)},{},{})['other-heilbronn-triangle']['claims']

@@ -416,7 +416,8 @@ class DirectImportTests(unittest.TestCase):
         profile=trust['profiles']['contingency-tables']
         raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
         self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
-        self.assertTrue(profile['challenge_sha256'].startswith('bf346962'))
+        # Verifier #371 (Lead, 2026-12-14): the statement is Bound p A with d ^ p (bf346962 before, Bound A with d ^ 17).
+        self.assertTrue(profile['challenge_sha256'].startswith('c32cad0f'))
         self.assertEqual((profile['challenge_file'],profile['maximum'],profile['lean_toolchain'],profile['bound_kind']),
                          ('challenges/other-contingency-tables/Statement.lean','80000','leanprover/lean4:v4.34.1','coefficient'))
         self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'ContingencyTablesStatement.lean')
@@ -425,20 +426,33 @@ class DirectImportTests(unittest.TestCase):
         self.assertEqual(gate.PROBLEMS['contingency-tables'],('other/contingency-tables',80000))
         self.assertNotIn('contingency-tables',gate.HIGHER)
         text=raw.decode()
-        self.assertIn('def Bound (A : \u211a) : Prop :=',text)
+        self.assertIn('def Bound (p : \u2115) (A : \u211a) : Prop :=',text)
         sub=dict(schema_version=1,problem='contingency-tables',bound='20400',repo_url='https://github.com/u/p',commit='a'*40,authors=[])
         generated=gate.challenge_bytes(gate.normalize(sub),raw)
         self.assertTrue(generated.startswith(raw))
-        # The smoke receipts (#351 to #354, verifier 58471a6 and 6a7355f) give generated_challenge_sha256 81cf74bc for 20400.
-        self.assertTrue(generated.endswith('theorem Race.bound : BigOSpeedrun.ContingencyTables.Bound ((20400 : \u211a) / 1) := by\n  sorry\n'.encode()))
-        self.assertTrue(gate.sha(generated).startswith('81cf74bc'))
-        for bound in ['20400','80000','1','40799/2','1/'+'9'*40]:
+        # A bare A keeps p = 17. The bytes and hash are the verifier's own (scripts/submissions.challenge_source at 9bd508b).
+        self.assertTrue(generated.endswith('theorem Race.bound : BigOSpeedrun.ContingencyTables.Bound 17 ((20400 : \u211a) / 1) := by\n  sorry\n'.encode()))
+        self.assertTrue(gate.sha(generated).startswith('95ed124b'))
+        generated=gate.challenge_bytes(gate.normalize(dict(sub,bound='3/2*d^5')),raw)
+        self.assertTrue(generated.endswith('theorem Race.bound : BigOSpeedrun.ContingencyTables.Bound 5 ((3 : \u211a) / 2) := by\n  sorry\n'.encode()))
+        self.assertTrue(gate.sha(generated).startswith('ab3eb439'))
+        # The text is the normal form (as the verifier's ct_bound): "A" or "A*d^p", p 0 to 17 without leading zeros, A
+        # reduced and positive. The range ends at 80000 d^17 in (p, A) order, so a smaller p takes any A.
+        for bound in ['20400','80000','1','40799/2','1/'+'9'*40,'80000*d^17','3/2*d^5','80001*d^16','1*d^0','9'*40+'*d^0']:
             with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
-        # 0 < A <= 80000 (Bound 0 is false: not_bound_zero), at most 40 digits per integer. (The verifier form refuses an
-        # unreduced fraction; the importer stores the reduced value: 40800/2 is 20400.)
-        self.assertEqual(gate.normalize(dict(sub,bound='40800/2'))['bound'],'20400')
-        for bound in ['0','0/1','80001','160001/2','1/1'+'0'*40]:
+        self.assertEqual([gate.ct_bound(b) for b in ['20400','3/2*d^5']],[(17,20400),(5,Fraction(3,2))])
+        # 0 < A (Bound 0 is false for every p: not_bound_zero), at most 40 digits per integer, no unreduced fraction (the
+        # verifier refuses it since #371), p at most 17, no other form.
+        for bound in ['0','0/1','40800/2','80001','160001/2','1/1'+'0'*40,'80001*d^17','0*d^5','0/1*d^5','6/4*d^3','3*d^18',
+                      '3*d^05','3*d^100','3*d^-1','3*d^','3*d^p','3 *d^5','3*d^5 ','3d^5','3*d^{5}','*d^5','3*d^5*d^5']:
             with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        # The reference gate compares (p, A) as the verifier's qualifies_for_run; a record without its exponent is an error.
+        record=dict(schema_version=1,problem_id='other/contingency-tables',score='80000',degree='17',score_relation='attained',any_lean_verified_at_bound=True)
+        runs=lambda bound,r=record:gate.qualifies_for_run(dict(sub,bound=bound),r)
+        self.assertEqual([runs(b) for b in ['79999','80000','80000*d^17','99999*d^16']],[True,False,False,True])
+        self.assertTrue(runs('80000',dict(record,any_lean_verified_at_bound=False)))
+        self.assertFalse(runs('1*d^5',dict(record,degree='4',score='99999')))
+        with self.assertRaises(gate.Rejected):runs('1',{k:v for k,v in record.items() if k!='degree'})
         # EcoDataLab's row is Claimed, so no Lean Verified claim gates yet: the gate is the end of the range.
         self.assertEqual((gate.range_end('contingency-tables'),gate.open_rank('contingency-tables')),(80000,1))
 
