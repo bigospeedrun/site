@@ -176,6 +176,15 @@ test('the Alpöge row is Lean Verified through two named independent public rebu
   assert(!/\b(his|her|he|she|him)\b/i.test(claim.note.slice(0, claim.note.indexOf('The author, Levent'))), 'no pronouns for the rebuilders');
   assert(!claim.proofScope.includes('No independent rerun') && !claim.leanNote.includes('No independent rerun'));
   assert.match(claim.proofScope, /Two independent public rebuilds, by Andrew Sutherland and Elliot Arledge/);
+  // Task a6b62be5 (Reviewer and Lead, 2026-12-16): rows that assume the Riemann hypothesis or the exact-line form rest on this row,
+  // so its scope names those two theorems of the same published Main.lean too, which both rebuilds exported and checked.
+  for (const text of [claim.proofScope, claim.leanNote]) {
+    assert.match(text, /LFunction_ne_zero_of_half_lt_re in lean\/src\/Main\.lean \(line 8\)/);
+    assert.match(text, /riemannHypothesis \(line 4\), Mathlib's statement RiemannHypothesis/);
+    assert.match(text, /LFunction_eq_zero_re \(line 10\), the statement DirichletLZerosOnLine of lean\/src\/Statements\.lean \(line 10\)/);
+    assert.match(text, /Both public rebuilds exported and checked these two theorems/);
+  }
+  assert.equal(claim.leanNote, claim.proofScope);
 });
 
 test('only Quasi-Riemann has a leanRoute', () => {
