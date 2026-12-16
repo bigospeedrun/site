@@ -114,9 +114,10 @@ test('only Quasi-Riemann is closed: its best claim is exactly 1/2, Lean Verified
 });
 
 // The critical-line race stays open (Lead, 2026-11-20, after Nil asked) and shows a neutral note about the Riemann
-// hypothesis proof. Only that row has a note; its one {link} points to the Quasi-Riemann race page, which must exist and be closed.
-test('only the critical-line race has a note, with one link to the closed Quasi-Riemann race', () => {
-  assert.deepEqual(data.families.filter(f => 'note' in f).map(f => f.slug), ['critical-line-zeros']);
+// hypothesis proof. Its one {link} points to the Quasi-Riemann race page, which must exist and be closed. Two races carry
+// a note: the other one states the chain our contingency-tables statement fixes (Nil, 2026-12-16, ask f296ccfd).
+test('the critical-line note has one link to the closed Quasi-Riemann race', () => {
+  assert.deepEqual(data.families.filter(f => 'note' in f).map(f => f.slug), ['contingency-tables', 'critical-line-zeros']);
   const row = data.families.find(f => f.slug === 'critical-line-zeros')!;
   assert.equal(row.note?.text.split('{link}').length, 2, 'one {link} in the text');
   const href = row.note?.link.href ?? '';
@@ -130,6 +131,22 @@ test('only the critical-line race has a note, with one link to the closed Quasi-
   assert(!('closedStatus' in row), 'the critical-line race is open');
   assert(row.statement.includes('so such bounds no longer assume an unproved hypothesis and count here. A bound that assumes a hypothesis that is still unproved does not count.'), 'the rule names the Riemann hypothesis proof');
   assert(!row.statement.includes('Such conditional bounds do not count here.'), 'the old rule would contradict the 19/27 row');
+});
+
+// Nil's ruling of 2026-12-16 (ask f296ccfd): our contingency-tables statement covers EcoDataLab's chain alone, the page says
+// so where a reader meets the Lean Verified rows, and a result about another chain belongs under Relevant repos.
+test('the contingency-tables note names the one chain the Lean statement fixes, and sends another chain to the repos list', () => {
+  const row = data.families.find(f => f.slug === 'contingency-tables')!;
+  assert.equal(row.note?.label, 'What a Lean Verified row covers');
+  assert.equal(row.note?.text.split('{link}').length, 2, 'one {link} in the text');
+  assert.match(row.note?.text ?? '', /\\\(U=5d\^3\\\)/, 'the cutoff, in KaTeX');
+  assert.match(row.note?.text ?? '', /\\\(L=3d\\\)/, 'the padding, in KaTeX');
+  assert.match(row.note?.text ?? '', /proves a different statement/, 'another chain is a different statement, not a worse one');
+  assert.match(row.note?.text ?? '', /listed as a repository below/, 'the reader is sent to Relevant repos');
+  assert.match(row.note?.link.href ?? '', /^https:\/\/github\.com\/bigospeedrun\/verifier\/blob\/main\/challenges\/other-contingency-tables\/Statement\.lean$/);
+  assert.equal(row.note?.link.text, 'verifier challenge file');
+  // Our own evidence words only: the note may not invent a level or a label fragment (site-redo-brief.md).
+  assert.doesNotMatch(row.note?.text ?? '', /partially|unofficial|semi-verified|not valid|invalid/);
 });
 
 // The Alpöge row is Lean Verified through the route "independent public rebuilds" (Nil's design, 2026-11-20): at least two

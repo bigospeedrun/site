@@ -2324,6 +2324,14 @@
       "name": "Contingency-table sampling",
       "quantity": "A d^p",
       "direction": "lower",
+      "note": {
+        "label": "What a Lean Verified row covers",
+        "text": "Our Lean statement fixes one chain: the ideal auxiliary chain of EcoDataLab's development, with cutoff \\(U=5d^3\\) and padding \\(L=3d\\). A Lean proof about any other chain proves a different statement, so our verifier cannot check it against this race, whatever bound it gives. Such a result can still be listed as a repository below. The {link} holds the exact statement.",
+        "link": {
+          "text": "verifier challenge file",
+          "href": "https://github.com/bigospeedrun/verifier/blob/main/challenges/other-contingency-tables/Statement.lean"
+        }
+      },
       "statement": "The quantity is the ideal auxiliary-chain inverse-gap upper bound \\(A d^p\\), where \\(d=10+(m+1)(n+1)\\ge10\\). Lower \\(p\\) is better, with \\(A\\) also tracked. This is an internal bound, not the complete algorithm runtime.",
       "baseline": {
         "value": "98{,}560d^{126}",
