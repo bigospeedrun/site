@@ -3,7 +3,9 @@
 // author-profiles.json, which no page shows for these logins. darkhipo: a shared account whose work is done by an AI
 // agent swarm (site#15, Lead decision 2026-11-05). jv1000: the paper and README name the author Jennifer Voitle, the GitHub
 // profile says UltrontheCat (Lead decision 2026-11-06: credit follows the paper).
-export const creditNames: Record<string, string> = {darkhipo: 'MultiAgency swarm', jv1000: 'Jennifer Voitle', slitsey: 'S. Litsey'};
+// adam4224: the paper, the README and formalization.yaml name the author Adam Brown; the GitHub profile has no name,
+// so the site would fall back to the login (checked 2026-12-16).
+export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jv1000: 'Jennifer Voitle', slitsey: 'S. Litsey'};
 
 // A GitHub profile name with no letter or digit (for example "-" or "...") is not a name: use the login.
 export function profileName(name: unknown, login: string): string {

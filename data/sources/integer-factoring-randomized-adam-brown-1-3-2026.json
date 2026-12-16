@@ -1,0 +1,48 @@
+{
+ "checked_at": "2026-12-16",
+ "source_url": "https://github.com/Adam4224/CompleteFactorisation20261216/tree/1579061e78f399910ec944f75ad725a1e97ef60c",
+ "score": "1/3",
+ "publication_date": "2026-12-16T07:00:12Z",
+ "publication_date_role": "The repository Adam4224/CompleteFactorisation20261216 holds a single commit, 1579061e78f399910ec944f75ad725a1e97ef60c, with that commit time in UTC; the repository was created minutes later, on 2026-12-16T07:00:40Z. Adam Brown announced the result in Discord #submit-a-result at 2026-12-16T07:49:55Z. We found no earlier public version.",
+ "scope": "Theorem 1.1 of the paper, formalized in Lean as OneNorm.completeFactorisation (Solution.lean, the Comparator target of Challenge.lean): one probabilistic multitape Turing machine, with its start state and its time function fixed before the hypotheses, such that for every integer N > 1 in binary the time function is measurable, has a finite extended integral over the fair bit law and an integrable real version with mean at least 1; a first halt outputs the complete prime factorization of N on every random stream; a stream with no halt has infinite time; and the machine halts with an answer almost surely. With mean(N) the expected time, scale(N) = (log N)^(1/3)(log log N)^(2/3) and C = (64/9)^(1/3), the theorem states limsup log(max(1, mean N))/scale(N) <= C over all inputs and along the composites, and, for every slack e > 0, a threshold above which mean(N) <= exp((C+e) scale(N)). The time counts physical transitions, including setup, failed attempts, resetting, recursive splits, head travel and output. On this board the row is theta = 1/3 with c = (64/9)^(1/3), listed as the exact rational 1.9229994271. Premises: the Riemann hypothesis (Mathlib's) and PrimitiveDirichletGRH (Challenge.lean line 144: every zero of the L-function of a primitive nonprincipal Dirichlet character with 0 < Re s < 1 has Re s = 1/2). Levent Alpöge proved the generalized Riemann hypothesis for Dirichlet L-functions, which this site lists as Lean Verified on the quasi-Riemann board, and that board's statement includes zeta.",
+ "l_constant_role": "The paper's constant is (64/9)^(1/3) = 1.92299942707654450976..., which is irrational, and the board's second key is an exact rational. The row lists 19229994271/10000000000 = 1.9229994271, the smallest ten-decimal rational that is at least (64/9)^(1/3), so the key never claims a better constant than the proof gives. Exact integer check, no floating point: with p = 19229994271 and q = 10000000000, 9p^3 - 64q^3 = 2341890518689303680599 > 0, and the same expression for p-1 is negative. The author states the same value.",
+ "files": {
+  "paper/CompleteFactorisation20261216.pdf": {
+   "sha256": "8ea1af05108bdf5721d11c98073e1b153d988793b8d758176ebb0e7f8ac4c0b7",
+   "url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/paper/CompleteFactorisation20261216.pdf"
+  },
+  "Challenge.lean": {
+   "sha256": "a97d92b1e2ac70f4f2459af86e0f4c12a14075eae865f69600a7377849f0e91c",
+   "url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/Challenge.lean"
+  },
+  "Solution.lean": {
+   "sha256": "0098e75dfc01e308863a53ec0437ccb7c185fe2238a709045a1f78b9d4443d95",
+   "url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/Solution.lean"
+  },
+  "comparator.json": {
+   "sha256": "40e10dda95761eb4bdbc90225526fd36fc55059559b1d74baa68284e0052ccf9",
+   "url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/comparator.json"
+  },
+  "formalization.yaml": {
+   "sha256": "066cedacf3035564ebe9cfd62513d2edb8a095bc4c77cc4e1b7449ad23b8f314",
+   "url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/formalization.yaml"
+  },
+  "README.md": {
+   "sha256": "e867fec72f0d18cc7851c8722135065eca2e3e85fa4041a0c195f6fc67e48e55",
+   "url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/README.md"
+  }
+ },
+ "lean": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "target": "OneNorm.completeFactorisation",
+  "permitted_axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "checked_by_us": false,
+  "checked_by_others": false,
+  "note": "The author reports a local Lean 4.36.0 build with an axiom audit (ReleaseAudit.lean) over eight declarations. Big O Speedrun has no verifier route for this board today, so the Lean work cannot be rechecked through our own path. We ran nothing from the repository."
+ },
+ "verification": "Written proof with a Lean 4 development, not peer reviewed and not independently checked. Solution.lean has no sorry and proves the conditional statement from a vendored PaperTheorem; comparator.json permits propext, Quot.sound and Classical.choice. The repository states that no human mathematical review took place (formalization.yaml: review status agent-reviewed, reviewer GPT-6.3 Astra in ChatGPT), and that no proof of RH or Dirichlet GRH is imported: both stay explicit hypotheses. We built nothing and ran nothing from the repository. Evidence stays Claimed."
+}

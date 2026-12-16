@@ -54,6 +54,14 @@
     {
       "url": "https://hexagonmath.org/2611.01427v1",
       "checked_at": "2026-11-30"
+    },
+    {
+      "url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/paper/CompleteFactorisation20261216.pdf",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/README.md",
+      "checked_at": "2026-12-16"
     }
   ],
   "records": [
@@ -299,6 +307,70 @@
         }
       ],
       "l_constant": "19431417/10000000"
+    },
+    {
+      "id": "adam-brown-astra-randomized-1-3-2026",
+      "kind": "improvement",
+      "score": "1/3",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-16T07:00:12Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-12-16T07:00:12Z",
+      "site_observed_at": "2026-12-16T08:09:00Z",
+      "source": {
+        "kind": "paper",
+        "url": "https://github.com/Adam4224/CompleteFactorisation20261216/tree/1579061e78f399910ec944f75ad725a1e97ef60c"
+      },
+      "spec_version": "1",
+      "title": "Adam Brown: randomized factoring in L_N[1/3, 1.9229994271] under RH and Dirichlet GRH, with a Lean proof",
+      "authors": [
+        {
+          "name": "Adam Brown",
+          "url": "https://github.com/Adam4224"
+        }
+      ],
+      "predecessors": [
+        "https://hexagonmath.org/2611.01427v1",
+        "https://crypto.sjtu.edu.cn/factoring.pdf"
+      ],
+      "submission_url": "https://github.com/Adam4224/CompleteFactorisation20261216/tree/1579061e78f399910ec944f75ad725a1e97ef60c",
+      "artifact": {
+        "path": "sources/integer-factoring-randomized-adam-brown-1-3-2026.json",
+        "sha256": "7038da452110eadfd88178a53e396044700d83f2751a2113597deeef8b394b52"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/paper/CompleteFactorisation20261216.pdf",
+        "theorem": "Theorem 1.1, formalized in Lean as OneNorm.completeFactorisation",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "rh-and-dirichlet-grh",
+          "statement": "The Lean theorem takes two hypotheses and proves neither: Mathlib's Riemann hypothesis, and PrimitiveDirichletGRH, which puts every zero of the L-function of a primitive nonprincipal Dirichlet character in the open strip on the line Re s = 1/2. Levent Alpöge proved the generalized Riemann hypothesis for Dirichlet L-functions (Lean Verified on our quasi-Riemann board, whose Dirichlet L-functions include zeta).",
+          "source_url": "https://bigospeedrun.com/other/quasi-riemann",
+          "status": "unverified"
+        },
+        {
+          "id": "adapted-keybreak-descent",
+          "statement": "The construction adapts the multilevel descent of the two factoring manuscripts of the KeyBreak Cryptanalysis Agent and a construction of Adam Kalai, and its estimates take the corrections of Diana Sulmone's paper with Astra. Those manuscripts are not refereed.",
+          "source_url": "https://crypto.sjtu.edu.cn/factoring.pdf",
+          "status": "unverified"
+        },
+        {
+          "id": "lean-not-checked-here",
+          "statement": "The author reports a local Lean 4.36.0 build with an axiom audit. Big O Speedrun has no verifier route for this board today, so this site has not rechecked the Lean proof, and no public independent build is known.",
+          "source_url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/formalization.yaml",
+          "status": "unverified"
+        },
+        {
+          "id": "ai-review-only",
+          "statement": "OpenAI's GPT-6.2 Astra and GPT-6.3 Astra produced the construction, the estimates and the Lean proofs under the direction of Adam Brown, and an AI system did the review. No human referee has checked the result, and the README states that priority is not established.",
+          "source_url": "https://github.com/Adam4224/CompleteFactorisation20261216/blob/1579061e78f399910ec944f75ad725a1e97ef60c/README.md",
+          "status": "unverified"
+        }
+      ],
+      "l_constant": "19229994271/10000000000"
     }
   ],
   "record_metadata": {
@@ -370,6 +442,21 @@
       "publication_date_precision": "date-time",
       "publication_date_role": "Release 3.1.0 of sulmone/ai-research (commit 12a530d8): the first release whose Theorem 1 does not assume the multitape refinement",
       "credit_note": "Agent-assisted: Diana Sulmone directed AI agent systems on GPT-6.2 Astra, which wrote and checked the mathematics. The algorithm refines the KeyBreak Cryptanalysis Agent's descent, built on Kasper Nielsen's factoring-connection manuscripts, from \\(L_N[1/3, 2.97]\\) to \\(L_N[1/3, 1.9431417]\\). No human referee has checked it."
+    },
+    "adam-brown-astra-randomized-1-3-2026": {
+      "checked_at": "2026-12-16",
+      "source_url": "https://github.com/Adam4224/CompleteFactorisation20261216/tree/1579061e78f399910ec944f75ad725a1e97ef60c",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof with a Lean 4.36.0 development: Solution.lean has no sorry and proves the conditional statement from a vendored PaperTheorem, with permitted axioms propext, Quot.sound and Classical.choice in comparator.json. AI systems produced and reviewed the mathematics under the author's direction (GPT-6.3 Astra); no independent human mathematical review. Big O Speedrun has built nothing and run nothing from the repository, and has no verifier route for this board today.",
+      "comparison_status": "source scope only",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "integer-factoring-randomized/randomized-bit-model/v1",
+      "publication_date": "2026-12-16T07:00:12Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "The single commit 1579061e of Adam4224/CompleteFactorisation20261216, the first public version",
+      "credit_note": "Agent-assisted: Adam Brown directed OpenAI's GPT-6.2 Astra and GPT-6.3 Astra, which built the construction and the estimates, wrote the Lean proofs and drafted the manuscript. The method adapts the KeyBreak Cryptanalysis Agent's multilevel descent and a construction of Adam Kalai, with the corrections of Diana Sulmone's paper, and reaches \\(L_N[1/3, (64/9)^{1/3}]\\) from \\(L_N[1/3, 1.9431417]\\). No human referee has checked it."
     }
   },
   "updated_at": "2026-11-27T04:15:00Z"
