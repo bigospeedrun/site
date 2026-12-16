@@ -1560,6 +1560,41 @@
           "bound": "\\kappa^{*}\\ge 143002679/200000000",
           "receiptPath": "sources/direct-issue-348-49024319793-1.json",
           "refiledBy": "Ported by Max Petersen"
+        },
+        {
+          "author": "Kristian Muri Knausgård, Rafał Wiktorowicz, Levent Alpöge and lsernau",
+          "handle": "direct-issue-360",
+          "value": "178753653264253/250000000000000",
+          "display": "\\approx7.15014\\cdot10^{-1}",
+          "date": "2026-12-13T12:13:49Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/360",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/360",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "A Lean proof that, under the Riemann hypothesis, at least \\(178753653264253/250000000000000\\) of the zeta zeros are simple: Kristian Muri Knausgård's Titan20 certificate (with Gemini), re-rounded by Rafał Wiktorowicz (NovaraX), and Max Petersen's detector extension to degree 40. The Riemann hypothesis is proved by lsernau's compact Lean edition (with Anthropic colleagues and Claude) of Levent Alpöge's proof. It improves issue 348 (\\(143002679/200000000\\)).",
+          "authors": [
+            {
+              "name": "Kristian Muri Knausgård",
+              "url": "https://github.com/kristianmk"
+            },
+            {
+              "name": "Rafał Wiktorowicz",
+              "url": "https://github.com/onlypositivetravelvibes-dotcom"
+            },
+            {
+              "name": "Levent Alpöge"
+            },
+            {
+              "name": "lsernau",
+              "url": "https://github.com/lsernau"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.CriticalLineZeros.Bound (178753653264253/250000000000000) at commit 0fe909c8388e379dcc07603111b69d4c2cd1aa5a of https://github.com/mvp593/math.",
+          "bound": "\\kappa^{*}\\ge 7.15014\\cdot10^{-1}",
+          "receiptPath": "sources/direct-issue-360-49554798198-1.json",
+          "refiledBy": "Ported by Max Petersen"
         }
       ]
     },
@@ -1587,6 +1622,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.ContingencyTables.Bound (20400) at commit eb66b445949673b6b6aa45a71adef6bac916e491 of https://github.com/mvp593/math.",
           "bound": "\\mathrm{gap}^{-1}\\le 20{,}400d^{17}",
           "receiptPath": "sources/direct-issue-370-49527577415-1.json"
+        },
+        {
+          "author": "LSpinoti",
+          "handle": "direct-issue-381",
+          "value": "10000*d^17",
+          "display": "10{,}000d^{17}",
+          "date": "2026-12-15T23:49:24Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/381",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/381",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "",
+          "authors": [
+            {
+              "name": "LSpinoti",
+              "url": "https://github.com/LSpinoti"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.ContingencyTables.Bound 17 (10000) at commit eaa503bcc26c0ff94fa12d1b07e0ccfceed2fb0a of https://github.com/LSpinoti/contingency-tables.",
+          "bound": "\\mathrm{gap}^{-1}\\le 10{,}000d^{17}",
+          "receiptPath": "sources/direct-issue-381-49695757489-1.json"
         }
       ]
     }
