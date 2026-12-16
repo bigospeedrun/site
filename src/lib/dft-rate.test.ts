@@ -25,22 +25,8 @@ test('the order at 1/2: attained, then the rate rows by C, then the open 1/2 wit
   assert.equal(constantOrder({rateConstant: '59/10'}, {rateConstant: '6'}) > 0, true);
 });
 
-// Halit on Discord (2026-12-14): the board text named only the kappa form. The exact-dft page states this order in words,
-// with the same rate form as the table (rateBound) and the same rounding (RATE_PLACES), and only on that board.
-test('the exact-dft page text states the order at 1/2 that the test above pins', () => {
-  const page = readFileSync(new URL('../components/ProblemPage.astro', import.meta.url), 'utf8');
-  assert.match(page, /const RATE_FORM=rateBound\('C'\);/);
-  assert.equal(rateBound('C'), 'O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})');
-  const sentence = page.slice(page.indexOf("{p.slug==='exact-dft'&&<> At "), page.indexOf('.</>}</>', page.indexOf("{p.slug==='exact-dft'&&<> At ")));
-  assert.ok(sentence.length > 0);
-  // The k rows come before the rate rows (dft-k.test.ts); the rate part starts at RATE_FORM.
-  const rate = sentence.slice(sentence.indexOf('math(RATE_FORM)'));
-  assert.ok(sentence.indexOf('O(n\\\\sqrt{\\\\log n})') < sentence.indexOf('math(RATE_FORM)'));
-  const order = ['math(RATE_FORM)', 'a lower', 'rounded up to {RATE_PLACES} decimals', 'an equal rounded', 'every saving below', 'O(n \\\\log^{1/2+\\\\varepsilon} n)'];
-  const at = order.map(part => rate.indexOf(part));
-  assert.ok(at.every(i => i >= 0), JSON.stringify(at));
-  assert.deepEqual([...at].sort((a, b) => a - b), at, 'the parts come in this order');
-});
+// Halit on Discord (2026-12-14): the board text named only the kappa form. The exact-dft page states the order at 1/2 in
+// words; dft-k.test.ts pins its parts and their order (the rate rows: a lower C first, C rounded up to RATE_PLACES decimals).
 
 test('no board has both constants, and only exact-dft rows at an open 1/2 have rate_constant', () => {
   const dir = new URL('../data/', import.meta.url);

@@ -31,7 +31,8 @@ function better(a:Keys,b:Keys,direction:string):number {
 // The third ranking key is a pair (kind, value). A row states at most one of these (data/validate.py):
 // - kind 'k' (exact DFT board, Nil, Ask 3a41d3fe, 2026-12-16): the k of a row at the open endpoint 1/2 with work
 //   O(n sqrt(log n) (log log n)^k) (relation attained) or, for every real e > 0, O(n sqrt(log n) (log log n)^(k+e))
-//   (relation endpoint). A smaller k is better; at an equal k, attained before endpoint.
+//   (relation endpoint). A smaller EXACT k is better; at an equal k, attained before endpoint (Lead, 2026-12-16: an endpoint
+//   2.00001 is stronger than an attained 2.0001, so k is not rounded for ranking, only for display, kShown).
 // - kind 'C', a constant, lower is better: the c of L_N[theta, c] = e^{(c+o(1))(ln N)^theta (ln ln N)^{1-theta}} on the
 //   randomized integer factoring board (Lead, 2026-11-27), or the C of a rate row O(n sqrt(log n) e^{C sqrt(log log n)})
 //   at the open endpoint 1/2 on the exact DFT board (Nil, Ask 97536155, 2026-12-02; verifier#237).
@@ -59,17 +60,16 @@ export function thirdKeyText(r:ThirdFields):string|undefined {
 // A rate row ranks by its C rounded up to RATE_PLACES decimals (Nil, Ask 4e460e8c, 2026-12-02): an equal rounded C is a
 // tie (evidence level, then the earlier row first, and no post). As a reduced fraction, the same text as the importer's
 // gate (data/direct_import.py rate_rounded) and the verifier: 168/25 stays 168/25, #239's 40-digit C is 13191/2000.
-// A k ranks by the same rule (Nil, Ask 3a41d3fe): k rounded up to RATE_PLACES decimals.
 export const RATE_PLACES=4;
 export function rateRounded(c:string):string {
  const [n,d=1n]=c.split('/').map(BigInt),scale=10n**BigInt(RATE_PLACES),q=(n*scale+d-1n)/d;
  const gcd=(a:bigint,b:bigint):bigint=>b===0n?a:gcd(b,a%b),g=gcd(q,scale);
  return scale/g===1n?`${q/g}`:`${q/g}/${scale/g}`;
 }
-// The third key as it ranks: the c of L_N[theta, c] exactly; the C of a rate row and a k rounded up (rateRounded).
+// The third key as it ranks: the c of L_N[theta, c] and a k exactly; the C of a rate row rounded up (rateRounded).
 export function rankKey(r:ThirdFields):ThirdKey|undefined {
  const key=thirdKey(r);
- if(key===undefined||r.lConstant!==undefined)return key;
+ if(key===undefined||key.kind==='k'||r.lConstant!==undefined)return key;
  return {...key,value:rateRounded(key.value)};
 }
 // Two rows have the same third key as it ranks (the same kind, value and k relation), or both have none.
@@ -77,7 +77,7 @@ export function sameRankKey(a:ThirdFields,b:ThirdFields):boolean {
  return constantOrder(a,b)===0;
 }
 // Positive when a beats b: the smaller kind (k, C, none), then the smaller value, then at an equal k attained before
-// endpoint. 0 when neither row states a third key (every other board).
+// endpoint (exact equality). 0 when neither row states a third key (every other board).
 export function constantOrder(a:ThirdFields,b:ThirdFields):number {
  const x=rankKey(a),y=rankKey(b);
  const kind=KIND_ORDER[y?.kind??'none']-KIND_ORDER[x?.kind??'none'];
@@ -256,9 +256,9 @@ export function rateBound(c:string):string {
 export function ratePlainBound(c:string):string {
  return `O(n sqrt(log n) e^(${c} sqrt(log log n)))`;
 }
-// The k that a k row shows: the same rule as rateShown (the exact fraction when short, else k rounded up to RATE_PLACES
-// decimals), so the shown bound stays true and two tied rows show the same value. The exact k stays in the data and the
-// "Exact score" title.
+// The k that a k row shows on the site: the same rule as rateShown (the exact fraction when short, else k rounded up to
+// RATE_PLACES decimals), so the shown bound stays true. Display only: rows rank by the exact k, so two rows can show the same
+// k and differ (the bound title says so). The exact k stays in the data, the title and the posts.
 export const kShown=(k:string):string=>rateShown(k);
 // The bound of an exact DFT k row with its shown k, in KaTeX and as plain text for posts. An endpoint row adds epsilon to k:
 // for every real e > 0, O(n sqrt(log n) (log log n)^(k+e)).

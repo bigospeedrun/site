@@ -6,6 +6,7 @@ import {evidenceName,breakthroughLabelOf,breakthroughDefinitionOf} from '../lib/
 import RecordDate from './RecordDate.astro';
 import AuthorList from './AuthorList.astro';
 import InfoTooltip from './InfoTooltip.astro';
+import {kShown,RATE_PLACES} from '../lib/ranking';
 interface Props {rows:{record:RecordEntry;rank:number;tie:boolean}[];label:string;}
 const {rows,label}=Astro.props;
 const github=(url?:string)=>url?.startsWith('https://github.com/');
@@ -25,7 +26,7 @@ const assumptionText=(text:string)=>{
  return text;
 };
 // The title of a bound: its exact score, then the exact third key or the endpoint rule.
-const boundTitle=(r:RecordEntry)=>'Exact score: '+r.score+(r.kExponent!==undefined?(r.kRelation==='attained'?'; exponent of log log n: k = '+r.kExponent+'.':'; exponent of log log n: k + epsilon for every fixed positive epsilon, with k = '+r.kExponent+', not k itself.'):r.rateConstant!==undefined?'; rate constant C = '+r.rateConstant+'.':r.scoreRelation==='strict-upper-bound'?'; strict endpoint: the bound holds for every fixed positive epsilon, not at the endpoint.':'');
+const boundTitle=(r:RecordEntry)=>'Exact score: '+r.score+(r.kExponent!==undefined?(r.kRelation==='attained'?'; exponent of log log n: k = '+r.kExponent+'.':'; exponent of log log n: k + epsilon for every fixed positive epsilon, with k = '+r.kExponent+', not k itself.')+(kShown(r.kExponent)!==r.kExponent?' The bound shows k rounded up to '+RATE_PLACES+' decimals, so two rows can show the same k and differ; rows rank by the exact k.':''):r.rateConstant!==undefined?'; rate constant C = '+r.rateConstant+'.':r.scoreRelation==='strict-upper-bound'?'; strict endpoint: the bound holds for every fixed positive epsilon, not at the endpoint.':'');
 ---
 <div class="results-scroll" role="region" aria-label={label}><table><thead><tr><th scope="col">Rank</th><th scope="col">Bound</th><th scope="col"><span class="desktop-label">Evidence level</span><span class="phone-label">Level</span></th><th class="supplemental" scope="col">Player</th><th class="supplemental" scope="col">Date</th><th class="supplemental" scope="col">Link</th></tr></thead><tbody>
 {rows.map(({record:r,rank,tie},i)=><tr data-level={r.evidenceLevel} data-breakthrough={r.isBreakthrough?'true':undefined} hidden={i>=10}>

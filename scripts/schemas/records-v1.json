@@ -331,7 +331,7 @@
       "k_exponent": {
         "type": "string",
         "pattern": "^(0|[1-9][0-9]*(/[1-9][0-9]*)?)$",
-        "description": "Exact DFT board only (Nil, Ask 3a41d3fe, 2026-12-16): the k of a k row, as an exact rational k >= 0 in lowest terms, on a row with score 1/2 and relation strict-upper-bound, with k_relation. Work O(n sqrt(log n) (log log n)^k) (k_relation attained), or for every real e > 0, O(n sqrt(log n) (log log n)^(k+e)) (k_relation endpoint). At score 1/2 an attained row ranks first, then the k rows (k rounded up to 4 decimals, a smaller k first, attained before endpoint at an equal k), then the rate rows, then an open 1/2 with no third key."
+        "description": "Exact DFT board only (Nil, Ask 3a41d3fe, 2026-12-16): the k of a k row, as an exact rational k >= 0 in lowest terms, on a row with score 1/2 and relation strict-upper-bound, with k_relation. Work O(n sqrt(log n) (log log n)^k) (k_relation attained), or for every real e > 0, O(n sqrt(log n) (log log n)^(k+e)) (k_relation endpoint). At score 1/2 an attained row ranks first, then the k rows (the exact k, a smaller k first, attained before endpoint at an equal k), then the rate rows, then an open 1/2 with no third key."
       },
       "k_relation": {
         "enum": [

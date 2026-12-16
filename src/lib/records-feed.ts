@@ -127,7 +127,7 @@ export function directedDecimal(score:string,up:boolean,{sig,places}:{sig?:numbe
 // so they are skipped.
 export function postBound(board:FeedBoard,record:FeedRecord,minDigits=3):string {
  // The randomized factoring board shows theta and c exactly, a DFT rate row its shown C (rateShown) and a k row its exact k
- // (Lead, 2026-12-16: the exact value in the post, the rounded one only in the posted-bound key; feedBoard).
+ // (Lead, 2026-12-16; feedBoard).
  if(board.frontier||board.slug==='integer-factoring-randomized'||record.rateConstant!==undefined||record.kExponent!==undefined)return record.bound;
  const kappa=board.slug==='integer-multiplication'||board.slug==='exact-dft';
  // Toward the weaker bound: down on a higher-is-better board (kappa, 3-SAT alpha), up otherwise.
@@ -231,13 +231,12 @@ export function baseline(snapshot:FeedSnapshot):FeedState {
  return {schema_version:1,snapshot,reserved};
 }
 // Accepted posts retain the original event key; omit only the submission ID for deduplication. The third key as it ranks:
-// a DFT rate C or k rounded up (rateRounded), so a row with the same rounded C, or the same rounded k and relation, as a
-// posted one does not post again; the event key itself keeps the exact value (identity).
+// a DFT rate C rounded up (rateRounded), so a row with the same rounded C as a posted one does not post again; a DFT k
+// exactly (Lead, 2026-12-16), so only the same k and relation is the same bound. The event key keeps the exact value.
 function postedBoundKey(key:string):string {
  const split=key.lastIndexOf(':');
  const [slug,,score,relation,third]=JSON.parse(key.slice(0,split)) as string[];
- const k=third?.match(/^k (attained|endpoint) (\S+)$/);
- const rank=third===undefined||slug.split('/')[0]!=='exact-dft'?third:k?`k ${k[1]} ${rateRounded(k[2])}`:rateRounded(third);
+ const rank=third===undefined||slug.split('/')[0]!=='exact-dft'||third.startsWith('k ')?third:rateRounded(third);
  return JSON.stringify([slug,score,relation,key.slice(split+1),...(rank!==undefined?[rank]:[])]);
 }
 // The value a post showed: its X 'New value' or 'Value' line, else the bound in the Discord text.
@@ -252,8 +251,8 @@ function ratio(score:string):[bigint,bigint]|null {
  return null;
 }
 // Two rows of one board have the same bound: an equal score (exact value, or the same "D ; T" point on the directed-sssp
-// board), the same relation and the same third key as it ranks (sameRankKey: a rate C or a k rounded up to 4 decimals, Nil,
-// Asks 4e460e8c and 3a41d3fe; a k row also the same k relation). A score that is not a number compares as text.
+// board), the same relation and the same third key as it ranks (sameRankKey: a rate C rounded up to 4 decimals, Nil, Ask
+// 4e460e8c; a k exactly, with the same k relation, Lead, 2026-12-16). A score that is not a number compares as text.
 function sameBound(board:FeedBoard,a:FeedRecord,b:FeedRecord):boolean {
  if(a.relation!==b.relation||!sameRankKey(a,b))return false;
  if(board.frontier){const x=parse(a.score),y=parse(b.score);return x.length===y.length&&lexCmp(x,y)===0;}

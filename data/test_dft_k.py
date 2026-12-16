@@ -2,8 +2,8 @@
 
 A k row states work O(n sqrt(log n) (log log n)^k) (k_relation attained) or, for every real e > 0,
 O(n sqrt(log n) (log log n)^(k+e)) (k_relation endpoint). It ranks after an attained 1/2 and before every rate row;
-a smaller k rounded up to 4 decimals first, and at an equal k attained before endpoint. The record side of the gate only:
-the verifier's bound text of a k submission is not in this change.
+a smaller EXACT k first (Lead, 2026-12-16), and at an equal k attained before endpoint. Submissions: "loglogpow:K"
+(attained) and "loglogpow:K+" (endpoint), the form agreed with the verifier side (DP, 2026-12-16).
 """
 import ast
 import json
@@ -58,15 +58,54 @@ class KKeyTest(unittest.TestCase):
         record = gate(OPEN + rows[:2])
         self.assertEqual((record['leader_ids'], record['k_exponent'], record['k_relation']), (['a52'], '5/2', 'attained'))
 
-    def test_the_key_is_k_rounded_up_to_4_places(self):
-        # 2.00001 and 2.0001 round to the same key: both lead, and the gate states the rounded k.
+    def test_the_key_is_the_exact_k(self):
+        # Lead, 2026-12-16: no rounding for k. 2.00001 beats 2.0001, and the gate states the exact k.
         record = gate(OPEN + [('a', '1/2', 'strict-upper-bound', k('200001/100000', 'attained')),
                               ('b', '1/2', 'strict-upper-bound', k('20001/10000', 'attained'))])
-        self.assertEqual((record['leader_ids'], record['k_exponent']), (['a', 'b'], '20001/10000'))
-        # The same rounded k with another relation is a different key: attained leads.
-        record = gate(OPEN + [('a', '1/2', 'strict-upper-bound', k('200001/100000', 'attained')),
-                              ('e', '1/2', 'strict-upper-bound', k('20001/10000', 'endpoint'))])
-        self.assertEqual(record['leader_ids'], ['a'])
+        self.assertEqual((record['leader_ids'], record['k_exponent']), (['a'], '200001/100000'))
+        # An endpoint 2.00001 is stronger than an attained 2.0001 (take e = 0.00004).
+        record = gate(OPEN + [('e', '1/2', 'strict-upper-bound', k('200001/100000', 'endpoint')),
+                              ('a', '1/2', 'strict-upper-bound', k('20001/10000', 'attained'))])
+        self.assertEqual((record['leader_ids'], record['k_relation']), (['e'], 'endpoint'))
+        # Only an exactly equal k and relation is a tie: both lead.
+        record = gate(OPEN + [('a', '1/2', 'strict-upper-bound', k('5/2', 'endpoint')), ('b', '1/2', 'strict-upper-bound', k('5/2', 'endpoint'))])
+        self.assertEqual(record['leader_ids'], ['a', 'b'])
+
+    def test_the_submission_form(self):
+        for bound, fields in [('loglogpow:5/2+', k('5/2', 'endpoint')), ('loglogpow:3', k('3', 'attained')),
+                              ('loglogpow:7/3', k('7/3', 'attained')), ('loglogpow:0+', k('0', 'endpoint')),
+                              ('loglogpow:' + '9' * 40 + '+', k('9' * 40, 'endpoint'))]:
+            sub = d.parse_body(body(bound))
+            self.assertEqual(sub['bound'], bound)
+            self.assertEqual(d.board_score(sub), ('1/2', 'strict-upper-bound', None))
+            self.assertEqual(d.board_third(sub), fields)
+        for bound in ['loglogpow:0', 'loglogpow:-1', 'loglogpow:10/4', 'loglogpow:5/2++', 'loglogpow:+', 'loglogpow:',
+                      'loglogpow:2.5', 'loglogpow: 5/2', 'loglogpow:5/2 +', 'loglogpow:5/1', 'loglogpow:05', 'LOGLOGPOW:3',
+                      'loglogpow:0/5+', 'loglogpow:' + '9' * 41, 'loglogpow:5/2-', 'loglogpow:5/0']:
+            with self.assertRaises(ValueError, msg=bound):
+                d.parse_body(body(bound))
+        # Not a dft bound elsewhere.
+        with self.assertRaises(ValueError):
+            d.parse_body(body('loglogpow:3').replace('\ndft\n', '\n3sum\n'))
+        # The Lean target is the verifier's (DP); until it is here a k submission fails closed at the challenge check.
+        with self.assertRaises(ValueError):
+            d.challenge_bytes(d.parse_body(body('loglogpow:5/2+')), b'')
+
+    def test_submission_gate(self):
+        # Over a rate leader: any k runs. Over a k leader: a smaller k, or attained at the same k, runs.
+        rate = gate(OPEN + [('c6', '1/2', 'strict-upper-bound', {'rate_constant': '6'})])
+        self.assertTrue(d.qualifies_for_run(d.parse_body(body('loglogpow:1000+')), rate))
+        lead = gate(OPEN + [('e52', '1/2', 'strict-upper-bound', k('5/2', 'endpoint'))])
+        self.assertTrue(d.qualifies_for_run(d.parse_body(body('loglogpow:5/2')), lead))
+        self.assertTrue(d.qualifies_for_run(d.parse_body(body('loglogpow:249999/100000+')), lead))
+        self.assertTrue(d.qualifies_for_run(d.parse_body(body('loglogpow:0+')), lead))
+        self.assertFalse(d.qualifies_for_run(d.parse_body(body('loglogpow:5/2+')), lead))
+        self.assertTrue(d.qualifies_for_run(d.parse_body(body('loglogpow:5/2+')), dict(lead, any_lean_verified_at_bound=False)))
+        self.assertFalse(d.qualifies_for_run(d.parse_body(body('loglogpow:250001/100000')), lead))
+        self.assertFalse(d.qualifies_for_run(d.parse_body(body('loglogpow:3')), lead))
+        # An attained 2.0001 leader: an endpoint 2.00001 runs (exact k).
+        attained = gate(OPEN + [('a', '1/2', 'strict-upper-bound', k('20001/10000', 'attained'))])
+        self.assertTrue(d.qualifies_for_run(d.parse_body(body('loglogpow:200001/100000+')), attained))
 
     def test_a_rate_or_plain_submission_does_not_beat_a_k_leader(self):
         record = gate(OPEN + [('e52', '1/2', 'strict-upper-bound', k('5/2', 'endpoint'))])
@@ -75,7 +114,7 @@ class KKeyTest(unittest.TestCase):
         self.assertTrue(d.qualifies_for_run(d.parse_body(body('1/2')), record))
 
     def test_bad_k_on_the_board_fails(self):
-        for extra in [k('5/2', 'open'), k('10/4', 'endpoint'), k('2.5', 'endpoint'), k(5, 'endpoint'), k('-1', 'endpoint'),
+        for extra in [k('5/2', 'open'), k('10/4', 'endpoint'), k('2.5', 'endpoint'), k(5, 'endpoint'), k('-1', 'endpoint'), k('0', 'attained'),
                       {'k_exponent': '5/2'}, {'k_relation': 'endpoint'}, dict(k('5/2', 'endpoint'), rate_constant='6')]:
             with self.assertRaises(ValueError, msg=extra):
                 gate([('bad', '1/2', 'strict-upper-bound', extra)])
