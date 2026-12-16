@@ -170,7 +170,13 @@ test('the Alpöge row is Lean Verified through two named independent public rebu
   assert.match(route.rebuilds[1].url, /^https:\/\/github\.com\/Infatoshi\/rh-verification-receipts\/blob\/[0-9a-f]{40}\/VERIFICATION_RESULT\.txt$/, 'a pinned commit');
   assert.equal(routeEvidenceUrl(family, claim), route.rebuilds[0].url);
   assert.equal(routeEvidenceUrl(family, family.claims.find(c => c.handle !== claim.handle)!), undefined);
-  assert.match(claim.note, /Neither build ran in a sandbox \(Sutherland's page and Arledge's README say so\), and Sutherland's comparator kernel stages were still running/);
+  // Lead, 2026-12-16 (task a6b62be5, second commit): the note says what Sutherland's page says today, dated, and names the mirror
+  // of the archive while the row rests on the archive.
+  assert.match(claim.note, /Neither first build ran in a sandbox \(Sutherland's page and Arledge's README say so\)/);
+  assert.match(claim.note, /last updated on 27 November and that all checks have finished; we read it on 16 December 2026/);
+  assert.doesNotMatch(claim.note, /still running|there is no repository or commit/);
+  assert(claim.note.includes('](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005)'), 'the mirror at its pinned commit');
+  assert.match(claim.note, /This row rests on the archive, not on the mirror\./);
   assert(claim.note.includes('](https://github.com/Infatoshi/rh-verification-receipts/tree/ac99f18cef21952de094234fab95db342ed16638)'), 'the repository tree at the pinned commit is linked');
   assert.match(claim.note, /We did not build the Lean files ourselves/);
   assert(!/\b(his|her|he|she|him)\b/i.test(claim.note.slice(0, claim.note.indexOf('The author, Levent'))), 'no pronouns for the rebuilders');
