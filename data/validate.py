@@ -41,6 +41,20 @@ def check_rate_constant(slug,r):
  assert 'l_constant' not in r,'A row has both l_constant and rate_constant: '+r['id']
  assert isinstance(r['rate_constant'],str),'rate_constant is not a text: '+r['id']
  c=Fraction(r['rate_constant']);assert c>0 and str(c)==r['rate_constant'],'rate_constant is not a positive rational in lowest terms: '+r['id']
+def check_k_exponent(slug,r):
+ """The k of a k row (Nil, Ask 3a41d3fe, 2026-12-16): work O(n sqrt(log n) (log log n)^k) (k_relation attained) or, for every
+ real e > 0, O(n sqrt(log n) (log log n)^(k+e)) (k_relation endpoint). The third ranking key of the exact DFT board only, of the
+ kind k, which ranks before every rate row; on an open endpoint 1/2, as an exact rational k >= 0 in lowest terms. An attained
+ k = 0 is O(n sqrt(log n)), the attained row at 1/2, so it is refused. A row states at most one third key."""
+ if 'k_exponent' not in r and 'k_relation' not in r:return
+ assert 'k_exponent' in r and 'k_relation' in r,'k_exponent and k_relation go together: '+r['id']
+ assert slug=='exact-dft','k_exponent is only for the exact DFT board: '+r['id']
+ assert r['score']=='1/2' and r.get('score_relation')=='strict-upper-bound','k_exponent needs score 1/2 with relation strict-upper-bound: '+r['id']
+ assert 'rate_constant' not in r and 'l_constant' not in r,'A row has k_exponent and another third key: '+r['id']
+ assert r['k_relation'] in ('attained','endpoint'),'k_relation is not attained or endpoint: '+r['id']
+ assert isinstance(r['k_exponent'],str),'k_exponent is not a text: '+r['id']
+ k=Fraction(r['k_exponent']);assert k>=0 and str(k)==r['k_exponent'],'k_exponent is not a rational k >= 0 in lowest terms: '+r['id']
+ assert k>0 or r['k_relation']=='endpoint','An attained k = 0 is refused: (log log n)^0 = 1, so the bound is O(n sqrt(log n)), the attained row at 1/2. Store it as score 1/2 with relation attained and no k: '+r['id']
 def safe_path(rel):
  p=ROOT/rel
  assert not p.is_symlink(),rel
@@ -153,6 +167,7 @@ for entry in registry['problems']:
    assert entry['slug']=='integer-factoring-randomized','l_constant is only for the randomized integer factoring board: '+r['id']
    c=Fraction(r['l_constant']);assert c>0 and str(c)==r['l_constant'],'l_constant is not a positive rational in lowest terms: '+r['id']
   check_rate_constant(entry['slug'],r)
+  check_k_exponent(entry['slug'],r)
   if p['score']['encoding']=='density-time':
    # directed-sssp (data/sssp.py): a point row "D ; T" in the verifier's normal form, or a function row (the
    # classic, papers) in function_text normal form. Only a point row can be Lean Verified. A point row whose T is

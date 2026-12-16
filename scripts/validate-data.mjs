@@ -57,6 +57,18 @@ export function validateData(directory,{artifacts=true}={}) {
     assert(d!==1n||!record.rate_constant.includes('/'),'rate_constant: write an integer without /1');
     assert.equal(gcd(n,d),1n,'rate_constant is not in lowest terms');
    }
+   // k_exponent and k_relation, the k of a k row on the exact DFT board only (Nil, Ask 3a41d3fe; data/validate.py check_k_exponent).
+   if(record.k_exponent!==undefined||record.k_relation!==undefined){
+    assert.equal(entry.slug,'exact-dft','k_exponent is only for the exact DFT board');
+    assert.ok(record.k_exponent!==undefined&&record.k_relation!==undefined,'k_exponent and k_relation go together');
+    assert.ok(record.score==='1/2'&&record.score_relation==='strict-upper-bound','k_exponent needs score 1/2 with relation strict-upper-bound');
+    assert.ok(record.rate_constant===undefined&&record.l_constant===undefined,'a row has k_exponent and another third key');
+    assert.ok(['attained','endpoint'].includes(record.k_relation),'k_relation is not attained or endpoint');
+    const [n,d=1n]=record.k_exponent.split('/').map(BigInt);const gcd=(a,b)=>b?gcd(b,a%b):a;
+    assert(d!==1n||!record.k_exponent.includes('/'),'k_exponent: write an integer without /1');
+    assert.equal(gcd(n,d),1n,'k_exponent is not in lowest terms');
+    assert(n>0n||record.k_relation==='endpoint','an attained k = 0 is refused: (log log n)^0 = 1, so the bound is O(n sqrt(log n)), the attained row at 1/2. Store it as score 1/2 with relation attained and no k');
+   }
    if(record.l_constant!==undefined){
     assert.equal(entry.slug,'integer-factoring-randomized','l_constant is only for the randomized integer factoring board');
     const [n,d=1n]=record.l_constant.split('/').map(BigInt);const gcd=(a,b)=>b?gcd(b,a%b):a;

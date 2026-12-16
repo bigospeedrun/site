@@ -1,5 +1,6 @@
 import {getEvidenceLevels} from '../../lib/evidence-filters';
 import { breakthroughLabelOf } from '../../lib/evidence';
+import { opensEndpoint } from '../../lib/ranking';
 import { chartWindow, chartWindowScale, chartTimeTicks, chartMaxDays, chartShowsYear, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
 interface Payload {
  entries: ChartEntry[]; higher: boolean; limit?: number; classic?: number; integer?: boolean;
@@ -272,7 +273,7 @@ class ProgressChart extends HTMLElement {
   if(new URL(entry.url,location.href).hostname==='github.com'){link.target='_blank';link.rel='noopener'}
   tooltip.append(author,bound,date,level);
   // A DFT rate row is an open 1/2 too, but its bound states the rate (Nil, Ask 97536155): no endpoint note.
-  if(entry.scoreRelation==='strict-upper-bound'&&entry.rateConstant===undefined){const note=document.createElement('p');note.textContent='This endpoint is not attained.';tooltip.append(note)}
+  if(opensEndpoint(entry)){const note=document.createElement('p');note.textContent='This endpoint is not attained.';tooltip.append(note)}
   tooltip.append(link);
   const tooltipWidth=tooltip.offsetWidth,tooltipHeight=tooltip.offsetHeight;
   const left=x+16+tooltipWidth<=width-4?x+16:x-16-tooltipWidth;

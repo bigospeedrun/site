@@ -6,6 +6,8 @@ export interface ChartEntry {
  lConstant?: string;
  // The C of an exact DFT rate row, the same third key (ranking.ts thirdKey). The row plots at its score 1/2.
  rateConstant?: string;
+ // The k and its relation of an exact DFT k row, the third key of the kind k (ranking.ts thirdKey). It plots at 1/2 too.
+ kExponent?: string; kRelation?: 'attained' | 'endpoint';
  date: string; author: string; boundHtml: string; url: string; isBreakthrough?: boolean; assisted?: boolean;
  // The first author's avatar path, or initials when the author has no personal GitHub avatar.
  avatar?: string; initials?: string;

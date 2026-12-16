@@ -17,43 +17,80 @@ export function decimal(score: string): string {
  const value=scoreNumber(score);
  return Math.abs(value)<0.000001 && value!==0?value.toExponential(6):Number(value.toPrecision(10)).toString();
 }
-// Positive when a beats b. An open endpoint is weaker than an attained value at the same
-// score in both directions: a kappa endpoint gives every saving below it, an exponent
-// endpoint every exponent above it (n^(a+o(1)) is weaker than O(n^a)).
-// At an equal score and relation, the third key decides (constantOrder).
-type Keys={score:string;scoreRelation?:string;lConstant?:string;rateConstant?:string};
+// Positive when a beats b. An open endpoint is weaker than an attained value at the same score in both directions: a
+// kappa endpoint gives every saving below it, an exponent endpoint every exponent above it (n^(a+o(1)) is weaker than
+// O(n^a)). At an equal score and relation, the third key decides (constantOrder).
+// The fields of the third key, as a row stores them (data: k_exponent, k_relation, rate_constant, l_constant).
+export type KRelation='attained'|'endpoint';
+export type ThirdFields={lConstant?:string;rateConstant?:string;kExponent?:string;kRelation?:KRelation};
+type Keys={score:string;scoreRelation?:string}&ThirdFields;
 function better(a:Keys,b:Keys,direction:string):number {
  const open=(r:{scoreRelation?:string})=>r.scoreRelation==='strict-upper-bound'?1:0;
  return (direction==='higher-is-better'?1:-1)*compare(a.score,b.score)||open(b)-open(a)||constantOrder(a,b);
 }
-// The third ranking key, a constant of the bound, lower is better: the c of L_N[theta, c] = e^{(c+o(1))(ln N)^theta
-// (ln ln N)^{1-theta}} on the randomized integer factoring board (Lead, 2026-11-27), or the C of a rate row
-// O(n sqrt(log n) e^{C sqrt(log log n)}) at the open endpoint 1/2 on the exact DFT board (Nil, Ask 97536155, 2026-12-02;
-// verifier#237). No board has both (data/validate.py). A row with no constant ranks after every row with one at the same
-// score and relation. Positive when a beats b; 0 when neither row states a constant (every other board).
-export const thirdKey=(r:{lConstant?:string;rateConstant?:string})=>r.lConstant??r.rateConstant;
+// The third ranking key is a pair (kind, value). A row states at most one of these (data/validate.py):
+// - kind 'k' (exact DFT board, Nil, Ask 3a41d3fe, 2026-12-16): the k of a row at the open endpoint 1/2 with work
+//   O(n sqrt(log n) (log log n)^k) (relation attained) or, for every real e > 0, O(n sqrt(log n) (log log n)^(k+e))
+//   (relation endpoint). A smaller k is better; at an equal k, attained before endpoint.
+// - kind 'C', a constant, lower is better: the c of L_N[theta, c] = e^{(c+o(1))(ln N)^theta (ln ln N)^{1-theta}} on the
+//   randomized integer factoring board (Lead, 2026-11-27), or the C of a rate row O(n sqrt(log n) e^{C sqrt(log log n)})
+//   at the open endpoint 1/2 on the exact DFT board (Nil, Ask 97536155, 2026-12-02; verifier#237).
+// Kind order, best first: k, then C, then no third key. Every k row beats every rate row: (log log n)^k grows slower than
+// e^{C sqrt(log log n)} for every k and C > 0. A row with no third key ranks after both at the same score and relation.
+export type ThirdKey={kind:'k';value:string;relation:KRelation}|{kind:'C';value:string};
+const KIND_ORDER={k:0,C:1,none:2} as const;
+// The exact third key of a row, or undefined when it states none (every board but these two).
+export function thirdKey(r:ThirdFields):ThirdKey|undefined {
+ if(r.kExponent!==undefined)return {kind:'k',value:r.kExponent,relation:r.kRelation??'endpoint'};
+ const c=r.lConstant??r.rateConstant;
+ return c===undefined?undefined:{kind:'C',value:c};
+}
+// The row's bound is an open endpoint that its own text shows with epsilon, so the landing card and the chart tooltip say
+// the endpoint is not attained (landing-records.ts): a strict upper bound with no third key, or a DFT k row with relation
+// endpoint. A rate row and an attained k row state their bound exactly.
+export const opensEndpoint=(record:{scoreRelation?:string}&ThirdFields):boolean=>
+ record.kExponent!==undefined?record.kRelation!=='attained':record.scoreRelation==='strict-upper-bound'&&record.rateConstant===undefined;
+// The third key as one text, for the identity of a feed row (records-feed.ts). A constant keeps its plain text, as the
+// saved post keys before the k key have it; a k row is "k attained 5/2" or "k endpoint 5/2".
+export function thirdKeyText(r:ThirdFields):string|undefined {
+ const key=thirdKey(r);
+ return key===undefined?undefined:key.kind==='k'?`k ${key.relation} ${key.value}`:key.value;
+}
 // A rate row ranks by its C rounded up to RATE_PLACES decimals (Nil, Ask 4e460e8c, 2026-12-02): an equal rounded C is a
 // tie (evidence level, then the earlier row first, and no post). As a reduced fraction, the same text as the importer's
 // gate (data/direct_import.py rate_rounded) and the verifier: 168/25 stays 168/25, #239's 40-digit C is 13191/2000.
+// A k ranks by the same rule (Nil, Ask 3a41d3fe): k rounded up to RATE_PLACES decimals.
 export const RATE_PLACES=4;
 export function rateRounded(c:string):string {
  const [n,d=1n]=c.split('/').map(BigInt),scale=10n**BigInt(RATE_PLACES),q=(n*scale+d-1n)/d;
  const gcd=(a:bigint,b:bigint):bigint=>b===0n?a:gcd(b,a%b),g=gcd(q,scale);
  return scale/g===1n?`${q/g}`:`${q/g}/${scale/g}`;
 }
-// The third key as it ranks: the c of L_N[theta, c] exactly, the C of a rate row rounded up (rateRounded).
-export const rankKey=(r:{lConstant?:string;rateConstant?:string})=>r.lConstant??(r.rateConstant!==undefined?rateRounded(r.rateConstant):undefined);
-export function constantOrder(a:{lConstant?:string;rateConstant?:string},b:{lConstant?:string;rateConstant?:string}):number {
+// The third key as it ranks: the c of L_N[theta, c] exactly; the C of a rate row and a k rounded up (rateRounded).
+export function rankKey(r:ThirdFields):ThirdKey|undefined {
+ const key=thirdKey(r);
+ if(key===undefined||r.lConstant!==undefined)return key;
+ return {...key,value:rateRounded(key.value)};
+}
+// Two rows have the same third key as it ranks (the same kind, value and k relation), or both have none.
+export function sameRankKey(a:ThirdFields,b:ThirdFields):boolean {
+ return constantOrder(a,b)===0;
+}
+// Positive when a beats b: the smaller kind (k, C, none), then the smaller value, then at an equal k attained before
+// endpoint. 0 when neither row states a third key (every other board).
+export function constantOrder(a:ThirdFields,b:ThirdFields):number {
  const x=rankKey(a),y=rankKey(b);
- if(x===undefined||y===undefined)return (x===undefined?0:1)-(y===undefined?0:1);
- return compare(y,x);
+ const kind=KIND_ORDER[y?.kind??'none']-KIND_ORDER[x?.kind??'none'];
+ if(kind!==0||x===undefined||y===undefined)return kind;
+ const attained=(key:ThirdKey)=>key.kind==='k'&&key.relation==='attained'?1:0;
+ return compare(y.value,x.value)||attained(x)-attained(y);
 }
 // Best first. Of equal bounds, the higher evidence level first (evidenceOrder), then the earlier row. Equal bounds share a rank.
-export function ranked<T extends {score:string;scoreRelation?:string;lConstant?:string;rateConstant?:string;date:string;repoId:number;id:string;evidenceLevel?:string}>(records:T[], direction:string, level:(record:T)=>string|undefined=record=>record.evidenceLevel) {
+export function ranked<T extends {score:string;scoreRelation?:string;date:string;repoId:number;id:string;evidenceLevel?:string}&ThirdFields>(records:T[], direction:string, level:(record:T)=>string|undefined=record=>record.evidenceLevel) {
  const sorted=[...records].sort((a,b)=>better(b,a,direction)||evidenceOrder(level(b))-evidenceOrder(level(a))||a.date.localeCompare(b.date)||a.repoId-b.repoId||a.id.localeCompare(b.id));
  let rank=1;return sorted.map((record,i)=>{if(i&&better(record,sorted[i-1],direction)!==0)rank=i+1;return {record,rank,tie:i>0&&better(record,sorted[i-1],direction)===0}});
 }
-export function progression<T extends {score:string;scoreRelation?:string;lConstant?:string;rateConstant?:string;date:string;repoId:number;id:string}>(records:T[], direction:string):T[]{
+export function progression<T extends {score:string;scoreRelation?:string;date:string;repoId:number;id:string}&ThirdFields>(records:T[], direction:string):T[]{
  const ordered=[...records].sort((a,b)=>a.date.localeCompare(b.date)||a.repoId-b.repoId||a.id.localeCompare(b.id));
  const best:T[]=[];for(const r of ordered){const prev=best.at(-1);if(!prev||better(r,prev,direction)>0)best.push(r)}return best;
 }
@@ -219,6 +256,18 @@ export function rateBound(c:string):string {
 export function ratePlainBound(c:string):string {
  return `O(n sqrt(log n) e^(${c} sqrt(log log n)))`;
 }
+// The k that a k row shows: the same rule as rateShown (the exact fraction when short, else k rounded up to RATE_PLACES
+// decimals), so the shown bound stays true and two tied rows show the same value. The exact k stays in the data and the
+// "Exact score" title.
+export const kShown=(k:string):string=>rateShown(k);
+// The bound of an exact DFT k row with its shown k, in KaTeX and as plain text for posts. An endpoint row adds epsilon to k:
+// for every real e > 0, O(n sqrt(log n) (log log n)^(k+e)).
+export function kBound(k:string,relation:KRelation):string {
+ return `O(n\\sqrt{\\log n}\\,(\\log\\log n)^{${k}${relation==='endpoint'?'+\\varepsilon':''}})`;
+}
+export function kPlainBound(k:string,relation:KRelation):string {
+ return `O(n sqrt(log n) (log log n)^(${k}${relation==='endpoint'?' + epsilon':''}))`;
+}
 export function factoringBound(score:string,cap:number=displayDigits.table):string {
  const sign=compare(score,'0');
  if(sign===0)return 'N^{o(1)}';
@@ -239,7 +288,8 @@ export function factoringPlainBound(score:string,cap:number=displayDigits.table)
 }
 const factoringForm=/N\^|\\log b|\\log N\)\^/;
 // scoreScale 'theta': the score is theta itself (the randomized integer factoring board), not a point of the deterministic scale.
-export function tableBound(record:{score:string;scoreRelation?:string;bound:string;scoreScale?:'theta';lConstant?:string;rateConstant?:string;rateShown?:string},kappa:boolean,digits:number,cap:number=displayDigits.table):string {
+export function tableBound(record:{score:string;scoreRelation?:string;bound:string;scoreScale?:'theta';rateShown?:string}&ThirdFields,kappa:boolean,digits:number,cap:number=displayDigits.table):string {
+ if(record.kExponent!==undefined)return kBound(kShown(record.kExponent),record.kRelation??'endpoint');
  if(record.rateConstant!==undefined)return rateBound(record.rateShown??record.rateConstant);
  if(record.scoreScale==='theta')return record.lConstant!==undefined?lBound(record.score,record.lConstant,cap):thetaBound(record.score,cap);
  if(factoringForm.test(record.bound))return factoringBound(record.score,cap);

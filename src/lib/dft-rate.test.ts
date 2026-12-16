@@ -33,8 +33,11 @@ test('the exact-dft page text states the order at 1/2 that the test above pins',
   assert.equal(rateBound('C'), 'O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})');
   const sentence = page.slice(page.indexOf("{p.slug==='exact-dft'&&<> At "), page.indexOf('.</>}</>', page.indexOf("{p.slug==='exact-dft'&&<> At ")));
   assert.ok(sentence.length > 0);
-  const order = ['O(n\\\\sqrt{\\\\log n})', 'math(RATE_FORM)', 'a lower', 'rounded up to {RATE_PLACES} decimals', 'an equal rounded', 'every saving below', 'O(n \\\\log^{1/2+\\\\varepsilon} n)'];
-  const at = order.map(part => sentence.indexOf(part));
+  // The k rows come before the rate rows (dft-k.test.ts); the rate part starts at RATE_FORM.
+  const rate = sentence.slice(sentence.indexOf('math(RATE_FORM)'));
+  assert.ok(sentence.indexOf('O(n\\\\sqrt{\\\\log n})') < sentence.indexOf('math(RATE_FORM)'));
+  const order = ['math(RATE_FORM)', 'a lower', 'rounded up to {RATE_PLACES} decimals', 'an equal rounded', 'every saving below', 'O(n \\\\log^{1/2+\\\\varepsilon} n)'];
+  const at = order.map(part => rate.indexOf(part));
   assert.ok(at.every(i => i >= 0), JSON.stringify(at));
   assert.deepEqual([...at].sort((a, b) => a - b), at, 'the parts come in this order');
 });

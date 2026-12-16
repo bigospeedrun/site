@@ -165,6 +165,30 @@ def rate_key(text):
     """Third key of a dft row: (1, -C rounded up) for a rate row (a smaller C is better; max wins on dft), (0, 0) otherwise."""
     return (0, 0) if text is None else (1, -rate_rounded(rate_constant(text)))
 
+K_RELATIONS = ('attained', 'endpoint')
+
+def k_exponent(text):
+    """k of a reduced rational text k >= 0, as in "5/2" (data/validate.py check_k_exponent)."""
+    digits = BOUND_DIGITS.get('dft', 40)
+    require(isinstance(text, str) and re.fullmatch(rf'0|[1-9][0-9]{{0,{digits - 1}}}(?:/[1-9][0-9]{{0,{digits - 1}}})?', text)
+            and str(Fraction(text)) == text, 'Invalid k exponent')
+    return Fraction(text)
+
+def dft_key(row):
+    """Third key of a dft board row or record gate, as the site's ranking.ts constantOrder (Nil, Ask 3a41d3fe, 2026-12-16):
+    the kind first, k (2) > C (1) > none (0) as max wins on dft; then a smaller value rounded up to RATE_PLACES decimals; at
+    an equal k, attained (1) before endpoint (0). A k row: (2, -k rounded up, 1 or 0); a rate row: rate_key; else (0, 0)."""
+    if row.get('k_exponent') is None and row.get('k_relation') is None:
+        return rate_key(row.get('rate_constant'))
+    require(row.get('rate_constant') is None and row.get('k_relation') in K_RELATIONS, 'Invalid k row')
+    return (2, -rate_rounded(k_exponent(row.get('k_exponent'))), 1 if row['k_relation'] == 'attained' else 0)
+
+def dft_key_fields(key):
+    """The record gate fields of a dft third key (dft_key): k_exponent and k_relation, rate_constant, or none."""
+    if key[0] == 2:
+        return {'k_exponent': str(-key[1]), 'k_relation': 'attained' if key[2] else 'endpoint'}
+    return {'rate_constant': str(-key[1])} if key != (0, 0) else {}
+
 def board_score(submission):
     """(score, score_relation, rate_constant or None) of the board row of a submission: a rate bound is the open
     endpoint 1/2 with its C; any other bound is attained."""
@@ -763,9 +787,10 @@ def current_record_gate(problem, data_bytes, site_commit, checked_at, exclude_is
         require(relation in ('attained', 'strict-upper-bound'), 'Invalid board relation')
         # An open endpoint is weaker than an attained value at the same score: it sorts below on
         # the HIGHER problems (max wins) and above on the exponent boards (min wins).
-        # On dft a rate row (RATE) is better than an open 1/2 with no C, and a smaller C is better (third key).
+        # On dft the third key (dft_key): a k row is better than a rate row (RATE), which is better than an open 1/2 with no
+        # third key; then a smaller k or C is better, and at an equal k attained before endpoint.
         key = (Fraction(record['score']), open_rank(problem) if relation == 'strict-upper-bound' else 0,
-               rate_key(record.get('rate_constant') if problem == 'dft' else None))
+               dft_key(record) if problem == 'dft' else (0, 0))
         verified = (meta.get('site_tier') == 'verified' and record.get('rerun_status', {}).get('state') == 'passed'
                     and bool(record['rerun_status'].get('receipt_path')))
         if verified:
@@ -777,7 +802,7 @@ def current_record_gate(problem, data_bytes, site_commit, checked_at, exclude_is
     return dict(schema_version=1, problem_id=data['problem_id'], site_commit=site_commit,
                 data_sha256=sha(data_bytes), checked_at=checked_at, direction=direction,
                 score=str(leader_key[0]), score_relation='strict-upper-bound' if leader_key[1] != 0 else 'attained',
-                **({'rate_constant': str(-leader_key[2][1])} if leader_key[2] != (0, 0) else {}),
+                **dft_key_fields(leader_key[2]),
                 leader_ids=sorted(row[1] for row in leaders), any_lean_verified_at_bound=any(row[2] for row in leaders))
 
 
@@ -813,7 +838,7 @@ def qualifies_for_run(submission, record_gate):
     rate = dft_rate(submission)
     candidate = (RATE_SCORE, open_rank('dft'), (1, -rate_rounded(rate))) if rate is not None else (Fraction(submission['bound']), 0, (0, 0))
     current = (Fraction(record_gate['score']), open_rank(submission['problem']) if record_gate['score_relation'] == 'strict-upper-bound' else 0,
-               rate_key(record_gate.get('rate_constant')) if submission['problem'] == 'dft' else (0, 0))
+               dft_key(record_gate) if submission['problem'] == 'dft' else (0, 0))
     if candidate == current:
         return not record_gate['any_lean_verified_at_bound']
     return candidate > current if submission['problem'] in HIGHER else candidate < current
