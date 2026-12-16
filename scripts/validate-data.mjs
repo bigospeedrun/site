@@ -80,4 +80,4 @@ export function validateData(directory,{artifacts=true}={}) {
  console.log('Validated bundle schemas and record identities'+(artifacts?', plus artifact hashes.':'.'));
  return registry;
 }
-if(process.argv[1]===fileURLToPath(import.meta.url))validateData(process.argv[2]??'../bigospeedrun-data');
+if(process.argv[1]===fileURLToPath(import.meta.url))validateData(process.argv[2]??'data');

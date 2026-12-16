@@ -28,3 +28,16 @@ test('the synced file list matches scripts/sync-data.mjs', () => {
   assert.ok(script.includes("const names=['registry.json','submissions.json','chart-cross-check.json',...registry.problems.map(p=>p.data_file),...["
     + optional.map(name => `'${name}'`).join(',') + ']'));
 });
+
+// validate-data.mjs once defaulted to ../bigospeedrun-data and npm run validate-data passed no path. On auntie-2 that
+// directory is the bigospeedrun/watch repo, which holds a stale October copy of the bundle, so the obvious command
+// checked another repo and failed on a clean main (two agents hit it in one week, 2026-12-16). Both must check data/,
+// the bundle sync-data.mjs reads.
+test('npm run validate-data and a bare validate-data.mjs check data/, the bundle sync-data.mjs reads', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {scripts: Record<string, string>};
+  assert.equal(pkg.scripts['validate-data'], 'node scripts/validate-data.mjs data');
+  const validate = readFileSync(new URL('../../scripts/validate-data.mjs', import.meta.url), 'utf8');
+  assert.ok(validate.includes("validateData(process.argv[2]??'data')"), 'validate-data.mjs: the default path must be data');
+  const sync = readFileSync(new URL('../../scripts/sync-data.mjs', import.meta.url), 'utf8');
+  assert.ok(sync.includes("resolve(process.env.BIGOSPEEDRUN_DATA_DIR??'data')"), 'sync-data.mjs: its default changed; change validate-data.mjs with it');
+});
