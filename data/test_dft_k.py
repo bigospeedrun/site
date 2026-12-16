@@ -87,9 +87,32 @@ class KKeyTest(unittest.TestCase):
         # Not a dft bound elsewhere.
         with self.assertRaises(ValueError):
             d.parse_body(body('loglogpow:3').replace('\ndft\n', '\n3sum\n'))
-        # The Lean target is the verifier's (DP); until it is here a k submission fails closed at the challenge check.
-        with self.assertRaises(ValueError):
-            d.challenge_bytes(d.parse_body(body('loglogpow:5/2+')), b'')
+
+    def test_the_lean_target_bytes(self):
+        # The verifier's target bytes (DP, 2026-12-16, compiled on the dft profile): attained 3 and endpoint 5/2.
+        head = b'BASE\n-- Big O Speedrun exact-bound target; generated from validated integers.\n'
+        attained = (head + '''open OAI.PowerSaving Filter Asymptotics
+
+theorem Race.bound :
+    \u2203 order solve W, DFTProgram order solve W \u2227
+      (fun n : \u2115 => (W n : \u211d)) =O[atTop]
+        (fun n : \u2115 => (n : \u211d) * Real.sqrt (Real.log (n : \u211d)) *
+          Real.log (Real.log (n : \u211d)) ^ ((3 : \u211d) / 1)) := by
+  sorry
+'''.encode())
+        endpoint = (head + '''open OAI.PowerSaving Filter Asymptotics
+
+theorem Race.bound :
+    \u2203 order solve W, DFTProgram order solve W \u2227
+      \u2200 e : \u211d, 0 < e \u2192
+        (fun n : \u2115 => (W n : \u211d)) =O[atTop]
+          (fun n : \u2115 => (n : \u211d) * Real.sqrt (Real.log (n : \u211d)) *
+            Real.log (Real.log (n : \u211d)) ^ ((5 : \u211d) / 2 + e)) := by
+  sorry
+'''.encode())
+        self.assertEqual(d.challenge_bytes(d.parse_body(body('loglogpow:3')), b'BASE'), attained)
+        self.assertEqual(d.challenge_bytes(d.parse_body(body('loglogpow:5/2+')), b'BASE'), endpoint)
+        self.assertIn(b'((0 : \xe2\x84\x9d) / 1 + e)', d.challenge_bytes(d.parse_body(body('loglogpow:0+')), b''))
 
     def test_submission_gate(self):
         # Over a rate leader: any k runs. Over a k leader: a smaller k, or attained at the same k, runs.

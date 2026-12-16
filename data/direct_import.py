@@ -358,9 +358,33 @@ def challenge_bytes(submission, base):
         args = ' '.join(f'(({e.numerator} : ℚ) / {e.denominator})' for e in sssp.parse(submission['bound']))
         target = f'theorem Race.bound : BigOSpeedrun.DirectedSSSP.Bound {args} := by\n  sorry\n'
         return base + ('\n-- Big O Speedrun exact-bound target; generated from validated integers.\n' + target).encode()
-    # The verifier's Lean target of a k bound is not in this change yet: until its exact bytes are here, the generated
-    # challenge cannot match, so a k submission fails closed (DP, verifier side, 2026-12-16).
-    require(dft_k(submission) is None, 'No exact-bound target for a k bound yet')
+    k = dft_k(submission)
+    if k is not None:
+        # The verifier's target of a k bound (DP, 2026-12-16, compiled on the dft profile, Mathlib d13f23b), with K = p/q:
+        # attained (log log n)^K, or for every e > 0 (log log n)^(K+e) with one program for all e.
+        p, q = k[0].as_integer_ratio()
+        if k[1] == 'attained':
+            target = f'''open OAI.PowerSaving Filter Asymptotics
+
+theorem Race.bound :
+    ∃ order solve W, DFTProgram order solve W ∧
+      (fun n : ℕ => (W n : ℝ)) =O[atTop]
+        (fun n : ℕ => (n : ℝ) * Real.sqrt (Real.log (n : ℝ)) *
+          Real.log (Real.log (n : ℝ)) ^ (({p} : ℝ) / {q})) := by
+  sorry
+'''
+        else:
+            target = f'''open OAI.PowerSaving Filter Asymptotics
+
+theorem Race.bound :
+    ∃ order solve W, DFTProgram order solve W ∧
+      ∀ e : ℝ, 0 < e →
+        (fun n : ℕ => (W n : ℝ)) =O[atTop]
+          (fun n : ℕ => (n : ℝ) * Real.sqrt (Real.log (n : ℝ)) *
+            Real.log (Real.log (n : ℝ)) ^ (({p} : ℝ) / {q} + e)) := by
+  sorry
+'''
+        return base + ('\n-- Big O Speedrun exact-bound target; generated from validated integers.\n' + target).encode()
     rate = dft_rate(submission)
     if rate is not None:
         # The statement of the maintainer check of verifier#237 (challenges/dft/Quant237.lean on the verifier branch
