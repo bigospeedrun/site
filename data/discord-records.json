@@ -5837,7 +5837,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-pr-367",
+        "leader": "direct-issue-397",
         "direction": "higher",
         "records": [
           {
@@ -6057,6 +6057,22 @@
             ],
             "bound": "O(n sqrt(log n) e^(2.1676 sqrt(log log n)))",
             "rateConstant": "519740048615551151960180308031282455145/239785618146674173253254217135855210226"
+          },
+          {
+            "id": "direct-issue-397",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Claimed",
+            "authors": [
+              "Luka Spinoti"
+            ],
+            "bound": "O(n sqrt(log n) (log log n)^(5/2 + epsilon))",
+            "kExponent": "5/2",
+            "kRelation": "endpoint",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-17T15:57:01Z"
+            }
           },
           {
             "id": "direct-pr-156",
@@ -9469,7 +9485,7 @@
         "slug": "other-snaky",
         "name": "Snaky",
         "url": "https://bigospeedrun.com/other/snaky",
-        "leader": "direct-issue-329:17",
+        "leader": "direct-issue-389:16",
         "table": "other-bounds",
         "direction": "lower",
         "records": [
@@ -9543,6 +9559,17 @@
             ],
             "bound": "Maker moves ≤ 17",
             "display": "17"
+          },
+          {
+            "id": "direct-issue-389:16",
+            "score": "16",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Luka Spinoti"
+            ],
+            "bound": "Maker moves ≤ 16",
+            "display": "16"
           }
         ]
       },
@@ -11457,7 +11484,8 @@
     "[\"3sum\",\"direct-issue-390\",\"5910643642189701387655904663837742746551/3249410257927940024502834842568520812309\",\"attained\"]:lean",
     "[\"3sum\",\"direct-issue-390\",\"5910643642189701387655904663837742746551/3249410257927940024502834842568520812309\",\"attained\"]:record",
     "[\"3sum\",\"direct-issue-393\",\"986309958007636821540212360570578176215/542229570997246866534720640876570865493\",\"attained\"]:lean",
-    "[\"3sum\",\"direct-issue-393\",\"986309958007636821540212360570578176215/542229570997246866534720640876570865493\",\"attained\"]:record"
+    "[\"3sum\",\"direct-issue-393\",\"986309958007636821540212360570578176215/542229570997246866534720640876570865493\",\"attained\"]:record",
+    "[\"other-snaky\",\"direct-issue-389:16\",\"16\",\"attained\"]:lean"
   ],
   "deferred": [
     {
@@ -11527,6 +11555,14 @@
       "slug": "3sum",
       "authors": [
         "小哥不太逍遥"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"exact-dft\",\"direct-issue-397\",\"1/2\",\"strict-upper-bound\",\"k endpoint 5/2\"]:record",
+      "slug": "exact-dft",
+      "authors": [
+        "Luka Spinoti"
       ],
       "hold": true
     }

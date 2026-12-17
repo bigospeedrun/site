@@ -353,6 +353,29 @@
           "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Snaky.Bound (17) at commit 71da1e95621808c0743e6dfc696e972b4cbe438c of https://github.com/pumpkinhe4d/snaky-17.",
           "bound": "\\text{Maker moves}\\le 17",
           "receiptPath": "sources/direct-issue-329-48586598791-1.json"
+        },
+        {
+          "author": "Luka Spinoti",
+          "handle": "direct-issue-389",
+          "value": "16",
+          "display": "16",
+          "date": "2026-12-16T18:11:45Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/389",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/389",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Luka Spinoti's Lean proof that Maker forces a Snaky by the 16th Maker move, below Alex Lipkinz's Lean Verified 17 (verifier issue 329). New: the four opening branches where Breaker's first stone is next to Maker's are shortened, with a new 11,656-card strategy. It reuses many card proofs and the critical fifth move of Alex Lipkinz's 17-move strategy, and the 18-move package by Nándor Sieben, Trevor Morris and MultiAgency swarm. OpenAI Codex assisted.",
+          "authors": [
+            {
+              "name": "Luka Spinoti",
+              "url": "https://github.com/LSpinoti"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Snaky.Bound (16) at commit 5684ec3b1104225a6cbe4a6cb5980d72033bd36f of https://github.com/LSpinoti/snaky-16.",
+          "bound": "\\text{Maker moves}\\le 16",
+          "receiptPath": "sources/direct-issue-389-49868669780-1.json"
         }
       ]
     },
