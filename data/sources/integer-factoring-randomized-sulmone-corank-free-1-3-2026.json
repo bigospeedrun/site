@@ -42,6 +42,34 @@
   "code/lean/CoppersmithUnaryPeeling.lean": {
    "sha256": "596cb1e5edf4340764c22d07cc9c1c419b57b20ce97521eb6f5ee60eb5b3c494",
    "url": "https://github.com/sulmone/ai-research/blob/a3ecec7c734fbf6ce8b8e6c4d3d30bf8c84073e6/corank-free-multifield-factoring/code/lean/CoppersmithUnaryPeeling.lean"
+  },
+  "code/lean/CorankFreeConstant.lean": {
+   "sha256": "275db525ceece6a7a4559fb9c2c74f6a0830e2fb2d57c5b5a1360a36235bac45",
+   "url": "https://github.com/sulmone/ai-research/blob/a3ecec7c734fbf6ce8b8e6c4d3d30bf8c84073e6/corank-free-multifield-factoring/code/lean/CorankFreeConstant.lean"
+  },
+  "code/lean/CorankFreeOptimalityAudit.lean": {
+   "sha256": "ad8ce3b6a4fed38aaa622688c1165ac1eb36667b7fbb5e6404334e1b2687cf82",
+   "url": "https://github.com/sulmone/ai-research/blob/a3ecec7c734fbf6ce8b8e6c4d3d30bf8c84073e6/corank-free-multifield-factoring/code/lean/CorankFreeOptimalityAudit.lean"
+  },
+  "code/lean/MultiFieldRationalLadder.lean": {
+   "sha256": "2971ceedbb8e88ad6e54df086824edffde5104edda62c3b4ba72f0a733651dc9",
+   "url": "https://github.com/sulmone/ai-research/blob/a3ecec7c734fbf6ce8b8e6c4d3d30bf8c84073e6/corank-free-multifield-factoring/code/lean/MultiFieldRationalLadder.lean"
+  },
+  "code/lean/NonMaximalSwitch.lean": {
+   "sha256": "09153066a9c2a7958e35890ed8df1b5e899f06be49380a6bb80e2401605f33f9",
+   "url": "https://github.com/sulmone/ai-research/blob/a3ecec7c734fbf6ce8b8e6c4d3d30bf8c84073e6/corank-free-multifield-factoring/code/lean/NonMaximalSwitch.lean"
+  },
+  "code/lean/RelaxedAuxiliaryTree.lean": {
+   "sha256": "97001c7bfc42c47dd6e27c792f8131a459caac5825c99594454761b71505073a",
+   "url": "https://github.com/sulmone/ai-research/blob/a3ecec7c734fbf6ce8b8e6c4d3d30bf8c84073e6/corank-free-multifield-factoring/code/lean/RelaxedAuxiliaryTree.lean"
+  },
+  "code/lean/TenScreenSchedule.lean": {
+   "sha256": "1024d6d7397a2f6a281ad1b8ffa0a35deff5a4a9ae87f06cacf56915c4e479b7",
+   "url": "https://github.com/sulmone/ai-research/blob/a3ecec7c734fbf6ce8b8e6c4d3d30bf8c84073e6/corank-free-multifield-factoring/code/lean/TenScreenSchedule.lean"
+  },
+  "code/lean/UpperTriangularPigeonhole.lean": {
+   "sha256": "b5ec8cb5e2d06ec364a2a73e84486442c4948dc20c187b94f69fe38837d67b56",
+   "url": "https://github.com/sulmone/ai-research/blob/a3ecec7c734fbf6ce8b8e6c4d3d30bf8c84073e6/corank-free-multifield-factoring/code/lean/UpperTriangularPigeonhole.lean"
   }
  },
  "lean": {
@@ -56,5 +84,5 @@
   "checked_by_others": false,
   "note": "CHECKS.md reports two offline kernel replays of the nine modules with matching .olean hashes, 54 #print axioms checks per pass, 0 sorry and 0 native_decide. Big O Speedrun has no verifier route for this board today, so the Lean work cannot be rechecked through our own path. We ran nothing from the repository; we read files as text and computed their SHA-256, which match the repository's own SHA256SUMS."
  },
- "verification": "Written proof with a Lean 4.35.0 development of the algebraic skeleton, not peer reviewed and not independently checked. CHECKS.md reports two offline kernel replays of the nine modules with matching .olean hashes, 54 #print axioms checks on propext, Classical.choice and Quot.sound, 0 sorry and 0 native_decide; the analytic smoothness, character-sum and Turing-machine steps are proved in the manuscript only. AUTHORS.md states that all review so far is by AI systems and no human referee has checked the paper or the Lean files. RH and primitive Dirichlet GRH stay explicit hypotheses, and the cited preprints of Cureton–Thorner, Brown and Sulmone are taken as given. We built nothing and ran nothing from the repository: we read files as text and computed their SHA-256, which match the repository's own SHA256SUMS and the per-module table in CHECKS.md. We checked 19018836119/10000000000 against C_m with exact integers, and that it is below the board leader at the time of listing, Adam Brown's 1.9229994271. Evidence stays Claimed."
+ "verification": "Written proof with a Lean 4.35.0 development of the algebraic skeleton, not peer reviewed and not independently checked. CHECKS.md reports two offline kernel replays of the nine modules with matching .olean hashes, 54 #print axioms checks on propext, Classical.choice and Quot.sound, 0 sorry and 0 native_decide; the analytic smoothness, character-sum and Turing-machine steps are proved in the manuscript only. AUTHORS.md states that all review so far is by AI systems and no human referee has checked the paper or the Lean files. RH and primitive Dirichlet GRH stay explicit hypotheses, and the cited preprints of Cureton–Thorner, Brown and Sulmone are taken as given. We built nothing and ran nothing from the repository: we read files as text and computed the SHA-256 of all sixteen recorded files, including all nine Lean modules, which match the repository's own SHA256SUMS and the per-module table in CHECKS.md. We checked 19018836119/10000000000 against C_m with exact integers, and that it is below the board leader at the time of listing, Adam Brown's 1.9229994271. Evidence stays Claimed."
 }
