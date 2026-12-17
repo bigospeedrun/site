@@ -546,6 +546,7 @@ class Importer:
                 if claim.get('claimed_only') or (claim['route']=='issue' and self.claimed_only(claim)):
                     claim['claimed_only']=True;claim['review_note']=CLAIMED_ONLY_NOTE;kept[key]=claim;continue
                 self.notes.append(key+': closed without a final Lean Verified result; not listed');continue
+            if key in self.holds:self.notes.append(key+': held by the lead (review-decisions.json holds); not listed until the entry is removed')
             kept[key]=claim
         return kept
 
@@ -744,12 +745,17 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
     notes=reviewed.get('notes',{})
     # Submissions their submitter withdrew (data/direct-notes.json): no row, however often the claim is read again.
     withdrawn=reviewed.get('withdrawn',{})
+    # The lead's holds (review-decisions.json holds, Lead 2026-12-17, verifier#397): no row at all, not even a pending
+    # Claimed one, and so no post, while the entry stays. The claim keeps its state; removing the entry lists it again.
+    decisions_path=root/'review-decisions.json'
+    held={h['id'] for h in (json.loads(decisions_path.read_text()).get('holds',[]) if decisions_path.exists() else [])}
+    hidden=set(withdrawn)|held
     for slug,doc in documents.items():
         old={r['id']:r for r in doc['records']}
         doc['records']=[r for r in doc['records'] if not doc['record_metadata'][r['id']].get('direct_submission')]
         doc['record_metadata']={k:v for k,v in doc['record_metadata'].items() if not v.get('direct_submission')}
         for key,claim in sorted(claims.items()):
-            if key in suppressed or key in withdrawn or SLUGS.get(claim['submission']['problem'])!=slug:continue
+            if key in suppressed or key in hidden or SLUGS.get(claim['submission']['problem'])!=slug:continue
             if not claim.get('verification') and worse_than_classic(doc,board_score(claim['submission'])[0]):continue
             row,meta,source=row_for(key,claim,now,old.get(key),notes.get(key));files.update(source)
             meta['verification']=verification_state(key,claim,final_states)
@@ -758,7 +764,7 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
         if doc!=prior:
             doc['updated_at']=now;doc['checked_at']=now[:10]
             files[slug+'.json']=json_bytes(doc)
-    files['direct-other.json']=json_bytes(dict(schema_version=1,boards=other_claims(claims,withdrawn,notes)))
+    files['direct-other.json']=json_bytes(dict(schema_version=1,boards=other_claims(claims,hidden,notes)))
     state=dict(schema_version=1,entries={k:{field:v for field,v in c.items() if field in ('route','submission','verification')} for k,c in claims.items()})
     state['final_states']=final_states or {}
     if claimed_cache:state['claimed_only_cache']=dict(sorted(claimed_cache.items(),key=lambda kv:int(kv[0])))

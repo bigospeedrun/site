@@ -707,6 +707,33 @@ class RefreshTests(unittest.TestCase):
             # The claim and its verification stay in the saved state, so the importer still knows the submission.
             self.assertIn('direct-issue-5',json.loads((root/'direct-submissions.json').read_text())['entries'])
 
+    def test_lead_hold_lists_no_row_until_the_entry_is_removed(self):
+        # Lead, 2026-12-17 (verifier#397): a pending claim held in review-decisions.json had no result yet, so the hold of a
+        # passing result did not act and the refresh listed it as a Claimed row that led /dft. A held id has no row at all.
+        fixtures=json.loads((ROOT/'direct-fixtures/board-snapshots.json').read_text())
+        docs={slug:fixtures[slug] for slug in r.SLUGS.values()}
+        claim=dict(route='issue',item=self.issue(),submission=d.parse_body(self.issue()['body']))
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            for slug,doc in docs.items():(root/(slug+'.json')).write_bytes(r.json_bytes(doc))
+            (root/'registry.json').write_bytes(r.json_bytes({'checked_at':'2026-10-10','updated_at':'2026-10-10T00:00:00Z'}))
+            def rebuild(hour):
+                files=r.prepare(root,{'direct-issue-5':claim},{},f'2026-10-11T{hour}:00:00Z')
+                for path,raw in files.items():
+                    dest=root/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+                return files
+            rows=lambda:[x['id'] for x in json.loads((root/'exact-dft.json').read_text())['records']]
+            hold=dict(id='direct-issue-5',reason='derived; credit ruling pending',by='BOS Lead Dev',at='2026-10-11T00:30:00Z')
+            (root/'review-decisions.json').write_text(json.dumps(dict(approved=[],rejected=[],holds=[hold])))
+            rebuild('01')
+            self.assertNotIn('direct-issue-5',rows())
+            self.assertNotIn('direct-issue-5',json.loads((root/'exact-dft.json').read_text())['record_metadata'])
+            self.assertIn('direct-issue-5',json.loads((root/'direct-submissions.json').read_text())['entries'])
+            self.assertNotIn('exact-dft.json',rebuild('02'),'a later read of the held claim must not list it')
+            (root/'review-decisions.json').write_text(json.dumps(dict(approved=[],rejected=[],holds=[])))
+            self.assertIn('exact-dft.json',rebuild('03'))
+            self.assertIn('direct-issue-5',rows())
+
     def test_closed_issues_removed_and_non_direct_rows_retained(self):
         fixtures=json.loads((ROOT/'direct-fixtures/board-snapshots.json').read_text())
         docs={slug:fixtures[slug] for slug in r.SLUGS.values()}
