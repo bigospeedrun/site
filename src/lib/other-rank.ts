@@ -102,6 +102,23 @@ function compareKeys(a: Exact | number, b: Exact | number): number {
   }
   return compareExactValues(a, b);
 }
+// The exact line under a row cell ("Exact value and conditions"). A claim keeps the bound text its source states, so an
+// A d^p claim arrives as the verifier's own wording ("1288*d^17", or the bare constant "20400" of verifier #370), which
+// reads as a product with an asterisk and as d^1 followed by 7 (board#2, JorgeCepeda, 2026-12-17). Such a value is shown
+// in the same form as every display on that row, "1{,}288d^{17}": the constant with thousand groups, then d^{p}, with the
+// exponent taken from the display when the value states none. Every other claim keeps its value as written.
+const RAW_DEGREE_VALUE = /^\s*(\d+(?:\.\d+)?)\s*(?:\*|\\cdot|\\times)?\s*d\s*\^\s*\{?\s*(-?\d+)\s*\}?\s*$/;
+const PLAIN_VALUE = /^\s*(\d+(?:\.\d+)?)\s*$/;
+const grouped = (number: string) => {
+  const [whole, fraction] = number.split('.');
+  return whole.replace(/\B(?=(\d{3})+$)/g, '{,}') + (fraction === undefined ? '' : '.' + fraction);
+};
+export function exactValueText(claim: Pick<Claim, 'display' | 'value'>): string {
+  const raw = RAW_DEGREE_VALUE.exec(claim.value);
+  if (raw) return `${grouped(raw[1])}d^{${raw[2]}}`;
+  const plain = PLAIN_VALUE.exec(claim.value), degree = parseDegreeClaim(claim.display);
+  return plain && degree ? `${grouped(plain[1])}d^{${degree.p}}` : claim.value;
+}
 // The value a row cell shows (Lead, 2026-11-11, quasi-Riemann #129): a \frac{a\pm b\sqrt{c}}{d} value with a plain decimal
 // display shows both, the exact value first ("\frac{777-\sqrt{1081}}{852}\approx0.8733..."), so that it does not look
 // equal to a fraction with the same decimals. Every other claim shows its display.

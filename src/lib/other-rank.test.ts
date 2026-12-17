@@ -128,7 +128,7 @@ test('Z is Diophantine in Q with the claims of 2026-11-06 to 2026-11-16: quartic
   assert.equal(otherBoundLeader(f)!.handle, 'josebrox-257');
 });
 
-import {compareExactValues, parseExact, shownBound} from './other-rank.ts';
+import {compareExactValues, exactValueText, parseExact, shownBound} from './other-rank.ts';
 // Lead, 2026-11-11, quasi-Riemann #129: Joe Richey's exact contact point B2 = (777-sqrt(1081))/852 is about 2.16e-254 below
 // #103's bound T, the closest 256-character fraction above it. Both show the same 30 decimals.
 const T = '2804966284017490358030969257914123810640482798488248385236764587735806455694206308975383836842958115341512355256943573632654341/3211614609922119834694179379888743028634953588197852962423516288191911449231164741438582626063161096341458934143644085157872271';
@@ -162,6 +162,25 @@ test('#129 ranks above #103 on the quasi-Riemann row, and equal exact values tie
   assert.deepEqual(equal.map(r => [r.claim.date, r.rank, r.tie]), [['2026-11-10', 1, false], ['2026-11-11', 1, true]]);
   // A surd that disagrees with its display is not read: the claim ranks by its display.
   assert.deepEqual(rankOtherClaims([claim('0.9', B2, '2026-11-10'), claim('0.88', '22/25', '2026-11-11')], 'lower').map(r => r.claim.display), ['0.88', '0.9']);
+});
+
+test('the exact line of an A d^p claim reads like every display on its row (board#2, JorgeCepeda)', () => {
+  // The verifier's own bound wording reaches the claim: "1288*d^17" rendered as a product with an asterisk and as d^1
+  // followed by 7, and verifier #370's bare "20400" dropped d^17 altogether.
+  assert.equal(exactValueText(claim('1{,}288d^{17}', '1288*d^17')), '1{,}288d^{17}');
+  assert.equal(exactValueText(claim('10{,}000d^{17}', '10000*d^17')), '10{,}000d^{17}');
+  assert.equal(exactValueText(claim('20{,}400d^{17}', '20400')), '20{,}400d^{17}');
+  assert.equal(exactValueText(claim('80{,}000d^{17}', '80{,}000d^{17}')), '80{,}000d^{17}');
+  // Other spellings of the same claim, and a constant the display rounds up.
+  assert.equal(exactValueText(claim('1{,}288d^{17}', '1288 \\cdot d^{17}')), '1{,}288d^{17}');
+  assert.equal(exactValueText(claim('1{,}289d^{17}', '1288.5*d^17')), '1{,}288.5d^{17}');
+  assert.equal(exactValueText(claim('1{,}288d^{-17}', '1288*d^-17')), '1{,}288d^{-17}');
+  // Every other claim keeps its value as written: a whole number, a fraction, a surd, a derived display, a bare constant
+  // on a row that is not an A d^p row.
+  assert.equal(exactValueText(claim('180', '180')), '180');
+  assert.equal(exactValueText(claim('2.144', '268/125')), '268/125');
+  assert.equal(exactValueText(claim('0.8733819666', B2)), B2);
+  assert.equal(exactValueText(claim('8\\cdot4=32', '8\\cdot4=32')), '8\\cdot4=32');
 });
 
 test('a row cell shows a surd value before its decimal display; other claims show their display', () => {
