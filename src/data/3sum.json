@@ -1049,6 +1049,42 @@
       }
     },
     {
+      "id": "direct-issue-390",
+      "kind": "improvement",
+      "score": "5910643642189701387655904663837742746551/3249410257927940024502834842568520812309",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-17T01:15:49Z",
+      "spec_version": "1",
+      "title": "HtBest direct 3sum submission",
+      "authors": [
+        {
+          "name": "HtBest",
+          "url": "https://github.com/HtBest"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/390",
+      "source_commit": "1fb7e2da07506d887db997e453af2853ae2c047e",
+      "artifact": {
+        "path": "sources/direct-issue-390-submission.json",
+        "sha256": "a3d1cdb0f32a7c4fee67034ab6c895f376089b0a1fdc4a70fc5fca95c5b60e04"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/390",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-17T01:15:49Z",
+      "site_observed_at": "2026-12-17T01:20:55Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/HtBest/3sum-bound/tree/1fb7e2da07506d887db997e453af2853ae2c047e"
+      }
+    },
+    {
       "id": "direct-issue-4",
       "kind": "improvement",
       "score": "981/500",
@@ -1763,6 +1799,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49537970520",
       "verification": "passed"
     },
+    "direct-issue-390": {
+      "checked_at": "2026-12-17",
+      "source_url": "https://github.com/HtBest/3sum-bound/tree/1fb7e2da07506d887db997e453af2853ae2c047e",
+      "repo": "HtBest/3sum-bound",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-17T01:15:49Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/390",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-4": {
       "checked_at": "2026-12-17",
       "source_url": "https://github.com/c0ldzy17/three-sum-lean/blob/2b639655e07421b9ac743de9090459bab473a7c0/Submission.lean",
@@ -1882,5 +1936,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-17T00:20:31Z"
+  "updated_at": "2026-12-17T01:20:55Z"
 }
