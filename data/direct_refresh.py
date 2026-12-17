@@ -127,8 +127,9 @@ class Importer:
         decisions=self.root/'review-decisions.json'
         listed=json.loads(decisions.read_text()).get('derivations',[]) if decisions.exists() else []
         self.approved={(d['id'],d['submission_sha256']) for d in listed if d.get('decision')=='approved'}
-        # The lead's hold of one entry before any result (Lead, 2026-12-17, verifier#393 a fork of the pending #390): a passing
-        # result of a listed id is 'held' (no Lean Verified row, no post) until the entry is removed. An approval does not end it.
+        # The lead's hold of one entry (Lead, 2026-12-17, verifier#393 a fork of the pending #390; #397): a passing result of a
+        # listed id is 'held', and prepare() lists no row for the id at all (no Claimed row, no post) until the entry is
+        # removed. An approval does not end it.
         self.holds={h['id']:h for h in (json.loads(decisions.read_text()).get('holds',[]) if decisions.exists() else [])}
         # Entries with a reviewed note (credit decision) in data/direct-notes.json, and the port-declaration reads of this run.
         reviewed=self.root/'direct-notes.json'
