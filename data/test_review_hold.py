@@ -171,7 +171,14 @@ class ReviewHoldTests(unittest.TestCase):
         decisions = review_hold.load(review_hold.ROOT, review_hold.DECISIONS)
         self.assertIsInstance(holds['holds'], list)
         # derivations: the lead's releases of verifier derivation holds (read by direct_refresh.py, 2026-10-24).
-        self.assertTrue({'approved', 'rejected', 'claims'} <= set(decisions) <= {'approved', 'rejected', 'claims', 'derivations'}, sorted(decisions))
+        # holds: the lead's holds of one direct entry before its result (read by direct_refresh.py lead_hold, 2026-12-17).
+        self.assertTrue({'approved', 'rejected', 'claims'} <= set(decisions) <= {'approved', 'rejected', 'claims', 'derivations', 'holds'}, sorted(decisions))
+        for entry in decisions.get('holds', []):
+            self.assertEqual(set(entry), {'id', 'reason', 'by', 'at'}, entry)
+            self.assertRegex(entry['id'], r'^direct-(issue|pr)-[0-9]+$')
+            self.assertTrue(entry['reason'].strip(), entry)
+        ids = [e['id'] for e in decisions.get('holds', [])]
+        self.assertEqual(len(ids), len(set(ids)), ids)
 
     def test_unreduced_decision_score_is_found(self):
         # #6887 (2026-11-09): 3452786/1000000000 is 1726393/500000000 reduced. validate.py asserts this check is empty.

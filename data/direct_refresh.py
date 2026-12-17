@@ -127,6 +127,9 @@ class Importer:
         decisions=self.root/'review-decisions.json'
         listed=json.loads(decisions.read_text()).get('derivations',[]) if decisions.exists() else []
         self.approved={(d['id'],d['submission_sha256']) for d in listed if d.get('decision')=='approved'}
+        # The lead's hold of one entry before any result (Lead, 2026-12-17, verifier#393 a fork of the pending #390): a passing
+        # result of a listed id is 'held' (no Lean Verified row, no post) until the entry is removed. An approval does not end it.
+        self.holds={h['id']:h for h in (json.loads(decisions.read_text()).get('holds',[]) if decisions.exists() else [])}
         # Entries with a reviewed note (credit decision) in data/direct-notes.json, and the port-declaration reads of this run.
         reviewed=self.root/'direct-notes.json'
         self.credited=set(json.loads(reviewed.read_text()).get('notes',{})) if reviewed.exists() else set()
@@ -380,6 +383,12 @@ class Importer:
             return dict(verdict,decision='held',reason=HELD_NOTE)
         return verdict
 
+    def lead_hold(self,key,verdict):
+        """A passing result of an id in review-decisions.json holds is 'held' (HELD_NOTE) while the entry stays."""
+        if verdict['decision']=='lean-verified' and key in self.holds:
+            return dict(verdict,decision='held',reason=HELD_NOTE,lead_hold=self.holds[key].get('reason',''))
+        return verdict
+
     def declares_port(self,key,claim):
         """Does the entry call itself a port or refile? The body of the issue or PR and the pinned commit's message come with
         the listing (an issue's source pin is read at discovery); the README of the pinned commit (an issue's repository) and
@@ -442,6 +451,8 @@ class Importer:
             claim.pop('verification',None);claim['review_note']=verdict['reason'] if verdict['reason'] in (HELD_NOTE,PORT_NOTE) else HELD_NOTE
             self.notes.append(key+(': Lean checks passed; held for a credit note (the submission says it is a port or refile); add a note for it in direct-notes.json'
                                    if claim['review_note']==PORT_NOTE else
+                                   ': Lean checks passed; held by the lead (review-decisions.json holds: '+verdict['lead_hold']+'); remove the entry to list it'
+                                   if verdict.get('lead_hold') is not None else
                                    ': Lean checks passed; held for lead review (derivation report); decide in review-decisions.json derivations'))
         elif verdict['decision'] in NO_VERDICT:
             claim.pop('verification',None);claim['review_note']=NO_VERDICT[verdict['decision']]
@@ -515,12 +526,12 @@ class Importer:
                         # A final result of a run whose other matrix jobs still run: read the jobs of its issue.
                         jobs=self.jobs(run) if publisher is None and run.get('status')=='in_progress' else None
                         verdict=validate_result(raw,item,run,artifact,self.trust,receipt_archive=proof_raw,receipt_artifact=proof_meta,publisher=publisher,jobs=jobs)
-                        verdict=self.port_hold(key,claim,self.derivation(key,verdict))
+                        verdict=self.port_hold(key,claim,self.lead_hold(key,self.derivation(key,verdict)))
                     else:
                         publisher=self.run(int(env['publisher_run_id']));self.trusted(publisher['head_sha'])
                         layout=self.inspect(item,env['request']['base_sha'])
                         verdict,env,_=validate_pr_result(raw,artifact,name,item,run,publisher,proof_raw,proof_meta,self.trust,layout)
-                        verdict=self.port_hold(key,claim,verdict)
+                        verdict=self.port_hold(key,claim,self.lead_hold(key,verdict))
                         claim['submission']=layout['submission']
                     evidence=self.evidence(key,env,run,artifact,proof_meta,raw,proof_raw,verdict,publisher)
                     self.retain_outcome(key,claim,env.get('verification_stage','final'),verdict,evidence)

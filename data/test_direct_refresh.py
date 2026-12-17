@@ -839,6 +839,40 @@ class RefreshTests(unittest.TestCase):
             approver.retain_outcome(key,claim,'final',approver.derivation(key,verdict),{'marker':'final'})
             self.assertEqual('verification' in claim,expected=='lean-verified')
 
+    def test_a_lead_hold_keeps_a_passing_result_claimed_until_its_entry_is_removed(self):
+        # Lead, 2026-12-17 (verifier#393, a fork of the pending #390): review-decisions.json holds, set before any result.
+        sub=d.parse_body(self.issue()['body']);digest=d.sha(d.canonical(sub).encode());key='direct-issue-5'
+        verdict=dict(decision='lean-verified',reason='Lean and nanoda passed',id=f'direct-5-{digest}',derivation_hold=False)
+        def importer(holds,derivations=()):
+            base=self.collector(DiscoveryAPI())
+            (base.root/'review-decisions.json').write_text(json.dumps({'approved':[],'derivations':list(derivations),'holds':holds}))
+            return r.Importer(DiscoveryAPI(),base.root)
+        entry={'id':key,'reason':'fork of #4','by':'BOS Lead Dev','at':'2026-12-17T00:00:00Z'}
+        held=importer([entry])
+        out=held.lead_hold(key,verdict)
+        self.assertEqual((out['decision'],out['reason'],out['lead_hold']),('held',r.HELD_NOTE,'fork of #4'))
+        # Another id, and a result that does not pass, keep their own outcome.
+        self.assertEqual(held.lead_hold('direct-issue-6',verdict),verdict)
+        for decision in ['blocked','timeout','held','pending']:
+            other=dict(verdict,decision=decision);self.assertEqual(held.lead_hold(key,other),other)
+        # Both stages leave the row Claimed with the note, the feed state 'held' (no post), and a note for the lead.
+        claim=dict(route='issue',item=self.issue(),submission=sub)
+        for stage in ['lean','final']:held.retain_outcome(key,claim,stage,held.lead_hold(key,verdict),{'marker':stage})
+        self.assertNotIn('verification',claim)
+        row,meta,_=r.row_for(key,claim,'2026-12-17T00:00:00Z')
+        self.assertEqual((row['tier'],meta['proof_status']),('claimed',r.HELD_NOTE))
+        self.assertEqual(r.verification_state(key,claim,held.final_states),'held')
+        self.assertTrue(any('review-decisions.json holds' in n and 'fork of #4' in n for n in held.notes))
+        # An approval of the digest does not end a lead hold, and the port check never sees a passing result.
+        approved=importer([entry],[{'id':key,'submission_sha256':digest,'decision':'approved','by':'BOS Lead Dev','at':'2026-12-17T00:00:00Z','note':'test'}])
+        self.assertEqual(approved.port_hold(key,claim,approved.lead_hold(key,approved.derivation(key,verdict)))['decision'],'held')
+        # Removing the entry lists the result at the next run; a file without holds holds nothing.
+        for released in [importer([]),self.collector(DiscoveryAPI())]:
+            self.assertEqual(released.lead_hold(key,verdict),verdict)
+            fresh=dict(route='issue',item=self.issue(),submission=sub)
+            released.retain_outcome(key,fresh,'final',released.lead_hold(key,verdict),{'marker':'final'})
+            self.assertIn('verification',fresh)
+
     # Lead, 2026-11-23 (verifier #212): a submission that calls itself a port or refile is held for a credit note.
     PORT_MESSAGE='Average sensitivity bound\n\nPorted from darkhipo/average-sensitivity-lean @ 78fe0e6, new constant 1/2.'
 
