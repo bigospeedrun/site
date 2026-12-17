@@ -89,6 +89,16 @@ test('a closed race shows its leading row in Latest, the breakthrough row too', 
 
 // Lead, 2026-11-25: OpenAI's linear-circuit Fourier result is a note on the exact-dft board, not a row and not a closed line.
 const dft = JSON.parse(readFileSync(new URL('../data/exact-dft.json', import.meta.url), 'utf8'));
+type DftRow = {id: string; score: string; score_relation?: string; rate_constant?: string; k_exponent?: string; l_constant?: string; rerun_status?: {state?: string}};
+type DftBoard = {records: DftRow[]; record_metadata: Record<string, {site_tier?: string}>};
+// The row the exact-dft note names: present, a strict 1/2 with no third key, and Lean Verified (a passed rerun of a verified row).
+function noteRowHolds(board: DftBoard) {
+  const row = board.records.find(r => r.id === 'halit-dft-routeb-228');
+  assert.ok(row, 'the note names verifier#228; its row must be on the board');
+  assert.deepEqual([row.score, row.score_relation, row.rate_constant, row.k_exponent], ['1/2', 'strict-upper-bound', undefined, undefined]);
+  assert.equal(board.record_metadata[row.id]?.site_tier, 'verified');
+  assert.equal(row.rerun_status?.state, 'passed');
+}
 test('the exact-dft board carries one note, links OpenAI at the pinned commit, and no row exceeds 1/2', () => {
   assert.deepEqual(Object.keys(boardNotices), ['exact-dft']);
   assert.equal(closedBoards['exact-dft'], undefined, 'the race is not closed');
@@ -110,12 +120,30 @@ test('the exact-dft board carries one note, links OpenAI at the pinned commit, a
   // Every row is below the 1/2 the note calls the ceiling, or a strict 1/2 (every saving below 1/2; Lead, 2026-11-28, verifier#228).
   type Row = {id: string; score: string; score_relation?: string};
   assert(dft.records.every((r: Row) => versusHalf(r.score) < 0 || r.score_relation === 'strict-upper-bound'), 'every row is below 1/2 or a strict 1/2');
-  // The 1/2 rows with no C: verifier#228, then the Frontier223 rebuild on the #223 tree (Lead, 2026-11-29; it ranks after #228 by claim date).
-  // A rate row (rate_constant, verifier#238 on) is a strict 1/2 too; the hourly import adds it, so this pin leaves it out.
-  assert.deepEqual(dft.records.filter((r: Row & {rate_constant?: string}) => versusHalf(r.score) === 0 && r.rate_constant === undefined).map((r: Row) => r.id), ['halit-dft-routeb-228', 'ananasclassic-dft-frontier223']);
+  // The note names Halit Ziya KARTAL's verifier#228 row as a Lean Verified strict 1/2 with no third key. The check is on that row
+  // only, not on the list of 1/2 rows: the hourly import adds each new verifier submission at 1/2 (an open 1/2, a rate row or a k
+  // row, Claimed while it runs), and a pinned list failed every refresh from 2026-12-17 16:17Z on direct-issue-397 (Lead).
+  noteRowHolds(dft);
   assert.match(text, /Halit Ziya KARTAL's proof from verifier PR 228 is Lean Verified \(we rebuilt it unchanged\)\./);
   assert.equal(versusHalf('4999999999999999999999999999999999999999/9999999999999999999999999999999999999999'), -1);
   assert.equal(versusHalf('1/2'), 0);
+});
+
+// The refresh of 2026-12-17 16:17Z added the pending Claimed k row of verifier#397 (an open 1/2) and the test failed on it. A new
+// submission row at 1/2, or one below it, must pass; a row above 1/2 must still fail.
+test('the exact-dft checks pass with a new submission row at 1/2 and fail on a row above 1/2', () => {
+  const board = structuredClone(dft) as DftBoard;
+  const pending = {id: 'direct-issue-397', score: '1/2', score_relation: 'strict-upper-bound', k_exponent: '5/2', k_relation: 'endpoint'} as DftRow;
+  board.records.push(pending, {id: 'direct-issue-999', score: '1/2', score_relation: 'strict-upper-bound'});
+  board.record_metadata['direct-issue-397'] = {site_tier: 'claimed'};
+  noteRowHolds(board);
+  assert.deepEqual(board.records.filter(r => versusHalf(r.score) > 0), []);
+  assert(board.records.every(r => versusHalf(r.score) < 0 || r.score_relation === 'strict-upper-bound'));
+  const above = [...board.records, {id: 'direct-issue-998', score: '5000000000000000000000000000000000000001/10000000000000000000000000000000000000000'}];
+  assert.deepEqual(above.filter(r => versusHalf(r.score) > 0).map(r => r.id), ['direct-issue-998']);
+  // The named row must still hold: without it, or with a third key on it, the check fails.
+  assert.throws(() => noteRowHolds({...board, records: board.records.filter(r => r.id !== 'halit-dft-routeb-228')}));
+  assert.throws(() => noteRowHolds({...board, records: board.records.map(r => r.id === 'halit-dft-routeb-228' ? {...r, rate_constant: '6'} : r)}));
 });
 
 test('the chat knowledge carries the exact-dft note, and no other board', () => {
