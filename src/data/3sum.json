@@ -1053,7 +1053,7 @@
       "kind": "improvement",
       "score": "5910643642189701387655904663837742746551/3249410257927940024502834842568520812309",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-17T01:15:49Z",
       "spec_version": "1",
       "title": "HtBest direct 3sum submission",
@@ -1081,7 +1081,12 @@
       "site_observed_at": "2026-12-17T01:20:55Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/HtBest/3sum-bound/tree/1fb7e2da07506d887db997e453af2853ae2c047e"
+        "url": "https://github.com/HtBest/3sum-bound/blob/1fb7e2da07506d887db997e453af2853ae2c047e/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-17T07:52:34.437139Z",
+        "receipt_path": "sources/direct-issue-390-49949023812-1-lean.json"
       }
     },
     {
@@ -1837,13 +1842,13 @@
     },
     "direct-issue-390": {
       "checked_at": "2026-12-17",
-      "source_url": "https://github.com/HtBest/3sum-bound/tree/1fb7e2da07506d887db997e453af2853ae2c047e",
+      "source_url": "https://github.com/HtBest/3sum-bound/blob/1fb7e2da07506d887db997e453af2853ae2c047e/Submission.lean",
       "repo": "HtBest/3sum-bound",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-17T01:15:49Z",
       "publication_date_precision": "date-time",
@@ -1851,7 +1856,8 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/390",
       "direct_submission": true,
       "route": "issue",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49949023812",
+      "verification": "passed"
     },
     "direct-issue-393": {
       "checked_at": "2026-12-17",
@@ -1990,5 +1996,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-17T05:21:02Z"
+  "updated_at": "2026-12-17T08:21:50Z"
 }
