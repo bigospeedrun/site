@@ -1316,6 +1316,30 @@
           "Alex Lipkinz": "https://github.com/pumpkinhe4d"
         }
       }
+    },
+    "direct-issue-390": {
+      "text": "Tao He proves 3SUM in time \\(O(n^{1.81899})\\), below the Lean Verified \\(1.91977\\) of 4latte's proof (issue 375), with a new method: a compressed tensor product whose size is bounded by the asymptotic rank of tensors. It builds on Yilin Liu's deterministic 3SUM algorithm (Hexagon 2612.02029) and variance test (Hexagon 2612.01673), uses OpenAI's Lean work on the asymptotic spectrum of tensors and the matrix multiplication exponent, and keeps the word-RAM compiler of his issue 357.",
+      "credit": {
+        "author": "Tao He",
+        "names": [
+          "Tao He"
+        ],
+        "accounts": {
+          "Tao He": "https://github.com/HtBest"
+        }
+      }
+    },
+    "direct-issue-393": {
+      "text": "A retune of Tao He's Lean proof (issue 390): the construction and most of the proof are Tao He's. Luka Spinoti changed its parameters, which lowers the exponent by about \\(4.1\\times 10^{-8}\\). He added two Lean files (a parameter retune and a rounding step) and changed 15 of the other Lean files; the rest of the package is Tao He's. Claude assisted.",
+      "credit": {
+        "author": "Luka Spinoti",
+        "names": [
+          "Luka Spinoti"
+        ],
+        "accounts": {
+          "Luka Spinoti": "https://github.com/LSpinoti"
+        }
+      }
     }
   },
   "withdrawn": {
