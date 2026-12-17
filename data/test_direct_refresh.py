@@ -1052,6 +1052,62 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(outcomes['port'],(None,r.PORT_NOTE,'held'))
         self.assertEqual(outcomes['plain'],({'marker':'x'},None,'lean-verified'))
 
+    def lead_holds(self,importer,api,key):
+        """The importer of the same root, with a review-decisions.json holds entry for key."""
+        (importer.root/'review-decisions.json').write_text(json.dumps({'approved':[],'derivations':[],'holds':[
+            {'id':key,'reason':'fork of a pending result','by':'BOS Lead Dev','at':'2026-12-17T05:00:00Z'}]}))
+        return r.Importer(api,importer.root)
+
+    def test_verify_holds_a_passing_issue_result_of_a_lead_held_id_until_the_entry_is_removed(self):
+        # The call site of the issue route (Lead, 2026-12-17, verifier#393): no port words, no derivation hold, only the entry.
+        result=dict(id=11,name='direct-submission-77-1-212',expired=False);proof=dict(id=12,name='verifier-receipt-and-logs-77-1-212',expired=False)
+        env=dict(schema_version=1,issue_number=212,run_id='77',receipt_artifact={'id':12})
+        outcomes={}
+        for name,held in [('held',True),('removed',False)]:
+            api=self.port_api(readme='# Bound')
+            class API(type(api)):
+                def pages(self,path,params=None,key=None):
+                    if path.endswith('/actions/artifacts'):return [result,proof]
+                    return super().pages(path,params,key)
+                def get(self,path,limit=None):return b'zip'
+            importer=self.collector(API([self.issue(212)]))
+            if held:importer=self.lead_holds(importer,API([self.issue(212)]),'direct-issue-212')
+            importer.runs[77]=dict(id=77,run_attempt=1,head_sha='a'*40,status='completed')
+            claim=self.port_claim(message='Average sensitivity bound')
+            digest=d.sha(d.canonical(claim['submission']).encode())
+            verdict=dict(decision='lean-verified',reason='Lean and nanoda passed',id=f'direct-212-{digest}',derivation_hold=False,checked_at='2026-12-17T05:00:00Z')
+            with patch.object(r,'archive_members',return_value={'direct-submission.json':json.dumps(env).encode()}),patch.object(importer,'trusted'), \
+                 patch.object(r,'validate_result',return_value=verdict),patch.object(importer,'evidence',return_value={'marker':'x'}):
+                kept=importer.verify({'direct-issue-212':claim},{})
+            outcomes[name]=(kept['direct-issue-212'].get('verification'),kept['direct-issue-212'].get('review_note'),list(importer.final_states.values())[0]['decision'])
+        self.assertEqual(outcomes['held'],(None,r.HELD_NOTE,'held'))
+        self.assertEqual(outcomes['removed'],({'marker':'x'},None,'lean-verified'))
+
+    def test_verify_holds_a_passing_pr_result_of_a_lead_held_id(self):
+        # The call site of the PR route: the same entry holds a PR result whose commit messages declare nothing.
+        result=dict(id=21,name='pr-submission-215-1-215',expired=False);proof=dict(id=22,name='verifier-receipt-and-logs-215',expired=False)
+        env=dict(schema_version=2,route='pull_request',run_id='77',publisher_run_id='78',receipt_artifact={'id':22},request=dict(pr_number=215,base_sha='c'*40))
+        outcomes={}
+        for name,held in [('held',True),('removed',False)]:
+            class API(type(self.port_api(pr_messages=['Add the tree']))):
+                def pages(self,path,params=None,key=None):
+                    if path.endswith('/actions/artifacts'):return [result,proof]
+                    if path.endswith('/commits'):return [{'commit':{'message':'Add the tree'}}]
+                    return super().pages(path,params,key)
+                def get(self,path,limit=None):return b'zip'
+            importer=self.collector(API())
+            if held:importer=self.lead_holds(importer,API(),'direct-pr-215')
+            for run in (77,78):importer.runs[run]=dict(id=run,run_attempt=1,head_sha='a'*40,status='completed')
+            claim=self.port_claim(215,route='pull_request');layout=dict(submission=claim['submission'])
+            verdict=dict(decision='lean-verified',reason='Lean passed',id='direct-pr-215',checked_at='2026-12-17T05:00:00Z')
+            with patch.object(r,'archive_members',return_value={'pr-submission-215.json':json.dumps(env).encode()}),patch.object(importer,'trusted'), \
+                 patch.object(importer,'inspect',return_value=layout),patch.object(r,'validate_pr_result',return_value=(verdict,env,None)), \
+                 patch.object(importer,'evidence',return_value={'marker':'x'}):
+                importer.verify({'direct-pr-215':claim},{})
+            outcomes[name]=(claim.get('verification'),claim.get('review_note'),list(importer.final_states.values())[0]['decision'])
+        self.assertEqual(outcomes['held'],(None,r.HELD_NOTE,'held'))
+        self.assertEqual(outcomes['removed'],({'marker':'x'},None,'lean-verified'))
+
     def test_a_check_that_cannot_read_the_submission_holds_and_is_not_remembered(self):
         claim=self.port_claim();key='direct-issue-212'
         for error in [r.GitHubError(502),ValueError('bad redirect')]:

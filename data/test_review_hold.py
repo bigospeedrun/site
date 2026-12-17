@@ -172,6 +172,7 @@ class ReviewHoldTests(unittest.TestCase):
         self.assertIsInstance(holds['holds'], list)
         # derivations: the lead's releases of verifier derivation holds (read by direct_refresh.py, 2026-10-24).
         # holds: the lead's holds of one direct entry before its result (read by direct_refresh.py lead_hold, 2026-12-17).
+        # A hold added after the result is listed does not pull the listed row; it acts only on a result not yet imported.
         self.assertTrue({'approved', 'rejected', 'claims'} <= set(decisions) <= {'approved', 'rejected', 'claims', 'derivations', 'holds'}, sorted(decisions))
         for entry in decisions.get('holds', []):
             self.assertEqual(set(entry), {'id', 'reason', 'by', 'at'}, entry)
