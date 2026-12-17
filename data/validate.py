@@ -168,6 +168,11 @@ for entry in registry['problems']:
    c=Fraction(r['l_constant']);assert c>0 and str(c)==r['l_constant'],'l_constant is not a positive rational in lowest terms: '+r['id']
   check_rate_constant(entry['slug'],r)
   check_k_exponent(entry['slug'],r)
+  # The exact-dft note (src/lib/closed-boards.ts boardNotices) says only an exact 1/2 can beat the best verifier value. An attained
+  # 1/2 row is legal and must not stop the refresh, but it makes that text stale: warn, so the run log and the reviewer see it
+  # (Lead, 2026-12-17).
+  if entry['slug']=='exact-dft' and Fraction(r['score'])==Fraction(1,2) and r.get('score_relation','attained')=='attained':
+   print('Warning: exact-dft has an attained 1/2 row; update the exact-dft note in src/lib/closed-boards.ts:',r['id'])
   if p['score']['encoding']=='density-time':
    # directed-sssp (data/sssp.py): a point row "D ; T" in the verifier's normal form, or a function row (the
    # classic, papers) in function_text normal form. Only a point row can be Lean Verified. A point row whose T is

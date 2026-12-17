@@ -92,6 +92,15 @@ const dft = JSON.parse(readFileSync(new URL('../data/exact-dft.json', import.met
 type DftRow = {id: string; score: string; score_relation?: string; rate_constant?: string; k_exponent?: string; l_constant?: string; rerun_status?: {state?: string}};
 type DftBoard = {records: DftRow[]; record_metadata: Record<string, {site_tier?: string}>};
 // The row the exact-dft note names: present, a strict 1/2 with no third key, and Lean Verified (a passed rerun of a verified row).
+// The rows of the board against the note (OpenAI's lower bound: no row can have kappa > 1/2). A row above 1/2 fails: the note
+// would be false, and the row likely wrong. An attained 1/2 passes (the note says an exact 1/2 is the one value that beats the best
+// verifier value); it makes the note's text stale, which data/validate.py reports as a warning, never as a refresh failure (Lead,
+// 2026-12-17).
+function dftRowsHold(board: DftBoard) {
+  // Exact, not float: direct-pr-223's 4999...9/9999...9 (40 digits each) is 1/2 - 1/(2(10^40-1)), and a double rounds it to 1/2 (2026-11-25: the hourly refresh failed on this).
+  assert.deepEqual(board.records.filter(r => versusHalf(r.score) > 0).map(r => r.id), [], 'the note says no row can exceed 1/2');
+  noteRowHolds(board);
+}
 function noteRowHolds(board: DftBoard) {
   const row = board.records.find(r => r.id === 'halit-dft-routeb-228');
   assert.ok(row, 'the note names verifier#228; its row must be on the board');
@@ -115,35 +124,29 @@ test('the exact-dft board carries one note, links OpenAI at the pinned commit, a
   assert.match(text, /so there only an exact \\\(1\/2\\\) can beat it/);
   assert.doesNotMatch(text, /stays open/);
   assert.equal(dft.score.direction, 'higher-is-better');
-  // Exact, not float: direct-pr-223's 4999...9/9999...9 (40 digits each) is 1/2 - 1/(2(10^40-1)), and a double rounds it to 1/2 (2026-11-25: the hourly refresh failed on this).
-  assert.deepEqual(dft.records.filter((r: {score: string}) => versusHalf(r.score) > 0).map((r: {id: string}) => r.id), [], 'the note says no row can exceed 1/2');
-  // Every row is below the 1/2 the note calls the ceiling, or a strict 1/2 (every saving below 1/2; Lead, 2026-11-28, verifier#228).
-  type Row = {id: string; score: string; score_relation?: string};
-  assert(dft.records.every((r: Row) => versusHalf(r.score) < 0 || r.score_relation === 'strict-upper-bound'), 'every row is below 1/2 or a strict 1/2');
   // The note names Halit Ziya KARTAL's verifier#228 row as a Lean Verified strict 1/2 with no third key. The check is on that row
   // only, not on the list of 1/2 rows: the hourly import adds each new verifier submission at 1/2 (an open 1/2, a rate row or a k
   // row, Claimed while it runs), and a pinned list failed every refresh from 2026-12-17 16:17Z on direct-issue-397 (Lead).
-  noteRowHolds(dft);
+  dftRowsHold(dft);
   assert.match(text, /Halit Ziya KARTAL's proof from verifier PR 228 is Lean Verified \(we rebuilt it unchanged\)\./);
   assert.equal(versusHalf('4999999999999999999999999999999999999999/9999999999999999999999999999999999999999'), -1);
   assert.equal(versusHalf('1/2'), 0);
 });
 
 // The refresh of 2026-12-17 16:17Z added the pending Claimed k row of verifier#397 (an open 1/2) and the test failed on it. A new
-// submission row at 1/2, or one below it, must pass; a row above 1/2 must still fail.
+// submission row at 1/2 (open, rate, k or attained) or below it must pass; a row above 1/2 must still fail. These cases call the
+// same check as the test above (dftRowsHold).
 test('the exact-dft checks pass with a new submission row at 1/2 and fail on a row above 1/2', () => {
   const board = structuredClone(dft) as DftBoard;
-  const pending = {id: 'direct-issue-397', score: '1/2', score_relation: 'strict-upper-bound', k_exponent: '5/2', k_relation: 'endpoint'} as DftRow;
-  board.records.push(pending, {id: 'direct-issue-999', score: '1/2', score_relation: 'strict-upper-bound'});
+  board.records.push({id: 'direct-issue-397', score: '1/2', score_relation: 'strict-upper-bound', k_exponent: '5/2'},
+    {id: 'direct-issue-999', score: '1/2', score_relation: 'strict-upper-bound'}, {id: 'direct-issue-996', score: '1/2', score_relation: 'attained'});
   board.record_metadata['direct-issue-397'] = {site_tier: 'claimed'};
-  noteRowHolds(board);
-  assert.deepEqual(board.records.filter(r => versusHalf(r.score) > 0), []);
-  assert(board.records.every(r => versusHalf(r.score) < 0 || r.score_relation === 'strict-upper-bound'));
-  const above = [...board.records, {id: 'direct-issue-998', score: '5000000000000000000000000000000000000001/10000000000000000000000000000000000000000'}];
-  assert.deepEqual(above.filter(r => versusHalf(r.score) > 0).map(r => r.id), ['direct-issue-998']);
+  dftRowsHold(board);
+  const above = {id: 'direct-issue-998', score: '5000000000000000000000000000000000000001/10000000000000000000000000000000000000000'};
+  assert.throws(() => dftRowsHold({...board, records: [...board.records, above]}), /the note says no row can exceed 1\/2/);
   // The named row must still hold: without it, or with a third key on it, the check fails.
-  assert.throws(() => noteRowHolds({...board, records: board.records.filter(r => r.id !== 'halit-dft-routeb-228')}));
-  assert.throws(() => noteRowHolds({...board, records: board.records.map(r => r.id === 'halit-dft-routeb-228' ? {...r, rate_constant: '6'} : r)}));
+  assert.throws(() => dftRowsHold({...board, records: board.records.filter(r => r.id !== 'halit-dft-routeb-228')}));
+  assert.throws(() => dftRowsHold({...board, records: board.records.map(r => r.id === 'halit-dft-routeb-228' ? {...r, rate_constant: '6'} : r)}));
 });
 
 test('the chat knowledge carries the exact-dft note, and no other board', () => {
