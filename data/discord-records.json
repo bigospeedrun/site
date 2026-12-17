@@ -5837,7 +5837,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-pr-367",
+        "leader": "direct-issue-397",
         "direction": "higher",
         "records": [
           {
@@ -6057,6 +6057,19 @@
             ],
             "bound": "O(n sqrt(log n) e^(2.1676 sqrt(log log n)))",
             "rateConstant": "519740048615551151960180308031282455145/239785618146674173253254217135855210226"
+          },
+          {
+            "id": "direct-issue-397",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Halit Ziya KARTAL"
+            ],
+            "refiledBy": "Refiled by Luka Spinoti",
+            "bound": "O(n sqrt(log n) (log log n)^(5/2 + epsilon))",
+            "kExponent": "5/2",
+            "kRelation": "endpoint"
           },
           {
             "id": "direct-pr-156",
@@ -8669,7 +8682,7 @@
         "slug": "other-contingency-tables",
         "name": "Contingency-table sampling",
         "url": "https://bigospeedrun.com/other/contingency-tables",
-        "leader": "direct-issue-381:10000*d^17",
+        "leader": "direct-issue-394:1288*d^17",
         "table": "other-bounds",
         "direction": "lower",
         "records": [
@@ -8705,6 +8718,17 @@
             ],
             "bound": "gap^(-1) ≤ 10,000d^17",
             "display": "10{,}000d^{17}"
+          },
+          {
+            "id": "direct-issue-394:1288*d^17",
+            "score": "1288*d^17",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Jerry Jiaheng Chen"
+            ],
+            "bound": "gap^(-1) ≤ 1,288d^17",
+            "display": "1{,}288d^{17}"
           }
         ]
       },
@@ -11469,7 +11493,9 @@
     "[\"3sum\",\"direct-issue-390\",\"5910643642189701387655904663837742746551/3249410257927940024502834842568520812309\",\"attained\"]:record",
     "[\"3sum\",\"direct-issue-393\",\"986309958007636821540212360570578176215/542229570997246866534720640876570865493\",\"attained\"]:lean",
     "[\"3sum\",\"direct-issue-393\",\"986309958007636821540212360570578176215/542229570997246866534720640876570865493\",\"attained\"]:record",
-    "[\"other-snaky\",\"direct-issue-389:16\",\"16\",\"attained\"]:lean"
+    "[\"other-snaky\",\"direct-issue-389:16\",\"16\",\"attained\"]:lean",
+    "[\"exact-dft\",\"direct-issue-397\",\"1/2\",\"strict-upper-bound\",\"k endpoint 5/2\"]:lean",
+    "[\"other-contingency-tables\",\"direct-issue-394:1288*d^17\",\"1288*d^17\",\"attained\"]:lean"
   ],
   "deferred": [
     {

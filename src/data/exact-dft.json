@@ -1012,6 +1012,49 @@
       }
     },
     {
+      "id": "direct-issue-397",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "strict-upper-bound",
+      "k_exponent": "5/2",
+      "k_relation": "endpoint",
+      "tier": "verified",
+      "submitted_at": "2026-12-17T15:57:01Z",
+      "spec_version": "1",
+      "title": "LSpinoti direct dft submission",
+      "authors": [
+        {
+          "name": "Halit Ziya KARTAL",
+          "url": "https://github.com/HalitZiyaKARTAL"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/397",
+      "source_commit": "47896b07c31439b15792ca3e6d421cbc111782c2",
+      "artifact": {
+        "path": "sources/direct-issue-397-submission.json",
+        "sha256": "a94b9f250aabde7b561b6621a5fe60e2febcd48f2cd26b7fd708ceeb4dafcbfe"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/397",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-17T15:57:01Z",
+      "site_observed_at": "2026-12-17T18:22:07Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/LSpinoti/dft-bound/blob/47896b07c31439b15792ca3e6d421cbc111782c2/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-17T17:36:34.171048Z",
+        "receipt_path": "sources/direct-issue-397-50111715046-1.json"
+      }
+    },
+    {
       "id": "direct-pr-156",
       "kind": "improvement",
       "score": "31415926535897932384626433/10000000000000000000000000000",
@@ -2366,6 +2409,27 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49345689961",
       "verification": "passed"
     },
+    "direct-issue-397": {
+      "checked_at": "2026-12-17",
+      "source_url": "https://github.com/LSpinoti/dft-bound/blob/47896b07c31439b15792ca3e6d421cbc111782c2/Submission.lean",
+      "repo": "LSpinoti/dft-bound",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "publication_date": "2026-12-17T15:57:01Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/397",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "This is Halit Ziya KARTAL's v9 algorithm and Lean proof (PR 367), of work \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^{5/2+\\varepsilon})\\) for every \\(\\varepsilon\\gt 0\\) for the exact Fourier transform; PR 367 was scored at the rate \\(C=\\frac{1}{10000}\\). Luka Spinoti added a sharper explicit remainder (Race.refined, not scored); 18 of the 26 v9 files are unchanged. OpenAI Codex assisted.",
+      "refiled_by": "Refiled by Luka Spinoti",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50111715046",
+      "verification": "passed"
+    },
     "direct-pr-156": {
       "checked_at": "2026-12-17",
       "source_url": "https://github.com/bigospeedrun/verifier/blob/da94a2a6f593caa1f534f1ab1c84b88ff5d74906/submissions/dft/halitziyakartal-halitziyav6-pi/Submission.lean",
@@ -2765,5 +2829,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-17T17:21:24Z"
+  "updated_at": "2026-12-17T18:22:07Z"
 }
