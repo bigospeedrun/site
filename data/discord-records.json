@@ -5837,7 +5837,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-issue-397",
+        "leader": "direct-pr-398",
         "direction": "higher",
         "records": [
           {
@@ -6237,6 +6237,22 @@
               "Halit Ziya KARTAL"
             ],
             "bound": "O(n log^(1 - 0.001959540039) n)"
+          },
+          {
+            "id": "direct-pr-398",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Claimed",
+            "authors": [
+              "Halit Ziya KARTAL"
+            ],
+            "bound": "O(n sqrt(log n) (log log n)^(1 + epsilon))",
+            "kExponent": "1",
+            "kRelation": "endpoint",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-18T09:51:11Z"
+            }
           },
           {
             "id": "direct-pr-40",
@@ -11669,6 +11685,14 @@
       "slug": "exact-dft",
       "authors": [
         "Luka Spinoti"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"exact-dft\",\"direct-pr-398\",\"1/2\",\"strict-upper-bound\",\"k endpoint 1\"]:record",
+      "slug": "exact-dft",
+      "authors": [
+        "Halit Ziya KARTAL"
       ],
       "hold": true
     }

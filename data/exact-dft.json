@@ -1737,6 +1737,44 @@
       }
     },
     {
+      "id": "direct-pr-398",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "strict-upper-bound",
+      "k_exponent": "1",
+      "k_relation": "endpoint",
+      "tier": "claimed",
+      "submitted_at": "2026-12-18T09:51:11Z",
+      "spec_version": "1",
+      "title": "HalitZiyaKARTAL direct dft submission",
+      "authors": [
+        {
+          "name": "HalitZiyaKARTAL",
+          "url": "https://github.com/HalitZiyaKARTAL"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/pull/398",
+      "source_commit": "711db82178af98beddcb5a8b2be5a0ec9388b075",
+      "artifact": {
+        "path": "sources/direct-pr-398-submission.json",
+        "sha256": "ea23adbbd61dbbe10598faece0a48727d9a18f1c4714268f9757e8d8ea3a061c"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/pull/398",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-18T09:51:11Z",
+      "site_observed_at": "2026-12-18T10:20:03Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bigospeedrun/verifier/tree/711db82178af98beddcb5a8b2be5a0ec9388b075/submissions/dft/halitziyakartal-halitziyav10-logception2"
+      }
+    },
+    {
       "id": "direct-pr-40",
       "kind": "improvement",
       "score": "26159999/10000000000",
@@ -2748,6 +2786,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39746589640",
       "verification": "passed"
     },
+    "direct-pr-398": {
+      "checked_at": "2026-12-18",
+      "source_url": "https://github.com/bigospeedrun/verifier/tree/711db82178af98beddcb5a8b2be5a0ec9388b075/submissions/dft/halitziyakartal-halitziyav10-logception2",
+      "repo": "bigospeedrun/verifier",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "publication_date": "2026-12-18T09:51:11Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/398",
+      "direct_submission": true,
+      "route": "pull_request",
+      "verification": "pending"
+    },
     "direct-pr-40": {
       "checked_at": "2026-12-18",
       "source_url": "https://github.com/bigospeedrun/verifier/blob/cf335b916babec40d3424b0b4199b98f0741a939/submissions/dft/halitziyakartal-halitziyav3-tensor/Submission.lean",
@@ -2829,5 +2885,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-18T00:22:29Z"
+  "updated_at": "2026-12-18T10:20:03Z"
 }
