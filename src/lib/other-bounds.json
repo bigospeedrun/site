@@ -5648,6 +5648,66 @@
             "terms": "2277",
             "coefficient": "<2^2578"
           }
+        },
+        {
+          "author": "Elliot Glazer",
+          "handle": "z-in-q-version-19",
+          "agent": true,
+          "value": "250",
+          "display": "250",
+          "date": "2026-11-17T03:34:35Z",
+          "dateSource": "https://github.com/elliotglazer/diophantine-z-q/commit/86b83260525aadc6cfa616fe78e4fa0746d2e9b6",
+          "dateKind": "first-stated",
+          "url": "https://github.com/elliotglazer/diophantine-z-q/blob/86b83260525aadc6cfa616fe78e4fa0746d2e9b6/research/version19/construction/plain-text/quartic250-decimal.txt",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Version 19 of the manuscript in Elliot Glazer's repository gives this explicit quartic at the fixed parameter N = 10220. The repository's credits say: “Its explicit 250-coordinate construction is due to Gemini Carbon, building on Brox's additive-detector framework.” Gemini Carbon is an AI model. Degree 4, 3,362 nonzero terms, largest absolute coefficient of 6,483 bits, integer content 1, and all 250 variables occur. We recomputed the number of terms, the variables that occur, the degree and the largest coefficient from the public plain-text polynomial. It keeps the arithmetic inputs of the manuscript, which this row does not check. The time shown is the commit that first published the polynomial, on the branch that became Version 19.",
+          "authors": [
+            {
+              "name": "Elliot Glazer",
+              "url": "https://github.com/elliotglazer",
+              "login": "elliotglazer"
+            }
+          ],
+          "proofScope": "A written proof in a manuscript, with no human review yet. The repository's checks cover the transformations and the expansion of the polynomial, not the arithmetic argument. No Lean proof.",
+          "bound": "250\\text{ variables}",
+          "measures": {
+            "degree": "4",
+            "variables": "250",
+            "terms": "3362",
+            "coefficient": "<2^6483"
+          }
+        },
+        {
+          "author": "Elliot Glazer",
+          "handle": "z-in-q-version-20",
+          "agent": true,
+          "value": "247",
+          "display": "247",
+          "date": "2026-11-17T09:37:58Z",
+          "dateSource": "https://github.com/elliotglazer/diophantine-z-q/commit/6499345ce698dd3c67509fac9241c754cd97b907",
+          "dateKind": "first-stated",
+          "url": "https://github.com/elliotglazer/diophantine-z-q/blob/6499345ce698dd3c67509fac9241c754cd97b907/research/version20/construction/inputs/carbon/tables/explicit247/quartic247-decimal.txt",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Version 20 of the manuscript in Elliot Glazer's repository gives this explicit quartic. The repository's credits say: “Version 20's explicit 247-variable construction is due to Gemini 4 Carbon, building on José Brox's construction and the retained Version 19 arithmetic proof.” Gemini 4 Carbon is an AI model. Degree 4, 3,385 nonzero terms, largest absolute coefficient of 73,780 bits, integer content 1, and all 247 variables occur. We recomputed the number of terms, the variables that occur, the degree and the largest coefficient from the public plain-text polynomial. It keeps the arithmetic inputs of the manuscript, which this row does not check. The time shown is the commit that first published the polynomial, on the branch that became Version 20.",
+          "authors": [
+            {
+              "name": "Elliot Glazer",
+              "url": "https://github.com/elliotglazer",
+              "login": "elliotglazer"
+            }
+          ],
+          "proofScope": "A written proof in a manuscript, with no human review yet. The repository's checks cover the transformations and the expansion of the polynomial, not the arithmetic argument. No Lean proof.",
+          "bound": "247\\text{ variables}",
+          "measures": {
+            "degree": "4",
+            "variables": "247",
+            "terms": "3385",
+            "coefficient": "<2^73780"
+          }
         }
       ],
       "repos": [
