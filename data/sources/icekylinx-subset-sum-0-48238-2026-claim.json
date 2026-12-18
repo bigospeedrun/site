@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-18T02:11:15Z",
+  "repo": "icekylinx/math-research",
+  "source_commit": "1e58f6760e647f114049f8458406b17bcf9c6fea",
+  "source_url": "https://hexagonmath.org/2612.03304v1",
+  "publication_date": "2026-12-17T23:28:22Z",
+  "publication_date_basis": "Hexagon datePublished of version 1 (2026-12-17 23:28:22; the page shows no time zone, read as UTC). The repository commits of the paper (1a3e8799, 1e58f676) came later, on 2026-12-18.",
+  "score": "24119/50000",
+  "theorem": "Theorem 1.1 (Exact counting)",
+  "model_check": "Theorem 1.1: for arbitrary signed integers, one uniform randomized algorithm returns the number of indexed subsets with sum t, with probability at least 2/3, in O*(2^(0.48238n)) bit operations per run. O* hides factors polynomial in n and the input length L, and for every fixed polynomial bound on L the bound holds without the star. The model is random access with polynomial bit costs for arithmetic and addresses. Section 6 caps the records of every run, so the bound holds for every random outcome. A count decides the problem (positive or zero). The rate certificate (Appendix A) uses T = 0.48237895, below 0.48238. Source comparison, not a proof check; the model line points to our Subset Sum page.",
+  "files_not_copied": "Source files are not copied here: only SHA-256 and Git blob ids of the files of preprints/exact-subset-sum-counting at the pinned commit. main.tex and anc/verify.py are byte-equal to the two files of the Hexagon source archive of 2612.03304v1.",
+  "files": {
+    "README.md": {
+      "sha256": "9f32a29943ab5c5067eb4e9947682fedf407b72e479382d3736fad7426863fcf",
+      "git_blob": "417bcec944affd519c8621e97e901d194360e859"
+    },
+    "v1/paper.pdf": {
+      "sha256": "87cbf4fcf74ab7a0ca1adf94b5989ad8363da41a44247aef48fd1f77be7c03e8",
+      "git_blob": "843bed8823167bc0566d7d7910f6cbd519fdee83"
+    },
+    "v1/source/main.tex": {
+      "sha256": "91e750e4ebb96ae39f8a3b4374dee30488632b1566bb7e1b718e247d2e1f2f8f",
+      "git_blob": "5761f223737e67fae7e97391b3fdf4b2c4c2985b"
+    },
+    "v1/source/anc/verify.py": {
+      "sha256": "3389f5594f1448b88ca4293a7cf64f0f1a7341e5c95785ffab66a61953659aed",
+      "git_blob": "b41d7736340677594c3e344c3fa7378a81f080a3"
+    }
+  },
+  "verification": "Written proof in an 11-page preprint, not peer reviewed. anc/verify.py (standard library only) checks the rate inequalities of Appendix A in exact rational arithmetic; we read it as text and did not run it. No Lean proof, no outside review, and we did not rerun anything. The paper says that the author used OpenAI's GPT-6.3 Astra to develop and review the proofs. Hexagon labels the text primarily AI-generated, and says that no part of it has been checked and understood by a human.",
+  "credits": "Yilin Liu (icekylinx). The paper takes its random-phase checksums and alias subtraction from OpenAI's Subset Sum paper and its phase trace from the author's own draft of November 2026, and develops the sparse-mask ideas of Annanay Kapila and Jennifer Voitle. The paper says that the author used OpenAI's GPT-6.3 Astra to develop and review the proofs. Hexagon labels the text primarily AI-generated, and says that no part of it has been checked and understood by a human."
+}
