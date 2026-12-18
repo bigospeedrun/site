@@ -3741,14 +3741,14 @@
           "handle": "song-yue-168",
           "value": "168",
           "display": "168",
-          "date": "2026-12-13",
-          "dateSource": "https://eprint.iacr.org/2026/3342",
+          "date": "2026-12-13T08:15:25Z",
+          "dateSource": "https://hexagonmath.org/2612.01611v1",
           "dateKind": "first-stated",
           "url": "https://eprint.iacr.org/2026/3342",
           "lean": false,
           "leanNote": "No.",
           "evidence": "claimed",
-          "note": "Preprint 2026/3342 in the Cryptology ePrint Archive, received 13 December 2026. It lowers the authors' own 176. The archive records no refereeing. The 158 paper's reference list dates it 12 December; we use the archive's own date.",
+          "note": "Preprint 2026/3342 in the Cryptology ePrint Archive, received 13 December 2026. It lowers the authors' own 176. The archive records no refereeing. The same authors also posted the 168 bound on Hexagon as hexagon:2612.01611v1; the time shown is that first Hexagon version, because the archive's date has no time of day. The 158 paper's reference list dates it 12 December.",
           "authors": [
             {
               "name": "Zhao Song"
@@ -3757,7 +3757,7 @@
               "name": "Song Yue"
             }
           ],
-          "proofScope": "A written proof in a preprint. No Lean proof is supplied. The archive refuses our requests for the PDF, so the bound, the authors and the date come from its record alone; the date is the received date, which carries no time of day.",
+          "proofScope": "A written proof in a preprint. No Lean proof is supplied. The archive refuses our requests for the PDF, so the bound and the authors come from its record and from the Hexagon record; the time comes from Hexagon.",
           "bound": "H_1\\le 168"
         },
         {
@@ -3783,6 +3783,29 @@
           ],
           "proofScope": "A written proof in a preprint. No Lean proof is supplied.",
           "bound": "H_1\\le 160"
+        },
+        {
+          "author": "Elliot Glazer",
+          "handle": "elliotglazer",
+          "agent": true,
+          "value": "158",
+          "display": "158",
+          "date": "2026-12-14T21:57:49Z",
+          "dateSource": "https://github.com/elliotglazer/astra-6-3-math/commit/d21c28aae571a3a0206c0386985c204e3e8af0ed",
+          "dateKind": "first-stated",
+          "url": "https://github.com/elliotglazer/astra-6-3-math/blob/d21c28aae571a3a0206c0386985c204e3e8af0ed/prime-gaps/manuscript/prime-gaps.pdf",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Release v2.0.0 of the paper “Prime gaps of at most 158” in Elliot Glazer's repository astra-6-3-math, the unconditional edition. It proves that infinitely many pairs of consecutive primes differ by at most 158. Release v1.0.0 (12 December 2026) gave the same bound under an unproved hybrid large sieve estimate, so it is not a row; Appendix D of v2.0.0 proves that estimate. The paper says: “GPT-6.3 Astra produced the proposed argument, manuscript and computations. Codex assisted with revisions and verification, including the proof in Appendix D. Elliot Glazer directed the project and claims no mathematical credit.” The time shown is the push that made the release public, about 37 hours before the 158 of Zhao Song and Song Yue; the release commit is 15 minutes earlier.",
+          "authors": [
+            {
+              "name": "Elliot Glazer",
+              "url": "https://github.com/elliotglazer"
+            }
+          ],
+          "proofScope": "A written proof in a manuscript in a GitHub repository. GPT-6.3 Astra and Claude Fable 5.2 accepted it in the repository's internal review; the repository says that human expert review and formal verification are still open. No Lean proof.",
+          "bound": "H_1\\le 158"
         },
         {
           "author": "Zhao Song and Song Yue",
@@ -3933,7 +3956,7 @@
           "note": "The Lean development for the 182 paper. The README says that the result is conditional and lists the premises: 262 integral inequalities, three finite-field estimates and a local Fourier proposition."
         }
       ],
-      "bestHandle": "song-yue-158"
+      "bestHandle": "elliotglazer"
     },
     {
       "slug": "critical-line-zeros",
