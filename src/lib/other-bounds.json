@@ -5285,6 +5285,62 @@
             "terms": "<2^2192",
             "coefficient": "<2^(2^99)"
           }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-138",
+          "value": "138",
+          "display": "138",
+          "date": "2026-12-07T20:09:15Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/f4705766b5ff5336440221dc1be428cc641a98fa",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/f4705766b5ff5336440221dc1be428cc641a98fa/computation/three_label_specified138_balanced_20261207/README.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives this as its balanced 138-variable specified quartic. Its README says the package upgrades Carbon's 141-variable quartic with a six-channel invertible 193-power coordinate balancing, which lowers the largest absolute coefficient from 413 to 319 bits at the same effective endpoint. Degree 4, 2,252 nonzero terms, largest absolute coefficient of 319 bits, integer content 1, and all 138 variables occur. We recomputed the number of terms, the variables that occur, the degree and the largest coefficient from the public table. The construction keeps the arithmetic inputs of the repository's 142-variable construction, which this row does not check. The time shown is the commit that published it.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A construction in a repository package, with no human review yet, conditional on the arithmetic inputs its README names. The repository's checks cover the algebra and the coefficient table, not the arithmetic. No Lean proof.",
+          "bound": "138\\text{ variables}",
+          "measures": {
+            "degree": "4",
+            "variables": "138",
+            "terms": "2252",
+            "coefficient": "<2^319"
+          }
+        },
+        {
+          "author": "Gigabyte0x1337",
+          "handle": "gigabyte0x1337-138",
+          "value": "138",
+          "display": "138",
+          "date": "2026-12-18T15:17:13Z",
+          "dateSource": "https://github.com/Gigabyte0x1337/diophantine-z-q-quartic",
+          "dateKind": "first-stated",
+          "url": "https://github.com/Gigabyte0x1337/diophantine-z-q-quartic/blob/233a7e96b371ca3977051e3c091951eaf005da2b/README.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's balanced 138-variable quartic of the row below is the base; this row keeps all 138 of its variables and its degree, and lowers the two tie-breakers. The repository replaces a repeated calculation by the difference of two residuals before squaring, with scalings, row operations and shears recorded in a certificate, so the rational witnesses correspond one to one with the base at the fixed parameter N = 8. Degree 4, 2,059 nonzero terms (193 fewer), largest absolute coefficient of 314 bits, integer content 1. We recomputed the number of terms, the variables that occur, the degree and the largest coefficient from the public table. Its upstream.txt and source.json are byte-identical to Brox's files at his commit, which we checked by SHA-256. The construction keeps the arithmetic inputs of the repository's 142-variable construction, which this row does not check. The repository says the work is by Gigabyte0x1337 with OpenAI Codex.",
+          "authors": [
+            {
+              "name": "Gigabyte0x1337",
+              "url": "https://github.com/Gigabyte0x1337"
+            }
+          ],
+          "proofScope": "An algebraic equivalence with Jose Brox's construction, stated in the repository with two exact coefficient checks, and no human review yet. We read the files and recomputed the counts; we ran nothing from the repository. The equivalence is at the fixed parameter N = 8. It inherits the arithmetic inputs of the base and adds none. No Lean proof.",
+          "bound": "138\\text{ variables}",
+          "measures": {
+            "degree": "4",
+            "variables": "138",
+            "terms": "2059",
+            "coefficient": "<2^314"
+          }
         }
       ],
       "repos": [
@@ -5309,7 +5365,7 @@
           "note": "Elliot Glazer's draft that fixes \\(A=149^{2\\cdot\\mathrm{BB}(2^{1000})+1}\\), from site issue 23. Its quartic is not ranked, because no program known to halt gives its coefficients."
         }
       ],
-      "bestHandle": "josebrox-257",
+      "bestHandle": "gigabyte0x1337-138",
       "rankBy": [
         "degree",
         "variables",

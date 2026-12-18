@@ -100,7 +100,7 @@ export function otherChart(family: Family, reviewed: (claim: object) => boolean,
     const author = claim.authors[0] as Author | undefined;
     // Preserve day-only publications so the tooltip cannot invent a midnight time.
     const date = /^\d{4}-\d{2}-\d{2}$/.test(claim.date) ? claim.date : new Date(claim.date).toISOString();
-    return [{id: ids[i], repoId: i, score: scores[i]!, level: shownLevel(claim, reviewed(claim)), time: Date.parse(date), date,
+    return [{id: ids[i], repoId: i, score: scores[i]!, ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim, reviewed(claim)), time: Date.parse(date), date,
       author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), url: claim.url,
       isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
   });

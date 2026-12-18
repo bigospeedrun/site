@@ -11,6 +11,9 @@ export interface ChartEntry {
  date: string; author: string; boundHtml: string; url: string; isBreakthrough?: boolean; assisted?: boolean;
  // The first author's avatar path, or initials when the author has no personal GitHub avatar.
  avatar?: string; initials?: string;
+ // The row's position in the table, set only on a board ranked by measures (rankBy, other-chart.ts). The chart plots
+ // the first measure alone, so two rows can tie there while the table separates them by the later measures.
+ tableRank?: number;
 }
 
 // The chart's y value of a score. Most boards plot the score itself. 'bands' is the integer factoring scale (Lead and
@@ -56,7 +59,12 @@ export function chartRecords(entries: ChartEntry[], levels: Set<string>, higher:
  for (let i=0;i<ordered.length;i++) {
   seen.push(ordered[i]);
   if(ordered[i+1]?.time===ordered[i].time)continue;
-  const best=ranked(seen,higher?'higher-is-better':'lower-is-better',e=>e.level)[0].record;
+  const order=ranked(seen,higher?'higher-is-better':'lower-is-better',e=>e.level);
+  // On a board ranked by measures the plotted number is the first measure only, so entries the generic ranking cannot
+  // separate (an equal score at one evidence level) must follow the table, which reads the later measures. Without
+  // this the line would end at the earlier of two equal scores and name the wrong leader (Lead, 2026-12-18, Z in Q).
+  const tied=order.filter(e=>e.rank===order[0].rank).map(e=>e.record);
+  const best=tied.reduce((a,b)=>b.tableRank!==undefined&&a.tableRank!==undefined&&b.tableRank<a.tableRank?b:a,order[0].record);
   if(best.id!==result.at(-1)?.id)result.push(best);
  }
  return result;
