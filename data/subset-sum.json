@@ -372,6 +372,54 @@
       "source_commit": "d3217642435a3102205370e9abaa2c8ca7251de7"
     },
     {
+      "id": "icekylinx-subset-sum-0-48238-2026",
+      "kind": "improvement",
+      "score": "24119/50000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-17T23:28:22Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-12-17T23:28:22Z",
+      "site_observed_at": "2026-12-18T02:11:15Z",
+      "source": {
+        "kind": "paper",
+        "url": "https://hexagonmath.org/2612.03304v1"
+      },
+      "spec_version": "1",
+      "title": "Yilin Liu exact-counting Subset Sum in time O(2^(0.48238n))",
+      "authors": [
+        {
+          "name": "Yilin Liu",
+          "url": "https://github.com/icekylinx"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026",
+        "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/archive/subset-sum/problems/subset-sum-exact-counting/proof.md",
+        "https://hexagonmath.org/2610.00261v1",
+        "https://hexagonmath.org/2611.00558v1"
+      ],
+      "submission_url": "https://github.com/icekylinx/math-research/tree/1e58f6760e647f114049f8458406b17bcf9c6fea/preprints/exact-subset-sum-counting/v1",
+      "artifact": {
+        "path": "sources/icekylinx-subset-sum-0-48238-2026-claim.json",
+        "sha256": "52d29c933ad7e2d08e366cb2b230f8cef0e35a6efce42db72a6ab7cbfabfca01"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/icekylinx/math-research/blob/1e58f6760e647f114049f8458406b17bcf9c6fea/preprints/exact-subset-sum-counting/v1/paper.pdf",
+        "theorem": "Theorem 1.1 (Exact counting)",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "written-proof-running-time",
+          "statement": "The count and the running time rest on the written proof. Its steps use no result of the OpenAI paper, the author's November draft or the Kapila and Voitle proofs. Outside its own proofs, it cites only published facts: prime density (Rosser and Schoenfeld) and gamma and beta identities (DLMF). Its certificate checks the rate inequalities of Appendix A only, and we did not run it. No Lean proof. No site rerun.",
+          "source_url": "https://github.com/icekylinx/math-research/blob/1e58f6760e647f114049f8458406b17bcf9c6fea/preprints/exact-subset-sum-counting/v1/paper.pdf",
+          "status": "unverified"
+        }
+      ],
+      "source_commit": "1e58f6760e647f114049f8458406b17bcf9c6fea"
+    },
+    {
       "id": "direct-issue-226",
       "kind": "improvement",
       "score": "9999/20000",
@@ -570,54 +618,6 @@
         "checked_at": "2026-12-12T17:55:11.933826Z",
         "receipt_path": "sources/direct-issue-345-48999654710-1.json"
       }
-    },
-    {
-      "id": "icekylinx-subset-sum-0-48238-2026",
-      "kind": "improvement",
-      "score": "24119/50000",
-      "score_relation": "attained",
-      "tier": "claimed",
-      "submitted_at": "2026-12-17T23:28:22Z",
-      "upstream_status": "not-applicable",
-      "upstream_status_at": "2026-12-17T23:28:22Z",
-      "site_observed_at": "2026-12-18T02:11:15Z",
-      "source": {
-        "kind": "paper",
-        "url": "https://hexagonmath.org/2612.03304v1"
-      },
-      "spec_version": "1",
-      "title": "Yilin Liu exact-counting Subset Sum in time O(2^(0.48238n))",
-      "authors": [
-        {
-          "name": "Yilin Liu",
-          "url": "https://github.com/icekylinx"
-        }
-      ],
-      "predecessors": [
-        "https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026",
-        "https://github.com/icekylinx/math-research/blob/96d8506e49b6f2d78ed1f645b22881a5b89b39fa/archive/subset-sum/problems/subset-sum-exact-counting/proof.md",
-        "https://hexagonmath.org/2610.00261v1",
-        "https://hexagonmath.org/2611.00558v1"
-      ],
-      "submission_url": "https://github.com/icekylinx/math-research/tree/1e58f6760e647f114049f8458406b17bcf9c6fea/preprints/exact-subset-sum-counting/v1",
-      "artifact": {
-        "path": "sources/icekylinx-subset-sum-0-48238-2026-claim.json",
-        "sha256": "52d29c933ad7e2d08e366cb2b230f8cef0e35a6efce42db72a6ab7cbfabfca01"
-      },
-      "evidence": {
-        "paper_url": "https://github.com/icekylinx/math-research/blob/1e58f6760e647f114049f8458406b17bcf9c6fea/preprints/exact-subset-sum-counting/v1/paper.pdf",
-        "theorem": "Theorem 1.1 (Exact counting)",
-        "certificate_path": null
-      },
-      "dependencies": [
-        {
-          "id": "written-proof-running-time",
-          "statement": "The count and the running time rest on the written proof. Its steps use no result of the OpenAI paper, the author's November draft or the Kapila and Voitle proofs. Outside its own proofs, it cites only published facts: prime density (Rosser and Schoenfeld) and gamma and beta identities (DLMF). Its certificate checks the rate inequalities of Appendix A only, and we did not run it. No Lean proof. No site rerun.",
-          "source_url": "https://github.com/icekylinx/math-research/blob/1e58f6760e647f114049f8458406b17bcf9c6fea/preprints/exact-subset-sum-counting/v1/paper.pdf",
-          "status": "unverified"
-        }
-      ],
-      "source_commit": "1e58f6760e647f114049f8458406b17bcf9c6fea"
     }
   ],
   "record_metadata": {
@@ -793,6 +793,30 @@
       "credits": "Mathing Lab 61 (github.com/yoits9090/mathing), with a temporary GPT-6 Luna helper credited in the text for the audit of the proof transfer. Uses Jennifer Voitle's asymmetric filter, numerical certificate and self-contained written proof, Annanay Kapila's construction, and OpenAI's isolation, alias and checksum algorithm; Joshua Wharton and Yanni Bills refined the same construction earlier.",
       "credit_note": "Mathing Lab 61 retunes four rational constants of Jennifer Voitle's single-filter Subset Sum proof, which builds on Annanay Kapila's construction and OpenAI's algorithm, and adds a second-moment checker. The text credits a temporary GPT-6 Luna helper for an audit. Joshua Wharton and Yanni Bills refined the same construction earlier."
     },
+    "icekylinx-subset-sum-0-48238-2026": {
+      "checked_at": "2026-12-18",
+      "source_url": "https://github.com/icekylinx/math-research/blob/1e58f6760e647f114049f8458406b17bcf9c6fea/preprints/exact-subset-sum-counting/v1/paper.pdf",
+      "repo": "icekylinx/math-research",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof, not peer reviewed (Hexagon 2612.03304v1, 11 pages). The paper says that the author used OpenAI's GPT-6.3 Astra to develop and review the proofs. Hexagon labels the text primarily AI-generated, and says that no part of it has been checked and understood by a human. A certificate checks the rate inequalities in exact rational arithmetic; we did not run it. No Lean proof. No Big O Speedrun proof check. Evidence remains Claimed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "comparison_status": "Theorem 1.1: for arbitrary signed integers, one uniform randomized algorithm returns the number of indexed subsets with sum t, with probability at least 2/3, in O*(2^(0.48238n)) bit operations per run. O* hides factors polynomial in n and the input length L, and for every fixed polynomial bound on L the bound holds without the star. The model is random access with polynomial bit costs for arithmetic and addresses. Section 6 caps the records of every run, so the bound holds for every random outcome. A count decides the problem (positive or zero). The rate certificate (Appendix A) uses T = 0.48237895, below 0.48238. Source comparison, not a proof check; the model line points to our Subset Sum page.",
+      "scope": "Randomized algorithm, correct with probability at least 2/3, worst case over random outcomes; arbitrary signed integers of polynomial bit length. It counts the solutions, which decides Subset Sum.",
+      "exact_statement": "Exact counting for Subset Sum on arbitrary signed integers in O*(2^(0.48238n)) bit operations per run, correct with probability at least 2/3 (Theorem 1.1); O(2^(0.48238n)) for every fixed polynomial bound on the input length.",
+      "score_interpretation": "Attained exponent 0.48238 = 24119/50000, the paper's stated value; its certificate uses T = 0.48237895.",
+      "publication_date_precision": "date-time",
+      "publication_date": "2026-12-17T23:28:22Z",
+      "publication_source_url": "https://hexagonmath.org/2612.03304v1",
+      "publication_date_role": "Hexagon publication of version 1 (the page shows no time zone, read as UTC)",
+      "listing_status": "research-draft",
+      "open_race": false,
+      "license_status": "Paper CC BY 4.0 (README and Hexagon page); files are not copied, only their hashes",
+      "credits": "Yilin Liu (icekylinx). The paper takes its random-phase checksums and alias subtraction from OpenAI's Subset Sum paper and its phase trace from the author's own draft of November 2026, and develops the sparse-mask ideas of Annanay Kapila and Jennifer Voitle. The paper says that the author used OpenAI's GPT-6.3 Astra to develop and review the proofs. Hexagon labels the text primarily AI-generated, and says that no part of it has been checked and understood by a human.",
+      "credit_note": "Agent-assisted: Yilin Liu, with GPT-6.3 Astra, which the paper credits with developing and reviewing the proofs. Hexagon labels the text primarily AI-generated, with no part checked and understood by a human. Published 2026-12-17. The exponent falls to 0.48238, from the 0.48757457 of Mathing Lab 61: the algorithm counts the solutions modulo a random prime, then subtracts those whose integer sum is not the target."
+    },
     "direct-issue-226": {
       "checked_at": "2026-12-18",
       "source_url": "https://github.com/pompompur-in/subset-sum-lean/blob/a7c2c63e3f3017e8f011d6f061f93adc6bffd947/Submission.lean",
@@ -873,31 +897,7 @@
       "credit_note": "OpenAI's algorithm from its paper \"Subset Sum in Time \\(O(2^{0.49n})\\)\" of 4 October 2026, in the Lean formalization by 4latte and Chiikabu Labs (verifier issue 226), with its parameters retuned for the exponent \\(4941/10000\\): target 0.494, a wider alias block, blocks of size \\(n/50\\) and re-optimized score tables. It is below the Lean Verified 0.49990477 of issue 265, whose sharper time analysis by emre9690 the proof cites. Claude Duet by Anthropic assisted.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48999654710",
       "verification": "passed"
-    },
-    "icekylinx-subset-sum-0-48238-2026": {
-      "checked_at": "2026-12-18",
-      "source_url": "https://github.com/icekylinx/math-research/blob/1e58f6760e647f114049f8458406b17bcf9c6fea/preprints/exact-subset-sum-counting/v1/paper.pdf",
-      "repo": "icekylinx/math-research",
-      "site_badge": false,
-      "eligible_for_record": true,
-      "proof_status": "Written proof, not peer reviewed (Hexagon 2612.03304v1, 11 pages). The paper says that the author used OpenAI's GPT-6.3 Astra to develop and review the proofs. Hexagon labels the text primarily AI-generated, and says that no part of it has been checked and understood by a human. A certificate checks the rate inequalities in exact rational arithmetic; we did not run it. No Lean proof. No Big O Speedrun proof check. Evidence remains Claimed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
-      "comparison_key": "subset-sum/randomized-word-ram/v1",
-      "comparison_status": "Theorem 1.1: for arbitrary signed integers, one uniform randomized algorithm returns the number of indexed subsets with sum t, with probability at least 2/3, in O*(2^(0.48238n)) bit operations per run. O* hides factors polynomial in n and the input length L, and for every fixed polynomial bound on L the bound holds without the star. The model is random access with polynomial bit costs for arithmetic and addresses. Section 6 caps the records of every run, so the bound holds for every random outcome. A count decides the problem (positive or zero). The rate certificate (Appendix A) uses T = 0.48237895, below 0.48238. Source comparison, not a proof check; the model line points to our Subset Sum page.",
-      "scope": "Randomized algorithm, correct with probability at least 2/3, worst case over random outcomes; arbitrary signed integers of polynomial bit length. It counts the solutions, which decides Subset Sum.",
-      "exact_statement": "Exact counting for Subset Sum on arbitrary signed integers in O*(2^(0.48238n)) bit operations per run, correct with probability at least 2/3 (Theorem 1.1); O(2^(0.48238n)) for every fixed polynomial bound on the input length.",
-      "score_interpretation": "Attained exponent 0.48238 = 24119/50000, the paper's stated value; its certificate uses T = 0.48237895.",
-      "publication_date_precision": "date-time",
-      "publication_date": "2026-12-17T23:28:22Z",
-      "publication_source_url": "https://hexagonmath.org/2612.03304v1",
-      "publication_date_role": "Hexagon publication of version 1 (the page shows no time zone, read as UTC)",
-      "listing_status": "research-draft",
-      "open_race": false,
-      "license_status": "Paper CC BY 4.0 (README and Hexagon page); files are not copied, only their hashes",
-      "credits": "Yilin Liu (icekylinx). The paper takes its random-phase checksums and alias subtraction from OpenAI's Subset Sum paper and its phase trace from the author's own draft of November 2026, and develops the sparse-mask ideas of Annanay Kapila and Jennifer Voitle. The paper says that the author used OpenAI's GPT-6.3 Astra to develop and review the proofs. Hexagon labels the text primarily AI-generated, and says that no part of it has been checked and understood by a human.",
-      "credit_note": "Agent-assisted: Yilin Liu, with GPT-6.3 Astra, which the paper credits with developing and reviewing the proofs. Hexagon labels the text primarily AI-generated, with no part checked and understood by a human. Published 2026-12-17. The exponent falls to 0.48238, from the 0.48757457 of Mathing Lab 61: the algorithm counts the solutions modulo a random prime, then subtracts those whose integer sum is not the target."
     }
   },
-  "updated_at": "2026-12-18T00:22:29Z"
+  "updated_at": "2026-12-18T02:34:44Z"
 }
