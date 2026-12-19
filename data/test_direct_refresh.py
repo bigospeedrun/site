@@ -1296,6 +1296,19 @@ class RefreshTests(unittest.TestCase):
         long_c=dict(clz,bound=str(10**30+7)+'/'+str(10**31+3))
         listed=r.other_claims({'direct-issue-271':dict(route='issue',item=self.issue(271),submission=long_c,verification=proof)},{},{})['other-critical-line-zeros']['claims']
         self.assertEqual(listed[0]['display'],'\\approx1\\cdot10^{-1}')
+        # Union-closed sets (task 66e56b49): the constant c, higher is better. The display is the decimal of the row's hand
+        # claims, rounded down to at most 14 places (approx when the rounding lost a digit); the proof scope names
+        # formal-conjectures' union_closed.variants.yu.
+        uc=dict(sub,problem='union-closed',bound='1196/3125')
+        listed=r.other_claims({'direct-issue-410':dict(route='issue',item=self.issue(410),submission=uc,verification=proof)},{},{})['other-union-closed']['claims']
+        self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),
+                         ('direct-issue-410','1196/3125','0.38272','c\\ge 0.38272'))
+        self.assertTrue(listed[0]['proofScope'].startswith("The verifier checked Race.bound, formal-conjectures' union_closed.variants.yu "
+                                                           'with the constant 1196/3125 and IsUnionClosed in our namespace, at commit '))
+        for bound,shown,display in [('1/3','0.33333333333333','\\approx0.33333333333333'),('1/2','0.5','0.5'),
+                                    ('18714460000/46299933333','0.40420058200518','\\approx0.40420058200518'),
+                                    ('19117/50000','0.38234','0.38234')]:
+            with self.subTest(bound=bound):self.assertEqual(r.decimal_down(bound,14),(shown,display))
         # Contingency-table sampling (verifier #321): the constant A of gap^-1 <= A d^17, lower is better. The display has the
         # A d^p form of the row's claims (80{,}000d^{17}), so src/lib/other-rank.ts ranks it by p, then A; A is rounded up.
         ct=dict(sub,problem='contingency-tables',bound='20400')

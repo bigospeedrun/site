@@ -408,6 +408,47 @@ class DirectImportTests(unittest.TestCase):
         # is the weakest bound of the range.
         self.assertEqual((gate.range_end('critical-line-zeros'),gate.open_rank('critical-line-zeros')),(0,-1))
 
+    def test_union_closed_target_and_reviewed_statement(self):
+        # Task 66e56b49: the constant c of formal-conjectures' union_closed.variants.yu, 0 < c <= 1/2, higher is better. The
+        # maintainer runs (#402 to #406) are test_only and never imported, so there is no receipt to pin; the target bytes
+        # come from the reviewed statement and the verifier's own generator.
+        trust=json.loads((FIXTURES.parent/'direct-trust.json').read_text())
+        profile=trust['profiles']['union-closed']
+        raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
+        self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
+        self.assertTrue(profile['challenge_sha256'].startswith('66d50737'))
+        self.assertEqual((profile['challenge_file'],profile['maximum'],profile['lean_toolchain'],profile['bound_kind'],
+                          profile['manifest_file'],profile['tools_file']),
+                         ('challenges/other-union-closed/Statement.lean','1/2','leanprover/lean4:v4.36.0','frequency',
+                          'profiles/v4.36.0-lake-manifest.json','profiles/tools-v4.36.0.json'))
+        self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'UnionClosedStatement.lean')
+        self.assertNotIn('source_lean_options',profile)
+        self.assertNotIn('runner',profile)
+        self.assertEqual(gate.PROBLEMS['union-closed'],('other/union-closed',Fraction(1,2)))
+        self.assertIn('union-closed',gate.HIGHER)
+        self.assertIn('abbrev IsUnionClosed',raw.decode())
+        sub=dict(schema_version=1,problem='union-closed',bound='1196/3125',repo_url='https://github.com/u/p',commit='a'*40,authors=[])
+        generated=gate.challenge_bytes(gate.normalize(sub),raw)
+        self.assertTrue(generated.startswith(raw))
+        # The smoke receipts (verifier 3adedf2) give generated_challenge_sha256 ae6c4c8b for 1196/3125 (#402, #404 to #406)
+        # and a89e270a for 1197/3125 (#403).
+        self.assertTrue(generated.endswith('''theorem Race.bound
+    [Nonempty n]
+    (h_ne_singleton_empty : A \u2260 {\u2205})
+    (h_union_closed : BigOSpeedrun.UnionClosed.IsUnionClosed A) :
+    \u2203 i : n, ((1196 : \u211a) / 3125) * #A \u2264 #{x \u2208 A | i \u2208 x} := by
+  sorry
+'''.encode()))
+        self.assertTrue(gate.sha(generated).startswith('ae6c4c8b'))
+        self.assertTrue(gate.sha(gate.challenge_bytes(gate.normalize(dict(sub,bound='1197/3125')),raw)).startswith('a89e270a'))
+        for bound in ['1196/3125','1/2','1/'+'9'*40,'19117/50000']:
+            with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
+        # 0 < c <= 1/2 (c = 0 needs no proof: target_zero; above 1/2 the claim is false), at most 40 digits per integer.
+        for bound in ['0','0/1','501/1000','1','1/1'+'0'*40]:
+            with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        # The row has no Lean Verified claim yet, so the gate is the end of the range: 0, below every attained score.
+        self.assertEqual((gate.range_end('union-closed'),gate.open_rank('union-closed')),(0,-1))
+
     def test_contingency_tables_target_and_reviewed_statement(self):
         # Verifier #321 (Nil opened the route 2026-12-12, ask 7deb7b20): the constant A of the inverse spectral gap bound
         # A d^17, 0 < A <= 80000, smaller is better. The maintainer runs (#351 to #354) are test_only and never imported, so

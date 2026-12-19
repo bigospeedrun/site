@@ -61,9 +61,14 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             # bound A d^p of EcoDataLab's feasible ideal chain, written "A*d^p" or a bare "A" (p = 17); see ct_bound. The
             # maximum is A at p = 17 (80000 is EcoDataLab's own Lean bound): the range ends at 80000 d^17. A smaller p is
             # better, then a smaller A.
-            'contingency-tables': ('other/contingency-tables', 80000)}
+            'contingency-tables': ('other/contingency-tables', 80000),
+            # An Other bounds row (verifier profile union-closed, task 66e56b49): the constant c such that every union-closed
+            # family other than {∅} has an element in at least c #A of its sets (formal-conjectures union_closed.variants.yu
+            # with Yu's 0.38234 replaced by c), 0 < c <= 1/2 as in the profile (above 1/2 the claim is false). A larger c is
+            # better.
+            'union-closed': ('other/union-closed', Fraction(1, 2))}
 # Problems where a larger bound is better (a saving), as the verifier's HIGHER: the weakest bound of the range is 0.
-HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet', 'van-der-waerden', 'critical-line-zeros'}
+HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet', 'van-der-waerden', 'critical-line-zeros', 'union-closed'}
 # At most 40 digits per integer of a bound (Lead decision, 2026-10-21, issue #35: a reduced 3SUM bound needed 19).
 # A Heilbronn saving with a full proof can be very small (1/(100000 K) has a 237-digit denominator): 300 (Lead,
 # 2026-11-03, verifier #105), as the verifier's BOUND_DIGITS.
@@ -272,6 +277,8 @@ def normalize(value):
     require(value['problem'] != 'critical-line-zeros' or bound > 0, 'Critical-line zeros bound must be positive')
     # A contingency-tables constant must be positive (verifier ZERO_REFUSED): Bound 0 is false (not_bound_zero).
     require(value['problem'] != 'contingency-tables' or bound > 0, 'Contingency tables bound must be positive')
+    # A union-closed constant must be positive (verifier ZERO_REFUSED): c = 0 needs no proof (target_zero).
+    require(value['problem'] != 'union-closed' or bound > 0, 'Union-closed bound must be positive')
     # The verifier FLOOR (Reviewer and Lead, 2026-12-09, verifier #264): a critical-line bound must beat Anthropic's Lean
     # Verified H (maintainer binding, which the gate cannot read): c > H, checked as c >= 0.672500703679412, H rounded UP.
     require(value['problem'] != 'critical-line-zeros' or bound >= Fraction(672500703679412, 10**15),
@@ -437,6 +444,16 @@ theorem Race.bound : ∃ order solve W, DFTProgram order solve W ∧
         target = f'theorem Race.bound : BigOSpeedrun.VanDerWaerden.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == 'critical-line-zeros':
         target = f'theorem Race.bound : BigOSpeedrun.CriticalLineZeros.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
+    elif submission['problem'] == 'union-closed':
+        # As the verifier's challenge_source: formal-conjectures' union_closed.variants.yu with 0.38234 replaced by c = n/d
+        # and IsUnionClosed in our namespace; the statement file gives the variables {n} [DecidableEq n] {A}.
+        target = f'''theorem Race.bound
+    [Nonempty n]
+    (h_ne_singleton_empty : A ≠ {{∅}})
+    (h_union_closed : BigOSpeedrun.UnionClosed.IsUnionClosed A) :
+    ∃ i : n, (({n} : ℚ) / {d}) * #A ≤ #{{x ∈ A | i ∈ x}} := by
+  sorry
+'''
     elif submission['problem'] == 'heilbronn-triangle':
         target = f'theorem Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == '3sat':

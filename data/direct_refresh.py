@@ -55,7 +55,13 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
     # Verifier #321 and #371: gap^{-1} <= A d^p, the bound "A*d^p" or a bare "A" (p = 17; direct_import.ct_bound); a
     # smaller A is better, so the shown value is rounded up. The row's claims have the form A d^p (80{,}000d^{17}), ranked
     # by p, then A (src/lib/other-rank.ts parseDegreeClaim), so the display is A in that form with the exponent of the bound.
-    'contingency-tables':dict(bound='\\mathrm{{gap}}^{{-1}}\\le {value}',statement='BigOSpeedrun.ContingencyTables.Bound',degree=True)}
+    'contingency-tables':dict(bound='\\mathrm{{gap}}^{{-1}}\\le {value}',statement='BigOSpeedrun.ContingencyTables.Bound',degree=True),
+    # Task 66e56b49: the constant c of formal-conjectures' union_closed.variants.yu (an element in at least c #A sets);
+    # 0 < c <= 1/2, a larger c is better. The row's hand claims show c as a decimal (0.40420058200518), so the shown value
+    # is c rounded down to at most 14 decimal places (places). The target has no Bound predicate, so the proof scope
+    # names the formal-conjectures theorem (scope).
+    'union-closed':dict(bound='c\\ge {value}',higher=True,places=14,
+                        scope="Race.bound, formal-conjectures' union_closed.variants.yu with the constant {0} and IsUnionClosed in our namespace,")}
 # The contingency-tables statement of #321, def Bound (A : Q) with d ^ 17 (verifier #371 made it Bound p A). A result
 # checked on it, or imported before results kept their statement hash, has the proof scope "Bound (A)"; every later
 # bare A was checked as Bound 17 A (Reviewer and Lead, 2026-12-14).
@@ -643,6 +649,13 @@ def display_up(bound,places=6):
     text=f'{scaled//10**places}.{scaled%10**places:0{places}d}'.rstrip('0')
     return text+'0' if text.endswith('.') else text
 
+def decimal_down(bound,places):
+    """(shown, display) of a higher-is-better bound below 1 as a decimal (0.38272): rounded down to `places` decimal
+    places, so it never claims more than the proof; the display adds \\approx when the rounding lost a digit."""
+    value=Fraction(bound);scaled=value.numerator*10**places//value.denominator
+    text=f'{scaled//10**places}.{scaled%10**places:0{places}d}'.rstrip('0').rstrip('.')
+    return text,('' if scaled*value.denominator==value.numerator*10**places else '\\approx')+text
+
 def degree_display(bound,degree):
     """A d^p in the form of the contingency tables claims (80{,}000d^{17}): A rounded up as display_up, its whole part in
     groups of three digits."""
@@ -693,7 +706,7 @@ def other_claims(claims,withdrawn,notes):
         item=claim['item'];login=item['user']['login']
         require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}',login),'Invalid submitter login')
         row=OTHER[sub['problem']]
-        statement=row['statement']
+        statement=row.get('statement')
         if row.get('degree'):
             # A row of A d^p claims (contingency tables): the rounded-up A with thousands groups, then d^{p}. A bound with
             # its exponent ("A*d^p", verifier #371), or a bare A checked on the new statement, shows the statement's
@@ -702,6 +715,7 @@ def other_claims(claims,withdrawn,notes):
             # An absent hash means the #321 statement: every issue result after this code stores it (evidence). A PR result
             # never does (its verdict has no problem_id); the PR route admits no Other board today. If it ever does, change this.
             if '*' in sub['bound'] or proof.get('challenge_sha256',CT_STATEMENT_321)!=CT_STATEMENT_321:statement+=' '+str(p)
+        elif row.get('places'):shown,display=decimal_down(sub['bound'],row['places'])
         else:
             shown,display=display_down(sub['bound']) if row.get('higher') else (display_up(sub['bound']),)*2
         # A row whose hand claims show the exact fraction (van der Waerden): a short exact bound shows as it is, with no
@@ -728,7 +742,8 @@ def other_claims(claims,withdrawn,notes):
             url=item['html_url'],lean=True,evidence='lean-verified',note=note,authors=authors,
             leanNote='Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).',
             # The Other page links 'at commit <sha> of <repo URL>' (src/lib/source-links.ts): keep this form.
-            proofScope='The verifier checked Race.bound : '+statement+' ('+scope_bound(str(a) if row.get('degree') else sub['bound'],display)+') at commit '+sub['commit']+' of '+sub['repo_url']+'.',
+            proofScope='The verifier checked '+(row['scope'].format(scope_bound(sub['bound'],display)) if row.get('scope') else
+                'Race.bound : '+statement+' ('+scope_bound(str(a) if row.get('degree') else sub['bound'],display)+')')+' at commit '+sub['commit']+' of '+sub['repo_url']+'.',
             bound=row['bound'].format(value=shown),receiptPath=proof['receipt_path'],**({'refiledBy':refiled} if refiled else {})))
         # A reviewed upgrade (Lead, 2026-11-08, verifier #187: a port of S. Litsey's own 295 proof to the verifier's
         # toolchain): the result makes that hand claim of the row Lean Verified in place, not a second row (other-merge.ts).

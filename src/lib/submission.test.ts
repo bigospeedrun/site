@@ -34,9 +34,10 @@ test('the Other rows with a submit line are the rows with a reviewed verifier pr
   // Each Big O board profile has the verifier submit route on its race page.
   for (const [key, slug] of Object.entries(boards)) assert.ok(trust.profiles[key] && verifierProblems.has(slug), key);
   // A reviewed profile whose verifier route is not open yet (the verifier keeps it in submissions.CLOSED until its
-  // maintainer smoke passes) has no submit line before its opening commit: the set is empty now (contingency-table
-  // sampling, verifier #321, opened on 2026-12-14), and a new closed profile names itself here.
-  const notOpenYet = new Set<string>();
+  // maintainer smoke passes) has no submit line before its opening commit (contingency-table sampling, verifier #321,
+  // opened on 2026-12-14). Union-closed sets, task 66e56b49, 2026-12-19: the statement, the profile and the form option
+  // exist; the route opens with the verifier opening commit, and its submit line comes with it.
+  const notOpenYet = new Set<string>(['union-closed']);
   const other = Object.keys(trust.profiles).filter(key => !(key in boards) && !notOpenYet.has(key)).sort();
   for (const key of notOpenYet) assert.ok(trust.profiles[key] && !(key in verifierOtherRows), key);
   assert.deepEqual(Object.keys(verifierOtherRows).sort(), other);
