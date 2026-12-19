@@ -441,5 +441,8 @@ test('the chat knowledge marks the closed race as closed and Lean Verified, and 
   assert.deepEqual(closed.map(row => row.path), ['/other/quasi-riemann']);
   assert.equal((closed[0] as {closed: string}).closed, 'Race closed: \\(\\theta = 1/2\\) is the best possible value, and two independent public rebuilds confirm the Lean proof.');
   assert.equal(closed[0].current.evidence, 'Lean Verified');
-  assert.equal(closed[0].current.exactValue, '1/2');
+  // A race ranked by a key (keyLabel) states rankKey instead; the closed race states its exact value.
+  const current = closed[0].current;
+  assert.ok('exactValue' in current);
+  assert.equal(current.exactValue, '1/2');
 });
