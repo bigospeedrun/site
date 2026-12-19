@@ -6636,8 +6636,8 @@
         {
           "author": "Ankan Sadhu and Touko Ursin",
           "handle": "sadhu-ursin",
-          "value": "1914886299833989/5000000000000000",
-          "display": "0.3829772599667978",
+          "value": "38297725996679779/100000000000000000",
+          "display": "0.38297725996679779",
           "date": "2026-10-12T16:55:45Z",
           "dateSource": "https://zenodo.org/records/23322347",
           "dateKind": "first-stated",
@@ -6645,7 +6645,7 @@
           "lean": false,
           "leanNote": "No Lean proof checked by our verifier.",
           "evidence": "claimed",
-          "note": "Theorem 1.1: \\(c\\ge c^*+92\\cdot10^{-6}=0.3829772599667978\\ldots\\), where \\(c^*\\) is the limit of the entropy method of Liu and Jiang; we show its stated decimals. Computer-assisted; the paper says that \"the arithmetic libraries and compiler semantics are part of the trust base\". It also says: \"AI systems (ChatGPT and Claude) were used in developing parts of the arguments and the verification programs and in preparing the manuscript.\" The time shown is when Zenodo published the record.",
+          "note": "Theorem 1.1: \\(c\\ge c^*+92\\cdot10^{-6}=0.3829772599667978\\ldots\\), where \\(c^*=0.38288525996679779\\ldots\\) is the limit of the entropy method of Liu and Jiang; we show the decimals of \\(c^*+92\\cdot10^{-6}\\), rounded down. Computer-assisted; the paper says that \"the arithmetic libraries and compiler semantics are part of the trust base\". It also says: \"AI systems (ChatGPT and Claude) were used in developing parts of the arguments and the verification programs and in preparing the manuscript.\" The time shown is when Zenodo published the record.",
           "authors": [
             {
               "name": "Ankan Sadhu"
@@ -6655,7 +6655,7 @@
             }
           ],
           "proofScope": "Written paper with a computer-assisted proof. We have not checked a Lean proof of this bound.",
-          "bound": "c\\ge 0.3829772599667978"
+          "bound": "c\\ge 0.38297725996679779"
         },
         {
           "author": "Deep Bhattacharjee and Ushashi Bhattacharya",
@@ -6693,7 +6693,7 @@
           "lean": false,
           "leanNote": "No Lean proof checked by our verifier.",
           "evidence": "claimed",
-          "note": "The README's Theorem states \\(c\\ge c^*+29/100000=0.38317525996679779\\ldots\\); computer-assisted, checked by two programs. Here \\(c^*=0.38288525996679779\\ldots\\) is the limit of the entropy method of Liu and Jiang; we show the stated decimals. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "note": "The README's Theorem states \\(c\\ge c^*+29/100000=0.38317525996679779\\ldots\\); computer-assisted, checked by two programs. Here \\(c^*=0.38288525996679779\\ldots\\) is the limit of the entropy method of Liu and Jiang; we show the stated decimals. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is when the repository was created; the commit that states the bound is earlier, so we use the later time.",
           "authors": [
             {
               "name": "Arhan Canli"
@@ -6707,14 +6707,14 @@
           "handle": "arhan-canli",
           "value": "38318525996679779/100000000000000000",
           "display": "0.38318525996679779",
-          "date": "2026-11-20T15:02:55Z",
+          "date": "2026-11-20T15:08:23Z",
           "dateSource": "https://github.com/arhancanli/quantavane-union-closed/commit/2830d88",
           "dateKind": "first-stated",
           "url": "https://github.com/arhancanli/quantavane-union-closed/tree/2830d88",
           "lean": false,
           "leanNote": "No Lean proof checked by our verifier.",
           "evidence": "claimed",
-          "note": "The README's Theorem states \\(c\\ge c^*+3/10000=0.38318525996679779\\ldots\\); computer-assisted, checked by two programs. Here \\(c^*=0.38288525996679779\\ldots\\) is the limit of the entropy method of Liu and Jiang; we show the stated decimals. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is the commit that first states this bound.",
+          "note": "The README's Theorem states \\(c\\ge c^*+3/10000=0.38318525996679779\\ldots\\); computer-assisted, checked by two programs. Here \\(c^*=0.38288525996679779\\ldots\\) is the limit of the entropy method of Liu and Jiang; we show the stated decimals. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is the push that published the commit that first states this bound.",
           "authors": [
             {
               "name": "Arhan Canli"
@@ -6777,7 +6777,7 @@
           "lean": false,
           "leanNote": "No Lean proof checked by our verifier.",
           "evidence": "claimed",
-          "note": "Main theorem: \\(\\frac{383}{1000}|\\mathcal F|\\le|\\{A\\in\\mathcal F:x\\in A\\}|\\) for some \\(x\\). The repository says its Lean 4 proof has \"zero sorry, zero admit, zero native_decide, zero custom axioms\". We found no statement about AI use. The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "note": "Main theorem: \\(\\frac{383}{1000}|\\mathcal F|\\le|\\{A\\in\\mathcal F:x\\in A\\}|\\) for some \\(x\\). The repository says its Lean 4 proof has \"zero sorry, zero admit, zero native_decide, zero custom axioms\". We found no statement about AI use. The time shown is when the repository was created; the commit that states the bound is earlier, so we use the later time.",
           "authors": [
             {
               "name": "Fanyi Wei"
@@ -6903,7 +6903,7 @@
           "lean": false,
           "leanNote": "No Lean proof checked by our verifier.",
           "evidence": "claimed",
-          "note": "Strictly more than \\(19159/50000=0.38318\\) of the members, for every union-closed family with at least two members. The paper says: \"The mathematical argument of this paper, that is, the proof strategy, the theorems and their proofs, and the certificates, was developed entirely with the AI systems Gemini 4 Neon (Google) and Codex (OpenAI). The Lean formalisation and the writing of this paper were carried out entirely with Claude Opus 5.5, Claude Sonnet 5.5 and Claude Code (Anthropic).\" The time shown is when the repository became public; the commit that states the bound is a few minutes older, so we use the later time.",
+          "note": "Strictly more than \\(19159/50000=0.38318\\) of the members, for every union-closed family with at least two members. The paper says: \"The mathematical argument of this paper, that is, the proof strategy, the theorems and their proofs, and the certificates, was developed entirely with the AI systems Gemini 4 Neon (Google) and Codex (OpenAI). The Lean formalisation and the writing of this paper were carried out entirely with Claude Opus 5.5, Claude Sonnet 5.5 and Claude Code (Anthropic).\" The time shown is when the repository became public; the commit that states the bound is earlier, so we use the later time.",
           "authors": [
             {
               "name": "Huaiyu Chen"
@@ -7005,7 +7005,7 @@
         {
           "author": "Mira",
           "handle": "mira",
-          "value": "2005001/5000000",
+          "value": "721800401/1800000000",
           "display": "0.4010002",
           "date": "2026-12-12T10:13:22Z",
           "dateSource": "https://github.com/Mira-Cult/math/commit/e0f9cb2",
@@ -7206,7 +7206,7 @@
           "lean": false,
           "leanNote": "No Lean proof checked by our verifier.",
           "evidence": "claimed",
-          "note": "Lean statement: some element has frequency strictly more than \\(2001/5000\\). The README says: \"Prepared under the direction and review of Luke Ivers with AI assistance (Google Antigravity / Gemini, with independent audits across OpenAI Codex and Anthropic Claude).\" The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "note": "Lean statement: some element has frequency strictly more than \\(2001/5000\\). The README says: \"Prepared under the direction and review of Luke Ivers with AI assistance (Google Antigravity / Gemini, with independent audits across OpenAI Codex and Anthropic Claude).\" The time shown is when the repository was created; the commit that states the bound is earlier, so we use the later time.",
           "authors": [
             {
               "name": "Luke Ivers"
@@ -7251,7 +7251,7 @@
           "lean": false,
           "leanNote": "No Lean proof checked by our verifier.",
           "evidence": "claimed",
-          "note": "\\(c\\ge 3556098190011/8890000000000>0.4000110449\\), with an integer certificate. The README says: \"Search, implementation, proof drafting, and internal double-blind cross-family verification were carried out with AI assistance (OpenAI Codex, Anthropic Claude, Google Antigravity) under the direction and review of Jing Qian\". A Lean 4 version was added on 14 December 2026. The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "note": "\\(c\\ge 3556098190011/8890000000000>0.4000110449\\), with an integer certificate. The README says: \"Search, implementation, proof drafting, and internal double-blind cross-family verification were carried out with AI assistance (OpenAI Codex, Anthropic Claude, Google Antigravity) under the direction and review of Jing Qian\". A Lean 4 version was added on 14 December 2026. The time shown is when the repository was created; the commit that states the bound is earlier, so we use the later time.",
           "authors": [
             {
               "name": "Jing Qian"
@@ -7272,7 +7272,7 @@
           "lean": false,
           "leanNote": "No Lean proof checked by our verifier.",
           "evidence": "claimed",
-          "note": "\\(c\\ge 142243930400517/355600000000000>0.4000110528\\): Jing Qian's integer certificate unchanged, with a larger \\(\\delta\\). The repository has no statement about AI use; its entry on Terence Tao's optimization tracker says it was \"prepared with AI assistance\". The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "note": "\\(c\\ge 142243930400517/355600000000000>0.4000110528\\): Jing Qian's integer certificate unchanged, with a larger \\(\\delta\\). The repository has no statement about AI use; its entry on Terence Tao's optimization tracker says it was \"prepared with AI assistance\". The time shown is when the repository was created; the commit that states the bound is earlier, so we use the later time.",
           "authors": [
             {
               "name": "Nakul Tiruviluamala"
