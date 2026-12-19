@@ -1172,6 +1172,42 @@
       }
     },
     {
+      "id": "direct-issue-408",
+      "kind": "improvement",
+      "score": "90949480617/50000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-19T20:09:41Z",
+      "spec_version": "1",
+      "title": "RasmusRahbekOestergaard-New direct 3sum submission",
+      "authors": [
+        {
+          "name": "RasmusRahbekOestergaard-New",
+          "url": "https://github.com/RasmusRahbekOestergaard-New"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/408",
+      "source_commit": "c345a5166cf39ccabab6dec28f836e85bc44b93d",
+      "artifact": {
+        "path": "sources/direct-issue-408-submission.json",
+        "sha256": "c8c0636a47472ea062092b3b9634e58ecbfd19be38e07b01818aa8fd2c2659c8"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/408",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-19T20:09:41Z",
+      "site_observed_at": "2026-12-19T20:20:49Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/RasmusRahbekOestergaard-New/ErdosMath/tree/c345a5166cf39ccabab6dec28f836e85bc44b93d"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -1905,6 +1941,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/38175066816",
       "verification": "passed"
     },
+    "direct-issue-408": {
+      "checked_at": "2026-12-19",
+      "source_url": "https://github.com/RasmusRahbekOestergaard-New/ErdosMath/tree/c345a5166cf39ccabab6dec28f836e85bc44b93d",
+      "repo": "RasmusRahbekOestergaard-New/ErdosMath",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-19T20:09:41Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/408",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2026-12-19",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -2004,5 +2058,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-19T00:21:33Z"
+  "updated_at": "2026-12-19T20:20:49Z"
 }
