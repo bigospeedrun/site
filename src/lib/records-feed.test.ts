@@ -371,6 +371,7 @@ test('an Other bounds row becomes a feed board with its own slug, table, leader 
  assert.equal(plainTex('\\mathrm{AS}(f)\\le 3.762d\\sqrt n'),'AS(f) ≤ 3.762d sqrt(n)');
  // Quasi-Riemann #129 (Lead, 2026-11-11): the post shows the exact form, not the decimal of #103.
  assert.equal(plainTex('\\theta\\le\\frac{777-\\sqrt{1081}}{852}'),'θ ≤ (777-sqrt(1081))/852');
+ assert.equal(plainTex('f(n)\\le\\exp\\bigl(O((\\log n)^{2/3})\\bigr)'),'f(n) ≤ exp(O((log n)^(2/3)))');
  assert.equal(plainTex('2\\sqrt{3}'),'2 sqrt(3)');
  assert.equal(plainTex('\\mathbb{E}[R]\\ge 5.1\\cdot10^{-10}\\,\\mathbb{E}[\\mathrm{OPT}]'),'E[R] ≥ 5.1·10^(-10) E[OPT]');
  assert.equal(plainTex('1{,}000'),'1,000');

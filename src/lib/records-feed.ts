@@ -162,6 +162,8 @@ export function otherPostBound(board:FeedBoard,record:FeedRecord,places=0):strin
 export function plainTex(tex:string):string {
  let s=tex.replace(/\{,\}/g,',');
  s=s.replace(/\\[,;:!]/g,' '); // TeX thin spaces are spacing, not punctuation
+ // Delimiter size commands only scale the next delimiter: \exp\bigl(O(n)\bigr) is 'exp(O(n))' (sparse squares).
+ s=s.replace(/\\(?:[bB]igg?[lr]?|left|right)(?![A-Za-z])\s*/g,'');
  for(let i=0;i<3;i++){
   s=s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(all,a,b)=>`${/^[\w.]+$/.test(a)?a:'('+a+')'}/${/^[\w.]+$/.test(b)?b:'('+b+')'}`);
   s=s.replace(/\\mathbb\{([^{}]*)\}/g,' $1').replace(/\\(?:text|mathrm|operatorname|mathbf|mathit)\{([^{}]*)\}/g,'$1');
