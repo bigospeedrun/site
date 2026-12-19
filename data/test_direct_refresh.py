@@ -1303,11 +1303,22 @@ class RefreshTests(unittest.TestCase):
         listed=r.other_claims({'direct-issue-410':dict(route='issue',item=self.issue(410),submission=uc,verification=proof)},{},{})['other-union-closed']['claims']
         self.assertEqual((listed[0]['handle'],listed[0]['value'],listed[0]['display'],listed[0]['bound']),
                          ('direct-issue-410','1196/3125','0.38272','c\\ge 0.38272'))
-        self.assertTrue(listed[0]['proofScope'].startswith("The verifier checked Race.bound, formal-conjectures' union_closed.variants.yu "
-                                                           'with the constant 1196/3125 and IsUnionClosed in our namespace, at commit '))
+        self.assertTrue(listed[0]['proofScope'].startswith("The verifier checked Race.bound : formal-conjectures' union_closed.variants.yu "
+                                                           'with the constant c (1196/3125) at commit '))
+        # A bound longer than SCOPE_BOUND_MAX shows the row's decimal in the parentheses, and the sentence stays one sentence.
+        long_c=dict(uc,bound='1234567890123456789012345678901234567/3234567890123456789012345678901234567891')
+        listed=r.other_claims({'direct-issue-411':dict(route='issue',item=self.issue(411),submission=long_c,verification=proof)},{},{})['other-union-closed']['claims']
+        self.assertEqual(listed[0]['display'],'\\approx0.00038167938718')
+        self.assertTrue(listed[0]['proofScope'].startswith("The verifier checked Race.bound : formal-conjectures' union_closed.variants.yu "
+                                                           'with the constant c (\\(\\approx0.00038167938718\\); the exact fraction is in '
+                                                           'the receipt) at commit '+long_c['commit']+' of '))
         for bound,shown,display in [('1/3','0.33333333333333','\\approx0.33333333333333'),('1/2','0.5','0.5'),
                                     ('18714460000/46299933333','0.40420058200518','\\approx0.40420058200518'),
-                                    ('19117/50000','0.38234','0.38234')]:
+                                    ('19117/50000','0.38234','0.38234'),('1/100000','0.00001','0.00001'),
+                                    # Inexact with fewer than 6 significant digits in 14 places: the form of display_down, never 0.
+                                    ('1/'+'9'*40,'1\\cdot10^{-40}','\\approx1\\cdot10^{-40}'),
+                                    ('1/3000000000','3.33333\\cdot10^{-10}','\\approx3.33333\\cdot10^{-10}'),
+                                    ('1/300000000','0.00000000333333','\\approx0.00000000333333')]:
             with self.subTest(bound=bound):self.assertEqual(r.decimal_down(bound,14),(shown,display))
         # Contingency-table sampling (verifier #321): the constant A of gap^-1 <= A d^17, lower is better. The display has the
         # A d^p form of the row's claims (80{,}000d^{17}), so src/lib/other-rank.ts ranks it by p, then A; A is rounded up.

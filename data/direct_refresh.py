@@ -61,7 +61,7 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
     # is c rounded down to at most 14 decimal places (places). The target has no Bound predicate, so the proof scope
     # names the formal-conjectures theorem (scope).
     'union-closed':dict(bound='c\\ge {value}',higher=True,places=14,
-                        scope="Race.bound, formal-conjectures' union_closed.variants.yu with the constant {0} and IsUnionClosed in our namespace,")}
+                        scope="Race.bound : formal-conjectures' union_closed.variants.yu with the constant c ({0})")}
 # The contingency-tables statement of #321, def Bound (A : Q) with d ^ 17 (verifier #371 made it Bound p A). A result
 # checked on it, or imported before results kept their statement hash, has the proof scope "Bound (A)"; every later
 # bare A was checked as Bound 17 A (Reviewer and Lead, 2026-12-14).
@@ -651,8 +651,11 @@ def display_up(bound,places=6):
 
 def decimal_down(bound,places):
     """(shown, display) of a higher-is-better bound below 1 as a decimal (0.38272): rounded down to `places` decimal
-    places, so it never claims more than the proof; the display adds \\approx when the rounding lost a digit."""
+    places, so it never claims more than the proof; the display adds \\approx when the rounding lost a digit. An inexact
+    value with fewer than 6 significant digits in those places (below 10^{5-places}) would show as 0 or nearly 0, so it
+    shows in the form of display_down (d.ddddd\\cdot10^{e}, rounded down) instead (Reviewer, 2026-12-19)."""
     value=Fraction(bound);scaled=value.numerator*10**places//value.denominator
+    if scaled<10**5 and scaled*value.denominator!=value.numerator*10**places:return display_down(bound)
     text=f'{scaled//10**places}.{scaled%10**places:0{places}d}'.rstrip('0').rstrip('.')
     return text,('' if scaled*value.denominator==value.numerator*10**places else '\\approx')+text
 
