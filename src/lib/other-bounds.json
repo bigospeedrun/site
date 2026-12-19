@@ -5858,7 +5858,7 @@
           "lean": false,
           "leanNote": "No.",
           "evidence": "claimed",
-          "note": "Jose Brox's repository gives a fully specified 27-variable member at \\(L=143\\) with degree at most \\(335{,}647{,}080{,}448<2^{39}\\), fewer than \\(2^{929}\\) nonzero terms and coefficient one-norm at most \\(2^{53113872449536}<2^{2^{46}}\\), all stated upper bounds; it adds no abc assumption. This lowers the degree of the earlier 27-variable rows (less than \\(2^{87}\\)). The repository says its theorems keep the arithmetic premises stated in its papers. The time shown is the commit that first states this bound.",
+          "note": "Jose Brox's repository gives a fully specified 27-variable member at \\(L=143\\) with degree at most \\(335{,}647{,}080{,}448<2^{39}\\), fewer than \\(2^{929}\\) nonzero terms and coefficient one-norm at most \\(2^{53113872449536}<2^{2^{46}}\\), all stated upper bounds; it adds no abc assumption. This lowers the degree of the earlier 27-variable rows, the lowest of which is less than \\(2^{57}\\) at \\(L=20483\\). The repository says its theorems keep the arithmetic premises stated in its papers. The time shown is the commit that first states this bound.",
           "authors": [
             {
               "name": "Jose Brox",
@@ -5984,6 +5984,118 @@
             "variables": "94",
             "terms": "7032",
             "coefficient": "<2^361"
+          }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-27-degree-v24",
+          "value": "27",
+          "display": "27",
+          "date": "2026-11-14T02:16:38Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/9ea4eea7cc2bdbf979d5685f9f8a5dabdf090ea6",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/9ea4eea7cc2bdbf979d5685f9f8a5dabdf090ea6/papers/finite_algebra/triangular_separation_20261113_v24.tex",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives the fully specified 27-variable member at \\(L=20483\\) with degree at most \\(679{,}086{,}760{,}181{,}946{,}108{,}087{,}584<2^{80}\\), support less than \\(2^{2009}\\) and coefficient height less than \\(2^{2^{92}}\\), all stated upper bounds; its README lists no added height hypothesis. This lowers the degree of the earlier 27-variable rows (less than \\(2^{87}\\)). The repository says its theorems keep the arithmetic premises stated in its papers. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "27\\text{ variables}",
+          "measures": {
+            "degree": "<2^80",
+            "variables": "27",
+            "terms": "<2^2009",
+            "coefficient": "<2^(2^92)"
+          }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-27-degree-v28",
+          "value": "27",
+          "display": "27",
+          "date": "2026-11-14T03:31:10Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/2bd7287634c6013a86daebdcbec98409c096b05b",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2bd7287634c6013a86daebdcbec98409c096b05b/papers/finite_algebra/unit_norm_20261114_v28.tex",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives the fully specified 27-variable member at \\(L=20483\\) with degree at most \\(442{,}502{,}070{,}853{,}959{,}680<2^{59}\\), support less than \\(2^{1457}\\) and coefficient height less than \\(2^{2^{72}}\\), all stated upper bounds; its README lists no added height hypothesis. The repository says its theorems keep the arithmetic premises stated in its papers. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "27\\text{ variables}",
+          "measures": {
+            "degree": "<2^59",
+            "variables": "27",
+            "terms": "<2^1457",
+            "coefficient": "<2^(2^72)"
+          }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-27-degree-v30",
+          "value": "27",
+          "display": "27",
+          "date": "2026-11-14T23:59:27Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/6b02a98d1fc2b845cc6f98b4f49d9634b20fc56b",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/6b02a98d1fc2b845cc6f98b4f49d9634b20fc56b/papers/finite_algebra/subalgebra_norms_20261114_v30.tex",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives the fully specified 27-variable member at \\(L=20483\\) with degree at most \\(177{,}313{,}559{,}789{,}699{,}072<2^{58}\\), support less than \\(2^{1423}\\) and coefficient height less than \\(2^{2^{71}}\\), all stated upper bounds; its README lists no added height hypothesis. The repository says its theorems keep the arithmetic premises stated in its papers. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "27\\text{ variables}",
+          "measures": {
+            "degree": "<2^58",
+            "variables": "27",
+            "terms": "<2^1423",
+            "coefficient": "<2^(2^71)"
+          }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-27-degree-v40",
+          "value": "27",
+          "display": "27",
+          "date": "2026-11-15T19:28:08Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/35d530d8b4f488844faebf7e7f50de9b7e26e146",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/35d530d8b4f488844faebf7e7f50de9b7e26e146/papers/finite_algebra/terminal_quadratic_root_20261115_v40.tex",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives the fully specified 27-variable member at \\(L=20483\\) with degree at most \\(99{,}279{,}020{,}543{,}180{,}800<2^{57}\\), support less than \\(2^{1401}\\) and coefficient height less than \\(2^{2^{70}}\\), all stated upper bounds; its README lists no added height hypothesis. The repository says its theorems keep the arithmetic premises stated in its papers. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "27\\text{ variables}",
+          "measures": {
+            "degree": "<2^57",
+            "variables": "27",
+            "terms": "<2^1401",
+            "coefficient": "<2^(2^70)"
           }
         }
       ],
