@@ -8,6 +8,7 @@ import {formatReply, safeLink} from './chat-format.ts';
 import type {Problem, RecordEntry} from './types.ts';
 import otherBounds from './other-bounds.json' with {type: 'json'};
 import {otherBoundLeader} from './other-leader.ts';
+import {verifierOtherRows} from './submission.ts';
 import {evidenceName, type EvidenceLevel} from './evidence.ts';
 import {problemLinks} from './navigation.ts';
 
@@ -370,6 +371,11 @@ test('a QRH question reaches the quasi-Riemann Other bounds row with its leader,
   // Only the rows with a reviewed prove2.me campaign carry its link.
   assert.deepEqual(rows.filter(r => 'prove2meCampaign' in r).map(r => [r.path, (r as {prove2meCampaign?: string}).prove2meCampaign]),
     [['/other/quasi-riemann', 'https://prove2.me/campaigns/towards-grh'], ['/other/block-sensitivity', 'https://prove2.me/campaigns/block-sensitivity-vs-sensitivity']]);
+  // Only the rows with an open verifier route say that they accept Lean submissions through it (union-closed, 2026-12-19).
+  const routed = rows.filter(r => 'leanSubmission' in r).map(r => r.path).sort();
+  assert.deepEqual(routed, Object.keys(verifierOtherRows).map(slug => '/other/' + slug).sort());
+  assert.ok(routed.includes('/other/union-closed'));
+  assert.match((rows.find(r => r.path === '/other/union-closed') as {leanSubmission?: {text: string}}).leanSubmission!.text, /accepts Lean submissions through our verifier/);
   const row = find('qrh')[0];
   assert.equal(row.title, 'Quasi-Riemann hypothesis'); assert.match(row.better, /lower value is better/);
   assert.equal(knowledge.otherBounds.list, '/#other-bounds');

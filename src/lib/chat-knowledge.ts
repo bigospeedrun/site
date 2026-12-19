@@ -2,7 +2,7 @@ import type {Problem, RecordEntry} from './types.ts';
 import {boundPrecision, tableBound, factoringBand} from './ranking.ts';
 import {boardLeaders} from './sssp-board.ts';
 import {evidenceLevels, evidenceName, isBoardEntry, breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, creditLines, otherReviewPrUrl, type EvidenceLevel, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
-import {verifierUrl, verifierProblems, discordUrl, submitChannel, prove2meCampaigns, prove2meCampaignForOther} from './submission.ts';
+import {verifierUrl, verifierProblems, verifierIssueUrl, verifierOtherRows, discordUrl, submitChannel, prove2meCampaigns, prove2meCampaignForOther} from './submission.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import {problemLinks, modelPath, modelDisplayName, isPrimaryModel} from './navigation.ts';
 import {closedBoards, closedBoardText, boardNotices, CLOSED_LINK} from './closed-boards.ts';
@@ -76,6 +76,9 @@ function otherBoundRows(data: OtherBoundsData) {
         authors: best.authors.map(a => a.name), ...(best.refiledBy ? {refiledBy: best.refiledBy} : {}), date: best.date.slice(0, 10), source: best.url, proofScope: best.proofScope},
       claimCount: f.claims.length,
       ...(prove2meCampaignForOther(f.slug) ? {prove2meCampaign: prove2meCampaignForOther(f.slug)} : {}),
+      // A row with an open verifier route says so in state form, so the chat names the route (Lead, 2026-12-19: union-closed).
+      ...(verifierOtherRows[f.slug] ? {leanSubmission: {text: 'This row accepts Lean submissions through our verifier: open a submission issue on bigospeedrun/verifier. A proof that our verifier checks shows as Lean Verified.',
+        url: verifierIssueUrl, ...(verifierOtherRows[f.slug].guide ? {conversionGuide: verifierOtherRows[f.slug].guide} : {})}} : {}),
       relevantRepos: f.repos.map(r => ({name: r.name, url: r.url, ...(r.note ? {note: r.note} : {})})),
     };
   });
@@ -107,8 +110,9 @@ function contributeRoutes(problems: Problem[]) {
       problems: paths(p => prove2meCampaigns[p.slug] !== undefined),
       campaigns: problems.filter(p => prove2meCampaigns[p.slug]).map(p => ({problem: '/' + p.slug, url: prove2meCampaigns[p.slug]})),
       text: 'An additional way for the problems listed here: prove the bound on prove2.me, which checks each proof with Lean on its server, in the campaign of the race. When a proof states our exact problem, we review it, and it shows as Lean Verified, with a link to prove2.me, after our next hourly refresh.'},
-    leanProof: {problems: paths(p => verifierProblems.has(p.slug)), repository: verifierUrl, instructions: verifierUrl + '#submit',
-      text: 'Submit the Lean proof to bigospeedrun/verifier as a pull request or an issue. It shows as Lean Verified when it passes. The verifier checks a proof only if its bound matches or beats the best Lean Verified result on that board; a Claimed result does not block it. It is the main path for these problems.'},
+    leanProof: {problems: paths(p => verifierProblems.has(p.slug)), otherBoundsRows: Object.keys(verifierOtherRows).map(slug => '/other/' + slug),
+      repository: verifierUrl, instructions: verifierUrl + '#submit',
+      text: 'Submit the Lean proof to bigospeedrun/verifier as a pull request or an issue. It shows as Lean Verified when it passes. The verifier checks a proof only if its bound matches or beats the best Lean Verified result on that board; a Claimed result does not block it. It is the main path for these problems. The Other bounds rows in otherBoundsRows accept Lean submissions through our verifier too; the leanSubmission field of each row gives its link.'},
     reviewRepositories: 'If a problem lists a repository with acceptsSubmissions true, also open a pull request there. Its maintainer reviews it. A pull request is Claimed while it is open, or when it was merged only for archival intake: the repository\'s review ledger (docs/research/pr-ledger.json and pr-intake-decisions.json) marks it partially reviewed and its main branch does not certify its bound. It becomes Human Verified when main certifies its bound (a selected result that lists it, or a checkpoint file), or when the ledger marks the merged pull request incorporated. A merge before the repository began archival intake on October 16, 2026 that the ledger does not list also counts. A merge alone does not decide it.',
     newLeanStatement: {text: 'Open a pull request to bigospeedrun/verifier that adds the problem under challenges/.', instructions: verifierUrl + '/blob/main/docs/new-statements.md'},
   };
