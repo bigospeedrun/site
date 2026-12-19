@@ -19,6 +19,7 @@ export interface OtherBoundsData {
     family?: string; slug: string; name: string; quantity: string; direction: string; statement: string; bestHandle: string;
     baseline?: {bound: string; url: string; date: string; label?: string; by?: string};
     rankBy?: string[];
+    keyLabel?: string; keyRule?: string;
     reviewRepository?: OtherReviewRepository;
     claims: {handle: string; bound: string; value: string; display: string; note: string; url: string; date: string;
       evidence: string; review?: OtherClaimReview; proofScope: string; authors: {name: string}[]; refiledBy?: string}[];
@@ -62,7 +63,7 @@ function otherBoundRows(data: OtherBoundsData) {
     if (!best) throw new Error(`Other bounds row ${f.slug} has no current leader.`);
     return {
       path: '/other/' + f.slug, title: f.name, aliases: otherBoundAliases(f), ...(f.family ? {openaiFamily: f.family} : {}),
-      rankedQuantity: f.quantity, better: f.rankBy ? `Results rank by ${f.rankBy.join(', then ')}, each lower is better; the chart plots the ${f.quantity.replace(/\\text\{|\}/g, '')} of the results with the best ${f.rankBy[0]}.` : f.direction === 'higher' ? 'A higher value is better.' : 'A lower value is better.',
+      rankedQuantity: f.quantity, better: f.rankBy ? `Results rank by ${f.rankBy.join(', then ')}, each lower is better; the chart plots the ${f.quantity.replace(/\\text\{|\}/g, '')} of the results with the best ${f.rankBy[0]}.` : f.keyLabel && f.keyRule ? f.keyRule : f.direction === 'higher' ? 'A higher value is better.' : 'A lower value is better.',
       statement: f.statement,
       // A closed race says so, so the chat does not call it open (Nil, 2026-11-20; the quasi-riemann row).
       ...closedText(f),
@@ -70,7 +71,7 @@ function otherBoundRows(data: OtherBoundsData) {
         ...(f.baseline.by ? {authors: f.baseline.by} : {})} : null,
       ...(f.reviewRepository ? {reviewRepository: {name: f.reviewRepository.name, url: f.reviewRepository.url,
         rule: `A result is Human Verified when ${f.reviewRepository.name} merges its pull request. A result in an open pull request is Claimed.`}} : {}),
-      current: {bound: best.bound, exactValue: best.value, conditions: best.note, evidence: evidenceName(best.evidence as EvidenceLevel),
+      current: {bound: best.bound, ...(f.keyLabel ? {rankKey: best.value} : {exactValue: best.value}), conditions: best.note, evidence: evidenceName(best.evidence as EvidenceLevel),
         ...(f.reviewRepository && best.review ? {reviewPullRequest: otherReviewPrUrl(f.reviewRepository, best.review), reviewStatus: best.review.status} : {}),
         authors: best.authors.map(a => a.name), ...(best.refiledBy ? {refiledBy: best.refiledBy} : {}), date: best.date.slice(0, 10), source: best.url, proofScope: best.proofScope},
       claimCount: f.claims.length,

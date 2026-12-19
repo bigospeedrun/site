@@ -6370,6 +6370,121 @@
         }
       ],
       "bestHandle": "jamesyc"
+    },
+    {
+      "slug": "sparse-squares",
+      "name": "Sparse squares of polynomials",
+      "quantity": "f(n)",
+      "direction": "lower",
+      "keyLabel": "Growth key",
+      "keyRule": "Results rank by their growth key, lower is better: a bound exp(O((log n)^alpha)) with alpha < 1 has key alpha, and a bound O(n^e) has key 1 + e. Results with the same key tie (constants do not rank); of tied results the higher evidence level ranks first, then the earlier one.",
+      "noChart": true,
+      "statement": "For a polynomial \\(p\\), let \\(t(p)\\) be the number of its nonzero coefficients, and let \\(f(n)=\\min\\{t(p^2): p\\in\\mathbb{Q}[x],\\ t(p)=n\\}\\). We track upper bounds on \\(f(n)\\) that hold for every sufficiently large \\(n\\); smaller is better. Bounds of different forms rank by their growth key, lower is better: a bound \\(\\exp\\bigl(O((\\log n)^{\\alpha})\\bigr)\\) with \\(\\alpha<1\\) has key \\(\\alpha\\), and a bound \\(O(n^{e})\\) has key \\(1+e\\), so every bound of the first form ranks above every power bound. Bounds with the same key tie, because constants do not rank; of tied results the higher evidence level ranks first, then the earlier one. A bound for one polynomial, or one that holds only along a sequence of \\(n\\), is not a result here. Erdős proved \\(f(n)<n^{1-c}\\) for some \\(c>0\\) in 1949. Schinzel and Zannier proved \\(f(n)\\ge 2+\\log(n-1)/\\log 8\\) for \\(n\\ge 2\\) in 2009: no upper bound can go below this. Verdenius proved in 1949 that for every \\(n\\ge 1\\) some polynomial of degree \\(n\\) with integer coefficients, all nonzero, has a square with fewer than \\((162n^{\\log 6/\\log 9}-12)/5\\) terms: this is the classic baseline. Dates identify the linked publication.",
+      "baseline": {
+        "label": "Classic baseline",
+        "by": "W. Verdenius",
+        "value": "O(n^{\\log 6/\\log 9})",
+        "bound": "f(n)=O(n^{\\log 6/\\log 9})",
+        "url": "https://dwc.knaw.nl/DL/publications/PU00018747.pdf",
+        "date": "1949",
+        "exactValue": "O(n^{\\log 6/\\log 9})"
+      },
+      "claims": [
+        {
+          "author": "Mahmoud Elgamal",
+          "handle": "mahmoud-elgamal",
+          "value": "3/2",
+          "display": "f(n)<4\\sqrt{3(n+1)}+25(n+1)^{1/4}",
+          "date": "2026-11-11T07:55:38Z",
+          "dateSource": "https://zenodo.org/records/24128991",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.24128991",
+          "lean": false,
+          "leanNote": "No Lean proof is supplied for this entry.",
+          "evidence": "claimed",
+          "note": "Stated for every \\(n\\ge 30\\), with integer coefficients, so \\(f(n)\\le(4\\sqrt3+o(1))\\sqrt n\\) and the growth key is \\(1+1/2\\). Version 2 of the record (5 December 2026) has the same bound. The time shown is the creation of the first Zenodo record.",
+          "authors": [
+            {
+              "name": "Mahmoud Elgamal"
+            }
+          ],
+          "proofScope": "Written paper with a full proof, not refereed. The count of terms of the squares uses all integral points on an auxiliary elliptic curve. We have not checked a Lean proof of this bound.",
+          "bound": "f(n)<4\\sqrt{3(n+1)}+25(n+1)^{1/4}"
+        },
+        {
+          "author": "Samuel Korsky",
+          "handle": "samuel-korsky",
+          "value": "3/2",
+          "display": "f(n)\\le4\\sqrt{2n}+O(n^{1/4})",
+          "date": "2026-11-29T01:19:08Z",
+          "dateSource": "https://hexagonmath.org/2611.01274v1",
+          "dateKind": "first-stated",
+          "url": "https://hexagonmath.org/2611.01274v1",
+          "lean": false,
+          "leanNote": "No Lean proof is supplied for this entry.",
+          "evidence": "claimed",
+          "note": "Theorem 1.1: for every sufficiently large \\(d\\), a dense integer polynomial of degree \\(d\\) (so \\(n=d+1\\) terms) whose square has at most \\(4\\sqrt{2d}+O(d^{1/4})\\) terms. The growth key is \\(1+1/2\\), the same as the earlier result of Mahmoud Elgamal, so this result ties it and is not a new record; its constant \\(4\\sqrt2\\) is smaller than \\(4\\sqrt3\\), but constants do not rank. Hexagon labels this paper “A mix of human-written and AI-generated text” and “Human understanding: all parts”; Tools used: OpenAI ChatGPT. The time shown is the Hexagon submission.",
+          "authors": [
+            {
+              "name": "Samuel Korsky"
+            }
+          ],
+          "proofScope": "Written paper with a full proof, not refereed. We have not checked a Lean proof of this bound.",
+          "bound": "f(n)\\le4\\sqrt{2n}+O(n^{1/4})"
+        },
+        {
+          "author": "Mahmoud Elgamal",
+          "handle": "mahmoud-elgamal",
+          "value": "3/4",
+          "display": "f(n)\\le\\exp\\bigl(O((\\log n)^{3/4})\\bigr)",
+          "date": "2026-12-12T20:14:48Z",
+          "dateSource": "https://zenodo.org/records/25135502",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.25135502",
+          "lean": false,
+          "leanNote": "No Lean proof is supplied for this entry.",
+          "evidence": "claimed",
+          "note": "Theorem 1: for every sufficiently large \\(n\\), an integer polynomial of degree \\(n-1\\) with \\(n\\) terms whose square has at most \\(\\exp\\bigl(O((\\log n)^{3/4})\\bigr)\\) terms. This is the first bound below every power of \\(n\\): it answers Bukh's question, whether \\(t(p^2)\\ge t(p)^{\\varepsilon}\\) for some fixed \\(\\varepsilon>0\\), with no. The time shown is the creation of the Zenodo record; its publication date is 13 December 2026.",
+          "authors": [
+            {
+              "name": "Mahmoud Elgamal"
+            }
+          ],
+          "proofScope": "Written paper with a full proof, not refereed. We have not checked a Lean proof of this bound.",
+          "bound": "f(n)\\le\\exp\\bigl(O((\\log n)^{3/4})\\bigr)"
+        },
+        {
+          "author": "Samuel Korsky",
+          "handle": "samuel-korsky",
+          "value": "2/3",
+          "display": "f(n)\\le\\exp\\bigl(O((\\log n)^{2/3})\\bigr)",
+          "date": "2026-12-13T10:45:55Z",
+          "dateSource": "https://hexagonmath.org/2612.01645v1",
+          "dateKind": "first-stated",
+          "url": "https://hexagonmath.org/2612.01645v1",
+          "lean": false,
+          "leanNote": "No Lean proof is supplied for this entry.",
+          "evidence": "claimed",
+          "note": "Theorem 1.1 with \\(k=2\\): for every sufficiently large \\(d\\), a dense integer polynomial of degree \\(d\\) whose square has at most \\(\\exp\\bigl(O((\\log d)^{2/3})\\bigr)\\) terms. The paper proves the same for every fixed power \\(k\\), and it names the result of Mahmoud Elgamal as independent work done a few days earlier. Hexagon labels this paper “A mix of human-written and AI-generated text” and “Human understanding: all parts”; Tools used: OpenAI ChatGPT. The time shown is the Hexagon submission.",
+          "authors": [
+            {
+              "name": "Samuel Korsky"
+            }
+          ],
+          "proofScope": "Written paper with a full proof, not refereed. We have not checked a Lean proof of this bound.",
+          "bound": "f(n)\\le\\exp\\bigl(O((\\log n)^{2/3})\\bigr)",
+          "agent": true,
+          "assisted": true
+        }
+      ],
+      "repos": [
+        {
+          "name": "google-deepmind/formal-conjectures, Erdős Problem 485",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/485.lean",
+          "note": "A Lean definition of \\(f(n)\\) over \\(\\mathbb{Q}[x]\\). It states that \\(f(n)\\to\\infty\\); it has no upper bound."
+        }
+      ],
+      "bestHandle": "samuel-korsky"
     }
   ],
   "followups": [
