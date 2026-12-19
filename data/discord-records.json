@@ -11775,6 +11775,38 @@
             "display": "0.40420058200518"
           }
         ]
+      },
+      {
+        "slug": "other-polynomial-factoring",
+        "name": "Deterministic polynomial factorization over prime fields",
+        "url": "https://bigospeedrun.com/other/polynomial-factoring",
+        "leader": "josebrox:27/4",
+        "table": "other-bounds",
+        "direction": "lower",
+        "records": [
+          {
+            "id": "openai:1000000000000",
+            "score": "1000000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "OpenAI"
+            ],
+            "bound": "O(N^(10^12))",
+            "display": "10^{12}"
+          },
+          {
+            "id": "josebrox:27/4",
+            "score": "27/4",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Jose Brox"
+            ],
+            "bound": "O_ε(N^(27/4+ε))",
+            "display": "27/4+\\varepsilon"
+          }
+        ]
       }
     ]
   },
@@ -12399,7 +12431,8 @@
     "[\"exact-dft\",\"direct-pr-398\",\"1/2\",\"strict-upper-bound\",\"k endpoint 1\"]:record",
     "[\"other-z-diophantine-in-q\",\"gigabyte0x1337-138:138\",\"138\",\"attained\"]:record",
     "[\"other-sparse-squares\",\"samuel-korsky:2/3\",\"2/3\",\"attained\"]:record",
-    "[\"other-union-closed\",\"devin-wright:18714460000/46299933333\",\"18714460000/46299933333\",\"attained\"]:record"
+    "[\"other-union-closed\",\"devin-wright:18714460000/46299933333\",\"18714460000/46299933333\",\"attained\"]:record",
+    "[\"other-polynomial-factoring\",\"josebrox:27/4\",\"27/4\",\"attained\"]:record"
   ],
   "deferred": [
     {
