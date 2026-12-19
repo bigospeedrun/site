@@ -11198,6 +11198,60 @@
             "display": "180"
           }
         ]
+      },
+      {
+        "slug": "other-sparse-squares",
+        "name": "Sparse squares of polynomials",
+        "url": "https://bigospeedrun.com/other/sparse-squares",
+        "leader": "samuel-korsky:2/3",
+        "table": "other-bounds",
+        "direction": "lower",
+        "records": [
+          {
+            "id": "mahmoud-elgamal:3/2",
+            "score": "3/2",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Mahmoud Elgamal"
+            ],
+            "bound": "f(n) < 4 sqrt(3(n+1))+25(n+1)^(1/4)",
+            "display": "f(n)<4\\sqrt{3(n+1)}+25(n+1)^{1/4}"
+          },
+          {
+            "id": "samuel-korsky:3/2",
+            "score": "3/2",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Samuel Korsky"
+            ],
+            "bound": "f(n) ≤ 4 sqrt(2n)+O(n^(1/4))",
+            "display": "f(n)\\le4\\sqrt{2n}+O(n^{1/4})"
+          },
+          {
+            "id": "mahmoud-elgamal:3/4",
+            "score": "3/4",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Mahmoud Elgamal"
+            ],
+            "bound": "f(n) ≤ exp(O((log n)^(3/4)))",
+            "display": "f(n)\\le\\exp\\bigl(O((\\log n)^{3/4})\\bigr)"
+          },
+          {
+            "id": "samuel-korsky:2/3",
+            "score": "2/3",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Samuel Korsky"
+            ],
+            "bound": "f(n) ≤ exp(O((log n)^(2/3)))",
+            "display": "f(n)\\le\\exp\\bigl(O((\\log n)^{2/3})\\bigr)"
+          }
+        ]
       }
     ]
   },
@@ -11820,7 +11874,8 @@
     "[\"subset-sum\",\"icekylinx-subset-sum-0-48238-2026\",\"24119/50000\",\"attained\"]:record",
     "[\"exact-dft\",\"direct-pr-398\",\"1/2\",\"strict-upper-bound\",\"k endpoint 1\"]:lean",
     "[\"exact-dft\",\"direct-pr-398\",\"1/2\",\"strict-upper-bound\",\"k endpoint 1\"]:record",
-    "[\"other-z-diophantine-in-q\",\"gigabyte0x1337-138:138\",\"138\",\"attained\"]:record"
+    "[\"other-z-diophantine-in-q\",\"gigabyte0x1337-138:138\",\"138\",\"attained\"]:record",
+    "[\"other-sparse-squares\",\"samuel-korsky:2/3\",\"2/3\",\"attained\"]:record"
   ],
   "deferred": [
     {
