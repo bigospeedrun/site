@@ -1329,6 +1329,39 @@
       }
      ],
      "note": "Five-stage periodic rank-profile construction from a Paley tournament on 2,659 vertices and signed cyclic tournaments. The goal states AchievesExponent (2.144 : ℝ) over Def_SensitivityCampaign only. Its 12,435-line Lean proof uses accepted prove2.me theorems by the same author (paleyBounds, signed tournament caps, paired and unary numerics) (reviewed 2026-11-30)."
+    },
+    {
+     "mission_id": "e982ee06-168b-4e9e-9ecf-46967ddc3358",
+     "value": "2.144005376634",
+     "solved_at": "2026-12-19T15:09:16.102142+00:00",
+     "action": "row",
+     "theorem": {
+      "name": "SensitivityCampaign.reach_2144005376634",
+      "url": "https://prove2.me/theorems/abbf5497-a173-57ea-86b6-b4b57032fc3d",
+      "statement_path": "envs/0df444a/Theorems/hex_ab/hex_bf/Thm_SensitivityCampaign_reach_2144005376634.lean",
+      "statement_sha256": "103464a58fed515d0db2758953216cebc5ee603e62b6f83f171c9a708a1acf58",
+      "definitions": [
+       "envs/0df444a/Definitions/hex_03/hex_e4/Def_SensitivityCampaign.lean",
+       "envs/0df444a/Definitions/hex_64/hex_1a/Def_SensitivitySeparation.lean"
+      ],
+      "allowed_imports": [
+       "Theorems.hex_06.hex_de.Thm_SensitivityCampaign_finite_certificate",
+       "Theorems.hex_45.hex_ee.Thm_SensitivityCampaign_finite_certificate_log"
+      ]
+     },
+     "solution": {
+      "path": "envs/0df444a/Solutions/hex_ab/hex_bf/Sol_SensitivityCampaign_reach_2144005376634.lean",
+      "sha256": "bf30b70189ad39a7248cecc25d5399ce7c102362936383aa185b8b68d13b8721",
+      "author": "@Rasmus Østergaard",
+      "submission_url": "https://prove2.me/submissions/765bf2ba-ba05-4aac-9a08-a421386e00f1"
+     },
+     "authors": [
+      {
+       "name": "Rasmus Østergaard",
+       "url": "https://prove2.me/submissions/765bf2ba-ba05-4aac-9a08-a421386e00f1"
+      }
+     ],
+     "note": "A small exact gain over the 2.144 row: this result takes the exact logarithmic rate, about 2.1440053766344, of the certificate behind that row by Robin Kothari and contributors. That rate is the accepted prove2.me theorem unary2144_log_rate, also by Rasmus Østergaard. The goal states AchievesExponent (2.144005376634 : ℝ) over Def_SensitivityCampaign, with the two reviewed finite_certificate theorems as allowed imports. Its 38-line Lean proof bounds the logarithms numerically (reviewed 2026-12-19)."
     }
    ]
   },

@@ -23,9 +23,11 @@ const ranked = (claim: Pick<Claim, 'display' | 'value'>) => claimNumber(claim) !
 // The exact value of a claim when it is a plain fraction or whole number ("2/100866719", every direct claim) or a
 // \frac{a\pm b\sqrt{c}}{d} (quasi-Riemann #129; other-rank.ts parseExact) that agrees with the number of its display to
 // the display's precision (3 significant digits on the Heilbronn rows); else null (a LaTeX value such as
-// "1/(498\cdot379^{17}+7)").
-function exactValue(claim: Pick<Claim, 'display' | 'value'>): Exact | null {
-  const x = parseExact(claim.value);
+// "1/(498\cdot379^{17}+7)"). The decimal value of a prove2.me claim ("2.144") is the exact number its reviewed goal
+// states, so it reads as that fraction: 2.144005376634 then leads 2.144 by its strict gain (Lead, 2026-12-19).
+function exactValue(claim: Pick<Claim, 'display' | 'value'> & {handle?: string}): Exact | null {
+  const decimal = claim.handle?.startsWith('prove2me-') ? DECIMAL_VALUE.exec(claim.value) : null;
+  const x = decimal ? {a: BigInt(decimal[1] + decimal[2]), b: 0n, c: 0n, d: 10n ** BigInt(decimal[2].length)} : parseExact(claim.value);
   const number = claimNumber(claim);
   if (!x || number === null) return null;
   const n = exactNumber(x);

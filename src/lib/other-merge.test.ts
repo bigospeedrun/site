@@ -33,6 +33,18 @@ test('prove2.me claims join in date order; a better one leads; a worse one does 
   assert.equal(base.families[0].claims.length, 2, 'the JSON data is not changed');
 });
 
+// Block sensitivity, 2026-12-19 (Lead): the value of a prove2.me claim is the exact number its goal states, so a
+// strict gain over a prove2.me leader leads, however small (2.144005376634 over 2.144); an equal value does not.
+test('a prove2.me claim leads a prove2.me leader by any strict exact gain', () => {
+  const lead = (...claims: object[]) => (mergeProve2me(base as any, state(...claims) as any).families[0] as any).bestHandle;
+  assert.equal(lead(claim('2.144', '2026-11-29T11:04:01Z'), claim('2.144005376634', '2026-12-19T15:09:16Z')), 'prove2me-2-144005376634');
+  assert.equal(lead(claim('2.144005376634', '2026-11-29T11:04:01Z'), claim('2.144', '2026-12-19T15:09:16Z')), 'prove2me-2-144005376634');
+  assert.equal(lead(claim('2.144', '2026-11-29T11:04:01Z'), claim('2.1440', '2026-12-19T15:09:16Z', {handle: 'prove2me-2-1440'})), 'prove2me-2-144', 'a tie keeps the leader');
+  // A hand leader whose value is not exact keeps its display margin.
+  const approx = {families: [{...base.families[0], bestHandle: 'a'}]};
+  assert.equal((mergeProve2me(approx as any, state(claim('2.006471', '2026-10-18T00:00:00Z')) as any).families[0] as any).bestHandle, 'a');
+});
+
 test('invalid or absent prove2.me data changes nothing', () => {
   assert.deepEqual(mergeProve2me(base as any, undefined), base as any);
   for (const bad of [claim('2.1', '2026-10-18T00:00:00Z', {url: 'https://example.org/x'}), claim('2.1', 'not a date'), claim('2.1', '2026-10-18T00:00:00Z', {handle: 'other'}),

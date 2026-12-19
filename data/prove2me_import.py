@@ -357,6 +357,10 @@ def check_board(slug, board, doc, files, get, today='9999-12-31'):
     return plan
 
 
+# A number read from the display of a hand claim or the baseline ("\approx2.000252", "\ge 2.032083") is that
+# claim's bound only to its shown digits, so a new entry must beat it by more than OTHER_EPSILON. The value of a
+# reviewed prove2.me entry is the exact number its goal states, so a new entry beats it by any strict gain
+# (Lead, 2026-12-19: 2.144005376634 over 2.144 is a record; the margin only keeps the shown numbers honest).
 OTHER_EPSILON = Fraction(1, 100000)
 # Two numbers that the Other bounds page ranks as one bound (same() in src/lib/other-rank.ts).
 SAME_BOUND = Fraction(1, 10 ** 9)
@@ -378,7 +382,8 @@ def decimals(text):
 
 
 def other_known(root, board):
-    """(time, number) of the baseline and the claims already on the Other bounds row, and (handle, number) of each claim."""
+    """(time, number, margin) of the baseline and the claims already on the Other bounds row, and (handle, number) of
+    each claim. The margin is OTHER_EPSILON: each number is read from a display."""
     data = json.loads((root / board['existing_claims_file']).read_text())
     family = next(f for f in data['families'] if f['slug'] == board['family'])
     known, known_lv = [], []
@@ -389,9 +394,9 @@ def other_known(root, board):
         if number is not None:
             # The baseline counts at any date. The Lean Verified claims are what a new Lean Verified result must beat.
             at = datetime.min.replace(tzinfo=timezone.utc) if claim is baseline else utc(claim['date'])
-            known.append((at, number))
+            known.append((at, number, OTHER_EPSILON))
             if claim is baseline or claim.get('evidence') == 'lean-verified':
-                known_lv.append((at, number))
+                known_lv.append((at, number, OTHER_EPSILON))
     return family, known, known_lv, claims
 
 
@@ -422,7 +427,7 @@ def check_other(slug, board, root, files, get, today):
     verify_campaign(board, files, get, today)
     family, known, known_lv, claims = other_known(root, board)
     higher = other_higher(board, family)
-    beats = (lambda a, b: a > b + OTHER_EPSILON) if higher else (lambda a, b: a < b - OTHER_EPSILON)
+    beats = (lambda a, b: a > b[0] + b[1]) if higher else (lambda a, b: a < b[0] - b[1])
     plan = dict(links={}, rows=[], claims=[], higher=higher)
     for entry in sorted(board['entries'], key=lambda e: utc(e['solved_at'])):
         value = Fraction(entry['value'])
@@ -430,13 +435,13 @@ def check_other(slug, board, root, files, get, today):
             continue
         if entry['action'] == 'skip':
             if not entry.get('unsound'):
-                known.append((utc(entry['solved_at']), value))
+                known.append((utc(entry['solved_at']), value, 0))
             continue
         require(entry['action'] == 'row', f'unknown action {entry["action"]!r}')
         verify_entry(entry, board, files, higher)
         solved = utc(entry['solved_at'])
-        earlier = [number for at, number in known if at <= solved]
-        earlier_lv = [number for at, number in known_lv if at <= solved]
+        earlier = [(number, margin) for at, number, margin in known if at <= solved]
+        earlier_lv = [(number, margin) for at, number, margin in known_lv if at <= solved]
         # The page ranks by the number it shows, so the shown (rounded) number must win the same way as the value.
         shown = Fraction(shown_number(entry, higher))
         # A claim that the page ranks as the same bound (other-rank.ts: the numbers agree to 1e-9 of their size) holds the
@@ -449,8 +454,8 @@ def check_other(slug, board, root, files, get, today):
                     f'entry {entry["value"]} was not the best result at its solved time, and not the best Lean Verified result either'
                     + ('' if label == 'value' else ' (as shown on the page)'))
         plan['claims'].append(entry)
-        known_lv.append((solved, value))
-        known.append((solved, value))
+        known_lv.append((solved, value, 0))
+        known.append((solved, value, 0))
     return plan
 
 

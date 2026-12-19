@@ -734,6 +734,33 @@ class OtherBoundsImportTest(OtherFixture, unittest.TestCase):
             (self.root / 'prove2me-trust.json').write_text(json.dumps(self.trust))
             self.assertEqual('other-row' not in self.go()[2], ok, number)
 
+    def test_a_row_beats_an_earlier_reviewed_entry_by_any_strict_gain_but_a_display_by_its_margin(self):
+        # Block sensitivity, 2026-12-19 (Lead): 2.144005376634 over the reviewed 2.144 is a record. A reviewed entry's
+        # value is exact, so any strict gain beats it; a number read from a display still needs OTHER_EPSILON.
+        entry, live = self.trust['boards']['other-row']['entries'][2], self.live[2]
+
+        def set_value(value):
+            body = ('import Definitions.Def_Spec\n\ntheorem ' + entry['theorem']['name'] + ' :\n    Camp.AchievesExponent (' + value + ' : R) := by sorry\n').encode()
+            self.files[entry['theorem']['statement_path']] = formalpedia(['Prove2me | x', 'status  : Proved', 'url     : ' + entry['theorem']['url']], body)
+            entry.update(value=value)
+            entry['theorem']['statement_sha256'] = hashlib.sha256(body).hexdigest()
+            live['attested_value'] = value
+            self.save()
+        set_value('2.007000000001')
+        changed, state, held = self.go()
+        self.assertEqual(held, {})
+        self.assertEqual([c['value'] for c in state['boards']['other-row']['claims']], ['2.007', '2.007000000001'])
+        set_value('2.007')
+        self.assertIn('was not the best', self.go()[2]['other-row'])
+        # The hand claim \approx2.00647 still needs the margin of 0.00001: 2.006475 and 2.00648 are within it.
+        # (Lean Verified, so that the best Lean Verified way must also beat it.)
+        self.edit_family(lambda family: family['claims'][0].update(evidence='lean-verified'))
+        for e in self.trust['boards']['other-row']['entries'][:2]:
+            e.update(action='skip', unsound=True)
+        for value, ok in (('2.006475', False), ('2.00648', False), ('2.0064801', True)):
+            set_value(value)
+            self.assertEqual('other-row' not in self.go()[2], ok, value)
+
     def test_the_shown_number_must_win_like_the_value(self):
         entry = self.trust['boards']['other-row']['entries'][2]
         entry['display_value'] = '2.0'
