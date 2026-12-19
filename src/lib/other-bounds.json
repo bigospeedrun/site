@@ -7568,6 +7568,78 @@
         }
       ],
       "bestHandle": "devin-wright"
+    },
+    {
+      "family": "142",
+      "slug": "polynomial-factoring",
+      "name": "Deterministic polynomial factorization over prime fields",
+      "quantity": "e\\text{ in }O(N^{e})",
+      "direction": "lower",
+      "statement": "The input is a prime \\(p\\), written in binary, and a nonzero polynomial \\(f\\in\\mathbb{F}_p[X]\\) of degree \\(n\\), given by its \\(n+1\\) coefficients. The output is the leading coefficient of \\(f\\) and its distinct monic irreducible factors, each with its multiplicity; a constant has no factors. The algorithm must be deterministic: it makes no random choices and uses no oracle. Let \\(N=(n+1)\\lceil\\log_2p\\rceil\\), the size of the input. The quantity is the exponent \\(e\\) in a worst-case running time of \\(O(N^{e})\\) bit operations on one sequential machine, such as a Turing machine with a fixed number of tapes. A lower exponent is better. A bound \\(O(N^{e+\\varepsilon})\\) for every fixed \\(\\varepsilon>0\\) has exponent \\(e\\). A count of operations in \\(\\mathbb{F}_p\\), or the expected time of a randomized algorithm, is a different quantity. Before OpenAI's result no deterministic algorithm had a polynomial bound. The best unconditional bounds, by Victor Shoup (1990) and by Joachim von zur Gathen and Victor Shoup (1992), grow with \\(\\sqrt p\\). Sergei Evdokimov's bound (1994), which assumes the generalized Riemann hypothesis, grows like \\(n^{O(\\log n)}\\). Randomized algorithms, such as that of Cantor and Zassenhaus (1981), take polynomial expected time. Each row names the results that its proof uses as inputs, with the status of each.",
+      "baseline": {
+        "value": "1000000000000",
+        "url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Deterministic-Polynomial-Factorization-over-Prime-Fields-October-4-2026/Deterministic-Polynomial-Factorization-over-Prime-Fields.pdf",
+        "date": "2026-10-06T14:58:00-07:00",
+        "exactValue": "1000000000000",
+        "bound": "O(N^{10^{12}})"
+      },
+      "claims": [
+        {
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "author": "OpenAI",
+          "handle": "openai",
+          "agent": true,
+          "baseline": true,
+          "value": "1000000000000",
+          "display": "10^{12}",
+          "date": "2026-10-06T14:58:00-07:00",
+          "dateSource": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Deterministic-Polynomial-Factorization-over-Prime-Fields-October-4-2026/Deterministic-Polynomial-Factorization-over-Prime-Fields.pdf",
+          "url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Deterministic-Polynomial-Factorization-over-Prime-Fields-October-4-2026/Deterministic-Polynomial-Factorization-over-Prime-Fields.pdf",
+          "leanNote": "No. OpenAI's repository has no Lean proof of this result.",
+          "note": "OpenAI's result, from its preprint of 4 October 2026 in its release of 6 October 2026, at the start of this race. Theorem 1.1 states \\(O\\bigl(((n+1)\\lceil\\log_2p\\rceil)^{10^{12}}\\bigr)\\) bit operations, with an absolute constant, and calls the exponent “deliberately generous”. The proof assumes no form of the Riemann hypothesis. It uses one input from another paper: Theorem 1.2 of OpenAI's preprint [Primitive roots for every admissible integer base](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026/primitive-roots-all-integer-bases.pdf) (same release), a zero-free strip for the Hecke \\(L\\)-functions of cyclotomic fields. That preprint is a written proof, not refereed, with no Lean proof.",
+          "authors": [
+            {
+              "name": "OpenAI",
+              "url": "https://github.com/openai"
+            }
+          ],
+          "proofScope": "A written proof in OpenAI's preprint, not refereed. No Lean proof is supplied.",
+          "bound": "O(N^{10^{12}})"
+        },
+        {
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "author": "Jose Brox",
+          "handle": "josebrox",
+          "agent": true,
+          "value": "27/4",
+          "display": "27/4+\\varepsilon",
+          "date": "2026-12-18T20:34:45Z",
+          "dateSource": "https://github.com/JoseBrox/Deterministic-Polynomial-Factorization-over-Prime-Fields/commit/2184ed8e4097ca48d5f9daf67dde925bd18e4096",
+          "url": "https://github.com/JoseBrox/Deterministic-Polynomial-Factorization-over-Prime-Fields/blob/310baabb559be9626c29326512be8eeba1868b2b/paper/main.pdf",
+          "leanNote": "No. The author says that a Lean proof is in progress; it is not complete.",
+          "note": "Theorem 1 of the paper: for every fixed \\(\\varepsilon>0\\), \\(O_\\varepsilon\\bigl((nL)^{\\varepsilon}(n^{27/4}L+n^{519/92}L^2+n^3L^4)\\bigr)\\) sequential bit operations, with \\(L=\\log p\\), so \\(O_\\varepsilon(N^{27/4+\\varepsilon})\\). The algorithm keeps OpenAI's construction for the hard cases and lowers its costs. Its proof uses three inputs that OpenAI's proof does not use. (1) The Riemann hypothesis for the Dedekind zeta functions of CM fields: Axiom Math's [preprint](https://github.com/AxiomMath/erh-preprint) (November 2026, not refereed) proves it from three published theorems, and that deduction is formalized in Lean. (2) The generalized Riemann hypothesis for Dirichlet \\(L\\)-functions: Levent Alpöge's proof (not refereed), which is Lean Verified on our [Quasi-Riemann hypothesis](https://bigospeedrun.com/other/quasi-riemann) page. (3) Matrix multiplication over every field with exponent approaching \\(9/4\\): a written proof (not refereed) with a Lean proof over every field in [qit-lmu/omega](https://github.com/qit-lmu/omega); our [Matrix Multiplication](https://bigospeedrun.com/matrix-multiplication) page has it Lean Verified over \\(\\mathbb{C}\\). The README says: “Algorithm developed by ChatGPT Astra under the direction of Jose Brox.” The time shown is when GitHub recorded the push of the first commit with this bound.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, not refereed, that uses the three inputs named in the note. No Lean proof is supplied; the author's Lean formalization is in progress.",
+          "bound": "O_\\varepsilon(N^{27/4+\\varepsilon})"
+        }
+      ],
+      "repos": [
+        {
+          "name": "JoseBrox/Deterministic-Polynomial-Factorization-over-Prime-Fields",
+          "url": "https://github.com/JoseBrox/Deterministic-Polynomial-Factorization-over-Prime-Fields",
+          "note": "The paper, its technical companions, the analytic inputs it uses, and a Lean formalization in progress."
+        }
+      ],
+      "bestHandle": "josebrox"
     }
   ],
   "followups": [
