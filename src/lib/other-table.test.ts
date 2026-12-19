@@ -102,7 +102,8 @@ test('an assisted claim is the labelled breakthrough row of its race, and only t
   }
   // Árpád Csizmadia and Elliot Glazer: named human authors, work "with substantial AI assistance" / "primarily" by agents.
   // Samuel Korsky: Hexagon labels "A mix of human-written and AI-generated text", Tools used: OpenAI ChatGPT (Lead, 2026-12-18).
-  assert.deepEqual(marked.sort(), ['binary-polynomial-multiplication/arpcs', 'sparse-squares/samuel-korsky', 'z-diophantine-in-q/elliotglazer']);
+  // Simone Costa: "ChatGPT (OpenAI) was used as an aid for ... proof development and checking" (Lead, 2026-12-19: first AI-assisted row that beats the record).
+  assert.deepEqual(marked.sort(), ['binary-polynomial-multiplication/arpcs', 'sparse-squares/samuel-korsky', 'union-closed/simone-costa', 'z-diophantine-in-q/elliotglazer']);
   // A lab row (OpenAI's baseline, OpenAI's or Anthropic's first claim) keeps the plain label.
   const lab = (data.families as any[]).find(f => f.slug === 'prime-gaps');
   const first = lab.claims.filter((c: any) => c.agent).sort((a: any, b: any) => Date.parse(a.date) - Date.parse(b.date))[0];

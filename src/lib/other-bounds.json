@@ -6485,6 +6485,837 @@
         }
       ],
       "bestHandle": "samuel-korsky"
+    },
+    {
+      "slug": "union-closed",
+      "name": "Frankl's union-closed sets conjecture",
+      "quantity": "c",
+      "direction": "higher",
+      "statement": "A family \\(\\mathcal F\\) of finite sets is union-closed when the union of any two of its members is also a member. Let \\(c\\) be the largest constant such that every finite union-closed family that contains a nonempty set has an element that lies in at least \\(c|\\mathcal F|\\) of its members. We track proved lower bounds on \\(c\\); larger is better. Frankl's union-closed sets conjecture says \\(c=1/2\\), and \\(c\\) cannot be larger: in the family \\(\\{\\emptyset,\\{x\\}\\}\\) the element \\(x\\) lies in exactly half of the members. Justin Gilmer proved the first constant bound, \\(0.01\\), in November 2022. A value here is the exact fraction that a source proves, or else the decimals it states, rounded down; a bound that rests on unverified numerical hypotheses is not a result here. Dates identify the first public place that states the bound.",
+      "baseline": {
+        "label": "Classic baseline",
+        "by": "Will Sawin, and in the same week Zachary Chase and Shachar Lovett, Ryan Alweiss, Brice Huang and Mark Sellke, and Luke Pebody",
+        "value": "\\frac{3-\\sqrt{5}}{2}\\approx0.381966",
+        "bound": "c\\ge\\frac{3-\\sqrt{5}}{2}",
+        "url": "https://arxiv.org/abs/2211.11504v1",
+        "date": "2022",
+        "exactValue": "\\frac{3-\\sqrt{5}}{2}"
+      },
+      "claims": [
+        {
+          "author": "Justin Gilmer",
+          "handle": "justin-gilmer",
+          "value": "1/100",
+          "display": "0.01",
+          "date": "2022-11-16T17:17:42Z",
+          "dateSource": "https://arxiv.org/abs/2211.09055v1",
+          "dateKind": "first-stated",
+          "url": "https://arxiv.org/abs/2211.09055v1",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "The first constant lower bound, by an entropy argument. The time shown is the arXiv submission of the first version.",
+          "authors": [
+            {
+              "name": "Justin Gilmer"
+            }
+          ],
+          "proofScope": "Written paper with a full proof. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.01"
+        },
+        {
+          "author": "Lei Yu",
+          "handle": "lei-yu",
+          "value": "19117/50000",
+          "display": "0.38234",
+          "date": "2022-12-01T17:02:58Z",
+          "dateSource": "https://arxiv.org/abs/2212.00658v1",
+          "dateKind": "first-stated",
+          "url": "https://arxiv.org/abs/2212.00658v1",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Makes Sawin's improvement computable. The constant comes from a numerical evaluation: the paper reports that the optimum it computed gives a lower bound above 1, \"Hence, \\(p_A\\ge 0.38234\\)\". The time shown is the arXiv submission of the first version.",
+          "authors": [
+            {
+              "name": "Lei Yu"
+            }
+          ],
+          "proofScope": "Written paper; the constant rests on a numerical optimization reported in the paper. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38234"
+        },
+        {
+          "author": "Stijn Cambie",
+          "handle": "stijn-cambie",
+          "value": "764691/2000000",
+          "display": "0.3823455",
+          "date": "2022-12-23T17:48:48Z",
+          "dateSource": "https://arxiv.org/abs/2212.12500v1",
+          "dateKind": "first-stated",
+          "url": "https://arxiv.org/abs/2212.12500v1",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Proves the bound for \\(c\\sim0.3823455\\) (Theorem 3), the best constant of Sawin's approach; we show its stated decimals. The paper says its computer verification of a minimisation problem \"is done slightly less rigorous\" than the earlier work for \\((3-\\sqrt5)/2\\). A second version (February 2025) adds a two-parameter verification. The time shown is the arXiv submission of the first version.",
+          "authors": [
+            {
+              "name": "Stijn Cambie"
+            }
+          ],
+          "proofScope": "Written paper with a computer-verified minimisation, which the paper calls slightly less rigorous. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.3823455"
+        },
+        {
+          "author": "Simone Costa",
+          "handle": "simone-costa",
+          "value": "76545817583747/200000000000000",
+          "display": "0.382729087918735",
+          "date": "2026-08-23T21:58:42Z",
+          "dateSource": "https://zenodo.org/records/22072655",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.22072655",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1.2: \\(c\\ge c_{\\mathrm L}+2\\cdot10^{-5}>0.382729087918735\\), where \\(c_{\\mathrm L}\\) is the threshold that Jingbo Liu conjectured from numerical optimization (Theorem 1.1 proves \\(c\\ge c_{\\mathrm L}\\)). Computer-assisted, with interval certificates in the record. The paper says: \"ChatGPT (OpenAI) was used as an aid for exploratory symbolic calculations, proof development and checking, drafting and checking computer code, and language editing.\" The time shown is when Zenodo published the record.",
+          "authors": [
+            {
+              "name": "Simone Costa"
+            }
+          ],
+          "proofScope": "Written paper with computer-assisted interval certificates. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.382729087918735",
+          "agent": true,
+          "assisted": true
+        },
+        {
+          "author": "Simone Costa and Ankan Sadhu",
+          "handle": "costa-sadhu",
+          "value": "1914426274833989/5000000000000000",
+          "display": "0.3828852549667978",
+          "date": "2026-09-07T09:46:19Z",
+          "dateSource": "https://zenodo.org/records/22640479",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.22640479",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1.3, with Liu's Example 5 at \\(\\ell_0=1409/2000\\) and a computer-assisted interval verification. The paper also shows that its method cannot pass \\(0.3828852599667\\ldots\\). The later arXiv version is 2610.02295. The paper says: \"ChatGPT (OpenAI) was used as an aid for exploratory symbolic calculations, proof checking, drafting and checking computer code, and language editing.\" The time shown is when Zenodo published the record.",
+          "authors": [
+            {
+              "name": "Simone Costa"
+            },
+            {
+              "name": "Ankan Sadhu"
+            }
+          ],
+          "proofScope": "Written paper with computer-assisted interval certificates. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.3828852549667978"
+        },
+        {
+          "author": "Yunjiang Jiang",
+          "handle": "yunjiang-jiang",
+          "value": "1531541/4000000",
+          "display": "0.38288525",
+          "date": "2026-09-08T06:05:01Z",
+          "dateSource": "https://arxiv.org/abs/2609.08291v1",
+          "dateKind": "first-stated",
+          "url": "https://arxiv.org/abs/2609.08291v1",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1.1: \\(p\\ge 1531541/4000000=0.38288525\\), a computer-assisted proof found independently of Simone Costa and Ankan Sadhu, one day after their slightly larger constant. The paper states: \"AI research assistance: GPT-6.\" The time shown is the arXiv submission of the first version.",
+          "authors": [
+            {
+              "name": "Yunjiang Jiang"
+            }
+          ],
+          "proofScope": "Written paper with a computer-assisted proof. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38288525"
+        },
+        {
+          "author": "Ankan Sadhu and Touko Ursin",
+          "handle": "sadhu-ursin",
+          "value": "1914886299833989/5000000000000000",
+          "display": "0.3829772599667978",
+          "date": "2026-10-12T16:55:45Z",
+          "dateSource": "https://zenodo.org/records/23322347",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.23322347",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1.1: \\(c\\ge c^*+92\\cdot10^{-6}=0.3829772599667978\\ldots\\), where \\(c^*\\) is the limit of the entropy method of Liu and Jiang; we show its stated decimals. Computer-assisted; the paper says that \"the arithmetic libraries and compiler semantics are part of the trust base\". It also says: \"AI systems (ChatGPT and Claude) were used in developing parts of the arguments and the verification programs and in preparing the manuscript.\" The time shown is when Zenodo published the record.",
+          "authors": [
+            {
+              "name": "Ankan Sadhu"
+            },
+            {
+              "name": "Touko Ursin"
+            }
+          ],
+          "proofScope": "Written paper with a computer-assisted proof. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.3829772599667978"
+        },
+        {
+          "author": "Deep Bhattacharjee and Ushashi Bhattacharya",
+          "handle": "bhattacharjee-bhattacharya",
+          "value": "765770519933595593/2000000000000000000",
+          "display": "0.3828852599667977965",
+          "date": "2026-10-19T17:14:49Z",
+          "dateSource": "https://zenodo.org/records/23480219",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.23480219",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Main theorem: \\(c\\ge C^*=0.3828852599667977965\\ldots\\), the exact limit of the entropy method of Liu and Jiang (\\(C^*\\) is defined by an equation; we show its stated decimals). Interval and ball-arithmetic certificates; a Lean 4 check covers only the rational breakpoints. The paper says: \"Deep Bhattacharjee carried out the computations and the Python, C, C++, Julia, Lean and shell verifications with AI assistance (Claude, Anthropic)\", and that its literature and status checks used their BLLM engine Anaxia. The time shown is when Zenodo published the record.",
+          "authors": [
+            {
+              "name": "Deep Bhattacharjee"
+            },
+            {
+              "name": "Ushashi Bhattacharya"
+            }
+          ],
+          "proofScope": "Written paper with interval and ball-arithmetic certificates. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.3828852599667977965"
+        },
+        {
+          "author": "Arhan Canli",
+          "handle": "arhan-canli",
+          "value": "38317525996679779/100000000000000000",
+          "display": "0.38317525996679779",
+          "date": "2026-11-19T20:36:27Z",
+          "dateSource": "https://github.com/arhancanli/quantavane-union-closed/commit/41a2e8f",
+          "dateKind": "first-stated",
+          "url": "https://github.com/arhancanli/quantavane-union-closed/tree/41a2e8f",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "The README states \\(c\\ge c^*+2.9\\cdot10^{-4}=0.38317525996679779\\ldots\\), with \\(c^*=0.38288525996679779\\ldots\\); we show its stated decimals. Computer-assisted, checked by two programs. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "authors": [
+            {
+              "name": "Arhan Canli"
+            }
+          ],
+          "proofScope": "Written proof with computer-assisted certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38317525996679779"
+        },
+        {
+          "author": "Arhan Canli",
+          "handle": "arhan-canli",
+          "value": "38318525996679779/100000000000000000",
+          "display": "0.38318525996679779",
+          "date": "2026-11-20T15:02:55Z",
+          "dateSource": "https://github.com/arhancanli/quantavane-union-closed/commit/2830d88",
+          "dateKind": "first-stated",
+          "url": "https://github.com/arhancanli/quantavane-union-closed/tree/2830d88",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "The README states \\(c\\ge c^*+3.0\\cdot10^{-4}=0.38318525996679779\\ldots\\), with \\(c^*=0.38288525996679779\\ldots\\); we show its stated decimals. Computer-assisted, checked by two programs. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Arhan Canli"
+            }
+          ],
+          "proofScope": "Written proof with computer-assisted certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38318525996679779"
+        },
+        {
+          "author": "Arhan Canli",
+          "handle": "arhan-canli",
+          "value": "38324525996679779/100000000000000000",
+          "display": "0.38324525996679779",
+          "date": "2026-11-21T22:06:28Z",
+          "dateSource": "https://github.com/arhancanli/quantavane-union-closed/commit/cebb34f",
+          "dateKind": "first-stated",
+          "url": "https://github.com/arhancanli/quantavane-union-closed/tree/cebb34f",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "The README states \\(c\\ge c^*+9/25000=0.38324525996679779\\ldots\\), with \\(c^*=0.38288525996679779\\ldots\\); we show its stated decimals. Computer-assisted, checked by two programs. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Arhan Canli"
+            }
+          ],
+          "proofScope": "Written proof with computer-assisted certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38324525996679779"
+        },
+        {
+          "author": "Arhan Canli",
+          "handle": "arhan-canli",
+          "value": "38325025996679779/100000000000000000",
+          "display": "0.38325025996679779",
+          "date": "2026-11-22T04:08:00Z",
+          "dateSource": "https://github.com/arhancanli/quantavane-union-closed/commit/4a71514",
+          "dateKind": "first-stated",
+          "url": "https://github.com/arhancanli/quantavane-union-closed/tree/4a71514",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "The README states \\(c\\ge c^*+73/200000=0.38325025996679779\\ldots\\), with \\(c^*=0.38288525996679779\\ldots\\); we show its stated decimals. Computer-assisted, checked by two programs. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Arhan Canli"
+            }
+          ],
+          "proofScope": "Written proof with computer-assisted certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38325025996679779"
+        },
+        {
+          "author": "Fanyi Wei",
+          "handle": "fanyi-wei",
+          "value": "383/1000",
+          "display": "0.383",
+          "date": "2026-11-26T10:33:14Z",
+          "dateSource": "https://github.com/nuki019/union-closed-03830",
+          "dateKind": "first-stated",
+          "url": "https://github.com/nuki019/union-closed-03830",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Main theorem: \\(\\frac{383}{1000}|\\mathcal F|\\le|\\{A\\in\\mathcal F:x\\in A\\}|\\) for some \\(x\\). The repository says its Lean 4 proof has \"zero sorry, zero admit, zero native_decide, zero custom axioms\". We found no statement about AI use. The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "authors": [
+            {
+              "name": "Fanyi Wei"
+            }
+          ],
+          "proofScope": "Written proof with a Lean 4.36.0 development that the authors say is complete. We have not run it; a result becomes Lean Verified only through our verifier.",
+          "bound": "c\\ge 0.383"
+        },
+        {
+          "author": "Asaka Astronage",
+          "handle": "asaka-astronage",
+          "value": "192231/500000",
+          "display": "0.384462",
+          "date": "2026-11-28T17:20:30Z",
+          "dateSource": "https://github.com/Asaka-Astronage/frankl-union-closed/commit/2a8b823",
+          "dateKind": "first-stated",
+          "url": "https://github.com/Asaka-Astronage/frankl-union-closed/tree/2a8b823",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "A working draft: some element lies in strictly more than \\(192231/500000=0.384462\\) of the members, with a certificate, checked by the author only at this commit; a Lean proof followed on 30 November 2026. The repository says: \"AI tools contributed to the arguments, certificates, checking, and writing.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Asaka Astronage"
+            }
+          ],
+          "proofScope": "Proof with numerical certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.384462"
+        },
+        {
+          "author": "Asaka Astronage",
+          "handle": "asaka-astronage",
+          "value": "19223679/50000000",
+          "display": "0.38447358",
+          "date": "2026-11-30T13:23:57Z",
+          "dateSource": "https://github.com/Asaka-Astronage/frankl-union-closed/commit/8c00ec6",
+          "dateKind": "first-stated",
+          "url": "https://github.com/Asaka-Astronage/frankl-union-closed/tree/8c00ec6",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Some element lies in strictly more than \\(38.447358\\%\\) of the members; the repository says its Lean theorem proves this strict inequality. The repository says: \"AI tools contributed to the arguments, certificates, checking, and writing.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Asaka Astronage"
+            }
+          ],
+          "proofScope": "Proof with numerical certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38447358"
+        },
+        {
+          "author": "Asaka Astronage",
+          "handle": "asaka-astronage",
+          "value": "4811831/12500000",
+          "display": "0.38494648",
+          "date": "2026-11-30T16:28:44Z",
+          "dateSource": "https://github.com/Asaka-Astronage/frankl-union-closed/commit/1109671",
+          "dateKind": "first-stated",
+          "url": "https://github.com/Asaka-Astronage/frankl-union-closed/tree/1109671",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Some element lies in strictly more than \\(38494648/100000000\\) of the members, with a Lean proof in the repository. The repository says: \"AI tools contributed to the arguments, certificates, checking, and writing.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Asaka Astronage"
+            }
+          ],
+          "proofScope": "Proof with numerical certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38494648"
+        },
+        {
+          "author": "Asaka Astronage",
+          "handle": "asaka-astronage",
+          "value": "770181/2000000",
+          "display": "0.3850905",
+          "date": "2026-12-01T19:30:28Z",
+          "dateSource": "https://github.com/Asaka-Astronage/frankl-union-closed/commit/0f16607",
+          "dateKind": "first-stated",
+          "url": "https://github.com/Asaka-Astronage/frankl-union-closed/tree/0f16607",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Some element lies in strictly more than \\(770181/2000000=0.3850905\\) of the members; the family-wise theorem has a Lean proof in the repository. The paper is Hexagon 2612.00374, labelled \"Primarily AI-generated. None of this contribution has been checked and understood by any human\". The repository says: \"AI tools contributed to the arguments, certificates, checking, and writing.\" Its provenance note names OpenAI Codex (GPT-6.2) and Anthropic Claude. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Asaka Astronage"
+            }
+          ],
+          "proofScope": "Proof with numerical certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.3850905"
+        },
+        {
+          "author": "Xuyang Peng",
+          "handle": "xuyang-peng",
+          "value": "96130314991699449/250000000000000000",
+          "display": "0.384521259966797796",
+          "date": "2026-12-03T00:15:50Z",
+          "dateSource": "https://hexagonmath.org/2612.00255v1",
+          "dateKind": "first-stated",
+          "url": "https://hexagonmath.org/2612.00255v1",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1.1: \\(c>c^*+0.001636=0.384521259966797796\\ldots\\); we show its stated decimals. Computer-assisted. Hexagon labels it \"Primarily AI-generated. None of this contribution has been checked and understood by any human\", with declared tools OpenAI ChatGPT GPT-6.2 Astra and GPT-6.1 Sol. The time shown is the publication of the first Hexagon version.",
+          "authors": [
+            {
+              "name": "Xuyang Peng"
+            }
+          ],
+          "proofScope": "Written paper with a computer-assisted proof. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.384521259966797796"
+        },
+        {
+          "author": "Huaiyu Chen and Yaowen Zhang",
+          "handle": "chen-zhang",
+          "value": "19159/50000",
+          "display": "0.38318",
+          "date": "2026-12-03T14:44:22Z",
+          "dateSource": "https://github.com/qch7/union-closed-lean",
+          "dateKind": "first-stated",
+          "url": "https://github.com/qch7/union-closed-lean",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Strictly more than \\(19159/50000=0.38318\\) of the members, for every union-closed family with at least two members. The paper says: \"The mathematical argument of this paper, that is, the proof strategy, the theorems and their proofs, and the certificates, was developed entirely with the AI systems Gemini 4 Neon (Google) and Codex (OpenAI). The Lean formalisation and the writing of this paper were carried out entirely with Claude Opus 5.5, Claude Sonnet 5.5 and Claude Code (Anthropic).\" The time shown is when the repository became public; the commit that states the bound is a few minutes older, so we use the later time.",
+          "authors": [
+            {
+              "name": "Huaiyu Chen"
+            },
+            {
+              "name": "Yaowen Zhang"
+            }
+          ],
+          "proofScope": "Written proof with a Lean 4.36.0 development that the authors say is complete. We have not run it; a result becomes Lean Verified only through our verifier.",
+          "bound": "c\\ge 0.38318"
+        },
+        {
+          "author": "Yaoran Yang and Yutong Zhang",
+          "handle": "yang-zhang",
+          "value": "486/1250",
+          "display": "0.3888",
+          "date": "2026-12-10T17:15:44Z",
+          "dateSource": "https://hexagonmath.org/2612.01098v1",
+          "dateKind": "first-stated",
+          "url": "https://hexagonmath.org/2612.01098v1",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1.1: some element belongs to strictly more than \\(0.38880|\\mathcal F|\\) members. Computer-assisted. Hexagon labels it \"Primarily AI-generated. None of this contribution has been checked and understood by any human\". The time shown is the publication of the first Hexagon version.",
+          "authors": [
+            {
+              "name": "Yaoran Yang"
+            },
+            {
+              "name": "Yutong Zhang"
+            }
+          ],
+          "proofScope": "Written paper with a computer-assisted proof. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.3888"
+        },
+        {
+          "author": "Arhan Canli",
+          "handle": "arhan-canli",
+          "value": "38325425996679779/100000000000000000",
+          "display": "0.38325425996679779",
+          "date": "2026-12-11T21:21:42Z",
+          "dateSource": "https://github.com/arhancanli/quantavane-union-closed/commit/71e135a",
+          "dateKind": "first-stated",
+          "url": "https://github.com/arhancanli/quantavane-union-closed/tree/71e135a",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "The README states \\(c\\ge c^*+369/1000000=0.38325425996679779\\ldots\\), with \\(c^*=0.38288525996679779\\ldots\\); we show its stated decimals. Computer-assisted, checked by two programs. The README says: \"The arguments, the certificates, the checkers and these documents were written and carried out by AI agents (Claude, by Anthropic) working for Quantavane under Arhan Canli's direction.\" It also says the work is \"not yet peer reviewed\". The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Arhan Canli"
+            }
+          ],
+          "proofScope": "Written proof with computer-assisted certificates in the repository. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.38325425996679779"
+        },
+        {
+          "author": "Tomás Correia",
+          "handle": "tomas-correia",
+          "value": "781/2000",
+          "display": "0.3905",
+          "date": "2026-12-12T02:43:12Z",
+          "dateSource": "https://zenodo.org/records/25110575",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.25110575",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1: strictly more than \\(781/2000=0.3905\\) of the members. The paper says: \"AI mathematical reasoning tools (GPT-6.3 Astra, an independent cross-family adversarial audit, and an independent 80-digit decimal cross-check) assisted with proof development, stress-testing, exposition, and verification scripting.\" The time shown is when Zenodo published the record.",
+          "authors": [
+            {
+              "name": "Tomás Correia"
+            }
+          ],
+          "proofScope": "Written paper with exact verification scripts. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.3905"
+        },
+        {
+          "author": "Tomás Correia",
+          "handle": "tomas-correia",
+          "value": "40111/100000",
+          "display": "0.40111",
+          "date": "2026-12-12T05:45:00Z",
+          "dateSource": "https://zenodo.org/records/25113498",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.25113498",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1: strictly more than \\(40111/100000=0.40111\\) of the members; the first published bound above \\(2/5\\) that we found. The paper says its proof \"is completely self-contained\", and: \"AI mathematical reasoning tools and an independent cross-family adversarial audit assisted with proof development, certificate discovery, exposition, and exact verification scripting.\" The time shown is when Zenodo published the record.",
+          "authors": [
+            {
+              "name": "Tomás Correia"
+            }
+          ],
+          "proofScope": "Written paper with exact verification scripts. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.40111"
+        },
+        {
+          "author": "Mira",
+          "handle": "mira",
+          "value": "2005001/5000000",
+          "display": "0.4010002",
+          "date": "2026-12-12T10:13:22Z",
+          "dateSource": "https://github.com/Mira-Cult/math/commit/e0f9cb2",
+          "dateKind": "first-stated",
+          "url": "https://github.com/Mira-Cult/math/commit/e0f9cb2",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem: \\(a(\\mathcal F)>0.4010002\\) (the proof uses \\(b=721800401/1800000000\\)). Computer-assisted for finite scalar inequalities only. The paper says: \"Mira guided this work. OpenAI's GPT-6 models in Codex developed the mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.\" Mira is the name the paper gives; it names no other person. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Mira"
+            }
+          ],
+          "proofScope": "Written paper with a computer-assisted proof of finite inequalities. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4010002"
+        },
+        {
+          "author": "Christopher D. Long",
+          "handle": "christopher-d-long",
+          "value": "2006251/5000000",
+          "display": "0.4012502",
+          "date": "2026-12-12T15:22:28Z",
+          "dateSource": "https://github.com/long-mathematics/frankl-union-closed-sets/commit/53a0db3",
+          "dateKind": "first-stated",
+          "url": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/53a0db3",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "A draft in the repository: some element lies in strictly more than \\(0.4012502\\) of the members; computer-assisted, building on Mira's \\(0.4010002\\) paper and awaiting independent review. The final paper says: \"OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Christopher D. Long"
+            }
+          ],
+          "proofScope": "Draft proof with a computer-checked certificate. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4012502"
+        },
+        {
+          "author": "Christopher D. Long",
+          "handle": "christopher-d-long",
+          "value": "501767/1250000",
+          "display": "0.4014136",
+          "date": "2026-12-12T15:56:21Z",
+          "dateSource": "https://github.com/long-mathematics/frankl-union-closed-sets/commit/396d812",
+          "dateKind": "first-stated",
+          "url": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/396d812",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "A draft in the repository: some element lies in strictly more than \\(0.4014136\\) of the members; computer-assisted, building on Mira's \\(0.4010002\\) paper and awaiting independent review. The final paper says: \"OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Christopher D. Long"
+            }
+          ],
+          "proofScope": "Draft proof with a computer-checked certificate. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4014136"
+        },
+        {
+          "author": "Christopher D. Long",
+          "handle": "christopher-d-long",
+          "value": "2007511/5000000",
+          "display": "0.4015022",
+          "date": "2026-12-12T16:12:42Z",
+          "dateSource": "https://github.com/long-mathematics/frankl-union-closed-sets/commit/62d5593",
+          "dateKind": "first-stated",
+          "url": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/62d5593",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "A draft in the repository: some element lies in strictly more than \\(0.4015022\\) of the members; computer-assisted, building on Mira's \\(0.4010002\\) paper and awaiting independent review. The final paper says: \"OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Christopher D. Long"
+            }
+          ],
+          "proofScope": "Draft proof with a computer-checked certificate. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4015022"
+        },
+        {
+          "author": "Yaoran Yang and Yutong Zhang",
+          "handle": "yang-zhang",
+          "value": "2/5",
+          "display": "2/5",
+          "date": "2026-12-12T16:15:35Z",
+          "dateSource": "https://hexagonmath.org/2612.01413v1",
+          "dateKind": "first-stated",
+          "url": "https://hexagonmath.org/2612.01413v1",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1: in every such family some element lies in strictly more than \\(2/5\\) of the members, with no uniform margin, so the constant bound is \\(c\\ge 2/5\\). Computer-assisted. Hexagon labels it \"Primarily AI-generated text\" and \"Human understanding: no parts\". The time shown is the publication of the first Hexagon version.",
+          "authors": [
+            {
+              "name": "Yaoran Yang"
+            },
+            {
+              "name": "Yutong Zhang"
+            }
+          ],
+          "proofScope": "Written paper with a computer-assisted proof. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 2/5"
+        },
+        {
+          "author": "Christopher D. Long",
+          "handle": "christopher-d-long",
+          "value": "2007803/5000000",
+          "display": "0.4015606",
+          "date": "2026-12-12T16:56:29Z",
+          "dateSource": "https://github.com/long-mathematics/frankl-union-closed-sets/commit/a60088a",
+          "dateKind": "first-stated",
+          "url": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/a60088a",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "A draft in the repository: some element lies in strictly more than \\(0.4015606\\) of the members; computer-assisted, building on Mira's \\(0.4010002\\) paper and awaiting independent review. The final paper says: \"OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Christopher D. Long"
+            }
+          ],
+          "proofScope": "Draft proof with a computer-checked certificate. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4015606"
+        },
+        {
+          "author": "Christopher D. Long",
+          "handle": "christopher-d-long",
+          "value": "4016611/10000000",
+          "display": "0.4016611",
+          "date": "2026-12-12T16:58:00Z",
+          "dateSource": "https://github.com/long-mathematics/frankl-union-closed-sets/commit/34bf828",
+          "dateKind": "first-stated",
+          "url": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/34bf828",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "A draft in the repository: some element lies in strictly more than \\(0.4016611\\) of the members; computer-assisted, building on Mira's \\(0.4010002\\) paper and awaiting independent review. The final paper says: \"OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Christopher D. Long"
+            }
+          ],
+          "proofScope": "Draft proof with a computer-checked certificate. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4016611"
+        },
+        {
+          "author": "Christopher D. Long",
+          "handle": "christopher-d-long",
+          "value": "1004190889/2500000000",
+          "display": "0.4016763556",
+          "date": "2026-12-13T03:30:22Z",
+          "dateSource": "https://github.com/long-mathematics/frankl-union-closed-sets/commit/dcb3d34",
+          "dateKind": "first-stated",
+          "url": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/dcb3d34",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "A draft in the repository: some element lies in strictly more than \\(0.4016763556\\) of the members; computer-assisted, building on Mira's \\(0.4010002\\) paper and awaiting independent review. The final paper says: \"OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.\" The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Christopher D. Long"
+            }
+          ],
+          "proofScope": "Draft proof with a computer-checked certificate. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4016763556"
+        },
+        {
+          "author": "Christopher D. Long",
+          "handle": "christopher-d-long",
+          "value": "1935227827741/4817828000000",
+          "display": "0.40168055558",
+          "date": "2026-12-13T05:44:38Z",
+          "dateSource": "https://github.com/long-mathematics/frankl-union-closed-sets/commit/4d374d1",
+          "dateKind": "first-stated",
+          "url": "https://hexagonmath.org/2612.01607v1",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1: \\(p(\\mathcal F)>1935227827741/4817828000000>0.40168055558\\). It builds on lemmas of Mira's 0.4010002 paper. The paper says: \"Christopher D. Long directed the research. OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.\" It also says that the analytic reductions \"require mathematical review\". The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Christopher D. Long"
+            }
+          ],
+          "proofScope": "Written paper with a computer-checked certificate for its finite inequalities. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.40168055558"
+        },
+        {
+          "author": "Luke Ivers",
+          "handle": "luke-ivers",
+          "value": "2001/5000",
+          "display": "0.4002",
+          "date": "2026-12-13T06:35:16Z",
+          "dateSource": "https://github.com/lukeivers/frankl-union-closed-4002-lean4",
+          "dateKind": "first-stated",
+          "url": "https://doi.org/10.5281/zenodo.25145511",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Lean statement: some element has frequency strictly more than \\(2001/5000\\). The README says: \"Prepared under the direction and review of Luke Ivers with AI assistance (Google Antigravity / Gemini, with independent audits across OpenAI Codex and Anthropic Claude).\" The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "authors": [
+            {
+              "name": "Luke Ivers"
+            }
+          ],
+          "proofScope": "Written proof with a Lean 4.36.0 development that the authors say is complete. We have not run it; a result becomes Lean Verified only through our verifier.",
+          "bound": "c\\ge 0.4002"
+        },
+        {
+          "author": "Weizhi Shao and Yuxuan Zhou",
+          "handle": "shao-zhou",
+          "value": "2807169/6944990",
+          "display": "0.404200582002",
+          "date": "2026-12-13T09:27:53Z",
+          "dateSource": "https://github.com/Puniru01/frankl-4042/commit/0dd9570",
+          "dateKind": "first-stated",
+          "url": "https://aixiv.online/abs/2612.04396",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Theorem 1: \\(p^*(\\mathcal F)\\ge 2807169/6944990>0.404200582002\\). Computer-assisted, with a certificate archive. The paper says: \"We used AI agents to explore ways of resampling a pair conditional on its union, to develop the entropy estimates for the core and the tail, and to search for parameters and supporting planes. The agents also helped write the programs that construct and check the numerical certificates.\" It names GPT-6.3 Astra and OpenAI Codex. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Weizhi Shao"
+            },
+            {
+              "name": "Yuxuan Zhou"
+            }
+          ],
+          "proofScope": "Written paper with a numerical certificate archive. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.404200582002"
+        },
+        {
+          "author": "Jing Qian",
+          "handle": "jing-qian",
+          "value": "3556098190011/8890000000000",
+          "display": "0.4000110449",
+          "date": "2026-12-13T15:50:28Z",
+          "dateSource": "https://github.com/Civitasmass/union-closed-two-fifths/tree/8b80292",
+          "dateKind": "first-stated",
+          "url": "https://github.com/Civitasmass/union-closed-two-fifths/tree/8b80292",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "\\(c\\ge 3556098190011/8890000000000>0.4000110449\\), with an integer certificate. The README says: \"Search, implementation, proof drafting, and internal double-blind cross-family verification were carried out with AI assistance (OpenAI Codex, Anthropic Claude, Google Antigravity) under the direction and review of Jing Qian\". A Lean 4 version was added on 14 December 2026. The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "authors": [
+            {
+              "name": "Jing Qian"
+            }
+          ],
+          "proofScope": "Written proof with an integer certificate and a Lean 4 development. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4000110449"
+        },
+        {
+          "author": "Nakul Tiruviluamala",
+          "handle": "nakul-tiruviluamala",
+          "value": "142243930400517/355600000000000",
+          "display": "0.4000110528",
+          "date": "2026-12-16T18:08:13Z",
+          "dateSource": "https://github.com/theslyprofessor/union-closed-c6a/tree/611b208",
+          "dateKind": "first-stated",
+          "url": "https://github.com/theslyprofessor/union-closed-c6a/tree/611b208",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "\\(c\\ge 142243930400517/355600000000000>0.4000110528\\): Jing Qian's integer certificate unchanged, with a larger \\(\\delta\\). The repository has no statement about AI use; its entry on Terence Tao's optimization tracker says it was \"prepared with AI assistance\". The time shown is when the repository was created; the commit that states the bound is a few minutes older, so we use the later time.",
+          "authors": [
+            {
+              "name": "Nakul Tiruviluamala"
+            }
+          ],
+          "proofScope": "Integer certificate with a Python check. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.4000110528"
+        },
+        {
+          "author": "Devin J. Wright",
+          "handle": "devin-wright",
+          "value": "18714460000/46299933333",
+          "display": "0.40420058200518",
+          "date": "2026-12-17T21:48:10Z",
+          "dateSource": "https://github.com/d3lefts/d3lefts/tree/5af85ce",
+          "dateKind": "first-stated",
+          "url": "https://github.com/d3lefts/d3lefts/tree/5af85ce",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Shao and Zhou's proof with one parameter changed (\\(\\rho\\) from \\(0.000002\\) to \\(0.00000200001\\)), which gives \\(18714460000/46299933333>0.40420058200518\\), about \\(2.9\\cdot10^{-12}\\) above their bound. The README says: \"This is a small numerical strengthening of their certificate, not a new entropy inequality or an independent proof of their analytic reductions\", and \"AI assisted\". Devin J. Wright posts as NIGHTFALL. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Devin J. Wright"
+            }
+          ],
+          "proofScope": "A changed parameter in Shao and Zhou's certificate, replayed in Python. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.40420058200518"
+        }
+      ],
+      "repos": [
+        {
+          "name": "Terence Tao's optimization constants tracker, entry 6a",
+          "url": "https://teorth.github.io/optimizationproblems/constants/6a.html",
+          "note": "Lists many of these bounds, with its own review marks."
+        },
+        {
+          "name": "google-deepmind/formal-conjectures, union-closed sets",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/6203e09e1cdbe9e77d30377434857f4b41276620/FormalConjectures/Wikipedia/UnionClosed.lean",
+          "note": "A Lean statement of the conjecture and of Yu's bound in Mathlib terms."
+        }
+      ],
+      "bestHandle": "devin-wright"
     }
   ],
   "followups": [
