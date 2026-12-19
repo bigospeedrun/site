@@ -5845,6 +5845,146 @@
             "degree": "<2^150",
             "variables": "20"
           }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-27-degree-v78",
+          "value": "27",
+          "display": "27",
+          "date": "2026-11-19T14:18:35Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/1dd1b670a642e3958221d43de34972ab49b081c2",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1dd1b670a642e3958221d43de34972ab49b081c2/papers/few_variables25/four_contact_scalar_20261119_v78.tex",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives a fully specified 27-variable member at \\(L=143\\) with degree at most \\(335{,}647{,}080{,}448<2^{39}\\), fewer than \\(2^{929}\\) nonzero terms and coefficient one-norm at most \\(2^{53113872449536}<2^{2^{46}}\\), all stated upper bounds; it adds no abc assumption. This lowers the degree of the earlier 27-variable rows (less than \\(2^{87}\\)). The repository says its theorems keep the arithmetic premises stated in its papers. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "27\\text{ variables}",
+          "measures": {
+            "degree": "<2^39",
+            "variables": "27",
+            "terms": "<2^929",
+            "coefficient": "<2^(2^46)"
+          }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-27-degree-v88",
+          "value": "27",
+          "display": "27",
+          "date": "2026-11-23T10:17:33Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/90ef04e7d1b42168bc2ca1b3b5dbb01275724011",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/90ef04e7d1b42168bc2ca1b3b5dbb01275724011/papers/few_variables25/bb_product_degree_transfer_20261123_v88.tex",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives the fully specified 27-variable member at \\(L=143\\) with degree at most \\(183{,}368{,}679{,}424<2^{38}\\), support less than \\(2^{906}\\) and coefficient height less than \\(2^{2^{45}}\\), all stated upper bounds; it adds no abc assumption. The repository says its theorems keep the arithmetic premises stated in its papers. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "27\\text{ variables}",
+          "measures": {
+            "degree": "<2^38",
+            "variables": "27",
+            "terms": "<2^906",
+            "coefficient": "<2^(2^45)"
+          }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-99-sextic",
+          "value": "99",
+          "display": "99",
+          "date": "2026-12-12T14:46:58Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/a2c5c7ff936d0f730b8df20ab7a134fd7d2826d9",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a2c5c7ff936d0f730b8df20ab7a134fd7d2826d9/computation/sextic_specified99_20261212/README.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives a fixed integer polynomial of degree six in 99 variables, with 5,559 terms and a largest absolute coefficient of 361 bits; all coefficients are specified and it needs no added abc, OM or WM. The repository says it keeps the arithmetic inputs of its balanced 138-variable quartic. The README says the repository's lead developed this reduction with the Astra 6.3 carrier agent, an AI agent; we list the repository owner as the author. The time shown is the commit that first states it.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "99\\text{ variables}",
+          "measures": {
+            "degree": "6",
+            "variables": "99",
+            "terms": "5559",
+            "coefficient": "<2^361"
+          }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-98-sextic",
+          "value": "98",
+          "display": "98",
+          "date": "2026-12-12T14:55:35Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/4bb6d9a6c69168f24912687534f62c380ea61533",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4bb6d9a6c69168f24912687534f62c380ea61533/computation/sextic_reciprocal_20261212/specified.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives a specified integer polynomial of degree six in 98 variables, with 5,588 terms and a largest absolute coefficient of 361 bits; all parameters are fixed and it uses no added abc, OM or WM. It uses the arithmetic inputs of the 99-variable sextic. The README says the repository's lead developed this reduction with the Astra 6.3 carrier agent, an AI agent; we list the repository owner as the author. The time shown is the commit that first states it.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "98\\text{ variables}",
+          "measures": {
+            "degree": "6",
+            "variables": "98",
+            "terms": "5588",
+            "coefficient": "<2^361"
+          }
+        },
+        {
+          "author": "Jose Brox",
+          "handle": "josebrox-94-sextic",
+          "value": "94",
+          "display": "94",
+          "date": "2026-12-12T15:12:03Z",
+          "dateSource": "https://github.com/JoseBrox/diophantine-z-q_improvements/commit/465201ee21726450ad485bec1bb201e496d31d70",
+          "dateKind": "first-stated",
+          "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/465201ee21726450ad485bec1bb201e496d31d70/computation/four_entry_secants_20261212/specified.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Jose Brox's repository gives a specified integer polynomial of degree six in 94 variables, with 7,032 terms and a largest absolute coefficient of 361 bits; all coefficients are fixed and it uses no added abc, OM or WM. It uses the arithmetic inputs of the 99-variable sextic. The README says the repository's lead developed this reduction with the Astra 6.3 carrier agent, an AI agent; we list the repository owner as the author. The time shown is the commit that first states it.",
+          "authors": [
+            {
+              "name": "Jose Brox",
+              "url": "https://github.com/JoseBrox"
+            }
+          ],
+          "proofScope": "A written proof in the repository, with no human review yet, conditional on the arithmetic premises stated in its papers. The repository's checks verify the algebra of the construction; they do not check the arithmetic. No Lean proof.",
+          "bound": "94\\text{ variables}",
+          "measures": {
+            "degree": "6",
+            "variables": "94",
+            "terms": "7032",
+            "coefficient": "<2^361"
+          }
         }
       ],
       "repos": [
