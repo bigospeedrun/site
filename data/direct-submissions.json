@@ -13,7 +13,7 @@
       },
       "verification": {
         "decision": "lean-verified",
-        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: timeout",
         "id": "direct-408-8c4750df64d481a03cd94642e52595694e6867409b435e4d340d64f2f800d23d",
         "problem_id": "3sum/word-ram",
         "score": "90949480617/50000000000",
@@ -21,23 +21,23 @@
         "source_commit": "c345a5166cf39ccabab6dec28f836e85bc44b93d",
         "source_url": "https://github.com/RasmusRahbekOestergaard-New/ErdosMath",
         "authors": [],
-        "workflow_conclusion": null,
+        "workflow_conclusion": "success",
         "issue_submitter": "RasmusRahbekOestergaard-New",
         "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50534031900",
-        "checked_at": "2026-12-20T00:30:27.470764Z",
+        "checked_at": "2026-12-20T03:27:52.429235Z",
         "issue_created_at": "2026-12-19T20:09:41Z",
         "issue_updated_at_at_verification": "2026-12-19T20:09:54Z",
-        "issue_updated_at_at_import": "2026-12-20T00:30:31Z",
+        "issue_updated_at_at_import": "2026-12-20T03:28:20Z",
         "derivation_hold": false,
         "review_required": [
           "authorship",
           "first publication date",
           "historical record eligibility"
         ],
-        "receipt_path": "sources/direct-issue-408-50534031900-1-lean.json",
-        "receipt_sha256": "0688be0892a242c4ab01ceef4bd7a19c0850024f06ad13c1c0adbda9ab88822a",
+        "receipt_path": "sources/direct-issue-408-50534031900-1.json",
+        "receipt_sha256": "8f8aa3be6d006ea3e006bc8ab83f14da46f0ed4218b312e12ef58a942cd22b6a",
         "policy_hash": "d5ef990873a18297650465c042b83c6e1f09baa32aa8bb670cfc9773101fcd9e",
-        "result_artifact_id": 17339090449,
+        "result_artifact_id": 17344904813,
         "controller_fingerprint": "78d37b8e9f514003665435a347b1daa8721c4ac6e7deed8d07b75a19b010b215",
         "pr_identity": null,
         "source_file": "Submission.lean"
@@ -12907,6 +12907,49 @@
           "changed_files_sha256": "d3f17f1d1f164d44ab4350371abae5dba6f89a14b2c1095198103fe562420d09",
           "controller": "a68937dcd65b0590b80a30eaf7e3365990e53461"
         },
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-issue-408:8c4750df64d481a03cd94642e52595694e6867409b435e4d340d64f2f800d23d": {
+      "key": "direct-issue-408",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/RasmusRahbekOestergaard-New/ErdosMath",
+        "commit": "c345a5166cf39ccabab6dec28f836e85bc44b93d",
+        "bound": "90949480617/50000000000",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: timeout",
+        "id": "direct-408-8c4750df64d481a03cd94642e52595694e6867409b435e4d340d64f2f800d23d",
+        "problem_id": "3sum/word-ram",
+        "score": "90949480617/50000000000",
+        "score_relation": "attained",
+        "source_commit": "c345a5166cf39ccabab6dec28f836e85bc44b93d",
+        "source_url": "https://github.com/RasmusRahbekOestergaard-New/ErdosMath",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "RasmusRahbekOestergaard-New",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50534031900",
+        "checked_at": "2026-12-20T03:27:52.429235Z",
+        "issue_created_at": "2026-12-19T20:09:41Z",
+        "issue_updated_at_at_verification": "2026-12-19T20:09:54Z",
+        "issue_updated_at_at_import": "2026-12-20T03:28:20Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-408-50534031900-1.json",
+        "receipt_sha256": "8f8aa3be6d006ea3e006bc8ab83f14da46f0ed4218b312e12ef58a942cd22b6a",
+        "policy_hash": "d5ef990873a18297650465c042b83c6e1f09baa32aa8bb670cfc9773101fcd9e",
+        "result_artifact_id": 17344904813,
+        "controller_fingerprint": "78d37b8e9f514003665435a347b1daa8721c4ac6e7deed8d07b75a19b010b215",
+        "pr_identity": null,
         "source_file": "Submission.lean"
       }
     }
