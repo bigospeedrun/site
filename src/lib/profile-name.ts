@@ -5,7 +5,10 @@
 // profile says UltrontheCat (Lead decision 2026-11-06: credit follows the paper).
 // adam4224: the paper, the README and formalization.yaml name the author Adam Brown; the GitHub profile has no name,
 // so the site would fall back to the login (checked 2026-12-16).
-export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jv1000: 'Jennifer Voitle', slitsey: 'S. Litsey'};
+// rasmusrahbekoestergaard-new: his 3SUM.md and prove2.me (the block sensitivity row) name him Rasmus Østergaard; the
+// GitHub profile has no name, so verifier #408 showed and posted the login (Lead decision 2026-12-19: same name on both boards).
+export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jv1000: 'Jennifer Voitle',
+ 'rasmusrahbekoestergaard-new': 'Rasmus Østergaard', slitsey: 'S. Litsey'};
 
 // A GitHub profile name with no letter or digit (for example "-" or "...") is not a name: use the login.
 export function profileName(name: unknown, login: string): string {
