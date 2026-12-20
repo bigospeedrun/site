@@ -420,7 +420,7 @@ class DirectImportTests(unittest.TestCase):
         self.assertEqual((profile['challenge_file'],profile['maximum'],profile['lean_toolchain'],profile['bound_kind'],
                           profile['manifest_file'],profile['tools_file']),
                          ('challenges/other-union-closed/Statement.lean','1/2','leanprover/lean4:v4.36.0','frequency',
-                          'profiles/v4.36.0-lake-manifest.json','profiles/tools-v4.36.0.json'))
+                          'profiles/v4.36.0-lake-manifest.json','profiles/tools-incore-v4.36.0.json'))  # in-core since 2026-12-20 (task 49290141)
         self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'UnionClosedStatement.lean')
         self.assertNotIn('source_lean_options',profile)
         self.assertNotIn('runner',profile)
