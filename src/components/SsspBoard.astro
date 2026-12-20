@@ -7,7 +7,7 @@ import {evidenceName,breakthroughLabelOf} from '../lib/evidence';
 import RecordDate from './RecordDate.astro';
 import AuthorList from './AuthorList.astro';
 import InfoTooltip from './InfoTooltip.astro';
-import {densitySections,latex,plain,D_NAMES} from '../lib/sssp';
+import {densitySections,rankTie,latex,plain,D_NAMES} from '../lib/sssp';
 import {chartModel} from '../lib/sssp-chart';
 import {ssspRecordRows} from '../lib/sssp-board';
 interface Props {records:RecordEntry[];classic?:RecordEntry;}
@@ -15,7 +15,7 @@ const {classic}=Astro.props;
 const records=classic?[classic,...Astro.props.records]:Astro.props.records;
 const board=(import.meta.glob('../data/*.json',{eager:true,import:'default'}) as Record<string,any>)['../data/directed-sssp.json'];
 const byId=new Map(records.map(r=>[r.id,r]));
-const sections=densitySections(board,id=>byId.has(id)).map(s=>({...s,rows:s.rows.map(r=>({...r,record:byId.get(r.id)!}))}));
+const sections=densitySections(board,id=>byId.has(id),rankTie(records)).map(s=>({...s,rows:s.rows.map(r=>({...r,record:byId.get(r.id)!}))}));
 const labels:Record<string,string>={'classical-baseline':'Dijkstra + Fibonacci heap','duan-et-al-stoc-2025':"STOC'25",'duan-et-al-icalp-2026':"ICALP'26"};
 const names:Record<string,string>={...labels,'directed-sssp-2026':'C-HD'};
 const dates:Record<string,string>={};for(const r of records)dates[r.id]=r.date??'9999';

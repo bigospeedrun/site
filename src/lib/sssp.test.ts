@@ -1,5 +1,5 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
-import { parse, text, density, lexCmp, timeAt, best, qualifies, qText, latex, D_NAMES, plain, CLASSIC, functionText, parseFunction, functionLatex, densitySections } from './sssp.ts';
+import { parse, text, density, lexCmp, timeAt, best, qualifies, qText, latex, D_NAMES, plain, CLASSIC, functionText, parseFunction, functionLatex, densitySections, rankTie } from './sssp.ts';
 // The cases that data/sssp.py, this module and the verifier's parse_sssp agree on.
 const CASES = JSON.parse(readFileSync(new URL('../../data/direct-fixtures/sssp-cases.json', import.meta.url), 'utf8'));
 test('normal forms parse to the shared exponent tuples', () => {
@@ -44,4 +44,21 @@ test('each board row shows its full credit in exactly one section, its densest (
   if (r.score.includes(' ; ')) assert.deepEqual(homes[0], parse(r.score).slice(0, 2), r.id);
  }
  for (const s of sections) for (const x of s.rows) assert.equal(x.home, x.from === undefined && lexCmp(x.homeD, s.d) === 0, x.id);
+});
+// Nil, 2026-11-04: on an equal bound Lean Verified ranks above Claimed on every rank path. Verifier #412 (n log ; n log)
+// ties the classic Dijkstra row (Claimed) at m <= n log n; the table must list the Lean Verified row first there.
+test('rows with the same time in a section keep the tie order (higher evidence level first)', () => {
+ const board = { records: [{ id: 'classic', score: 'm + n log' }, { id: 'lean', score: 'n log ; n log' }], chart: { ticks: [] as string[] } };
+ const at = (tie?: (a: string, b: string) => number) => densitySections(board, () => true, tie).find(s => lexCmp(s.d, density('n log')) === 0)!.rows.map(r => r.id);
+ assert.deepEqual(at(), ['classic', 'lean'], 'without a tie order, the input order');
+ const level: Record<string, number> = { classic: 0, lean: 2 };
+ assert.deepEqual(at((a, b) => level[b] - level[a]), ['lean', 'classic']);
+});
+test('rankTie: the higher evidence level first, then the earlier date; the classic row counts as the earliest', () => {
+ const rows = [
+  { id: 'paper', evidenceLevel: 'claimed', date: '2025-04-23T00:00:00Z' },
+  { id: 'classical-baseline', evidenceLevel: 'claimed', date: '2026-10-08T21:34:00Z' },
+  { id: 'lean', evidenceLevel: 'lean-verified', date: '2026-12-20T08:25:45Z' },
+ ];
+ assert.deepEqual(rows.map(r => r.id).sort(rankTie(rows)), ['lean', 'classical-baseline', 'paper']);
 });

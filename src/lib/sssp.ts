@@ -1,3 +1,4 @@
+import { evidenceOrder } from './evidence.ts';
 // Directed shortest paths board: exact density-time comparison (no reals). Mirrors data/sssp.py;
 // data/direct-fixtures/sssp-cases.json holds the cases that both and the verifier agree on.
 // A point row is "D ; T" in the verifier's normal form: D = n^a log^b, T = n^a' log^b' loglog^c'.
@@ -144,11 +145,22 @@ export function latex(exps: Q[], names: readonly string[] = T_NAMES): string {
  const parts = names.map((name, i) => qCmp(exps[i], ZERO) === 0 ? '' : name === 'n' ? pow('n', exps[i]) : name === 'log' ? pow('\\log', exps[i], ' n') : qCmp(exps[i], ONE) === 0 ? '\\log\\log n' : `(\\log\\log n)^{${qText(exps[i])}}`);
  return parts.filter(Boolean).join(' ') || '1';
 }
+/** The tie order of densitySections for the board (Nil, 2026-11-04): the higher evidence level first, then the earlier
+ * date. The classic row (Fredman and Tarjan, 1987) has no record date before the site saw it, so it counts as the
+ * earliest, as in sssp-chart.ts. */
+export function rankTie(records: { id: string; evidenceLevel?: string; date: string }[]): (a: string, b: string) => number {
+ const byId = new Map(records.map(r => [r.id, r]));
+ const date = (id: string) => id === 'classical-baseline' ? '0000' : byId.get(id)!.date;
+ return (a, b) => evidenceOrder(byId.get(b)!.evidenceLevel) - evidenceOrder(byId.get(a)!.evidenceLevel) || date(a).localeCompare(date(b));
+}
 /** The board table (SsspBoard.astro): one section per density (n, the chart ticks and each point row's density), sparsest
  * first, with each row that holds there, fastest first. A function row holds at every density; a point row at its own
  * density and at each sparser one, with from = its own density. A row's home is the densest section it is in (a point row's
- * own density, m <= n^2 for a function row): only there does the table show its full credit (site#14, 2026-11-05). */
-export function densitySections(board: { records: { id: string; score: string }[]; chart: { ticks: string[] } }, has: (id: string) => boolean = () => true) {
+ * own density, m <= n^2 for a function row): only there does the table show its full credit (site#14, 2026-11-05).
+ * Rows with the same time keep the order of `tie` (SsspBoard: the higher evidence level first, then the earlier date;
+ * Nil, 2026-11-04: on an equal bound Lean Verified ranks above Claimed on every rank path), else the input order. */
+export function densitySections(board: { records: { id: string; score: string }[]; chart: { ticks: string[] } }, has: (id: string) => boolean = () => true,
+ tie: (a: string, b: string) => number = () => 0) {
  const records = board.records.filter(r => has(r.id));
  const points = records.filter(r => r.score.includes(' ; ')).map(r => ({ id: r.id, t: parse(r.score) }));
  const functions = records.filter(r => !r.score.includes(' ; ')).map(r => ({ id: r.id, terms: parseFunction(r.score) }));
@@ -157,7 +169,7 @@ export function densitySections(board: { records: { id: string; score: string }[
   const rows = [
    ...functions.map(f => ({ id: f.id, t: timeAt(f.terms, d), from: undefined as Q[] | undefined })),
    ...points.filter(p => lexCmp(p.t.slice(0, 2), d) >= 0).map(p => ({ id: p.id, t: p.t.slice(2), from: lexCmp(p.t.slice(0, 2), d) > 0 ? p.t.slice(0, 2) : undefined })),
-  ].sort((a, b) => lexCmp(a.t, b.t));
+  ].sort((a, b) => lexCmp(a.t, b.t) || tie(a.id, b.id));
   return { d, rows: rows.map(r => ({ ...r, best: lexCmp(r.t, rows[0].t) === 0, home: false, homeD: d })) };
  });
  const homes = new Map<string, Q[]>();
