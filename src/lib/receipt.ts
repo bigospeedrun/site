@@ -25,6 +25,9 @@ export interface ReceiptView {
   nanodaNotRun?: 'profile' | 'chain';
   // True only when the receipt itself names Comparator (an exit code, an acceptance reason or its scope text).
   comparator: boolean;
+  // True when the verifier ran the comparator built into Lean (`lake comparator`, Lean v4.35.0 and later) in place of
+  // the standalone Comparator: the receipt's Lean check has checker 'incore' (verifier task 49290141).
+  incore: boolean;
   axioms: {status?: CheckState; reported: string[]; allowed: string[]};
   links: {run?: string; issue?: string; pullRequest?: string; verifierCommit?: string};
   files: {label: string; path: string}[];
@@ -115,6 +118,7 @@ export function receiptView(receipt: Json, source: Json | undefined, path: strin
     nanoda,
     nanodaNotRun,
     comparator: receipt.comparator_exit_code === 0 || verifying?.kernels?.lean?.reason === 'comparator_acceptance' || /\bcomparator\b/i.test(`${receipt.scope ?? ''} ${description ?? ''}`),
+    incore: verifying?.kernels?.lean?.checker === 'incore',
     axioms: {status: axiomStatus, reported, allowed: list(profile?.permitted_axioms)},
     links: {
       run: url(pick(receipt.receipt_url, receipt.run_url, envelope?.run_url, binding && source?.run?.html_url)),

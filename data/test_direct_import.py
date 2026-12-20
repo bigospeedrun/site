@@ -1144,4 +1144,42 @@ class DirectImportTests(unittest.TestCase):
         for bound,runs in [('3/4',False),('4/5',False),('7/10',True)]:
             with self.subTest(bound=bound):self.assertEqual(gate.qualifies_for_run(dict(sub,bound=bound),summary),runs)
 
+
+class InCoreReceiptTests(unittest.TestCase):
+    """Verifier task 49290141 (Reviewer note 2, Lead 2026-12-20): the in-core Lean check writes kernels.lean with checker
+    'incore', four units with their own logs, a plain-words summary and the reason incore_acceptance. The fixture
+    direct-fixtures/grh-incore-smoke-receipt.json is a byte copy of the receipt.json of the first in-core run, the GRH smoke
+    (verifier issue #413, run 50613272947, verifier cb3998ff, test_only). No open board uses the in-core check yet."""
+    def receipt(self):
+        return json.loads((FIXTURES/'grh-incore-smoke-receipt.json').read_text())
+
+    def test_the_real_receipt_reads_as_lean_verified(self):
+        receipt=self.receipt()
+        lean=receipt['kernels']['lean']
+        self.assertEqual((receipt['verifier_commit'],receipt['test_only'],lean['checker'],lean['status'],lean['reason']),
+                         ('cb3998ff16e9127b8bebdb3e414010c6f72f08ac',True,'incore','passed','incore_acceptance'))
+        self.assertEqual([u['unit'] for u in lean['units']],['incore-challenge','incore-solution','compare','lean'])
+        self.assertIn('together are the upstream comparator',lean['summary'])
+        names=receipt['theorem_names']
+        decision,reason,_=gate.validate_kernel_receipt(receipt,names,reviewed=receipt['profile'])
+        self.assertEqual((decision,reason),('lean-verified','Lean and permitted-axiom audit passed; nanoda not run (profile)'))
+        self.assertFalse(gate.proof_verdict(receipt)); self.assertFalse(gate.timed_out(receipt))
+
+    def test_the_archive_must_hash_each_units_log(self):
+        receipt=self.receipt()
+        self.assertEqual(gate.receipt_logs(receipt),{'lean.log','audit.log','incore-challenge.log','incore-solution.log','compare.log'})
+        self.assertLessEqual(gate.receipt_logs(receipt),set(receipt['artifact_sha256']))
+        for units in [None,'lean.log',[{'unit':'compare'}],[{'unit':'compare','log':3}]]:
+            bad=copy.deepcopy(receipt); bad['kernels']['lean']['units']=units
+            with self.subTest(units=units),self.assertRaises(gate.Rejected):gate.receipt_logs(bad)
+
+    def test_a_failed_in_core_unit_is_never_lean_verified(self):
+        for status,reason in [('pending_review','ambiguous_failure'),('pending_review','export_changed'),('pending_review','missing_unit'),
+                              ('incomplete','out_of_memory')]:
+            receipt=self.receipt()
+            receipt['kernels']['lean'].update(status=status,reason=reason)
+            for t in receipt['theorems'].values():t['lean_kernel']=status
+            decision,_,_=gate.validate_kernel_receipt(receipt,receipt['theorem_names'],reviewed=receipt['profile'])
+            with self.subTest(reason=reason):self.assertEqual(decision,'pending')
+
 if __name__=='__main__':unittest.main()

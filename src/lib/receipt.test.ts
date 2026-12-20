@@ -135,3 +135,22 @@ test('Comparator is named only when the receipt names it; a repository link must
   const odd = receiptView({status: 'passed'}, {binding: {repo_url: 'http://example.org/x', commit: 'abc'}}, 'sources/x.json');
   assert.equal(odd.source.repo, undefined);
 });
+
+test('an in-core receipt names the comparator built into Lean (the real GRH smoke receipt)', () => {
+  // data/direct-fixtures/grh-incore-smoke-receipt.json: a byte copy of the receipt of verifier issue #413 (run 50613272947,
+  // verifier cb3998ff), the first run of the in-core check (verifier task 49290141). Test only: no open board uses it yet.
+  const verifying = json('data/direct-fixtures/grh-incore-smoke-receipt.json');
+  const view = receiptView({status: 'passed'}, {envelope: {receipt: verifying}}, 'sources/grh-incore-smoke.json');
+  assert.equal(view.incore, true);
+  assert.equal(view.comparator, false);
+  assert.equal(view.leanKernel, 'passed');
+  assert.equal(view.nanoda, 'not_run'); assert.equal(view.nanodaNotRun, 'profile');
+  assert.equal(view.axioms.status, 'passed');
+  assert.deepEqual(view.theorems, ['LFunction_eq_zero_re']);
+  assert.equal(view.links.verifierCommit, 'cb3998ff16e9127b8bebdb3e414010c6f72f08ac');
+  // A standalone Comparator receipt is not in-core.
+  const old = structuredClone(verifying);
+  old.kernels.lean = {status: 'passed', reason: 'comparator_acceptance'};
+  const oldView = receiptView({status: 'passed'}, {envelope: {receipt: old}}, 'sources/old.json');
+  assert.equal(oldView.incore, false); assert.equal(oldView.comparator, true);
+});

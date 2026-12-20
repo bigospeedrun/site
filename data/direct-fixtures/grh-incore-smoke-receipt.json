@@ -1,0 +1,897 @@
+{
+  "artifact_sha256": {
+    "apt-tools.log": "2207679a9ecf6563b4a2ec1f9a6cd4f30abe85af5e972033e13056700093bde4",
+    "apt-update.log": "6aae940d071b5953b2b642694010a6871098b3b0a0fcd04f297780a5b2dab6ed",
+    "audit.log": "678774a121b1e6f473c408770b7028b4bb540c9ffd1ee80d95fbe5c98a703e75",
+    "build-bos-compare.log": "74fa8e28ebe33b735fb793aa5012d5529b79d8a0f636e84d67c51cbd9f10add5",
+    "build-exporter.log": "f3d879647cc0bd650ea2a94c678503639be9c968367298502c8016e772aa5dfb",
+    "build-lake-adapter.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-nattest.log": "d4844694ec6ef209a31b6fc2e61968bb3e4cf667a1511916fca3abb386298ea5",
+    "build.log": "57fc8dc5b688e2221fcdeadb012a4a4fa5e13eeda8188206ea76c2b56cb50037",
+    "bwrap-apparmor-policy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cache-hash-metadata.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compare.log": "c8d851cd34e97dc55eed04897efc563317b71bd6e6c4f8c31f14e29a08f3b8db",
+    "dependency-Cli-checkout.log": "b2a465b0e1e4b1747fabf6c227993cd21b1d4147001be9470fc7a48f68b98e95",
+    "dependency-Cli-fetch.log": "f6331b4f51bc3d1fe5f1f8a77787f60508c2db820c3db1b96b441dcc538c6c75",
+    "dependency-Cli-init.log": "806fb9690dbeea89238e99f8dd297b5af2e0e0f565af71af6f5626a6d61faf3e",
+    "dependency-LeanSearchClient-checkout.log": "1e640e9f08cc1a1fd17b0a89ae465922cf816047516ac9f04448988d4b18297a",
+    "dependency-LeanSearchClient-fetch.log": "a5585446c51585f0426329fe2491581c294577a2c934492a4e3f40a151fee527",
+    "dependency-LeanSearchClient-init.log": "7da5337a0fc32514d71481e6bd805dea2161c22056ea299c1b9ad45e663240a9",
+    "dependency-Qq-checkout.log": "3e182326656b1fbc928923b54bbb3b8cfbf0558b47ed0fc9ae12c07123c211d4",
+    "dependency-Qq-fetch.log": "3d1de6fa2da0f4841180cb39a0748041ed154afdd79163d752fa6cb1136b092e",
+    "dependency-Qq-init.log": "ffa3697aed5c4505fa7b759ea58199632d47708e338d7c844267b2c5754d61e1",
+    "dependency-aesop-checkout.log": "0c24b2075995954a1a7e3de2c724c4d01a9de9a9ee67566a4eb5dd379fac1b64",
+    "dependency-aesop-fetch.log": "88cc85123e1049d0cbc46120d6c833255a20bc851d4c9f0b42b785456f067077",
+    "dependency-aesop-init.log": "ddfe172f4b698d0ac102ac2178f4280b00372368ef06591a3952fcc668834fc3",
+    "dependency-batteries-checkout.log": "2097e7613001fcc8e37ae78590a848bba19247a3c2d499fb6d05e7502023f3f0",
+    "dependency-batteries-fetch.log": "ba1cd7f0b95b5f37ea8967927093acb4645db72feca70c87bbe46574cc01e33c",
+    "dependency-batteries-init.log": "2aba402bb7545f350f21c752a73448002dc8b209f4963bde1df90ea8266b5a91",
+    "dependency-importGraph-checkout.log": "908e334b905d31c9963cb2f694e348d321bb3ed588a4d9a192e46037cf379559",
+    "dependency-importGraph-fetch.log": "885959ce3e31e9ef698d1223bf9ec6f7373c16b8fba1dfd71fa135da1029f6f7",
+    "dependency-importGraph-init.log": "a48fa1c744a9cebca87074efdb8cfbcb7d6cbaae8af8d46f504f4223c9a551bc",
+    "dependency-mathlib-checkout.log": "b7b850977ab99d8b47b8f096d2468151f79c07e6cccd0cde36ea0e5530ac310b",
+    "dependency-mathlib-fetch.log": "7ff3e259b318e6aefb598be22c4124920fa5e4867693b3533ee135495e78ee60",
+    "dependency-mathlib-init.log": "2bcb292b69734b9db2ced338b6ac726cedc20827a6780104169f95f2d66c1b73",
+    "dependency-plausible-checkout.log": "00a916686afab642b41f1fa8b16ecbd247dec7aff00b5e31d758097d0e4f6a24",
+    "dependency-plausible-fetch.log": "fe5cbfc25281fa6c62e1a4efc3d36a84ef83924d12274f8ffb21bd480f6a3f01",
+    "dependency-plausible-init.log": "4077b7e1977b1b77945885d54ad3705e70446164adda8a0c5d8844827b97eb72",
+    "dependency-proofwidgets-checkout.log": "b75abb0dac8c76585e991ef61cd8d95931beb35fed4d58aa29798398f8a5a453",
+    "dependency-proofwidgets-fetch.log": "b94a0624902078dc74983161a5f95b93d407d5f1cc7f0ed1ee87da25c879196b",
+    "dependency-proofwidgets-init.log": "4c883bd1450aa7a672b32e14df04922d40e349467c3d76da18d2643ce6e1a397",
+    "elan-download.log": "271cc69e0e6d3174c59f869b3f4d7389aa8d68955fef4a4965a26f0c096cab57",
+    "elan-install.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elan-unpack.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gate.json": "15bb8cb1e2eb09f785aa2231c865c9d86991d843a5e737fb1ba28fc068ca2f06",
+    "incore-challenge.log": "9f6ab4caaab7814f077fc53f6bb9ed56b90addce237e5247c3c29f2ffb659ec5",
+    "incore-selftest-lean-Challenge.log": "e2c82b58d947701ff8fa1f6d21533fa39ec404ac32216e1958a60fc6b5f7e93f",
+    "incore-selftest-lean-ChangedDependency.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "incore-selftest-lean-ExtraAxiom.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "incore-selftest-lean-Good.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "incore-selftest-lean-Sorry.log": "54f9d87de74e00432255ffaaf7443103f1c553265abe989e39a274961d563822",
+    "incore-selftest-lean-WrongStatement.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "incore-selftest.json": "8a7f360e9f0680ad4b04c63c3493334a4760fac09ac1b9804948642ebc92ef81",
+    "incore-solution.log": "eb223af65e6960821be266a02d62ae348b6a399e5af3a51b49b3e9932db011d2",
+    "kernel-swap-allocate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel-swap-enable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel-swap-format.log": "c39383a92dbdfeeec2cc815493e910f63813fcbe91403f9f490b1ea7445b14e6",
+    "kernel-swap-permissions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lean-install.log": "e603a3d6b7c4b50dc6c2614b9af6cbe5c56d977930e6045beff9515cb3e6de21",
+    "lean-partial.json": "cbf15e77a4e43c998ff35f63e83a9787e1026aab9119fd718bb25d9abc4b0f0b",
+    "lean-path.log": "2eb360349f4e6a4922b6ce26096234ee5e8e23a8bd96ac64c2ad6eeeb0da0ce5",
+    "lean.log": "88e14b8ee9e3ffa4f30435125e4039e72379e1e6af97c7f12eb7497c0ba87b53",
+    "mathlib-cache.log": "863bdcd8ca6912cec24052eb0a6cc9f49c7b84f8839721237f83a5dd6c8944c6",
+    "nattest.log": "7ff37a86bb47f312ca4894891fcf15f90c7a6d21d663d7d4560750af8bdf31d8",
+    "runner-sdk-space.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sandbox-preflight.log": "41648742f98aab2171f9eb88297548170de3f3b760e7c07ef9fcc94aedd69355",
+    "selected-request.json": "c0b89aedebac5ebaab5380795943dd5b80a5a3fec5f17a54b01540db1864f9ef",
+    "source-sha256.json": "bd6c14d409b9397a8c011b8b43ad62328cbe153dc570f89b001da5d557feb76c",
+    "submission-checkout.log": "55d523baa764f815eebb6e7feeac7e4d319ba03860d1bfed9b5efef79e01f54b",
+    "submission-fetch.log": "02ed58356b35dcb0a7eb0feb2b87a2c4c06dd564399e314d0d6b32503382b2a9",
+    "submission-init.log": "b0cb466a875c47cba4ca64cba0f001ef50a616dc50516bac9b66fd30769c2e1c",
+    "tool-exporter-checkout.log": "9e5bc9c41883260bd527af422816a4d1bf04505b014cafcb659a65cfafc88378",
+    "tool-exporter-fetch.log": "6d6210257d98302e27b4a1d079d6dce36987c63966f2ebe366fe00ba2e6118e4",
+    "tool-exporter-init.log": "64482c730ed254270950d7a077514a80ef5c79b5066a3d089c5dc65e1a0f022c",
+    "tool-exporter-patch-check-lean4export-natlit-parse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tool-exporter-patch-check-lean4export-pr52-natlit-print.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tool-exporter-patch-lean4export-natlit-parse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tool-exporter-patch-lean4export-pr52-natlit-print.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tool-sha256.json": "b38229c0a2c3cb42cff689adbba88e5aed03574cd26a584f4a8e510d775de4c4",
+    "trusted-lake-config.log": "a7a81c386d96b155c11a6dea04038ee889d4c87d04a9ac03c94aeb6e04b5dbef"
+  },
+  "axiom_audit": {
+    "exit_code": 0,
+    "guard_stop": null,
+    "log": "audit.log",
+    "memory_limit_bytes": 15032385536,
+    "reported_axioms": {
+      "LFunction_eq_zero_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "sampled_peak_cgroup_bytes": 5039165440,
+    "sampled_peak_nocache_bytes": 763068128,
+    "sampled_peak_swap_bytes": 0,
+    "sampled_peak_tasks": 24,
+    "status": "passed",
+    "swap_limit_bytes": 0,
+    "systemd_result": "success",
+    "tasks_limit": 4096,
+    "wall_seconds": 14.028
+  },
+  "build": {
+    "attempts": [
+      {
+        "exit_code": 0,
+        "guard_stop": null,
+        "lake_jobs": 4,
+        "memory_limit_bytes": 15032385536,
+        "sampled_peak_cgroup_bytes": 7311245312,
+        "sampled_peak_nocache_bytes": 5846293200,
+        "sampled_peak_swap_bytes": 0,
+        "sampled_peak_tasks": 61,
+        "swap_limit_bytes": 0,
+        "systemd_result": "success",
+        "tasks_limit": 4096,
+        "wall_seconds": 9587.657
+      }
+    ],
+    "exit_code": 0,
+    "guard_stop": null,
+    "log": "build.log",
+    "memory_limit_bytes": 15032385536,
+    "sampled_peak_cgroup_bytes": 7311245312,
+    "sampled_peak_nocache_bytes": 5846293200,
+    "sampled_peak_swap_bytes": 0,
+    "sampled_peak_tasks": 61,
+    "swap_limit_bytes": 0,
+    "systemd_result": "success",
+    "tasks_limit": 4096,
+    "wall_seconds": 9587.657
+  },
+  "check_summary": {
+    "axiom_audit": "passed",
+    "lean": "passed (incore_acceptance)",
+    "nanoda": "incomplete (not_run_profile)"
+  },
+  "checked_at": "2026-12-20T14:00:00.779418Z",
+  "finished_unix": 1797775200.7794185,
+  "generated_challenge_sha256": "30531cf8decf6fee4399d9345d011ce6370de1ae0e54bbe7eab615d430ae6a39",
+  "kernels": {
+    "lean": {
+      "checker": "incore",
+      "exit_code": 0,
+      "export_sha256": {
+        "challenge": "6ca6f3b2f43a63cb3ada7d9c6ca7579c2d824f9061e844931a281c9ad31c1fbb",
+        "solution": "32581252259db5a6dc47f8c81052fdbddb6e031549c554a64070c1cec92d2451"
+      },
+      "guard_stop": null,
+      "log": "lean.log",
+      "memory_limit_bytes": 15032385536,
+      "reason": "incore_acceptance",
+      "sampled_peak_cgroup_bytes": 7937167360,
+      "sampled_peak_nocache_bytes": 6863615280,
+      "sampled_peak_swap_bytes": 6754304,
+      "sampled_peak_tasks": 29,
+      "status": "passed",
+      "summary": "In-core check: Lean's own `lake comparator --challenge-from-export --solution-from-export` in two units. Units: incore-challenge (exit 0), incore-solution (exit 0), compare (exit 0), lean (exit 0). The compare unit (bos-compare: parse both exports, compare the statements and the definitions they use, check the axioms) and the Lean kernel unit (leanchecker on the solution export) together are the upstream comparator. All four units passed.",
+      "swap_limit_bytes": 68719476736,
+      "systemd_result": "success",
+      "tasks_limit": 4096,
+      "units": [
+        {
+          "exit_code": 0,
+          "guard_stop": null,
+          "host_reserve_applied": {
+            "cpu.weight": "20",
+            "io.weight": "default 10",
+            "oom_score_adj": "500"
+          },
+          "log": "incore-challenge.log",
+          "memory_limit_bytes": 15032385536,
+          "process_phases": {
+            "bwrap": {
+              "first_peak_cgroup_bytes": 216453120,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 4805910528,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 29.0,
+              "processes": 2
+            },
+            "lake": {
+              "first_peak_cgroup_bytes": 216453120,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 4805910528,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 29.0,
+              "processes": 2
+            },
+            "lean": {
+              "first_peak_cgroup_bytes": 793849856,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 5.0,
+              "last_peak_cgroup_bytes": 4236906496,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 13.0,
+              "processes": 1
+            },
+            "lean4export": {
+              "first_peak_cgroup_bytes": 4430962688,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 15.0,
+              "last_peak_cgroup_bytes": 4805910528,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 29.0,
+              "processes": 1
+            },
+            "python3": {
+              "first_peak_cgroup_bytes": 216453120,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 4430962688,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 14.0,
+              "processes": 1
+            }
+          },
+          "sampled_peak_cgroup_bytes": 4805910528,
+          "sampled_peak_nocache_bytes": 1050399688,
+          "sampled_peak_swap_bytes": 0,
+          "sampled_peak_tasks": 28,
+          "swap_limit_bytes": 68719476736,
+          "systemd_result": "success",
+          "tasks_limit": 4096,
+          "unit": "incore-challenge",
+          "wall_seconds": 30.028
+        },
+        {
+          "exit_code": 0,
+          "guard_stop": null,
+          "host_reserve_applied": {
+            "cpu.weight": "20",
+            "io.weight": "default 10",
+            "oom_score_adj": "500"
+          },
+          "log": "incore-solution.log",
+          "memory_limit_bytes": 15032385536,
+          "process_phases": {
+            "bwrap": {
+              "first_peak_cgroup_bytes": 208809984,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 6980714496,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 212.1,
+              "processes": 2
+            },
+            "git": {
+              "first_peak_cgroup_bytes": 208809984,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 208809984,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 1.0,
+              "processes": 1
+            },
+            "lake": {
+              "first_peak_cgroup_bytes": 208809984,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 6980714496,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 212.1,
+              "processes": 3
+            },
+            "lean4export": {
+              "first_peak_cgroup_bytes": 397320192,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 5.0,
+              "last_peak_cgroup_bytes": 6980714496,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 212.1,
+              "processes": 1
+            },
+            "python3": {
+              "first_peak_cgroup_bytes": 208809984,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 397320192,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 4.0,
+              "processes": 1
+            }
+          },
+          "sampled_peak_cgroup_bytes": 6980714496,
+          "sampled_peak_nocache_bytes": 4611934312,
+          "sampled_peak_swap_bytes": 0,
+          "sampled_peak_tasks": 29,
+          "swap_limit_bytes": 68719476736,
+          "systemd_result": "success",
+          "tasks_limit": 4096,
+          "unit": "incore-solution",
+          "wall_seconds": 213.165
+        },
+        {
+          "exit_code": 0,
+          "guard_stop": null,
+          "host_reserve_applied": {
+            "cpu.weight": "20",
+            "io.weight": "default 10",
+            "oom_score_adj": "500"
+          },
+          "log": "compare.log",
+          "memory_limit_bytes": 15032385536,
+          "process_phases": {
+            "bos-compare": {
+              "first_peak_cgroup_bytes": 104620032,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 7937167360,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 143.1,
+              "processes": 1
+            },
+            "bwrap": {
+              "first_peak_cgroup_bytes": 104620032,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 7937167360,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 143.1,
+              "processes": 2
+            }
+          },
+          "sampled_peak_cgroup_bytes": 7937167360,
+          "sampled_peak_nocache_bytes": 6863615280,
+          "sampled_peak_swap_bytes": 0,
+          "sampled_peak_tasks": 5,
+          "swap_limit_bytes": 68719476736,
+          "systemd_result": "success",
+          "tasks_limit": 4096,
+          "unit": "compare",
+          "wall_seconds": 144.102
+        },
+        {
+          "exit_code": 0,
+          "guard_stop": null,
+          "host_reserve_applied": {
+            "cpu.weight": "20",
+            "io.weight": "default 10",
+            "oom_score_adj": "500"
+          },
+          "log": "lean.log",
+          "memory_limit_bytes": 15032385536,
+          "process_phases": {
+            "bwrap": {
+              "first_peak_cgroup_bytes": 175640576,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 7056146432,
+              "last_peak_swap_bytes": 6754304,
+              "last_seconds": 2039.2,
+              "processes": 2
+            },
+            "leanchecker": {
+              "first_peak_cgroup_bytes": 175640576,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 7056146432,
+              "last_peak_swap_bytes": 6754304,
+              "last_seconds": 2039.2,
+              "processes": 1
+            }
+          },
+          "sampled_peak_cgroup_bytes": 7056146432,
+          "sampled_peak_nocache_bytes": 6609020776,
+          "sampled_peak_swap_bytes": 6754304,
+          "sampled_peak_tasks": 5,
+          "swap_limit_bytes": 68719476736,
+          "systemd_result": "success",
+          "tasks_limit": 4096,
+          "unit": "lean",
+          "wall_seconds": 2040.233
+        }
+      ],
+      "wall_seconds": 2427.528
+    },
+    "nanoda": {
+      "reason": "not_run_profile",
+      "status": "incomplete"
+    }
+  },
+  "lean_path": [
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/Cli/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/batteries/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/Qq/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/aesop/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/plausible/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/stage/.lake/build/lib/lean",
+    "/home/runner/work/_temp/bos-verifier/tools/elan/toolchains/leanprover--lean4---v4.35.0/lib/lean"
+  ],
+  "pack": {
+    "bytes": 2451086032,
+    "compressed_bytes": 787098446,
+    "files": 5621,
+    "members": 5915,
+    "setup_json_skipped": 803,
+    "sha256": "58b2d2866031d34026e36bf3b3f54d7478961e2494fa2df4651752bb0882516b",
+    "skipped_count": 0,
+    "skipped_first": []
+  },
+  "profile": {
+    "bound_kind": "coefficient",
+    "challenge_file": "challenges/grh-measure/Statement.lean",
+    "challenge_lean_options": {
+      "autoImplicit": false,
+      "maxHeartbeats": 4000000,
+      "maxSynthPendingDepth": 3,
+      "pp.unicode.fun": true,
+      "relaxedAutoImplicit": false
+    },
+    "challenge_sha256": "30531cf8decf6fee4399d9345d011ce6370de1ae0e54bbe7eab615d430ae6a39",
+    "large_check_swap": true,
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "manifest_file": "profiles/factoring-lake-manifest.json",
+    "maximum": "1",
+    "nanoda": false,
+    "runner": "github-split",
+    "solution_module": "Main",
+    "source_lean_options": {
+      "autoImplicit": false,
+      "maxHeartbeats": 4000000,
+      "maxSynthPendingDepth": 3,
+      "pp.unicode.fun": true,
+      "relaxedAutoImplicit": false
+    },
+    "source_roots": [
+      "Lib",
+      "Main",
+      "New",
+      "Statements"
+    ],
+    "source_subdir": "src",
+    "theorem_names": [
+      "LFunction_eq_zero_re"
+    ],
+    "tools_file": "profiles/tools-incore-v4.35.0.json",
+    "upstream_commit": "2d39be8e0f21c2e58b067f6e70e6d21dc63a4c99"
+  },
+  "request": {
+    "challenge_file": "challenges/grh-measure/Statement.lean",
+    "commit": "2d39be8e0f21c2e58b067f6e70e6d21dc63a4c99",
+    "direct_submission": {
+      "authors": [],
+      "bound": "1",
+      "commit": "2d39be8e0f21c2e58b067f6e70e6d21dc63a4c99",
+      "problem": "grh-measure",
+      "repo_url": "https://github.com/leanprover-community/riemann-hypothesis",
+      "schema_version": 1
+    },
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "repo_url": "https://github.com/leanprover-community/riemann-hypothesis",
+    "theorem_names": "LFunction_eq_zero_re"
+  },
+  "resource_report": {
+    "units": [
+      {
+        "memory_nocache_ratio": 0.389,
+        "memory_peak_ratio": 0.486,
+        "unit": "build attempt 1 (4 Lake workers)",
+        "wall_ratio": 0.477,
+        "warn": []
+      },
+      {
+        "memory_nocache_ratio": 0.051,
+        "memory_peak_ratio": 0.335,
+        "unit": "axiom_audit",
+        "wall_ratio": 0.001,
+        "warn": []
+      },
+      {
+        "memory_nocache_ratio": 0.457,
+        "memory_peak_ratio": 0.528,
+        "swap_peak_ratio": 0.0,
+        "unit": "lean",
+        "wall_ratio": 0.121,
+        "warn": []
+      },
+      {
+        "memory_nocache_ratio": 0.07,
+        "memory_peak_ratio": 0.32,
+        "swap_peak_ratio": 0.0,
+        "unit": "lean unit incore-challenge",
+        "wall_ratio": 0.001,
+        "warn": []
+      },
+      {
+        "memory_nocache_ratio": 0.307,
+        "memory_peak_ratio": 0.464,
+        "swap_peak_ratio": 0.0,
+        "unit": "lean unit incore-solution",
+        "wall_ratio": 0.011,
+        "warn": []
+      },
+      {
+        "memory_nocache_ratio": 0.457,
+        "memory_peak_ratio": 0.528,
+        "swap_peak_ratio": 0.0,
+        "unit": "lean unit compare",
+        "wall_ratio": 0.007,
+        "warn": []
+      },
+      {
+        "memory_nocache_ratio": 0.44,
+        "memory_peak_ratio": 0.469,
+        "swap_peak_ratio": 0.0,
+        "unit": "lean unit lean",
+        "wall_ratio": 0.102,
+        "warn": []
+      }
+    ],
+    "warn_ratio": 0.8,
+    "warning": false,
+    "warnings": []
+  },
+  "run_url": "https://github.com/bigospeedrun/verifier/actions/runs/50613272947",
+  "schema_version": 1,
+  "solution_dependencies": [],
+  "source_file_count": 803,
+  "started_unix": 1797772375.9008868,
+  "status": "passed",
+  "status_reason": "lean_and_axiom_passed_nanoda_incomplete",
+  "steps": [
+    {
+      "exit_code": 0,
+      "name": "submission-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "submission-fetch",
+      "wall_seconds": 0.335
+    },
+    {
+      "exit_code": 0,
+      "name": "submission-checkout",
+      "wall_seconds": 0.116
+    },
+    {
+      "exit_code": 0,
+      "name": "apt-update",
+      "wall_seconds": 11.385
+    },
+    {
+      "exit_code": 0,
+      "name": "apt-tools",
+      "wall_seconds": 104.191
+    },
+    {
+      "exit_code": 0,
+      "name": "bwrap-apparmor-policy",
+      "wall_seconds": 0.011
+    },
+    {
+      "exit_code": 0,
+      "name": "runner-sdk-space",
+      "wall_seconds": 112.822
+    },
+    {
+      "exit_code": 0,
+      "name": "elan-download",
+      "wall_seconds": 0.175
+    },
+    {
+      "exit_code": 0,
+      "name": "elan-unpack",
+      "wall_seconds": 0.079
+    },
+    {
+      "exit_code": 0,
+      "name": "elan-install",
+      "wall_seconds": 0.024
+    },
+    {
+      "exit_code": 0,
+      "name": "lean-install",
+      "wall_seconds": 9.736
+    },
+    {
+      "exit_code": 0,
+      "name": "tool-exporter-init",
+      "wall_seconds": 0.047
+    },
+    {
+      "exit_code": 0,
+      "name": "tool-exporter-fetch",
+      "wall_seconds": 0.139
+    },
+    {
+      "exit_code": 0,
+      "name": "tool-exporter-checkout",
+      "wall_seconds": 0.012
+    },
+    {
+      "exit_code": 0,
+      "name": "tool-exporter-patch-check-lean4export-pr52-natlit-print",
+      "wall_seconds": 0.001
+    },
+    {
+      "exit_code": 0,
+      "name": "tool-exporter-patch-lean4export-pr52-natlit-print",
+      "wall_seconds": 0.001
+    },
+    {
+      "exit_code": 0,
+      "name": "tool-exporter-patch-check-lean4export-natlit-parse",
+      "wall_seconds": 0.001
+    },
+    {
+      "exit_code": 0,
+      "name": "tool-exporter-patch-lean4export-natlit-parse",
+      "wall_seconds": 0.001
+    },
+    {
+      "exit_code": 0,
+      "name": "build-exporter",
+      "wall_seconds": 3.744
+    },
+    {
+      "exit_code": 0,
+      "name": "build-nattest",
+      "wall_seconds": 4.147
+    },
+    {
+      "exit_code": 0,
+      "name": "nattest",
+      "wall_seconds": 13.963
+    },
+    {
+      "exit_code": 0,
+      "name": "build-bos-compare",
+      "wall_seconds": 0.938
+    },
+    {
+      "exit_code": 0,
+      "name": "incore-selftest-lean-Challenge",
+      "wall_seconds": 0.152
+    },
+    {
+      "exit_code": 0,
+      "name": "incore-selftest-lean-Good",
+      "wall_seconds": 0.149
+    },
+    {
+      "exit_code": 0,
+      "name": "incore-selftest-lean-WrongStatement",
+      "wall_seconds": 0.146
+    },
+    {
+      "exit_code": 0,
+      "name": "incore-selftest-lean-ExtraAxiom",
+      "wall_seconds": 0.146
+    },
+    {
+      "exit_code": 0,
+      "name": "incore-selftest-lean-Sorry",
+      "wall_seconds": 0.149
+    },
+    {
+      "exit_code": 0,
+      "name": "incore-selftest-lean-ChangedDependency",
+      "wall_seconds": 0.158
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-mathlib-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-mathlib-fetch",
+      "wall_seconds": 7.434
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-mathlib-checkout",
+      "wall_seconds": 0.477
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-plausible-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-plausible-fetch",
+      "wall_seconds": 0.12
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-plausible-checkout",
+      "wall_seconds": 0.004
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-LeanSearchClient-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-LeanSearchClient-fetch",
+      "wall_seconds": 0.109
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-LeanSearchClient-checkout",
+      "wall_seconds": 0.003
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-importGraph-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-importGraph-fetch",
+      "wall_seconds": 0.117
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-importGraph-checkout",
+      "wall_seconds": 0.006
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-proofwidgets-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-proofwidgets-fetch",
+      "wall_seconds": 0.357
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-proofwidgets-checkout",
+      "wall_seconds": 0.035
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-aesop-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-aesop-fetch",
+      "wall_seconds": 0.156
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-aesop-checkout",
+      "wall_seconds": 0.009
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-Qq-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-Qq-fetch",
+      "wall_seconds": 0.111
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-Qq-checkout",
+      "wall_seconds": 0.003
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-batteries-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-batteries-fetch",
+      "wall_seconds": 0.225
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-batteries-checkout",
+      "wall_seconds": 0.012
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-Cli-init",
+      "wall_seconds": 0.002
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-Cli-fetch",
+      "wall_seconds": 0.126
+    },
+    {
+      "exit_code": 0,
+      "name": "dependency-Cli-checkout",
+      "wall_seconds": 0.003
+    },
+    {
+      "exit_code": 0,
+      "name": "mathlib-cache",
+      "wall_seconds": 38.9
+    },
+    {
+      "exit_code": 0,
+      "name": "cache-hash-metadata",
+      "wall_seconds": 0.286
+    },
+    {
+      "exit_code": 0,
+      "name": "build-lake-adapter",
+      "wall_seconds": 0.06
+    },
+    {
+      "exit_code": 0,
+      "name": "trusted-lake-config",
+      "wall_seconds": 1.44
+    },
+    {
+      "exit_code": 0,
+      "name": "lean-path",
+      "wall_seconds": 0.512
+    },
+    {
+      "exit_code": 0,
+      "name": "sandbox-preflight",
+      "wall_seconds": 0.022
+    },
+    {
+      "exit_code": 0,
+      "name": "kernel-swap-allocate",
+      "wall_seconds": 0.036
+    },
+    {
+      "exit_code": 0,
+      "name": "kernel-swap-permissions",
+      "wall_seconds": 0.007
+    },
+    {
+      "exit_code": 0,
+      "name": "kernel-swap-format",
+      "wall_seconds": 0.008
+    },
+    {
+      "exit_code": 0,
+      "name": "kernel-swap-enable",
+      "wall_seconds": 0.011
+    }
+  ],
+  "test_only": true,
+  "theorem_names": [
+    "LFunction_eq_zero_re"
+  ],
+  "theorems": {
+    "LFunction_eq_zero_re": {
+      "lean_kernel": "passed",
+      "nanoda_kernel": "incomplete",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing_group": "shared theorem closure"
+    }
+  },
+  "tool_pins": {
+    "checker": "incore",
+    "elan_tar_sha256": "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63",
+    "elan_version": "v4.2.4",
+    "lean4export": "5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe",
+    "lean4export_patches": [
+      {
+        "file": "patches/lean4export-pr52-natlit-print.patch",
+        "sha256": "dbcb657d2c0e4bdd7c396d750d55031bff54cb21e82aef8a6f6318ae3b4b76c2"
+      },
+      {
+        "file": "patches/lean4export-natlit-parse.patch",
+        "sha256": "10eb8ba02b8ea82c7a5e9fce3021eb1f80c5095dbc2343fd908eb78ae7ecdcb9"
+      }
+    ]
+  },
+  "total_wall_seconds": 2824.879,
+  "unpack": {
+    "bytes": 2451086032,
+    "files": 5621,
+    "members": 5915,
+    "sha256": "58b2d2866031d34026e36bf3b3f54d7478961e2494fa2df4651752bb0882516b"
+  },
+  "verification_stage": "final",
+  "verifier_commit": "cb3998ff16e9127b8bebdb3e414010c6f72f08ac"
+}

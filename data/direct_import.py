@@ -308,6 +308,19 @@ def parse_body(body):
     # does (bound_text = str(Fraction)), with the same digit limit (Lead, 2026-11-08): a form the verifier checks imports.
     return normalize(dict(schema_version=1, problem=problem, repo_url=repo, commit=commit, bound=bound, authors=[]))
 
+def receipt_logs(receipt):
+    """The logs a receipt archive must hash: each kernel's and the audit's, and each unit's of an in-core Lean check
+    (verifier task 49290141: kernels.lean.checker 'incore', four units with their own logs)."""
+    kernels=receipt.get('kernels',{})
+    logs={r['log'] for r in kernels.values() if r.get('log')}
+    if receipt.get('axiom_audit',{}).get('log'):logs.add(receipt['axiom_audit']['log'])
+    lean=kernels.get('lean',{})
+    if lean.get('checker')=='incore':
+        units=lean.get('units')
+        require(isinstance(units,list) and all(isinstance(u,dict) and isinstance(u.get('log'),str) for u in units), 'Invalid in-core units')
+        logs|={u['log'] for u in units}
+    return logs
+
 def checked_receipt(archive, metadata, env, run, revision):
     require(isinstance(archive, bytes) and len(archive) <= MAX_EVIDENCE_BYTES, 'Missing or oversized receipt archive')
     require(isinstance(metadata, dict), 'Missing receipt artifact metadata')
@@ -334,8 +347,7 @@ def checked_receipt(archive, metadata, env, run, revision):
             require(env.get('receipt_sha256')==sha(raw) and env.get('receipt')==receipt, 'Raw receipt hash/content mismatch')
             hashes=receipt.get('artifact_sha256', {})
             require(isinstance(hashes,dict), 'Invalid evidence hashes')
-            required_logs={r['log'] for r in receipt.get('kernels',{}).values() if r.get('log')}
-            if receipt.get('axiom_audit',{}).get('log'):required_logs.add(receipt['axiom_audit']['log'])
+            required_logs=receipt_logs(receipt)
             require(required_logs <= hashes.keys(), 'Unchecked kernel/audit log')
             for name,digest in hashes.items():
                 require(name in names and sha(zipped.read(name))==digest, 'Evidence log hash mismatch')
