@@ -1213,6 +1213,42 @@
       }
     },
     {
+      "id": "direct-issue-421",
+      "kind": "improvement",
+      "score": "3909511745566551144136382736140894016979/2149276565855631650596795212766415898963",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-20T22:49:50Z",
+      "spec_version": "1",
+      "title": "CubeJerry direct 3sum submission",
+      "authors": [
+        {
+          "name": "Jerry Jiaheng Chen",
+          "url": "https://github.com/CubeJerry"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/421",
+      "source_commit": "7cb9469978e30d835ca02076ddf007a3d1bf984d",
+      "artifact": {
+        "path": "sources/direct-issue-421-submission.json",
+        "sha256": "58d990102576507896cc3d150e9e258182f57723314f873e7cb86234531f1f5f"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/421",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-20T22:49:50Z",
+      "site_observed_at": "2026-12-20T23:20:06Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/CubeJerry/3sum-bound/tree/7cb9469978e30d835ca02076ddf007a3d1bf984d"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -1966,6 +2002,25 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50534031900",
       "verification": "passed"
     },
+    "direct-issue-421": {
+      "checked_at": "2026-12-20",
+      "source_url": "https://github.com/CubeJerry/3sum-bound/tree/7cb9469978e30d835ca02076ddf007a3d1bf984d",
+      "repo": "CubeJerry/3sum-bound",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-20T22:49:50Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/421",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "A retune of Luka Spinoti's proof (issue 393), itself a retune of Tao He's (issue 390): the construction and most of the proof are Tao He's. The new version sets the row bias to 248 parts per million, replaces four geometric inequalities with 17 exact tangent rays and a 32-step case staircase, and rebalances the parameters, which puts the exponent about \\(8.2\\times 10^{-10}\\) below issue 408. It changes 15 Lean files and adds none. Google Antigravity assisted.",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2026-12-20",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -2065,5 +2120,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-20T04:19:55Z"
+  "updated_at": "2026-12-20T23:20:06Z"
 }
