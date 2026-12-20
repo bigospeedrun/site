@@ -7161,13 +7161,13 @@
         "frontier": [
           "directed-sssp-2026",
           "direct-issue-147",
-          "direct-issue-213",
           "direct-issue-247",
           "direct-issue-290",
           "direct-issue-291",
           "direct-issue-292",
           "direct-issue-293",
-          "direct-issue-294"
+          "direct-issue-294",
+          "direct-issue-412"
         ],
         "recordRows": [
           "directed-sssp-2026"
@@ -7297,6 +7297,16 @@
               "Max Petersen"
             ],
             "bound": "O(n log^7 n) for m <= n log^6 n"
+          },
+          {
+            "id": "direct-issue-412",
+            "score": "n log ; n log",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Jerry Jiaheng Chen"
+            ],
+            "bound": "O(n log n) for m <= n log n"
           }
         ],
         "table": "big-o"
@@ -12456,7 +12466,8 @@
     "[\"other-polynomial-factoring\",\"josebrox:27/4\",\"27/4\",\"attained\"]:record",
     "[\"other-block-sensitivity\",\"prove2me-2-144005376634:2.144005376634\",\"2.144005376634\",\"attained\"]:lean",
     "[\"3sum\",\"direct-issue-408\",\"90949480617/50000000000\",\"attained\"]:lean",
-    "[\"3sum\",\"direct-issue-408\",\"90949480617/50000000000\",\"attained\"]:record"
+    "[\"3sum\",\"direct-issue-408\",\"90949480617/50000000000\",\"attained\"]:record",
+    "[\"directed-sssp\",\"direct-issue-412\",\"n log ; n log\",\"attained\"]:lean"
   ],
   "deferred": [
     {

@@ -661,6 +661,47 @@
         "checked_at": "2026-12-09T23:03:19.963512Z",
         "receipt_path": "sources/direct-issue-294-48423850517-1.json"
       }
+    },
+    {
+      "id": "direct-issue-412",
+      "kind": "improvement",
+      "score": "n log ; n log",
+      "score_relation": "attained",
+      "tier": "verified",
+      "submitted_at": "2026-12-20T08:25:45Z",
+      "spec_version": "1",
+      "title": "CubeJerry direct directed-sssp submission",
+      "authors": [
+        {
+          "name": "CubeJerry",
+          "url": "https://github.com/CubeJerry"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/412",
+      "source_commit": "9485bd0c46bd960550907b6193b8364e22e7563a",
+      "artifact": {
+        "path": "sources/direct-issue-412-submission.json",
+        "sha256": "013d7283637d85add139ca6bad05376abb68e399ee3f2f0275a89bc65ead616d"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/412",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-20T08:25:45Z",
+      "site_observed_at": "2026-12-20T09:21:46Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/CubeJerry/directed-sssp/blob/9485bd0c46bd960550907b6193b8364e22e7563a/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-20T08:45:13.620511Z",
+        "receipt_path": "sources/direct-issue-412-50601710648-1.json"
+      }
     }
   ],
   "record_metadata": {
@@ -933,9 +974,28 @@
       "credit_note": "Max Petersen raises the dispatch threshold of binary-heap Dijkstra to \\(m/n\\le\\lfloor\\log_2 n\\rfloor^{6}\\), which gives time \\(n\\log^{7} n\\) with at most \\(n\\log^{6} n\\) edges. It builds on MultiAgency swarm's Lean Verified \\(n\\log n\\); \\(n\\log^2 n\\) proof (issue 158) and Vals AI's C-HD proof: the heap simulation and the Dijkstra invariant are theirs.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48423850517",
       "verification": "passed"
+    },
+    "direct-issue-412": {
+      "checked_at": "2026-12-20",
+      "source_url": "https://github.com/CubeJerry/directed-sssp/blob/9485bd0c46bd960550907b6193b8364e22e7563a/Submission.lean",
+      "repo": "CubeJerry/directed-sssp",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "directed-sssp/comparison-addition-sparse/v1",
+      "publication_date": "2026-12-20T08:25:45Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/412",
+      "direct_submission": true,
+      "route": "issue",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50601710648",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-20T00:22:19Z",
+  "updated_at": "2026-12-20T09:21:46Z",
   "chart": {
     "ticks": [
       "n log^1/4",
