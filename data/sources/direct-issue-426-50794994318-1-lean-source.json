@@ -1,0 +1,1375 @@
+{
+  "envelope": {
+    "challenge": {
+      "file": "challenges/other-snaky/VerifierStatement.lean",
+      "generated_sha256": "80053fdde799a8deb08bce67e8706431ed5d54d5c40186b628f2debeeac9b2ca",
+      "sha256": "49e630b3bab9a3d1006b373edd85cf196eba0f45bdb878e0126db16776ed780b",
+      "upstream_commit": "1581d4cbdd69a0faf34b2089614fe2a814316a6a"
+    },
+    "checked_at": "2026-12-21T13:45:08.631310Z",
+    "derivation": {
+      "added": 322,
+      "candidate_files": 382,
+      "changed": 45,
+      "closest": {
+        "author_known": true,
+        "files": 93,
+        "key": "direct-issue-240",
+        "url": "https://github.com/bigospeedrun/verifier/issues/240"
+      },
+      "constants_only": null,
+      "credit": null,
+      "credit_lines": null,
+      "hold": false,
+      "identical": 15,
+      "reason": "too many or too large changed files to compare",
+      "removed": 33,
+      "status": "computed"
+    },
+    "importable": true,
+    "issue_body_sha256": "3a5f72270afc8d459a5e6872c8bd309498592230066fe063c2cab643276d405c",
+    "issue_created_at": "2026-12-21T11:55:00Z",
+    "issue_number": 426,
+    "issue_submitter_login": "pumpkinhe4d",
+    "issue_updated_at": "2026-12-21T11:55:17Z",
+    "issue_url": "https://github.com/bigospeedrun/verifier/issues/426",
+    "model_revision": "1581d4cbdd69a0faf34b2089614fe2a814316a6a",
+    "model_sha256": "49e630b3bab9a3d1006b373edd85cf196eba0f45bdb878e0126db16776ed780b",
+    "problem_id": "other/snaky",
+    "publisher_commit": "53b0610423f7ad554fb466e78e08cfe9025fdd3f",
+    "publisher_run_attempt": "1",
+    "publisher_run_id": "50795018869",
+    "reason": "lean_and_axiom_passed_nanoda_pending",
+    "receipt": {
+      "artifact_sha256": {
+        "apt-tools.log": "9c4729f14c9e7af6b1f0aec80be4c240891fe2e2c7fda66c0a5f177881a9f5a2",
+        "apt-update.log": "10ad3f946f4ece06800ce174f0898f61f175ec48581d4d4aa4bb5539250c8a67",
+        "audit.log": "c9c3f5a83c0cfb73c1998e137c9c27c29681fc843e2d47d449dddcb58e0d548c",
+        "build-comparator.log": "25a61082668c115a6e510df9b781e335dfd0e0a3164ebcc10972d0ecef8103d8",
+        "build-exporter-reference.log": "4074ea25b38e4b739a547997cca3a328dd69b66baaaf9be42beab1c5513afcb8",
+        "build-identity-fixture.log": "83eca3f35a8d5bb99cb4e6ba9ef64ba21ff4d397b27defadc887599975f23833",
+        "build-lake-adapter.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-landrun.log": "5e09e7add5ffb69e6ec818cd8417bef048ede8025e5a71a6dc067b62b9776191",
+        "build-nanoda.log": "6018bacff92405e59724916a468c11ff47ec6480204702f828b02d98d8662b6b",
+        "build-nattest.log": "4d8e08461a37d1bc23138052fafc3421dd430adb276fd513b3d69833a1ae4062",
+        "bwrap-apparmor-policy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cache-hash-metadata.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dependency-Cli-checkout.log": "c898721f43d1332795805fed225fb2ab0595c7b8a029c4a9e3c437473521b5e8",
+        "dependency-Cli-fetch.log": "9094417b7a563375dd9f98605caa2f2cb0cc73077b2c498eb7c101dc1bab279b",
+        "dependency-Cli-init.log": "806fb9690dbeea89238e99f8dd297b5af2e0e0f565af71af6f5626a6d61faf3e",
+        "dependency-LeanSearchClient-checkout.log": "7d98119a745a3443f54178ab9619295af66435d735ac04882e276a8a9bffaea1",
+        "dependency-LeanSearchClient-fetch.log": "5b5559b62e0b216d5e13b67a4ba1a230afd09f8c0995af59c8c828c43fc294b7",
+        "dependency-LeanSearchClient-init.log": "7da5337a0fc32514d71481e6bd805dea2161c22056ea299c1b9ad45e663240a9",
+        "dependency-Qq-checkout.log": "ad1b37dbf80199957a96283ccce1b75fb04305981124e49cbdc24d12437c8198",
+        "dependency-Qq-fetch.log": "13597b5d2e96d90eee3ebcc349f5dc29db0615761725a2bd30fd372e037695f3",
+        "dependency-Qq-init.log": "ffa3697aed5c4505fa7b759ea58199632d47708e338d7c844267b2c5754d61e1",
+        "dependency-aesop-checkout.log": "de5e1aa3ee75894a89798703b227a067c3e877d93dafb5419dc70b86ccc109a6",
+        "dependency-aesop-fetch.log": "88e03fded2183f72ff02d3f8bbf8f8bfb95b4bfd69babb6039e2df0cb7f1721e",
+        "dependency-aesop-init.log": "ddfe172f4b698d0ac102ac2178f4280b00372368ef06591a3952fcc668834fc3",
+        "dependency-batteries-checkout.log": "6816a3fef77fa1286c37b8e56ca42c77a51ad242dbb758bfd9f4de43ec50cb06",
+        "dependency-batteries-fetch.log": "116ec193ab5389d576971f2f8a288a9f9fe82744a84da6da90ce289f1e330eda",
+        "dependency-batteries-init.log": "2aba402bb7545f350f21c752a73448002dc8b209f4963bde1df90ea8266b5a91",
+        "dependency-importGraph-checkout.log": "6a4ee8a98d7afdb48cb4c55be58ed0efeaeeefdfb3bf6468909bec14e6aa28b4",
+        "dependency-importGraph-fetch.log": "7c91610e786ab9296071b4bebd42fc455236dd285c2d40beb476b5120c36e605",
+        "dependency-importGraph-init.log": "a48fa1c744a9cebca87074efdb8cfbcb7d6cbaae8af8d46f504f4223c9a551bc",
+        "dependency-mathlib-checkout.log": "a0bb7af7ae0fa5e2cc405332624d7b50a0ed8d31605c0b4b526558ffd20d50a1",
+        "dependency-mathlib-fetch.log": "56a9c709fa42a138a71cef4abafc00e97d480b8e106800c3c34fa21edbceed12",
+        "dependency-mathlib-init.log": "2bcb292b69734b9db2ced338b6ac726cedc20827a6780104169f95f2d66c1b73",
+        "dependency-plausible-checkout.log": "5c722697c8d43ea73fde7079343e63c3bb58b408427b579f6a98f114b2c27ae3",
+        "dependency-plausible-fetch.log": "58688df170d3968e90c11f7fe16f1957ca189393874ba37e84fae3631b9d6b26",
+        "dependency-plausible-init.log": "4077b7e1977b1b77945885d54ad3705e70446164adda8a0c5d8844827b97eb72",
+        "dependency-proofwidgets-checkout.log": "be10a7d449140089e34615969c9fe1a689688c806b5a3f09ce38b17fb6d28794",
+        "dependency-proofwidgets-fetch.log": "5bac8844efd0a2d90aa71757fd8825ed40852e654732b3e51c2e71184e330a1d",
+        "dependency-proofwidgets-init.log": "4c883bd1450aa7a672b32e14df04922d40e349467c3d76da18d2643ce6e1a397",
+        "elan-download.log": "0dc75c30542e535199fe876dce49277931a527ee95211a29147723fc5fff74a4",
+        "elan-install.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "elan-unpack.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exporter-identity-fixture-patched.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exporter-identity-fixture-reference.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exporter-identity-init-mdata-patched.log": "ede36445539665cbf837709a58a7f59e5c3f6e5c8ebaad055f0c98292c3d5da7",
+        "exporter-identity-init-mdata-reference.log": "ede36445539665cbf837709a58a7f59e5c3f6e5c8ebaad055f0c98292c3d5da7",
+        "exporter-identity-init-patched.log": "ede36445539665cbf837709a58a7f59e5c3f6e5c8ebaad055f0c98292c3d5da7",
+        "exporter-identity-init-reference.log": "ede36445539665cbf837709a58a7f59e5c3f6e5c8ebaad055f0c98292c3d5da7",
+        "exporter-identity.json": "08418d5b67c7f4c86198f91d251263549bec8281fc4a043173a9cb24f144b3e1",
+        "gate.json": "bb85ae1746995e51241bb0efb158bb049e27a01b0abd0c390b067cb80f5e1173",
+        "lean-install.log": "1ec27b9461c2c64b10d756d17a8873cf8c73b52bc90dc3dd82869da107721f8d",
+        "lean-partial.json": "8194f4e8a46bcecd2c0ccbae4a1adf1809bbccf1c8145040dca39f2d849bfe58",
+        "lean.log": "2c5040968f606611db92000dbb34e948684649bc747df75a7ddfc0fdaa026b27",
+        "mathlib-cache.log": "24d906b1a8dac68b6db74ee40590cc1351a9ca5263fc85a088eea02a41745e60",
+        "nattest.log": "577ab75f2d885b3a927d3d71eb004d9c77c74e65de5991c6ef6ce18fe03bfd56",
+        "runner-sdk-space.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sandbox-preflight.log": "41648742f98aab2171f9eb88297548170de3f3b760e7c07ef9fcc94aedd69355",
+        "selected-request.json": "47ba047170903e47c754745296886edc25d4f54cb7216300a77b4e1b0c95f18b",
+        "source-sha256.json": "b548c958b9a89e0aea552532d25769cdeecf8dc8ac246d43ae37d597ca5dc753",
+        "submission-checkout.log": "62cb0140ce395d911df4dd6997e84bca3ef8f0e0bda995415051917d291f51eb",
+        "submission-fetch.log": "4cf9188ab61827b7da182cdd000afad49707501da7cd98af66dc9c7a2ae79a9a",
+        "submission-init.log": "b0cb466a875c47cba4ca64cba0f001ef50a616dc50516bac9b66fd30769c2e1c",
+        "tool-comparator-checkout.log": "3c2feb74939b9406dafa0cb51c8c8e3dfe3699b74c1601779505d0710b48e416",
+        "tool-comparator-fetch.log": "9261bb13765d6f67a340db2c08ec13cde32a1692ae58e6a0ec5aa9c47602c0da",
+        "tool-comparator-init.log": "8e15416f568c947d6b68e42b7ac7e7d538a5d80d8cf6cdd58d2dde6fc25a880d",
+        "tool-comparator-nanoda-patch-check-comparator-flush-replay-marker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-comparator-nanoda-patch-check-comparator-nanoda-threads.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-comparator-nanoda-patch-check-comparator-no-second-replay.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-comparator-nanoda-patch-comparator-flush-replay-marker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-comparator-nanoda-patch-comparator-nanoda-threads.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-comparator-nanoda-patch-comparator-no-second-replay.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-exporter-checkout.log": "d4f2490c3adcc8a16a8dfbe64d206920e721444b20d42612fae9a14686be2737",
+        "tool-exporter-fetch.log": "4679263f7ddb25fedf2f8f6fdefa03853ca318c1ca9b9e61b634e859cee32b2e",
+        "tool-exporter-identity-patch-check-lean4export-expr-hashcons.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-exporter-identity-patch-lean4export-expr-hashcons.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-exporter-init.log": "018b405fedf95d297837cdacc99659adb689b297c8717951de499143b20a5b6b",
+        "tool-exporter-patch-check-lean4export-natlit-parse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-exporter-patch-check-lean4export-pr52-natlit-print.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-exporter-patch-lean4export-natlit-parse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-exporter-patch-lean4export-pr52-natlit-print.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-landrun-checkout.log": "d79c67290ceb531c3a58de807a7fa90ffb38fef022cb06beb789045ad1150093",
+        "tool-landrun-fetch.log": "5236b9fb8cd4e085ff194e356bb8f7235b824d3598b30e372ba59a226fc326e8",
+        "tool-landrun-init.log": "a9eb19dc8f9948571af0e040de262ccf9b0afad041ed34b8a563ba78daac7eda",
+        "tool-nanoda-checkout.log": "1742125a8fcb0f116dde29abd4986b2b3760c293de3a2bdb1a2dc811c5bfe208",
+        "tool-nanoda-fetch.log": "fe5e4563df306b10c17a90cc13543aa66cb53d35d5b2d71a807012324d981461",
+        "tool-nanoda-init.log": "0823fe50f87fc13c0edb7540c3847aa4be35620dabf31ab1809f8abaa36ccc6d",
+        "tool-sha256.json": "e01ad4a829801cfe4cb776bdf463ecf15deb538717e880dd5a3e827dee70110d",
+        "trusted-lake-config.log": "355a9a028f81641782d75d6e6b58dec70f29d2f61238a9e271690259d9bf5680"
+      },
+      "axiom_audit": {
+        "exit_code": 0,
+        "guard_stop": null,
+        "log": "audit.log",
+        "memory_limit_bytes": 15032385536,
+        "reported_axioms": {
+          "Race.bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "sampled_peak_cgroup_bytes": 291053568,
+        "sampled_peak_nocache_bytes": 267153744,
+        "sampled_peak_swap_bytes": 0,
+        "sampled_peak_tasks": 24,
+        "status": "passed",
+        "swap_limit_bytes": 0,
+        "systemd_result": "success",
+        "tasks_limit": 4096,
+        "wall_seconds": 3.013
+      },
+      "check_summary": {
+        "axiom_audit": "passed",
+        "lean": "passed (comparator_acceptance)",
+        "nanoda": "pending (advisory_queued)"
+      },
+      "checked_at": "2026-12-21T13:45:08.631310Z",
+      "finished_unix": 1797860708.6313097,
+      "generated_challenge_sha256": "80053fdde799a8deb08bce67e8706431ed5d54d5c40186b628f2debeeac9b2ca",
+      "kernels": {
+        "lean": {
+          "attempts": [
+            {
+              "exit_code": 0,
+              "guard_stop": null,
+              "lake_jobs": 4,
+              "memory_limit_bytes": 15032385536,
+              "process_phases": {
+                "bwrap": {
+                  "first_peak_cgroup_bytes": 114941952,
+                  "first_peak_swap_bytes": 0,
+                  "first_seconds": 1.0,
+                  "last_peak_cgroup_bytes": 5775826944,
+                  "last_peak_swap_bytes": 0,
+                  "last_seconds": 6001.4,
+                  "processes": 2
+                },
+                "comparator": {
+                  "first_peak_cgroup_bytes": 114941952,
+                  "first_peak_swap_bytes": 0,
+                  "first_seconds": 1.0,
+                  "last_peak_cgroup_bytes": 5775826944,
+                  "last_peak_swap_bytes": 0,
+                  "last_seconds": 6001.4,
+                  "processes": 1
+                },
+                "git": {
+                  "first_peak_cgroup_bytes": 833363968,
+                  "first_peak_swap_bytes": 0,
+                  "first_seconds": 13.0,
+                  "last_peak_cgroup_bytes": 5767426048,
+                  "last_peak_swap_bytes": 0,
+                  "last_seconds": 3343.6,
+                  "processes": 172
+                },
+                "lake": {
+                  "first_peak_cgroup_bytes": 114941952,
+                  "first_peak_swap_bytes": 0,
+                  "first_seconds": 1.0,
+                  "last_peak_cgroup_bytes": 5775826944,
+                  "last_peak_swap_bytes": 0,
+                  "last_seconds": 6001.4,
+                  "processes": 370
+                },
+                "lean": {
+                  "first_peak_cgroup_bytes": 415477760,
+                  "first_peak_swap_bytes": 0,
+                  "first_seconds": 3.0,
+                  "last_peak_cgroup_bytes": 5767426048,
+                  "last_peak_swap_bytes": 0,
+                  "last_seconds": 3354.6,
+                  "processes": 357
+                },
+                "lean4export": {
+                  "first_peak_cgroup_bytes": 444313600,
+                  "first_peak_swap_bytes": 0,
+                  "first_seconds": 4.0,
+                  "last_peak_cgroup_bytes": 5767426048,
+                  "last_peak_swap_bytes": 0,
+                  "last_seconds": 3360.6,
+                  "processes": 2
+                }
+              },
+              "sampled_peak_cgroup_bytes": 5775826944,
+              "sampled_peak_nocache_bytes": 4295184232,
+              "sampled_peak_swap_bytes": 0,
+              "sampled_peak_tasks": 31,
+              "swap_limit_bytes": 0,
+              "systemd_result": "success",
+              "tasks_limit": 4096,
+              "wall_seconds": 6002.428
+            }
+          ],
+          "exit_code": 0,
+          "guard_stop": null,
+          "log": "lean.log",
+          "memory_limit_bytes": 15032385536,
+          "process_phases": {
+            "bwrap": {
+              "first_peak_cgroup_bytes": 114941952,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 5775826944,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 6001.4,
+              "processes": 2
+            },
+            "comparator": {
+              "first_peak_cgroup_bytes": 114941952,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 5775826944,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 6001.4,
+              "processes": 1
+            },
+            "git": {
+              "first_peak_cgroup_bytes": 833363968,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 13.0,
+              "last_peak_cgroup_bytes": 5767426048,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 3343.6,
+              "processes": 172
+            },
+            "lake": {
+              "first_peak_cgroup_bytes": 114941952,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 1.0,
+              "last_peak_cgroup_bytes": 5775826944,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 6001.4,
+              "processes": 370
+            },
+            "lean": {
+              "first_peak_cgroup_bytes": 415477760,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 3.0,
+              "last_peak_cgroup_bytes": 5767426048,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 3354.6,
+              "processes": 357
+            },
+            "lean4export": {
+              "first_peak_cgroup_bytes": 444313600,
+              "first_peak_swap_bytes": 0,
+              "first_seconds": 4.0,
+              "last_peak_cgroup_bytes": 5767426048,
+              "last_peak_swap_bytes": 0,
+              "last_seconds": 3360.6,
+              "processes": 2
+            }
+          },
+          "reason": "comparator_acceptance",
+          "sampled_peak_cgroup_bytes": 5775826944,
+          "sampled_peak_nocache_bytes": 4295184232,
+          "sampled_peak_swap_bytes": 0,
+          "sampled_peak_tasks": 31,
+          "status": "passed",
+          "swap_limit_bytes": 0,
+          "systemd_result": "success",
+          "tasks_limit": 4096,
+          "wall_seconds": 6002.429
+        },
+        "nanoda": {
+          "reason": "advisory_queued",
+          "status": "pending"
+        }
+      },
+      "lake_workers": 4,
+      "profile": {
+        "bound_kind": "moves",
+        "challenge_file": "challenges/other-snaky/VerifierStatement.lean",
+        "challenge_sha256": "49e630b3bab9a3d1006b373edd85cf196eba0f45bdb878e0126db16776ed780b",
+        "lean_toolchain": "leanprover/lean4:v4.34.1",
+        "manifest_file": "profiles/lake-manifest.json",
+        "maximum": "100",
+        "solution_module": "Submission",
+        "source_roots": [
+          "Submission"
+        ],
+        "theorem_names": [
+          "Race.bound"
+        ],
+        "tools_file": "profiles/tools.json",
+        "upstream_commit": "1581d4cbdd69a0faf34b2089614fe2a814316a6a"
+      },
+      "request": {
+        "challenge_file": "challenges/other-snaky/VerifierStatement.lean",
+        "commit": "6e46c7d327d8c6e5bc2a0512983bb1db4fdd5a5b",
+        "direct_submission": {
+          "authors": [],
+          "bound": "15",
+          "commit": "6e46c7d327d8c6e5bc2a0512983bb1db4fdd5a5b",
+          "problem": "snaky",
+          "repo_url": "https://github.com/pumpkinhe4d/snaky-15",
+          "schema_version": 1
+        },
+        "lean_toolchain": "leanprover/lean4:v4.34.1",
+        "repo_url": "https://github.com/pumpkinhe4d/snaky-15",
+        "theorem_names": "Race.bound"
+      },
+      "resource_report": {
+        "units": [
+          {
+            "memory_nocache_ratio": 0.018,
+            "memory_peak_ratio": 0.019,
+            "unit": "axiom_audit",
+            "wall_ratio": 0.0,
+            "warn": []
+          },
+          {
+            "memory_nocache_ratio": 0.286,
+            "memory_peak_ratio": 0.384,
+            "unit": "lean attempt 1",
+            "wall_ratio": 0.299,
+            "warn": []
+          }
+        ],
+        "warn_ratio": 0.8,
+        "warning": false,
+        "warnings": []
+      },
+      "run_url": "https://github.com/bigospeedrun/verifier/actions/runs/50794994318",
+      "schema_version": 1,
+      "solution_dependencies": [],
+      "source_file_count": 364,
+      "started_unix": 1797854169.8131542,
+      "status": "passed",
+      "status_reason": "lean_and_axiom_passed_nanoda_pending",
+      "steps": [
+        {
+          "exit_code": 0,
+          "name": "submission-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "submission-fetch",
+          "wall_seconds": 0.509
+        },
+        {
+          "exit_code": 0,
+          "name": "submission-checkout",
+          "wall_seconds": 0.05
+        },
+        {
+          "exit_code": 0,
+          "name": "apt-update",
+          "wall_seconds": 6.575
+        },
+        {
+          "exit_code": 0,
+          "name": "apt-tools",
+          "wall_seconds": 98.925
+        },
+        {
+          "exit_code": 0,
+          "name": "bwrap-apparmor-policy",
+          "wall_seconds": 0.012
+        },
+        {
+          "exit_code": 0,
+          "name": "runner-sdk-space",
+          "wall_seconds": 196.689
+        },
+        {
+          "exit_code": 0,
+          "name": "elan-download",
+          "wall_seconds": 2.742
+        },
+        {
+          "exit_code": 0,
+          "name": "elan-unpack",
+          "wall_seconds": 0.083
+        },
+        {
+          "exit_code": 0,
+          "name": "elan-install",
+          "wall_seconds": 0.052
+        },
+        {
+          "exit_code": 0,
+          "name": "lean-install",
+          "wall_seconds": 14.409
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-init",
+          "wall_seconds": 0.051
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-fetch",
+          "wall_seconds": 0.271
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-checkout",
+          "wall_seconds": 0.027
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-init",
+          "wall_seconds": 0.08
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-fetch",
+          "wall_seconds": 0.686
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-checkout",
+          "wall_seconds": 0.008
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-patch-check-lean4export-pr52-natlit-print",
+          "wall_seconds": 0.001
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-patch-lean4export-pr52-natlit-print",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-patch-check-lean4export-natlit-parse",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-patch-lean4export-natlit-parse",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-identity-patch-check-lean4export-expr-hashcons",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-exporter-identity-patch-lean4export-expr-hashcons",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-nanoda-patch-check-comparator-nanoda-threads",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-nanoda-patch-comparator-nanoda-threads",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-nanoda-patch-check-comparator-flush-replay-marker",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-nanoda-patch-comparator-flush-replay-marker",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-nanoda-patch-check-comparator-no-second-replay",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-comparator-nanoda-patch-comparator-no-second-replay",
+          "wall_seconds": 0.002
+        },
+        {
+          "exit_code": 0,
+          "name": "build-comparator",
+          "wall_seconds": 7.979
+        },
+        {
+          "exit_code": 0,
+          "name": "build-nattest",
+          "wall_seconds": 5.844
+        },
+        {
+          "exit_code": 0,
+          "name": "nattest",
+          "wall_seconds": 13.987
+        },
+        {
+          "exit_code": 0,
+          "name": "build-exporter-reference",
+          "wall_seconds": 4.647
+        },
+        {
+          "exit_code": 0,
+          "name": "build-identity-fixture",
+          "wall_seconds": 2.045
+        },
+        {
+          "exit_code": 0,
+          "name": "exporter-identity-init-reference",
+          "wall_seconds": 14.994
+        },
+        {
+          "exit_code": 0,
+          "name": "exporter-identity-init-patched",
+          "wall_seconds": 18.061
+        },
+        {
+          "exit_code": 0,
+          "name": "exporter-identity-init-mdata-reference",
+          "wall_seconds": 12.42
+        },
+        {
+          "exit_code": 0,
+          "name": "exporter-identity-init-mdata-patched",
+          "wall_seconds": 15.782
+        },
+        {
+          "exit_code": 0,
+          "name": "exporter-identity-fixture-reference",
+          "wall_seconds": 0.807
+        },
+        {
+          "exit_code": 0,
+          "name": "exporter-identity-fixture-patched",
+          "wall_seconds": 0.424
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-nanoda-init",
+          "wall_seconds": 0.004
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-nanoda-fetch",
+          "wall_seconds": 0.294
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-nanoda-checkout",
+          "wall_seconds": 0.006
+        },
+        {
+          "exit_code": 0,
+          "name": "build-nanoda",
+          "wall_seconds": 26.146
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-landrun-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-landrun-fetch",
+          "wall_seconds": 0.305
+        },
+        {
+          "exit_code": 0,
+          "name": "tool-landrun-checkout",
+          "wall_seconds": 0.004
+        },
+        {
+          "exit_code": 0,
+          "name": "build-landrun",
+          "wall_seconds": 12.144
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-mathlib-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-mathlib-fetch",
+          "wall_seconds": 8.937
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-mathlib-checkout",
+          "wall_seconds": 0.595
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-plausible-init",
+          "wall_seconds": 0.006
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-plausible-fetch",
+          "wall_seconds": 0.281
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-plausible-checkout",
+          "wall_seconds": 0.005
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-LeanSearchClient-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-LeanSearchClient-fetch",
+          "wall_seconds": 0.253
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-LeanSearchClient-checkout",
+          "wall_seconds": 0.004
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-importGraph-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-importGraph-fetch",
+          "wall_seconds": 0.3
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-importGraph-checkout",
+          "wall_seconds": 0.008
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-proofwidgets-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-proofwidgets-fetch",
+          "wall_seconds": 0.526
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-proofwidgets-checkout",
+          "wall_seconds": 0.036
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-aesop-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-aesop-fetch",
+          "wall_seconds": 0.321
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-aesop-checkout",
+          "wall_seconds": 0.013
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-Qq-init",
+          "wall_seconds": 0.006
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-Qq-fetch",
+          "wall_seconds": 0.272
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-Qq-checkout",
+          "wall_seconds": 0.005
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-batteries-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-batteries-fetch",
+          "wall_seconds": 0.419
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-batteries-checkout",
+          "wall_seconds": 0.016
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-Cli-init",
+          "wall_seconds": 0.003
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-Cli-fetch",
+          "wall_seconds": 0.268
+        },
+        {
+          "exit_code": 0,
+          "name": "dependency-Cli-checkout",
+          "wall_seconds": 0.004
+        },
+        {
+          "exit_code": 0,
+          "name": "mathlib-cache",
+          "wall_seconds": 52.067
+        },
+        {
+          "exit_code": 0,
+          "name": "cache-hash-metadata",
+          "wall_seconds": 0.389
+        },
+        {
+          "exit_code": 0,
+          "name": "build-lake-adapter",
+          "wall_seconds": 0.084
+        },
+        {
+          "exit_code": 0,
+          "name": "trusted-lake-config",
+          "wall_seconds": 2.077
+        },
+        {
+          "exit_code": 0,
+          "name": "sandbox-preflight",
+          "wall_seconds": 0.026
+        }
+      ],
+      "test_only": false,
+      "theorem_names": [
+        "Race.bound"
+      ],
+      "theorems": {
+        "Race.bound": {
+          "lean_kernel": "passed",
+          "nanoda_kernel": "pending",
+          "reported_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "timing_group": "shared theorem closure"
+        }
+      },
+      "tool_pins": {
+        "comparator": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+        "comparator_nanoda_patches": [
+          {
+            "file": "patches/comparator-nanoda-threads.patch",
+            "sha256": "e097d1cf550235b3154b76298b3e71b309d4635d13ecc5f91180673a99ff2de4"
+          },
+          {
+            "file": "patches/comparator-flush-replay-marker.patch",
+            "sha256": "3a100b4a8d73c9d83f5d4dbc01aecc28318af25c40b06f161fd20ceda6f54c81"
+          },
+          {
+            "file": "patches/comparator-no-second-replay.patch",
+            "sha256": "1bafd7a3afa6dcbb2413099a5026d61139f94d581da637dfc61427e874900cf3"
+          }
+        ],
+        "elan_tar_sha256": "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63",
+        "elan_version": "v4.2.4",
+        "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+        "lean4export": "076e8e57707e813375e8f9da8bf989799ace9680",
+        "lean4export_identity_patches": [
+          {
+            "file": "patches/lean4export-expr-hashcons.patch",
+            "sha256": "e6989f990da1daa8f92b66d0ca54833239e6925bd2ea8b92c5b490ce1db301ba"
+          }
+        ],
+        "lean4export_patches": [
+          {
+            "file": "patches/lean4export-pr52-natlit-print.patch",
+            "sha256": "dbcb657d2c0e4bdd7c396d750d55031bff54cb21e82aef8a6f6318ae3b4b76c2"
+          },
+          {
+            "file": "patches/lean4export-natlit-parse.patch",
+            "sha256": "10eb8ba02b8ea82c7a5e9fce3021eb1f80c5095dbc2343fd908eb78ae7ecdcb9"
+          }
+        ],
+        "nanoda": "8de7e0c4ed3052745a7f8725164efd9e76d84c56"
+      },
+      "total_wall_seconds": 6538.818,
+      "verification_stage": "lean",
+      "verifier_commit": "53b0610423f7ad554fb466e78e08cfe9025fdd3f"
+    },
+    "receipt_artifact": {
+      "archive_url": "https://github.com/bigospeedrun/verifier/actions/runs/50794994318/artifacts/17443816388",
+      "digest": "sha256:34aa30cdb5131e807e18e12aeecfbc3ccddbbeda183712ba87af08232c56d9b9",
+      "id": 17443816388,
+      "name": "verifier-receipt-and-logs-50794994318-1-426-lean"
+    },
+    "receipt_sha256": "fcda64ee5c88f851490339c1767d579034ede66a0ed71cda1f618fa5ce197b44",
+    "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50794994318/artifacts/17443816388",
+    "record_gate": {
+      "any_lean_verified_at_bound": true,
+      "checked_at": "2026-12-21T11:55:55.409438Z",
+      "data_sha256": "1689b1bae7140bbbdeaf9c3c985934a5a9077b068541a3e07e96d8aeed8e87aa",
+      "leader_ids": [
+        "direct-issue-389"
+      ],
+      "problem_id": "other/snaky",
+      "schema_version": 1,
+      "score": "16",
+      "score_relation": "attained",
+      "site_commit": "f4155a02ea8afc8d5658ef91040188ffc06eb690"
+    },
+    "run_attempt": "1",
+    "run_id": "50794994318",
+    "run_url": "https://github.com/bigospeedrun/verifier/actions/runs/50794994318",
+    "schema_version": 1,
+    "score_relation": "attained",
+    "source_published_at": null,
+    "status": "passed",
+    "submission": {
+      "authors": [],
+      "bound": "15",
+      "commit": "6e46c7d327d8c6e5bc2a0512983bb1db4fdd5a5b",
+      "problem": "snaky",
+      "repo_url": "https://github.com/pumpkinhe4d/snaky-15",
+      "schema_version": 1
+    },
+    "submission_sha256": "bfbe251f67bbb1422bd0651eecbdf526faf75e94dc388c9890e21f3a0937a86c",
+    "test_only": false,
+    "theorem_names": [
+      "Race.bound"
+    ],
+    "verification_stage": "lean",
+    "verification_status": "passed",
+    "verifier_commit": "53b0610423f7ad554fb466e78e08cfe9025fdd3f",
+    "workflow_conclusion": null
+  },
+  "verification_run": {
+    "id": 50794994318,
+    "name": "Verify direct submissions",
+    "node_id": "WFR_kwLOVDiv6M8AAAAL054ajg",
+    "head_branch": "main",
+    "head_sha": "53b0610423f7ad554fb466e78e08cfe9025fdd3f",
+    "path": ".github/workflows/submissions.yml",
+    "display_title": "[Lean submission] Snaky in 15 Maker moves on the infinite board",
+    "run_number": 4252,
+    "event": "issues",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 380847968,
+    "check_suite_id": 137241122562,
+    "check_suite_node_id": "CS_kwDOVDiv6M8AAAAf9DVXAg",
+    "url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50794994318",
+    "html_url": "https://github.com/bigospeedrun/verifier/actions/runs/50794994318",
+    "pull_requests": [],
+    "created_at": "2026-12-21T11:55:03Z",
+    "updated_at": "2026-12-21T14:07:40Z",
+    "actor": {
+      "login": "pumpkinhe4d",
+      "id": 249819534,
+      "node_id": "U_kgDODuPxjg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/249819534?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/pumpkinhe4d",
+      "html_url": "https://github.com/pumpkinhe4d",
+      "followers_url": "https://api.github.com/users/pumpkinhe4d/followers",
+      "following_url": "https://api.github.com/users/pumpkinhe4d/following{/other_user}",
+      "gists_url": "https://api.github.com/users/pumpkinhe4d/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/pumpkinhe4d/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/pumpkinhe4d/subscriptions",
+      "organizations_url": "https://api.github.com/users/pumpkinhe4d/orgs",
+      "repos_url": "https://api.github.com/users/pumpkinhe4d/repos",
+      "events_url": "https://api.github.com/users/pumpkinhe4d/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/pumpkinhe4d/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [
+      {
+        "path": "bigospeedrun/verifier/.github/workflows/submission-check.yml@53b0610423f7ad554fb466e78e08cfe9025fdd3f",
+        "sha": "53b0610423f7ad554fb466e78e08cfe9025fdd3f",
+        "ref": "refs/heads/main"
+      }
+    ],
+    "run_started_at": "2026-12-21T11:55:03Z",
+    "triggering_actor": {
+      "login": "pumpkinhe4d",
+      "id": 249819534,
+      "node_id": "U_kgDODuPxjg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/249819534?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/pumpkinhe4d",
+      "html_url": "https://github.com/pumpkinhe4d",
+      "followers_url": "https://api.github.com/users/pumpkinhe4d/followers",
+      "following_url": "https://api.github.com/users/pumpkinhe4d/following{/other_user}",
+      "gists_url": "https://api.github.com/users/pumpkinhe4d/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/pumpkinhe4d/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/pumpkinhe4d/subscriptions",
+      "organizations_url": "https://api.github.com/users/pumpkinhe4d/orgs",
+      "repos_url": "https://api.github.com/users/pumpkinhe4d/repos",
+      "events_url": "https://api.github.com/users/pumpkinhe4d/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/pumpkinhe4d/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50794994318/jobs",
+    "logs_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50794994318/logs",
+    "check_suite_url": "https://api.github.com/repos/bigospeedrun/verifier/check-suites/137241122562",
+    "artifacts_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50794994318/artifacts",
+    "cancel_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50794994318/cancel",
+    "rerun_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50794994318/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/workflows/380847968",
+    "head_commit": {
+      "id": "53b0610423f7ad554fb466e78e08cfe9025fdd3f",
+      "tree_id": "0010b4a6b75bcd2ebd787dd215b9d8672dbd93aa",
+      "message": "3sum: start the build at 3 Lake workers (task 16c74d17)\n\nThe 3SUM build at 4 Lake workers was oom-killed on #408, #420 and #421,\nabout 19 min lost each time before 3 workers continued. The profile key\nlake_workers_start (as Catalan 1, 3-SAT 2) now starts 3sum at 3. The 3, 2, 1\nretry after an oom-kill is unchanged; no other board changes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "timestamp": "2026-12-21T04:40:01Z",
+      "author": {
+        "name": "nil",
+        "email": "nil@localhost"
+      },
+      "committer": {
+        "name": "nil",
+        "email": "nil@localhost"
+      }
+    },
+    "repository": {
+      "id": 1413001192,
+      "node_id": "R_kgDOVDiv6A",
+      "name": "verifier",
+      "full_name": "bigospeedrun/verifier",
+      "private": false,
+      "owner": {
+        "login": "bigospeedrun",
+        "id": 339837001,
+        "node_id": "O_kgDOFEGASQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/339837001?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bigospeedrun",
+        "html_url": "https://github.com/bigospeedrun",
+        "followers_url": "https://api.github.com/users/bigospeedrun/followers",
+        "following_url": "https://api.github.com/users/bigospeedrun/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bigospeedrun/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bigospeedrun/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bigospeedrun/subscriptions",
+        "organizations_url": "https://api.github.com/users/bigospeedrun/orgs",
+        "repos_url": "https://api.github.com/users/bigospeedrun/repos",
+        "events_url": "https://api.github.com/users/bigospeedrun/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bigospeedrun/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/bigospeedrun/verifier",
+      "description": "Public, isolated Lean proof reruns with Comparator and nanoda; pinned challenges and artifact receipts.",
+      "fork": false,
+      "url": "https://api.github.com/repos/bigospeedrun/verifier",
+      "forks_url": "https://api.github.com/repos/bigospeedrun/verifier/forks",
+      "keys_url": "https://api.github.com/repos/bigospeedrun/verifier/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/bigospeedrun/verifier/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/bigospeedrun/verifier/teams",
+      "hooks_url": "https://api.github.com/repos/bigospeedrun/verifier/hooks",
+      "issue_events_url": "https://api.github.com/repos/bigospeedrun/verifier/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/bigospeedrun/verifier/events",
+      "assignees_url": "https://api.github.com/repos/bigospeedrun/verifier/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/bigospeedrun/verifier/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/bigospeedrun/verifier/tags",
+      "blobs_url": "https://api.github.com/repos/bigospeedrun/verifier/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/bigospeedrun/verifier/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/bigospeedrun/verifier/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/bigospeedrun/verifier/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/bigospeedrun/verifier/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/bigospeedrun/verifier/languages",
+      "stargazers_url": "https://api.github.com/repos/bigospeedrun/verifier/stargazers",
+      "contributors_url": "https://api.github.com/repos/bigospeedrun/verifier/contributors",
+      "subscribers_url": "https://api.github.com/repos/bigospeedrun/verifier/subscribers",
+      "subscription_url": "https://api.github.com/repos/bigospeedrun/verifier/subscription",
+      "commits_url": "https://api.github.com/repos/bigospeedrun/verifier/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/bigospeedrun/verifier/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/bigospeedrun/verifier/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/bigospeedrun/verifier/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/bigospeedrun/verifier/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/bigospeedrun/verifier/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/bigospeedrun/verifier/merges",
+      "archive_url": "https://api.github.com/repos/bigospeedrun/verifier/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/bigospeedrun/verifier/downloads",
+      "issues_url": "https://api.github.com/repos/bigospeedrun/verifier/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/bigospeedrun/verifier/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/bigospeedrun/verifier/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/bigospeedrun/verifier/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/bigospeedrun/verifier/labels{/name}",
+      "releases_url": "https://api.github.com/repos/bigospeedrun/verifier/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/bigospeedrun/verifier/deployments"
+    },
+    "head_repository": {
+      "id": 1413001192,
+      "node_id": "R_kgDOVDiv6A",
+      "name": "verifier",
+      "full_name": "bigospeedrun/verifier",
+      "private": false,
+      "owner": {
+        "login": "bigospeedrun",
+        "id": 339837001,
+        "node_id": "O_kgDOFEGASQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/339837001?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bigospeedrun",
+        "html_url": "https://github.com/bigospeedrun",
+        "followers_url": "https://api.github.com/users/bigospeedrun/followers",
+        "following_url": "https://api.github.com/users/bigospeedrun/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bigospeedrun/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bigospeedrun/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bigospeedrun/subscriptions",
+        "organizations_url": "https://api.github.com/users/bigospeedrun/orgs",
+        "repos_url": "https://api.github.com/users/bigospeedrun/repos",
+        "events_url": "https://api.github.com/users/bigospeedrun/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bigospeedrun/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/bigospeedrun/verifier",
+      "description": "Public, isolated Lean proof reruns with Comparator and nanoda; pinned challenges and artifact receipts.",
+      "fork": false,
+      "url": "https://api.github.com/repos/bigospeedrun/verifier",
+      "forks_url": "https://api.github.com/repos/bigospeedrun/verifier/forks",
+      "keys_url": "https://api.github.com/repos/bigospeedrun/verifier/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/bigospeedrun/verifier/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/bigospeedrun/verifier/teams",
+      "hooks_url": "https://api.github.com/repos/bigospeedrun/verifier/hooks",
+      "issue_events_url": "https://api.github.com/repos/bigospeedrun/verifier/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/bigospeedrun/verifier/events",
+      "assignees_url": "https://api.github.com/repos/bigospeedrun/verifier/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/bigospeedrun/verifier/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/bigospeedrun/verifier/tags",
+      "blobs_url": "https://api.github.com/repos/bigospeedrun/verifier/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/bigospeedrun/verifier/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/bigospeedrun/verifier/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/bigospeedrun/verifier/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/bigospeedrun/verifier/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/bigospeedrun/verifier/languages",
+      "stargazers_url": "https://api.github.com/repos/bigospeedrun/verifier/stargazers",
+      "contributors_url": "https://api.github.com/repos/bigospeedrun/verifier/contributors",
+      "subscribers_url": "https://api.github.com/repos/bigospeedrun/verifier/subscribers",
+      "subscription_url": "https://api.github.com/repos/bigospeedrun/verifier/subscription",
+      "commits_url": "https://api.github.com/repos/bigospeedrun/verifier/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/bigospeedrun/verifier/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/bigospeedrun/verifier/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/bigospeedrun/verifier/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/bigospeedrun/verifier/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/bigospeedrun/verifier/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/bigospeedrun/verifier/merges",
+      "archive_url": "https://api.github.com/repos/bigospeedrun/verifier/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/bigospeedrun/verifier/downloads",
+      "issues_url": "https://api.github.com/repos/bigospeedrun/verifier/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/bigospeedrun/verifier/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/bigospeedrun/verifier/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/bigospeedrun/verifier/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/bigospeedrun/verifier/labels{/name}",
+      "releases_url": "https://api.github.com/repos/bigospeedrun/verifier/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/bigospeedrun/verifier/deployments"
+    }
+  },
+  "result_artifact": {
+    "id": 17444185049,
+    "node_id": "MDg6QXJ0aWZhY3QxNzQ0NDE4NTA0OQ==",
+    "name": "pr-submission-50794994318-1-publisher-50795018869-1",
+    "size_in_bytes": 6840,
+    "url": "https://api.github.com/repos/bigospeedrun/verifier/actions/artifacts/17444185049",
+    "archive_download_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/artifacts/17444185049/zip",
+    "expired": false,
+    "digest": "sha256:684035f7ff97b9f413bf0f7dd5948fcd82a1c96e68afe0f372d3cdfef0c77fba",
+    "created_at": "2026-12-21T13:45:32Z",
+    "updated_at": "2026-12-21T13:45:32Z",
+    "expires_at": "2027-03-21T11:55:12Z",
+    "workflow_run": {
+      "id": 50795018869,
+      "repository_id": 1413001192,
+      "head_repository_id": 1413001192,
+      "head_branch": "main",
+      "head_sha": "53b0610423f7ad554fb466e78e08cfe9025fdd3f"
+    }
+  },
+  "proof_artifact": {
+    "id": 17443816388,
+    "node_id": "MDg6QXJ0aWZhY3QxNzQ0MzgxNjM4OA==",
+    "name": "verifier-receipt-and-logs-50794994318-1-426-lean",
+    "size_in_bytes": 58015,
+    "url": "https://api.github.com/repos/bigospeedrun/verifier/actions/artifacts/17443816388",
+    "archive_download_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/artifacts/17443816388/zip",
+    "expired": false,
+    "digest": "sha256:34aa30cdb5131e807e18e12aeecfbc3ccddbbeda183712ba87af08232c56d9b9",
+    "created_at": "2026-12-21T13:45:09Z",
+    "updated_at": "2026-12-21T13:45:09Z",
+    "expires_at": "2027-03-21T11:55:04Z",
+    "workflow_run": {
+      "id": 50794994318,
+      "repository_id": 1413001192,
+      "head_repository_id": 1413001192,
+      "head_branch": "main",
+      "head_sha": "53b0610423f7ad554fb466e78e08cfe9025fdd3f"
+    }
+  },
+  "publisher_run": {
+    "id": 50795018869,
+    "name": "Publish submission PR result",
+    "node_id": "WFR_kwLOVDiv6M8AAAAL0556dQ",
+    "head_branch": "main",
+    "head_sha": "53b0610423f7ad554fb466e78e08cfe9025fdd3f",
+    "path": ".github/workflows/pr-publish.yml",
+    "display_title": "Publish submission PR result",
+    "run_number": 9241,
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 380847965,
+    "check_suite_id": 137241187312,
+    "check_suite_node_id": "CS_kwDOVDiv6M8AAAAf9DZT8A",
+    "url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50795018869",
+    "html_url": "https://github.com/bigospeedrun/verifier/actions/runs/50795018869",
+    "pull_requests": [],
+    "created_at": "2026-12-21T11:55:12Z",
+    "updated_at": "2026-12-21T13:45:34Z",
+    "actor": {
+      "login": "pumpkinhe4d",
+      "id": 249819534,
+      "node_id": "U_kgDODuPxjg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/249819534?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/pumpkinhe4d",
+      "html_url": "https://github.com/pumpkinhe4d",
+      "followers_url": "https://api.github.com/users/pumpkinhe4d/followers",
+      "following_url": "https://api.github.com/users/pumpkinhe4d/following{/other_user}",
+      "gists_url": "https://api.github.com/users/pumpkinhe4d/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/pumpkinhe4d/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/pumpkinhe4d/subscriptions",
+      "organizations_url": "https://api.github.com/users/pumpkinhe4d/orgs",
+      "repos_url": "https://api.github.com/users/pumpkinhe4d/repos",
+      "events_url": "https://api.github.com/users/pumpkinhe4d/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/pumpkinhe4d/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-21T11:55:12Z",
+    "triggering_actor": {
+      "login": "pumpkinhe4d",
+      "id": 249819534,
+      "node_id": "U_kgDODuPxjg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/249819534?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/pumpkinhe4d",
+      "html_url": "https://github.com/pumpkinhe4d",
+      "followers_url": "https://api.github.com/users/pumpkinhe4d/followers",
+      "following_url": "https://api.github.com/users/pumpkinhe4d/following{/other_user}",
+      "gists_url": "https://api.github.com/users/pumpkinhe4d/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/pumpkinhe4d/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/pumpkinhe4d/subscriptions",
+      "organizations_url": "https://api.github.com/users/pumpkinhe4d/orgs",
+      "repos_url": "https://api.github.com/users/pumpkinhe4d/repos",
+      "events_url": "https://api.github.com/users/pumpkinhe4d/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/pumpkinhe4d/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50795018869/jobs",
+    "logs_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50795018869/logs",
+    "check_suite_url": "https://api.github.com/repos/bigospeedrun/verifier/check-suites/137241187312",
+    "artifacts_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50795018869/artifacts",
+    "cancel_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50795018869/cancel",
+    "rerun_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/runs/50795018869/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/bigospeedrun/verifier/actions/workflows/380847965",
+    "head_commit": {
+      "id": "53b0610423f7ad554fb466e78e08cfe9025fdd3f",
+      "tree_id": "0010b4a6b75bcd2ebd787dd215b9d8672dbd93aa",
+      "message": "3sum: start the build at 3 Lake workers (task 16c74d17)\n\nThe 3SUM build at 4 Lake workers was oom-killed on #408, #420 and #421,\nabout 19 min lost each time before 3 workers continued. The profile key\nlake_workers_start (as Catalan 1, 3-SAT 2) now starts 3sum at 3. The 3, 2, 1\nretry after an oom-kill is unchanged; no other board changes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "timestamp": "2026-12-21T04:40:01Z",
+      "author": {
+        "name": "nil",
+        "email": "nil@localhost"
+      },
+      "committer": {
+        "name": "nil",
+        "email": "nil@localhost"
+      }
+    },
+    "repository": {
+      "id": 1413001192,
+      "node_id": "R_kgDOVDiv6A",
+      "name": "verifier",
+      "full_name": "bigospeedrun/verifier",
+      "private": false,
+      "owner": {
+        "login": "bigospeedrun",
+        "id": 339837001,
+        "node_id": "O_kgDOFEGASQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/339837001?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bigospeedrun",
+        "html_url": "https://github.com/bigospeedrun",
+        "followers_url": "https://api.github.com/users/bigospeedrun/followers",
+        "following_url": "https://api.github.com/users/bigospeedrun/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bigospeedrun/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bigospeedrun/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bigospeedrun/subscriptions",
+        "organizations_url": "https://api.github.com/users/bigospeedrun/orgs",
+        "repos_url": "https://api.github.com/users/bigospeedrun/repos",
+        "events_url": "https://api.github.com/users/bigospeedrun/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bigospeedrun/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/bigospeedrun/verifier",
+      "description": "Public, isolated Lean proof reruns with Comparator and nanoda; pinned challenges and artifact receipts.",
+      "fork": false,
+      "url": "https://api.github.com/repos/bigospeedrun/verifier",
+      "forks_url": "https://api.github.com/repos/bigospeedrun/verifier/forks",
+      "keys_url": "https://api.github.com/repos/bigospeedrun/verifier/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/bigospeedrun/verifier/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/bigospeedrun/verifier/teams",
+      "hooks_url": "https://api.github.com/repos/bigospeedrun/verifier/hooks",
+      "issue_events_url": "https://api.github.com/repos/bigospeedrun/verifier/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/bigospeedrun/verifier/events",
+      "assignees_url": "https://api.github.com/repos/bigospeedrun/verifier/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/bigospeedrun/verifier/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/bigospeedrun/verifier/tags",
+      "blobs_url": "https://api.github.com/repos/bigospeedrun/verifier/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/bigospeedrun/verifier/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/bigospeedrun/verifier/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/bigospeedrun/verifier/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/bigospeedrun/verifier/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/bigospeedrun/verifier/languages",
+      "stargazers_url": "https://api.github.com/repos/bigospeedrun/verifier/stargazers",
+      "contributors_url": "https://api.github.com/repos/bigospeedrun/verifier/contributors",
+      "subscribers_url": "https://api.github.com/repos/bigospeedrun/verifier/subscribers",
+      "subscription_url": "https://api.github.com/repos/bigospeedrun/verifier/subscription",
+      "commits_url": "https://api.github.com/repos/bigospeedrun/verifier/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/bigospeedrun/verifier/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/bigospeedrun/verifier/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/bigospeedrun/verifier/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/bigospeedrun/verifier/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/bigospeedrun/verifier/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/bigospeedrun/verifier/merges",
+      "archive_url": "https://api.github.com/repos/bigospeedrun/verifier/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/bigospeedrun/verifier/downloads",
+      "issues_url": "https://api.github.com/repos/bigospeedrun/verifier/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/bigospeedrun/verifier/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/bigospeedrun/verifier/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/bigospeedrun/verifier/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/bigospeedrun/verifier/labels{/name}",
+      "releases_url": "https://api.github.com/repos/bigospeedrun/verifier/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/bigospeedrun/verifier/deployments"
+    },
+    "head_repository": {
+      "id": 1413001192,
+      "node_id": "R_kgDOVDiv6A",
+      "name": "verifier",
+      "full_name": "bigospeedrun/verifier",
+      "private": false,
+      "owner": {
+        "login": "bigospeedrun",
+        "id": 339837001,
+        "node_id": "O_kgDOFEGASQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/339837001?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bigospeedrun",
+        "html_url": "https://github.com/bigospeedrun",
+        "followers_url": "https://api.github.com/users/bigospeedrun/followers",
+        "following_url": "https://api.github.com/users/bigospeedrun/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bigospeedrun/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bigospeedrun/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bigospeedrun/subscriptions",
+        "organizations_url": "https://api.github.com/users/bigospeedrun/orgs",
+        "repos_url": "https://api.github.com/users/bigospeedrun/repos",
+        "events_url": "https://api.github.com/users/bigospeedrun/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bigospeedrun/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/bigospeedrun/verifier",
+      "description": "Public, isolated Lean proof reruns with Comparator and nanoda; pinned challenges and artifact receipts.",
+      "fork": false,
+      "url": "https://api.github.com/repos/bigospeedrun/verifier",
+      "forks_url": "https://api.github.com/repos/bigospeedrun/verifier/forks",
+      "keys_url": "https://api.github.com/repos/bigospeedrun/verifier/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/bigospeedrun/verifier/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/bigospeedrun/verifier/teams",
+      "hooks_url": "https://api.github.com/repos/bigospeedrun/verifier/hooks",
+      "issue_events_url": "https://api.github.com/repos/bigospeedrun/verifier/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/bigospeedrun/verifier/events",
+      "assignees_url": "https://api.github.com/repos/bigospeedrun/verifier/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/bigospeedrun/verifier/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/bigospeedrun/verifier/tags",
+      "blobs_url": "https://api.github.com/repos/bigospeedrun/verifier/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/bigospeedrun/verifier/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/bigospeedrun/verifier/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/bigospeedrun/verifier/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/bigospeedrun/verifier/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/bigospeedrun/verifier/languages",
+      "stargazers_url": "https://api.github.com/repos/bigospeedrun/verifier/stargazers",
+      "contributors_url": "https://api.github.com/repos/bigospeedrun/verifier/contributors",
+      "subscribers_url": "https://api.github.com/repos/bigospeedrun/verifier/subscribers",
+      "subscription_url": "https://api.github.com/repos/bigospeedrun/verifier/subscription",
+      "commits_url": "https://api.github.com/repos/bigospeedrun/verifier/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/bigospeedrun/verifier/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/bigospeedrun/verifier/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/bigospeedrun/verifier/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/bigospeedrun/verifier/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/bigospeedrun/verifier/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/bigospeedrun/verifier/merges",
+      "archive_url": "https://api.github.com/repos/bigospeedrun/verifier/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/bigospeedrun/verifier/downloads",
+      "issues_url": "https://api.github.com/repos/bigospeedrun/verifier/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/bigospeedrun/verifier/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/bigospeedrun/verifier/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/bigospeedrun/verifier/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/bigospeedrun/verifier/labels{/name}",
+      "releases_url": "https://api.github.com/repos/bigospeedrun/verifier/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/bigospeedrun/verifier/deployments"
+    }
+  }
+}
