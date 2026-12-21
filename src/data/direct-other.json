@@ -1271,6 +1271,29 @@
           "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (1/34537) at commit ac8185ea7721975f99d5a81e34954fadef9ab971 of https://github.com/CubeJerry/matroid-prophet.",
           "bound": "\\mathbb{E}[R]\\ge 2.89544\\cdot10^{-5}\\mathbb{E}[\\mathrm{OPT}]",
           "receiptPath": "sources/direct-issue-395-50124083674-1.json"
+        },
+        {
+          "author": "Alex Lipkinz",
+          "handle": "direct-issue-427",
+          "value": "1/20844",
+          "display": "\\approx4.79754\\cdot10^{-5}",
+          "date": "2026-12-21T17:06:18Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/427",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/427",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Alex Lipkinz's Lean proof at \\(1/20844\\), 65.7% above Jerry Jiaheng Chen's Lean Verified \\(1/34537\\) (verifier issue 395). It keeps part of that proof and replaces 54 of its analysis files with 34 new ones: birth times are compared under one common contraction, and the initial flat is charged only on the sampled density mask. It builds on his own \\(1/38117\\) (verifier issue 388), Max Petersen's proof (issue 341), Qiuyu Chen's certificate and OpenAI's construction. OpenAI Codex assisted.",
+          "authors": [
+            {
+              "name": "Alex Lipkinz",
+              "url": "https://github.com/pumpkinhe4d"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (1/20844) at commit c3f3f2735e58e981eca866f2f4e5bb6ce1cb3c16 of https://github.com/pumpkinhe4d/OSMPI-38117.",
+          "bound": "\\mathbb{E}[R]\\ge 4.79754\\cdot10^{-5}\\mathbb{E}[\\mathrm{OPT}]",
+          "receiptPath": "sources/direct-issue-427-50853820748-1.json"
         }
       ]
     },
