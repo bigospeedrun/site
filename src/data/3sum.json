@@ -1217,7 +1217,7 @@
       "kind": "improvement",
       "score": "3909511745566551144136382736140894016979/2149276565855631650596795212766415898963",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-20T22:49:50Z",
       "spec_version": "1",
       "title": "CubeJerry direct 3sum submission",
@@ -1245,7 +1245,12 @@
       "site_observed_at": "2026-12-20T23:20:06Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/CubeJerry/3sum-bound/tree/7cb9469978e30d835ca02076ddf007a3d1bf984d"
+        "url": "https://github.com/CubeJerry/3sum-bound/blob/7cb9469978e30d835ca02076ddf007a3d1bf984d/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-21T04:00:22.506282Z",
+        "receipt_path": "sources/direct-issue-421-50690853961-1.json"
       }
     },
     {
@@ -2004,13 +2009,13 @@
     },
     "direct-issue-421": {
       "checked_at": "2026-12-21",
-      "source_url": "https://github.com/CubeJerry/3sum-bound/tree/7cb9469978e30d835ca02076ddf007a3d1bf984d",
+      "source_url": "https://github.com/CubeJerry/3sum-bound/blob/7cb9469978e30d835ca02076ddf007a3d1bf984d/Submission.lean",
       "repo": "CubeJerry/3sum-bound",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-20T22:49:50Z",
       "publication_date_precision": "date-time",
@@ -2019,7 +2024,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "A retune of Luka Spinoti's proof (issue 393), itself a retune of Tao He's (issue 390): the construction and most of the proof are Tao He's. The new version sets the row bias to 248 parts per million, replaces four geometric inequalities with 17 exact tangent rays and a 32-step case staircase, and rebalances the parameters, which puts the exponent about \\(8.2\\times 10^{-10}\\) below issue 408. It changes 15 Lean files and adds none. Google Antigravity assisted.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50690853961",
+      "verification": "passed"
     },
     "direct-issue-8": {
       "checked_at": "2026-12-21",
@@ -2120,5 +2126,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-21T00:22:07Z"
+  "updated_at": "2026-12-21T04:20:04Z"
 }
