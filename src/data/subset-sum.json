@@ -618,6 +618,42 @@
         "checked_at": "2026-12-12T17:55:11.933826Z",
         "receipt_path": "sources/direct-issue-345-48999654710-1.json"
       }
+    },
+    {
+      "id": "direct-issue-429",
+      "kind": "improvement",
+      "score": "24119/50000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-22T08:34:22Z",
+      "spec_version": "1",
+      "title": "xyskywalker direct subset-sum submission",
+      "authors": [
+        {
+          "name": "XYSkywalker",
+          "url": "https://github.com/xyskywalker"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/429",
+      "source_commit": "13aa84568d721fbb6543a875b1a3416af7dcfbcf",
+      "artifact": {
+        "path": "sources/direct-issue-429-submission.json",
+        "sha256": "10a0ab630fad4e7449b152542b5437f4228fefcd839fc9160787d2d245952ae5"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/429",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-22T08:34:22Z",
+      "site_observed_at": "2026-12-22T09:21:47Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/xyskywalker/subset-sum-048238-lean/tree/13aa84568d721fbb6543a875b1a3416af7dcfbcf"
+      }
     }
   ],
   "record_metadata": {
@@ -897,7 +933,26 @@
       "credit_note": "OpenAI's algorithm from its paper \"Subset Sum in Time \\(O(2^{0.49n})\\)\" of 4 October 2026, in the Lean formalization by 4latte and Chiikabu Labs (verifier issue 226), with its parameters retuned for the exponent \\(4941/10000\\): target 0.494, a wider alias block, blocks of size \\(n/50\\) and re-optimized score tables. It is below the Lean Verified 0.49990477 of issue 265, whose sharper time analysis by emre9690 the proof cites. Claude Duet by Anthropic assisted.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/48999654710",
       "verification": "passed"
+    },
+    "direct-issue-429": {
+      "checked_at": "2026-12-22",
+      "source_url": "https://github.com/xyskywalker/subset-sum-048238-lean/tree/13aa84568d721fbb6543a875b1a3416af7dcfbcf",
+      "repo": "xyskywalker/subset-sum-048238-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-12-22T08:34:22Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/429",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "XYSkywalker's Lean proof of the exponent \\(0.48238\\) of Yilin Liu's paper \"Exact Subset Sum Counting\" (17 December 2026, sections 2 to 5). That paper is the mathematics of this row, and it keeps its own Claimed row. The Lean formalization is new work by XYSkywalker on the word-RAM formalization of OpenAI's algorithm by 4latte and Chiikabu Labs (verifier issue 345), of which it keeps 103 files. It is \\(0.01172\\) below the Lean Verified \\(0.4941\\) of issue 345.",
+      "verification": "pending"
     }
   },
-  "updated_at": "2026-12-22T00:23:21Z"
+  "updated_at": "2026-12-22T09:21:47Z"
 }
