@@ -1,6 +1,17 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-431": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "subset-sum",
+        "repo_url": "https://github.com/xyskywalker/subset-sum-048236-lean",
+        "commit": "4b23e9346389480994deec91085268b79ef43503",
+        "bound": "12059/25000",
+        "authors": []
+      }
+    },
     "direct-issue-430": {
       "route": "issue",
       "submission": {
@@ -10,6 +21,37 @@
         "commit": "1a11c0d02e534aed5e2c8b75332eb793e1c64ad3",
         "bound": "14",
         "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+        "id": "direct-430-586211d8c538ff24fad67b06f4d424301747768414f7f77a6abd886a59889364",
+        "problem_id": "other/snaky",
+        "score": "14",
+        "score_relation": "attained",
+        "source_commit": "1a11c0d02e534aed5e2c8b75332eb793e1c64ad3",
+        "source_url": "https://github.com/pumpkinhe4d/snaky-14",
+        "authors": [],
+        "workflow_conclusion": null,
+        "issue_submitter": "pumpkinhe4d",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51042733714",
+        "checked_at": "2026-12-22T13:07:17.964049Z",
+        "issue_created_at": "2026-12-22T11:12:01Z",
+        "issue_updated_at_at_verification": "2026-12-22T11:12:15Z",
+        "issue_updated_at_at_import": "2026-12-22T13:07:23Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-430-51042733714-1-lean.json",
+        "receipt_sha256": "229f4ad9872506da4f63debb643de441faf2275da90b61c4c0754b7f6173f94d",
+        "policy_hash": "e34144a3b2114725593186267c9778f13bc2f165aa45353a1084d29b1bccdab5",
+        "result_artifact_id": 17549304642,
+        "controller_fingerprint": "e5273ec10fdf4733914796d66a84709be1af3727ea2052257c98d524dadc5e62",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
       }
     },
     "direct-issue-429": {
@@ -13943,9 +13985,9 @@
       "updated_at": "2026-12-17T17:17:44Z",
       "not_verified": false
     },
-    "430": {
-      "version": "586211d8c538ff24fad67b06f4d424301747768414f7f77a6abd886a59889364",
-      "updated_at": "2026-12-22T11:12:28Z",
+    "431": {
+      "version": "3b19160f1571e6b770b86a04b310e1c40c33586d394425ef68925c1435edc5e2",
+      "updated_at": "2026-12-22T12:27:44Z",
       "not_verified": false
     }
   }
