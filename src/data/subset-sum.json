@@ -624,7 +624,7 @@
       "kind": "improvement",
       "score": "24119/50000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-22T08:34:22Z",
       "spec_version": "1",
       "title": "xyskywalker direct subset-sum submission",
@@ -652,7 +652,12 @@
       "site_observed_at": "2026-12-22T09:21:47Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/xyskywalker/subset-sum-048238-lean/tree/13aa84568d721fbb6543a875b1a3416af7dcfbcf"
+        "url": "https://github.com/xyskywalker/subset-sum-048238-lean/blob/13aa84568d721fbb6543a875b1a3416af7dcfbcf/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-22T09:36:08.341705Z",
+        "receipt_path": "sources/direct-issue-429-51011999911-1.json"
       }
     }
   ],
@@ -936,13 +941,13 @@
     },
     "direct-issue-429": {
       "checked_at": "2026-12-22",
-      "source_url": "https://github.com/xyskywalker/subset-sum-048238-lean/tree/13aa84568d721fbb6543a875b1a3416af7dcfbcf",
+      "source_url": "https://github.com/xyskywalker/subset-sum-048238-lean/blob/13aa84568d721fbb6543a875b1a3416af7dcfbcf/Submission.lean",
       "repo": "xyskywalker/subset-sum-048238-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "subset-sum/randomized-word-ram/v1",
       "publication_date": "2026-12-22T08:34:22Z",
       "publication_date_precision": "date-time",
@@ -951,8 +956,9 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "XYSkywalker's Lean proof of the exponent \\(0.48238\\) of Yilin Liu's paper \"Exact Subset Sum Counting\" (17 December 2026, sections 2 to 5). That paper is the mathematics of this row, and it keeps its own Claimed row. The Lean formalization is new work by XYSkywalker on the word-RAM formalization of OpenAI's algorithm by 4latte and Chiikabu Labs (verifier issue 345), of which it keeps 103 files. It is \\(0.01172\\) below the Lean Verified \\(0.4941\\) of issue 345.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51011999911",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-22T09:21:47Z"
+  "updated_at": "2026-12-22T10:22:09Z"
 }
