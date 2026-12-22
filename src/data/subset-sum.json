@@ -665,7 +665,7 @@
       "kind": "improvement",
       "score": "12059/25000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-22T12:27:27Z",
       "spec_version": "1",
       "title": "xyskywalker direct subset-sum submission",
@@ -693,7 +693,12 @@
       "site_observed_at": "2026-12-22T13:20:53Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/xyskywalker/subset-sum-048236-lean/tree/4b23e9346389480994deec91085268b79ef43503"
+        "url": "https://github.com/xyskywalker/subset-sum-048236-lean/blob/4b23e9346389480994deec91085268b79ef43503/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-22T14:40:34.277521Z",
+        "receipt_path": "sources/direct-issue-431-51073440331-1.json"
       }
     }
   ],
@@ -997,13 +1002,13 @@
     },
     "direct-issue-431": {
       "checked_at": "2026-12-22",
-      "source_url": "https://github.com/xyskywalker/subset-sum-048236-lean/tree/4b23e9346389480994deec91085268b79ef43503",
+      "source_url": "https://github.com/xyskywalker/subset-sum-048236-lean/blob/4b23e9346389480994deec91085268b79ef43503/Submission.lean",
       "repo": "xyskywalker/subset-sum-048236-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "subset-sum/randomized-word-ram/v1",
       "publication_date": "2026-12-22T12:27:27Z",
       "publication_date_precision": "date-time",
@@ -1012,8 +1017,9 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "XYSkywalker's refinement of his Lean proof of Yilin Liu's exponent \\(0.48238\\) (verifier issue 429). The algorithm is Yilin Liu's, from \"Exact Subset Sum Counting\" (17 December 2026). New: larger blocks, and when the \\(m\\) numbers of the middle block have more than \\(2^{m-0.018n}\\) distinct subset sums, the join step uses one of 14 ranges, each with its own certified parameters. It changes 23 of the 173 Lean files of issue 429 and adds none. The exponent is \\(2\\times 10^{-5}\\) below issue 429.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51073440331",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-22T13:20:53Z"
+  "updated_at": "2026-12-22T16:22:25Z"
 }
