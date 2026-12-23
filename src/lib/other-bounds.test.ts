@@ -114,10 +114,10 @@ test('only Quasi-Riemann is closed: its best claim is exactly 1/2, Lean Verified
 });
 
 // The critical-line race stays open (Lead, 2026-11-20, after Nil asked) and shows a neutral note about the Riemann
-// hypothesis proof. Its one {link} points to the Quasi-Riemann race page, which must exist and be closed. Two races carry
-// a note: the other one states the chain our contingency-tables statement fixes (Nil, 2026-12-16, ask f296ccfd).
+// hypothesis proof. Its one {link} points to the Quasi-Riemann race page, which must exist and be closed. Three races carry
+// a note: the others state the chain our contingency-tables statement fixes (Nil, 2026-12-16, ask f296ccfd) and what the Z in Q Lean proof covers (site#41).
 test('the critical-line note has one link to the closed Quasi-Riemann race', () => {
-  assert.deepEqual(data.families.filter(f => 'note' in f).map(f => f.slug), ['contingency-tables', 'critical-line-zeros']);
+  assert.deepEqual(data.families.filter(f => 'note' in f).map(f => f.slug), ['contingency-tables', 'critical-line-zeros', 'z-diophantine-in-q']);
   const row = data.families.find(f => f.slug === 'critical-line-zeros')!;
   assert.equal(row.note?.text.split('{link}').length, 2, 'one {link} in the text');
   const href = row.note?.link.href ?? '';
@@ -147,6 +147,18 @@ test('the contingency-tables note names the one chain the Lean statement fixes, 
   assert.equal(row.note?.link.text, 'verifier challenge file');
   // Our own evidence words only: the note may not invent a level or a label fragment (site-redo-brief.md).
   assert.doesNotMatch(row.note?.text ?? '', /partially|unofficial|semi-verified|not valid|invalid/);
+});
+
+// The Lean theorem in Elliot Glazer's repository says that a polynomial exists; it covers no polynomial of this table (site#41).
+test('the Z in Q note says what the Lean proof covers, and no row of that table claims a Lean proof', () => {
+  const row = data.families.find(f => f.slug === 'z-diophantine-in-q')!;
+  assert.equal(row.note?.text.split('{link}').length, 2, 'one {link} in the text');
+  assert.match(row.note?.text ?? '', /it covers none of the polynomials in this table/);
+  assert.match(row.note?.link.href ?? '', /\/tree\/[0-9a-f]{40}\/comparator$/, 'the link is pinned to a commit');
+  for (const c of row.claims) {
+    assert.equal(c.lean, false, c.handle);
+    assert.doesNotMatch(`${c.leanNote} ${c.proofScope}`, /Lean development is incomplete|main Lean theorem still/, c.handle);
+  }
 });
 
 // The Alpöge row is Lean Verified through the route "independent public rebuilds" (Nil's design, 2026-11-20): at least two

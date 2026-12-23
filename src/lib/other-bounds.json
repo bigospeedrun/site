@@ -4122,6 +4122,14 @@
       "quantity": "\\text{number of variables}",
       "direction": "lower",
       "statement": "\\(\\mathbb Z\\) is Diophantine in \\(\\mathbb Q\\) means that there is a polynomial \\(P(q,w_1,\\dots,w_k)\\) with integer coefficients such that, for every rational number \\(q\\), \\(q\\) is an integer exactly when \\(P(q,w_1,\\dots,w_k)=0\\) for some rational numbers \\(w_1,\\dots,w_k\\). Such a polynomial defines \\(\\mathbb Z\\) in \\(\\mathbb Q\\). The polynomial must be explicit: a public list of its terms, or a public program that writes them out. Every coefficient must come from the list, or from a program that is known to halt. A coefficient such as \\(2\\uparrow\\uparrow 8\\) counts: the program halts, even if no computer can run it to the end. A coefficient fixed only through a value nobody knows how to compute, such as \\(\\mathrm{BB}(2^{1000})\\), does not count. The reason: if any definable number counted, “the least \\(N\\) for which the polynomial works” would make every existence result count. Results rank by degree first, lower is better; then by the number of variables, \\(k+1\\); then by the number of nonzero terms; then by the largest absolute coefficient. A stated upper bound, such as degree below \\(2\\uparrow\\uparrow 7\\), counts as that value. Degree 4 is the lowest possible for one defining polynomial (Brox, and the Version 6 manuscript of Glazer and others), so among quartics the number of variables decides. A family of polynomials that defines \\(\\mathbb Z\\) only from an unknown bound \\(N_0\\) on, such as the Version 15 family in 222 variables, the family in 226 variables of Jose Brox or his family in 195 variables, is not a row, because no explicit polynomial of it is certified; a certified member would be. Elliot Glazer also gives a fully specified 222-variable quartic with \\(A=149^{2\\cdot\\mathrm{BB}(2^{1000})+1}\\) (the draft is linked under Relevant repos); it is not ranked, because no program known to halt gives its coefficients. Version 18 of the manuscript (released 16 November 2026) gives a 196-variable quartic of Jose Brox, built on Gabriel Conant's 198-variable construction, in the same way, with the same \\(A=149^{2\\cdot\\mathrm{BB}(2^{1000})+1}\\); it is not ranked either. Elliot Glazer expects that, with no limit on the degree, a definition with under 100 variables is within reach; the open question is then the fewest variables of a quartic. The chart plots the number of variables of the degree-4 results and of the first construction. Koenigsmann (2016) showed that \\(\\mathbb Q\\setminus\\mathbb Z\\) is Diophantine in \\(\\mathbb Q\\). Whether \\(\\mathbb Z\\) itself is Diophantine in \\(\\mathbb Q\\) was open, and Mazur's conjectures (1992) predicted that it is not.",
+      "note": {
+        "label": "What the Lean proof covers",
+        "text": "Elliot Glazer's repository now has a complete {link} that \\(\\mathbb Z\\) is Diophantine in \\(\\mathbb Q\\), from the fork that Jack McCarthy maintains, with many contributors and with Claude and Codex, published in December 2026. The theorem says that a defining polynomial exists with at most 292,890,231,498 variables, and it gives very large limits for the degree and the coefficients. It does not write that polynomial out, and it covers none of the polynomials in this table. The repository's build log reports no unproved step (sorry); we did not rebuild the proof. The repository says that the proof has no outside review and uses recent results from OpenAI's Lean math library that are not refereed.",
+        "link": {
+          "text": "Lean proof",
+          "href": "https://github.com/elliotglazer/diophantine-z-q/tree/ff85b0c4b273e3ba600ccd4788046125448a7b70/comparator"
+        }
+      },
       "claims": [
         {
           "author": "Elliot Glazer",
@@ -4135,7 +4143,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/blob/97cec7fdd757d9a8e4f468151a47a6d3610fb2f2/diophantine_zq.pdf",
           "lean": false,
-          "leanNote": "Incomplete. The Lean development proves helper results; its main theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof has other limits on the variables, the degree and the coefficients. The Lean statement with the limits of this row still contains sorry.",
           "evidence": "claimed",
           "note": "The manuscript says that it was developed primarily by OpenAI Codex agents (Astra 6 and Sol 6.1) and Anthropic Claude agents (Opus 5.5), with auditing from Fable 5.1. The polynomial has degree less than \\(2\\uparrow\\uparrow 7\\), and each coefficient is less than \\(2\\uparrow\\uparrow 8\\) in absolute value, where \\(2\\uparrow\\uparrow n\\) is a tower of \\(n\\) twos. The manuscript does not state the number of nonzero terms. It builds on OpenAI's preprint of 6 October 2026 on Hilbert's tenth problem over the rational numbers. The time shown is the first commit of the manuscript to its public repository.",
           "authors": [
@@ -4144,7 +4152,7 @@
               "url": "https://github.com/elliotglazer"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. The repository's checks rebuild the polynomial and run finite tests; they do not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. The repository's checks rebuild the polynomial and run finite tests; they do not check the arithmetic argument. The repository's Lean proof has other limits on the variables, the degree and the coefficients, so it does not prove this row.",
           "bound": "292{,}890{,}231{,}905\\text{ variables}",
           "measures": {
             "degree": "<2^^7",
@@ -4190,7 +4198,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/blob/2a2df7d675d4803c9358cc56e897b015959c8558/quartic_12504.pdf",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 2 of the manuscript, a collaboration using the collective agentic notes of the six authors. The polynomial has degree 4, 135,721 nonzero terms and largest absolute coefficient 685,783,949,153,203,534,233,601, which is less than \\(2^{80}\\). Its complete list of terms is public. An earlier manuscript by Sohail Farhangi with ChatGPT 6 (11 October 2026) assumes four arithmetic inputs and gives no number of variables, so it is not listed.",
           "authors": [
@@ -4220,7 +4228,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "12{,}504\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -4239,7 +4247,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-9625-version-3",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 3 of the manuscript. Degree 4, 82,476 nonzero terms, largest absolute coefficient 685,783,949,153,203,534,233,601, which is less than \\(2^{80}\\). The polynomial is public. Version 3 is a collaboration using the collective agentic notes of the six authors.",
           "authors": [
@@ -4269,7 +4277,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "9{,}625\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -4289,7 +4297,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-4973-version-4",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 4 of the manuscript. Degree 4, 72,925 nonzero terms, largest absolute coefficient 685,783,949,153,203,534,233,890, which is less than \\(2^{80}\\). Its complete list of terms, with every coefficient written out, is public (1.62 MB). The project uses the collective agentic notes of the six authors.",
           "authors": [
@@ -4319,7 +4327,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "4{,}973\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -4394,7 +4402,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-1272-version-5",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 5 of the manuscript. Degree 4, 48,001 nonzero terms, largest absolute coefficient \\(64\\cdot 3^{2^{28}}\\). The polynomial is public, with its large coefficients written through a fixed constant \\(S=3^{2^{27}}\\). The project uses the collective agentic notes of the seven authors.",
           "authors": [
@@ -4428,7 +4436,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "1{,}272\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -4475,7 +4483,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-962-version-6",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 6 of the manuscript. Degree 4, 55,409 nonzero terms, largest absolute coefficient \\(64\\cdot 3^{2^{28}}\\). The polynomial is public, with its large coefficients written through a fixed constant \\(S=3^{2^{27}}\\). It builds on a reconstruction of Jose Brox's public notes. The manuscript also proves, from those notes, that one defining polynomial must have degree at least 4. The project uses the collective agentic notes of the eight authors.",
           "authors": [
@@ -4513,7 +4521,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "962\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -4533,7 +4541,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/commit/ec87719a71ebbab724bd2545cec44eb9ced42cdd",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 9 of the manuscript. Degree 4, 35,163 nonzero terms, largest absolute coefficient \\(64\\cdot 3^{2^{27}}\\). The complete table is public, with its large coefficients written through the fixed integer \\(S=3^{2^{26}}\\). The decimal companion has 540 variables and 35,213 terms. The project uses the collective agentic notes of the eight authors.",
           "authors": [
@@ -4571,7 +4579,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "523\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -4646,7 +4654,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/commit/7392eef7b7c6017cfa0f8f28102324d56e01ad5e",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 13 of the manuscript. Degree 4, 6,338 nonzero terms, largest absolute coefficient \\(16\\cdot 3^{2^{26}}\\). The complete table is public, with its large coefficients written through the fixed integer \\(C=3^{2^{25}}\\). The decimal companion has 411 variables and 6,388 terms. The project uses the collective agentic notes of the eight authors.",
           "authors": [
@@ -4684,7 +4692,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "394\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -4980,7 +4988,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-299-version-14",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 14 of the manuscript, released on 10 November 2026; the Version 15 manuscript keeps it. Degree 4, 6,672 nonzero terms. Every coefficient is written in decimal and is less than \\(2^{6496}\\) in absolute value (the largest has 6,496 bits). The complete table is public (264,430 bytes). The manuscript says it was developed primarily by OpenAI Codex agents (Astra 6 and Sol 6.1) and Anthropic Claude agents (Opus 5.5), with auditing from Fable 5.1. The project uses the collective agentic notes of the eight authors.",
           "authors": [
@@ -5018,7 +5026,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "314\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -5038,7 +5046,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-299-version-14",
           "lean": false,
-          "leanNote": "Incomplete. The main Lean theorem still contains sorry.",
+          "leanNote": "No. The repository's Lean proof does not cover this polynomial.",
           "evidence": "claimed",
           "note": "Version 14 of the manuscript, released on 10 November 2026; the Version 15 manuscript keeps it. Degree 4, 6,630 nonzero terms, largest absolute coefficient \\(186624\\cdot 3^{2^{26}}\\). The complete table is public, with its large coefficients written through the fixed integer \\(C=3^{2^{25}}\\). The manuscript says it was developed primarily by OpenAI Codex agents (Astra 6 and Sol 6.1) and Anthropic Claude agents (Opus 5.5), with auditing from Fable 5.1. The project uses the collective agentic notes of the eight authors. Version 15 adds a family of polynomials in 222 variables. It defines \\(\\mathbb Z\\) only for \\(N\\) from a bound \\(N_0\\) on, and the manuscript has no effective value for \\(N_0\\), so no polynomial of that family is certified and it is not listed.",
           "authors": [
@@ -5076,7 +5084,7 @@
               "url": "https://orcid.org/0000-0001-7844-454X"
             }
           ],
-          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The Lean development is incomplete, so it is not a Lean proof of our statement.",
+          "proofScope": "A written proof in a manuscript, with no human review yet. A certificate check, published with the polynomial, shows that the polynomial is equivalent to the system of equations of the manuscript; it does not check the arithmetic argument. The repository's Lean proof does not cover this polynomial.",
           "bound": "299\\text{ variables}",
           "measures": {
             "degree": "4",
@@ -6103,7 +6111,7 @@
         {
           "name": "elliotglazer/diophantine-z-q",
           "url": "https://github.com/elliotglazer/diophantine-z-q",
-          "note": "The manuscripts, both polynomials and their checks. The README states what the checks cover and that the Lean development is incomplete."
+          "note": "The manuscripts, the polynomials and their checks, and a complete Lean proof that \\(\\mathbb Z\\) is Diophantine in \\(\\mathbb Q\\). The README states what the checks and the Lean proof cover."
         },
         {
           "name": "JoseBrox/diophantine-z-q_improvements",
