@@ -1299,7 +1299,7 @@
       "kind": "improvement",
       "score": "9999999999999999999999690751502664301710/5497557528813352946000978989605400000001",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-24T18:13:08Z",
       "spec_version": "1",
       "title": "samcamwilliams direct 3sum submission",
@@ -1327,7 +1327,12 @@
       "site_observed_at": "2026-12-24T18:20:52Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/samcamwilliams/3-xor-sum-bounds/tree/faf1024870d8c479ca7d1e226ff79d67769aeb2a"
+        "url": "https://github.com/samcamwilliams/3-xor-sum-bounds/blob/faf1024870d8c479ca7d1e226ff79d67769aeb2a/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-24T22:42:51.911070Z",
+        "receipt_path": "sources/direct-issue-433-51641540947-1-lean.json"
       }
     },
     {
@@ -2126,13 +2131,13 @@
     },
     "direct-issue-433": {
       "checked_at": "2026-12-24",
-      "source_url": "https://github.com/samcamwilliams/3-xor-sum-bounds/tree/faf1024870d8c479ca7d1e226ff79d67769aeb2a",
+      "source_url": "https://github.com/samcamwilliams/3-xor-sum-bounds/blob/faf1024870d8c479ca7d1e226ff79d67769aeb2a/Submission.lean",
       "repo": "samcamwilliams/3-xor-sum-bounds",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-24T18:13:08Z",
       "publication_date_precision": "date-time",
@@ -2141,7 +2146,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Sam Williams's version of Rasmus Østergaard's proof (issue 432), which builds on the proofs of Jerry Jiaheng Chen, Luka Spinoti and Tao He. The construction and most of the proof are Tao He's. New: five parameters for the two-sided tilt, new chord dimensions with all 602 net cells checked again (they replace the five cones of issue 432), and a bottom-left quadrant split into four boxes. It changes 36 Lean files, adds 4 and removes 3. About \\(1.2\\times 10^{-9}\\) below issue 432.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51641540947",
+      "verification": "passed"
     },
     "direct-issue-8": {
       "checked_at": "2026-12-24",
@@ -2242,5 +2248,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-24T19:21:17Z"
+  "updated_at": "2026-12-24T23:08:09Z"
 }
