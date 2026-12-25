@@ -10,7 +10,7 @@ listed definition, statement and solution at one Formalpedia commit, and stops w
   - each differing body line is such an import line (printed, for the reviewer).
 The reviewed hashes do not change. A theorem's allowed_imports take the bucket names of its own import lines.
 
-Usage: python3 data/prove2me_repin.py --old <commit> --new <commit> [--write]
+Usage: GITHUB_TOKEN=... python3 data/prove2me_repin.py --old <commit> --new <commit> [--write]
 """
 
 import argparse
@@ -49,8 +49,8 @@ def main():
     trust_path = ROOT / 'prove2me-trust.json'
     trust = json.loads(trust_path.read_text())
     repo = trust['formalpedia']['repo']
-    old = p2m.Files(p2m.fetch, repo, args.old)
-    new = p2m.Files(p2m.fetch, repo, args.new)
+    old = p2m.Files(p2m.Export(repo, args.old))
+    new = p2m.Files(p2m.Export(repo, args.new))
     moves = {}
     imports = {}
 

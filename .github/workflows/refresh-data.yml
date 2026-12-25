@@ -56,13 +56,16 @@ jobs:
       - name: Report a failed direct step
         if: ${{ !cancelled() && steps.direct.outcome != 'success' && steps.direct.outcome != 'skipped' }}
         run: echo "direct step outcome ${{ steps.direct.outcome }}"
-      # Anonymous GETs to prove2.me campaign pages and the formalpedia export. A held
+      # Anonymous GETs to prove2.me campaign pages, and read-only GitHub API requests for the
+      # files of the formalpedia export (the token goes to api.github.com only). A held
       # board keeps its last import and exits 0; data/prove2me.json records the hold and
       # the dead-man check (watch repo, prove2me-import) alerts the lead from it.
       - name: Import reviewed prove2.me results
         id: prove2me
         continue-on-error: true
         timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: timeout -k 20s 4m .refresh-venv/bin/python data/prove2me_import.py
       # One GET per review pull request of an Other bounds row that is not merged yet
       # (data/other_reviews.py): a merge turns the claim into Human Verified at the next build.

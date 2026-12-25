@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import reviewed prove2.me campaign results, with anonymous GET requests only.
+"""Import reviewed prove2.me campaign results, with read requests only.
 
 prove2.me (https://prove2.me) checks Lean proofs on its server. Its API needs an
 account for every read (checked 2026-10-17), so this importer reads two public
@@ -8,14 +8,22 @@ sources instead:
     entry timeline (mission, attested value, proved flag, solved time);
   - the daily export github.com/prove2me/formalpedia (Apache-2.0), which holds
     each statement, definition and accepted solution.
+The page is an anonymous GET. The files of the export come from the GitHub API with GITHUB_TOKEN: every listed
+file of one commit in one or two GraphQL queries (a POST that only reads), and one GET for each file over 512 kB.
+raw.githubusercontent.com refused some of about 80 single reads from the GitHub runners (2026-12-25), and the
+export is too large for an archive or a git fetch (105 GB, 3.5 million files). Every pass checks every file in full.
 
 prove2me-trust.json is the hand-reviewed list of campaign entries per board. A
 board imports only when every check passes: the campaign rules, every proved
 entry, and the sha256 of every listed file are as reviewed. On any difference
-the board is held: its last imported rows and links stay as they were, and the
-script exits with code 3. The workflow then fails the run at its end, and the
+the board is held: its last imported rows and links stay as they were, and
+prove2me.json records the reason. The script exits with code 0, and the
 dead-man check (prove2me-import item in ~/nil/bigospeedrun-data/deadman.py)
 alerts the lead with the reason.
+
+A temporary read error (HTTP 429 or 5xx, a timeout, a lost connection) is no difference: the board keeps its last
+import with the status "unread", which alerts nobody. When it lasts more than UNREAD_HOURS, the board is held.
+A board that is already held stays held with its reason until a pass can read everything.
 
 An entry with action "link" adds a prove2.me link to an existing board row
 (data/prove2me.json, read by the site). A link needs the same proof: the
@@ -36,18 +44,22 @@ A page layout or file format change makes the parse fail, which holds the board.
 """
 import argparse
 import copy
+import functools
 import hashlib
 import json
 import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from fractions import Fraction
+from http.client import HTTPException
 from pathlib import Path
 
 from author_links import author_entry
+from direct_github import NoRedirect
 
 ROOT = Path(__file__).resolve().parent
 # Imported rows get Lean Verified when this is True, else Claimed. Nil ruling
@@ -55,18 +67,29 @@ ROOT = Path(__file__).resolve().parent
 # Lean Verified.
 LEAN_VERIFIED = True
 CAMPAIGN_URL = 'https://prove2.me/campaigns/'
-RAW_URL = 'https://raw.githubusercontent.com/'
+API_URL = 'https://api.github.com/'
 USER_AGENT = 'bigospeedrun-refresh (+https://bigospeedrun.com)'
 RULE_KEYS = ('id', 'slug', 'status', 'value_type', 'bound_type', 'value_direction')
 # A proved entry that the newest export snapshot predates waits this long for the next export.
 UNEXPORTED_DAYS = 3
 MAX_BYTES = 5 * 1024 * 1024
+# Files in one GraphQL query. GitHub cuts the text of a file at 512,000 bytes, so an answer stays under the limit.
+QUERY_FILES = 40
+MAX_ANSWER_BYTES = 32 * 1024 * 1024
+# How long a temporary read error may last before the board is held (Lead, 2026-12-25).
+UNREAD_HOURS = 6
+# No new read starts after this time, so slow servers end as "unread" and not at the 4 minute limit of the step.
+READ_SECONDS = 180
 REASON_CAP = 200
 PUSH = 'self.__next_f.push('
 
 
 class Hold(Exception):
     """A difference from the reviewed trust file. The board keeps its last import."""
+
+
+class Unread(Hold):
+    """A temporary read error. It says nothing about the content, so it is no difference from the trust file."""
 
 
 def require(condition, reason):
@@ -82,19 +105,102 @@ def safe_text(value, cap=REASON_CAP):
     return text if len(text) <= cap else text[:cap - 3] + '...'
 
 
-def fetch(url):
-    last = None
+def read_error(url, error):
+    """Unread for a temporary error, Hold for any other. Both name the HTTP status."""
+    if not isinstance(error, urllib.error.HTTPError):
+        return Unread(f'cannot read {url}: {type(error).__name__}')
+    headers = error.headers or {}
+    # GitHub also answers 403 when a rate limit is used up.
+    limited = error.code == 403 and (headers.get('Retry-After') or headers.get('X-RateLimit-Remaining') == '0')
+    temporary = error.code == 429 or error.code >= 500 or limited
+    return (Unread if temporary else Hold)(f'cannot read {url}: HTTP {error.code}')
+
+
+def read(request, opener, limit, deadline=None):
+    """The body of the answer. Only a temporary error is tried again, at most 3 times in all."""
+    url = request.full_url
     for attempt in range(3):
+        if deadline is not None and time.monotonic() > deadline:
+            raise Unread(f'cannot read {url}: no time left in this pass')
         try:
-            request = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                raw = response.read(MAX_BYTES + 1)
-            require(len(raw) <= MAX_BYTES, f'{url} is over {MAX_BYTES} bytes')
-            return raw
-        except OSError as error:
-            last = error
+            with opener(request, timeout=30) as response:
+                raw = response.read(limit + 1)
+        except (OSError, HTTPException) as error:
+            problem = read_error(url, error)
+            if attempt == 2 or not isinstance(problem, Unread):
+                raise problem from None
             time.sleep(2 * (attempt + 1))
-    raise Hold(f'cannot read {url}: {type(last).__name__}')
+            continue
+        require(len(raw) <= limit, f'{url} is over {limit} bytes')
+        return raw
+
+
+def fetch(url, deadline=None):
+    return read(urllib.request.Request(url, headers={'User-Agent': USER_AGENT}), urllib.request.urlopen, MAX_BYTES, deadline)
+
+
+def blob_id(raw):
+    """The git object id of a file with these bytes."""
+    return hashlib.sha1(b'blob %d\0' % len(raw) + raw).hexdigest()
+
+
+class Export:
+    """Reads files of one commit of the export through the GitHub API: export(paths) gives {path: bytes, or None when
+    the commit has no such file}. The first call resolves the ref; every later call reads the same commit. The bytes
+    of each file must give the git object id that GitHub names for it."""
+
+    def __init__(self, repo, ref, deadline=None):
+        self.repo, self.ref, self.deadline = repo, ref, deadline
+        self.commit = None
+
+    def request(self, path, body=None, accept='application/vnd.github+json', limit=MAX_ANSWER_BYTES):
+        token = os.environ.get('GITHUB_TOKEN')
+        require(token, 'GITHUB_TOKEN is not set')
+        request = urllib.request.Request(API_URL + path, data=body, headers={
+            'Accept': accept, 'Authorization': 'Bearer ' + token, 'User-Agent': USER_AGENT, 'X-GitHub-Api-Version': '2022-11-28'})
+        # No redirect: the token must not go to another host.
+        return read(request, urllib.request.build_opener(NoRedirect).open, limit, self.deadline)
+
+    def query(self, fields):
+        """The repository object of one GraphQL query."""
+        owner, name = self.repo.split('/')
+        # A JSON string is a GraphQL string.
+        text = '{repository(owner:%s,name:%s){%s}}' % (json.dumps(owner), json.dumps(name), ' '.join(fields))
+        try:
+            answer = json.loads(self.request('graphql', json.dumps(dict(query=text)).encode()))
+        except ValueError:
+            raise Unread('the GitHub GraphQL answer is not JSON')
+        errors = answer.get('errors')
+        if errors:
+            # GitHub answers 200 with an error list, also for a rate limit or a query that took too long.
+            types = sorted({str(e.get('type')) for e in errors})
+            raise (Hold if 'NOT_FOUND' in types else Unread)('GitHub GraphQL error ' + ', '.join(types))
+        return answer['data']['repository']
+
+    def __call__(self, paths):
+        if self.commit is None:
+            found = self.query(['commit:object(expression:%s){... on Commit{oid}}' % json.dumps(self.ref)])['commit']
+            require(found and found.get('oid'), f'{self.repo} has no commit {self.ref}')
+            self.commit = found['oid']
+        out = {}
+        for start in range(0, len(paths), QUERY_FILES):
+            part = paths[start:start + QUERY_FILES]
+            found = self.query(['f%d:object(expression:%s){... on Blob{oid byteSize text}}' % (i, json.dumps(self.commit + ':' + path))
+                                for i, path in enumerate(part)])
+            for i, path in enumerate(part):
+                out[path] = self.content(path, found['f%d' % i])
+        return out
+
+    def content(self, path, blob):
+        if not blob or not blob.get('oid'):
+            return None
+        raw = (blob.get('text') or '').encode('utf-8', 'surrogatepass')
+        if blob_id(raw) != blob['oid']:
+            # GitHub cut a long text (over 512,000 bytes), or the file is not UTF-8 text: read its bytes.
+            require(blob['byteSize'] <= MAX_BYTES, f'{path} is over {MAX_BYTES} bytes')
+            raw = self.request(f'repos/{self.repo}/git/blobs/{blob["oid"]}', accept='application/vnd.github.raw+json', limit=MAX_BYTES)
+            require(blob_id(raw) == blob['oid'], f'{path} does not match its git object id')
+        return raw
 
 
 def sha(raw):
@@ -210,27 +316,48 @@ def beats_all(value, earlier, better):
 
 
 class Files:
-    """Formalpedia files, read once per run."""
+    """Formalpedia files, read once per run. export(paths) gives {path: bytes or None} (Export). The first read gets
+    all of `paths` at once. When it fails, every later read fails the same way and asks nothing again."""
 
-    def __init__(self, get, repo, ref):
-        self.get = get
-        self.base = f'{RAW_URL}{repo}/{ref}/'
+    def __init__(self, export, paths=()):
+        self.export = export
+        self.paths = set(paths)
         self.cache = {}
+        self.failed = None
+
+    def raw(self, path):
+        if self.failed:
+            raise self.failed
+        if path not in self.cache:
+            try:
+                self.cache.update(self.export(sorted((self.paths | {path}) - set(self.cache))))
+            except Exception as error:
+                self.failed = error
+                raise
+        require(self.cache[path] is not None, f'{path} is not in the Formalpedia export')
+        return self.cache[path]
 
     def read(self, path):
-        if path not in self.cache:
-            self.cache[path] = split_header(self.get(self.base + path))
-        return self.cache[path]
+        return split_header(self.raw(path))
 
     def generated_at(self):
         """The time of the export snapshot (MANIFEST.json), as a datetime."""
-        if 'MANIFEST.json' not in self.cache:
-            try:
-                stamp = utc(json.loads(self.get(self.base + 'MANIFEST.json'))['generated_at'])
-            except (ValueError, KeyError, TypeError, AttributeError):
-                raise Hold('the Formalpedia MANIFEST.json has an unknown shape')
-            self.cache['MANIFEST.json'] = stamp
-        return self.cache['MANIFEST.json']
+        raw = self.raw('MANIFEST.json')
+        try:
+            return utc(json.loads(raw)['generated_at'])
+        except (ValueError, KeyError, TypeError, AttributeError):
+            raise Hold('the Formalpedia MANIFEST.json has an unknown shape')
+
+
+def listed_paths(trust):
+    """Every file of the export that a run can read."""
+    paths = {'MANIFEST.json'}
+    for board in trust['boards'].values():
+        paths.update(board['definitions'])
+        for entry in board['entries']:
+            if entry['action'] not in ('wait', 'skip'):
+                paths.update([entry['theorem']['statement_path'], entry['solution']['path']])
+    return paths
 
 
 def unexported(entry, files, today):
@@ -598,13 +725,29 @@ def apply_rows(doc, rows):
     return doc
 
 
-def run(root, get=fetch, now=None):
+def set_aside(prior, error, now):
+    """The status, reason and since of a board that this pass did not import."""
+    reason = safe_text(error if isinstance(error, Hold) else f'unexpected error ({type(error).__name__}: {error})')
+    if not isinstance(error, Unread):
+        same = prior.get('status') == 'held' and prior.get('reason') == reason
+        return dict(status='held', reason=reason, since=prior['since'] if same else now)
+    if prior.get('status') == 'held':
+        # No new knowledge: the difference (or the long read error) that holds the board stays as it was.
+        print('prove2.me import: a held board could not be read in this pass: ' + reason, file=sys.stderr)
+        return {key: prior[key] for key in ('status', 'reason', 'since')}
+    since = prior['since'] if prior.get('status') == 'unread' else now
+    if utc(now) - utc(since) <= timedelta(hours=UNREAD_HOURS):
+        return dict(status='unread', reason=reason, since=since)
+    return dict(status='held', reason=safe_text(f'not readable for more than {UNREAD_HOURS} h: {reason}'), since=since)
+
+
+def run(root, get=fetch, now=None, export=None, deadline=None):
     """Return (changed files, state, held boards)."""
     now = now or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     trust = json.loads((root / 'prove2me-trust.json').read_text())
     state_path = root / 'prove2me.json'
     previous = json.loads(state_path.read_text()) if state_path.exists() else {'boards': {}}
-    files = Files(get, trust['formalpedia']['repo'], trust['formalpedia']['ref'])
+    files = Files((export or Export)(trust['formalpedia']['repo'], trust['formalpedia']['ref'], deadline), listed_paths(trust))
     state = dict(schema_version=1, lean_verified=LEAN_VERIFIED, boards={})
     out, held = {}, {}
     registry = json.loads((root / 'registry.json').read_text())
@@ -625,11 +768,10 @@ def run(root, get=fetch, now=None):
                 state['boards'][slug] = dict(status='ok', kind='other', family=board['family'], links={}, rows=[], claims=claims)
                 out.update(sources)
             except Exception as error:
-                reason = safe_text(error if isinstance(error, Hold) else f'unexpected error ({type(error).__name__}: {error})')
-                held[slug] = reason
-                since = prior.get('since') if prior.get('status') == 'held' and prior.get('reason') == reason else now
-                state['boards'][slug] = dict(status='held', kind='other', family=board['family'], reason=reason, since=since, links={}, rows=[],
-                                             claims=prior.get('claims', []))
+                aside = set_aside(prior, error, now)
+                state['boards'][slug] = dict(aside, kind='other', family=board['family'], links={}, rows=[], claims=prior.get('claims', []))
+                if aside['status'] == 'held':
+                    held[slug] = aside['reason']
             continue
         doc = json.loads((root / data_files[slug]).read_text())
         prior_rows = {row['record']['id']: row for row in prior.get('rows', [])}
@@ -650,11 +792,11 @@ def run(root, get=fetch, now=None):
             out.update(board_sources)
         except Exception as error:
             # One board's failure, even a crash, holds only that board.
-            reason = safe_text(error if isinstance(error, Hold) else f'unexpected error ({type(error).__name__}: {error})')
-            held[slug] = reason
-            since = prior.get('since') if prior.get('status') == 'held' and prior.get('reason') == reason else now
+            aside = set_aside(prior, error, now)
+            if aside['status'] == 'held':
+                held[slug] = aside['reason']
             rows = [(row['record'], row['meta']) for row in prior.get('rows', [])]
-            entry_state = dict(status='held', reason=reason, since=since, links=prior.get('links', {}), rows=prior.get('rows', []))
+            entry_state = dict(aside, links=prior.get('links', {}), rows=prior.get('rows', []))
         state['boards'][slug] = entry_state
         updated = apply_upgrades(apply_rows(doc, rows), upgrades if state['boards'][slug]['status'] == 'ok' else [])
         if updated != doc:
@@ -676,7 +818,8 @@ def main():
     args = parser.parse_args()
     from direct_refresh import transaction
     try:
-        changed, state, held = run(ROOT, fetch)
+        deadline = time.monotonic() + READ_SECONDS
+        changed, state, held = run(ROOT, functools.partial(fetch, deadline=deadline), deadline=deadline)
         transaction(ROOT, changed, args.check_only)
     except Exception as error:
         # Print no traceback: its text can quote fetched data.
@@ -685,7 +828,7 @@ def main():
     lines = []
     for slug, board in state['boards'].items():
         lines.append(f'{safe_text(slug, 40)}: {board["status"]}, {len(board["links"])} links, {len(board["rows"])} rows, {len(board.get("claims", []))} claims'
-                     + (f'; held since {board["since"]}: {safe_text(board["reason"])}' if board['status'] == 'held' else ''))
+                     + (f'; {board["status"]} since {board["since"]}: {safe_text(board["reason"])}' if board['status'] != 'ok' else ''))
     lines.append(f'{len(changed)} changed files; lean_verified={LEAN_VERIFIED}; check_only={args.check_only}')
     # Every line starts with this prefix, so no line can start with '::'.
     print('\n'.join('prove2.me import: ' + line for line in lines))

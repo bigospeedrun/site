@@ -1,6 +1,8 @@
 import contextlib
 import copy
+import email
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -8,6 +10,9 @@ import re
 import sys
 import tempfile
 import unittest
+import urllib.error
+import urllib.request
+import urllib.response
 from pathlib import Path
 from unittest import mock
 
@@ -38,6 +43,7 @@ class Fixture:
         self.root = Path(self.temp.name)
         self.rules = dict(id='c1', slug='apsp-exponent', name='APSP', status='active', value_type='real', bound_type='upper', value_direction='lower')
         self.live = []
+        self.reads = []
         self.files = {}
         self.export_at = '2026-10-17T00:00:00+00:00'
         entries = []
@@ -106,20 +112,23 @@ class Fixture:
         self.write('registry.json', registry)
         self.save_trust()
 
-    def get(self, url):
+    def get(self, url, deadline=None):
         if url == p2m.CAMPAIGN_URL + 'apsp-exponent':
             return page(self.live, self.rules)
         if url == p2m.CAMPAIGN_URL + '3sum-exponent':
             return page(self.live3, self.rules3)
-        prefix = p2m.RAW_URL + 'prove2me/formalpedia/main/'
-        if url == prefix + 'MANIFEST.json':
-            return json.dumps(dict(generated_at=self.export_at)).encode()
-        if url.startswith(prefix) and url[len(prefix):] in self.files:
-            return self.files[url[len(prefix):]]
         raise p2m.Hold('cannot read ' + url)
 
-    def run(self):
-        changed, state, held = p2m.run(self.root, self.get, now='2026-10-17T01:00:00Z')
+    def export(self, repo, ref, deadline=None):
+        assert (repo, ref) == ('prove2me/formalpedia', 'main')
+        def read(paths):
+            self.reads.append(paths)
+            manifest = json.dumps(dict(generated_at=self.export_at)).encode()
+            return {path: self.files.get(path, manifest if path == 'MANIFEST.json' else None) for path in paths}
+        return read
+
+    def run(self, now='2026-10-17T01:00:00Z'):
+        changed, state, held = p2m.run(self.root, self.get, now=now, export=self.export)
         for path, raw in changed.items():
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -240,15 +249,15 @@ class Prove2meImportTest(unittest.TestCase):
         self.assertEqual((held, state['boards']['apsp']['status']), ({}, 'ok'))
         self.assertEqual(self.f.doc()['records'], before['records'])
         for now, expect_hold in [('2026-10-20T23:59:00Z', False), ('2026-10-21T00:00:00Z', True)]:
-            _, _, held = p2m.run(self.f.root, self.f.get, now=now)
+            _, _, held = p2m.run(self.f.root, self.f.get, now=now, export=self.f.export)
             self.assertEqual('apsp' in held, expect_hold, now)
         self.assertIn('3 days after it was proved', held['apsp'])
 
     def test_the_wait_counts_from_the_later_of_the_solved_and_recorded_times(self):
         self.f.live.append(dict(mission_id='m9', attested_value='2.99', proved=True, solved_at='2026-10-16T05:00:00+00:00', recorded_at='2026-10-17T05:00:00+00:00'))
         self.assertEqual(self.f.run()[2], {})
-        self.assertIn('apsp', p2m.run(self.f.root, self.f.get, now='2026-10-21T00:00:00Z')[2])
-        self.assertEqual(p2m.run(self.f.root, self.f.get, now='2026-10-20T00:00:00Z')[2], {})
+        self.assertIn('apsp', p2m.run(self.f.root, self.f.get, now='2026-10-21T00:00:00Z', export=self.f.export)[2])
+        self.assertEqual(p2m.run(self.f.root, self.f.get, now='2026-10-20T00:00:00Z', export=self.f.export)[2], {})
         self.f.live[-1]['recorded_at'] = '2026-10-16T05:00:00+00:00'
         self.assertIn('unreviewed proved entry 2.99', self.f.run()[2]['apsp'])
 
@@ -260,8 +269,8 @@ class Prove2meImportTest(unittest.TestCase):
 
     def test_a_malformed_export_time_holds(self):
         self.f.live.append(dict(mission_id='m9', attested_value='2.99', proved=True, solved_at='2026-10-17T05:00:00+00:00'))
-        with mock.patch.object(self.f, 'get', lambda url, get=self.f.get: b'{"generated_at": null}' if url.endswith('MANIFEST.json') else get(url)):
-            self.assertIn('MANIFEST.json has an unknown shape', self.f.run()[2]['apsp'])
+        self.f.files['MANIFEST.json'] = b'{"generated_at": null}'
+        self.assertIn('MANIFEST.json has an unknown shape', self.f.run()[2]['apsp'])
 
     def test_an_unreviewed_proved_entry_older_than_the_export_holds(self):
         self.f.export_at = '2026-10-17T06:00:00+00:00'
@@ -271,8 +280,8 @@ class Prove2meImportTest(unittest.TestCase):
     def test_an_unreadable_export_manifest_holds_an_unreviewed_proved_entry(self):
         self.f.live.append(dict(mission_id='m9', attested_value='2.99', proved=True, solved_at='2026-10-17T05:00:00+00:00'))
         for broken in (b'not json', b'{}'):
-            with mock.patch.object(self.f, 'get', lambda url, get=self.f.get: broken if url.endswith('MANIFEST.json') else get(url)):
-                self.assertIn('MANIFEST.json has an unknown shape', self.f.run()[2]['apsp'])
+            self.f.files['MANIFEST.json'] = broken
+            self.assertIn('MANIFEST.json has an unknown shape', self.f.run()[2]['apsp'])
 
     def test_an_open_unreviewed_entry_does_not_hold(self):
         self.f.run()
@@ -408,7 +417,7 @@ class Prove2meImportTest(unittest.TestCase):
         drop()
         self.assertIn('board row anthropic-2026', self.f.run()[2]['apsp'])
         with mock.patch.object(self.f, 'get', side_effect=p2m.Hold('cannot read x')):
-            self.assertIn('cannot read', p2m.run(self.f.root, self.f.get)[2]['apsp'])
+            self.assertIn('cannot read', p2m.run(self.f.root, self.f.get, export=self.f.export)[2]['apsp'])
 
     def test_a_row_must_be_the_best_result_at_its_solved_time(self):
         doc = self.f.doc()
@@ -461,11 +470,8 @@ class Prove2meImportTest(unittest.TestCase):
             return raw.replace(b'attested_value', b'value') if url.startswith(p2m.CAMPAIGN_URL) else raw
         with mock.patch.object(self.f, 'get', side_effect=entry_shape):
             self.assertIn('unknown shape', self.f.run()[2]['apsp'])
-        def no_header(url):
-            raw = real(url)
-            return raw.replace(b'-- ', b'// ') if url.startswith(p2m.RAW_URL) else raw
-        with mock.patch.object(self.f, 'get', side_effect=no_header):
-            self.assertIn('status is None', self.f.run()[2]['apsp'])
+        self.f.files = {path: raw.replace(b'-- ', b'// ') for path, raw in self.f.files.items()}
+        self.assertIn('status is None', self.f.run()[2]['apsp'])
 
     def test_removed_rows_leave_the_document_and_kept_rows_keep_their_place(self):
         self.f.run()
@@ -559,7 +565,7 @@ class Prove2meImportTest(unittest.TestCase):
         self.f.live.append(dict(mission_id='m9\n::error::x', attested_value='2.99', proved=True, solved_at=None))
         summary = self.f.root / 'summary.md'
         out, err = io.StringIO(), io.StringIO()
-        with mock.patch.object(p2m, 'ROOT', self.f.root), mock.patch.object(p2m, 'fetch', self.f.get), \
+        with mock.patch.object(p2m, 'ROOT', self.f.root), mock.patch.object(p2m, 'fetch', self.f.get), mock.patch.object(p2m, 'Export', self.f.export), \
                 mock.patch('direct_refresh.transaction') as transaction, mock.patch.object(sys, 'argv', ['prove2me_import.py']), \
                 mock.patch.dict(os.environ, {'GITHUB_STEP_SUMMARY': str(summary)}), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
@@ -580,6 +586,149 @@ class Prove2meImportTest(unittest.TestCase):
         with self.assertRaises(p2m.Hold):
             p2m.campaign_data(html)
 
+    def test_a_run_reads_all_listed_files_at_once(self):
+        self.f.add_second_board()
+        self.assertEqual(self.f.run()[2], {})
+        self.assertEqual(self.f.reads, [sorted({'MANIFEST.json', *self.f.files})])
+
+    def test_a_file_that_left_the_export_holds_the_board(self):
+        del self.f.files[ENV + 'Solutions/Sol_Goalm2.lean']
+        self.assertIn('Sol_Goalm2.lean is not in the Formalpedia export', self.f.run()[2]['apsp'])
+
+    def test_a_temporary_read_error_keeps_the_last_import_and_holds_only_after_6_hours(self):
+        self.f.add_second_board()
+        self.f.run()
+        good = json.loads((self.f.root / 'prove2me.json').read_text())['boards']
+        docs = [(self.f.root / name).read_bytes() for name in ('apsp.json', '3sum.json')]
+        down = mock.Mock(side_effect=p2m.Unread('cannot read https://api.github.com/graphql: HTTP 502'))
+        with mock.patch.object(self.f, 'export', lambda *args: down):
+            for now in ('2026-10-17T02:00:00Z', '2026-10-17T03:00:00Z', '2026-10-17T08:00:00Z'):
+                down.reset_mock()
+                changed, state, held = self.f.run(now)
+                self.assertEqual((held, down.call_count), ({}, 1))  # one failed read, not one for each board
+                self.assertLessEqual(set(changed), {'prove2me.json'})
+                self.assertEqual(state['boards']['apsp'], dict(good['apsp'], status='unread', since='2026-10-17T02:00:00Z',
+                                                               reason='cannot read https://api.github.com/graphql: HTTP 502'))
+            held = self.f.run('2026-10-17T08:00:01Z')[2]
+            self.assertEqual(set(held), {'apsp', '3sum'})
+            self.assertEqual(held['apsp'], 'not readable for more than 6 h: cannot read https://api.github.com/graphql: HTTP 502')
+            down.side_effect = p2m.Unread('another error')  # the alert text stays the same
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                _, state, again = self.f.run('2026-10-17T09:00:00Z')
+            self.assertIn('another error', err.getvalue())
+            self.assertEqual((again, state['boards']['apsp']['since']), (held, '2026-10-17T02:00:00Z'))
+        self.assertEqual([(self.f.root / name).read_bytes() for name in ('apsp.json', '3sum.json')], docs)
+        self.assertEqual(self.f.run('2026-10-17T10:00:00Z')[1]['boards'], good)
+
+    def test_an_unreadable_page_leaves_a_reviewed_hold_and_the_other_board_as_they_are(self):
+        self.f.add_second_board()
+        self.f.run()
+        self.f.rules['bound_type'] = 'lower'
+        reason = self.f.run('2026-10-17T02:00:00Z')[2]['apsp']
+        def get(url, real=self.f.get):
+            if url.endswith('apsp-exponent'):
+                raise p2m.Unread('cannot read page: HTTP 429')
+            return real(url)
+        with mock.patch.object(self.f, 'get', get), contextlib.redirect_stderr(io.StringIO()):
+            _, state, held = self.f.run('2026-10-17T03:00:00Z')
+        self.assertEqual(held, {'apsp': reason})
+        self.assertEqual((state['boards']['apsp']['since'], state['boards']['3sum']['status']), ('2026-10-17T02:00:00Z', 'ok'))
+        # A difference found while the board is unread holds it at once.
+        self.f.rules['bound_type'] = 'upper'
+        self.f.run('2026-10-17T04:00:00Z')
+        with mock.patch.object(self.f, 'get', get):
+            self.assertEqual(self.f.run('2026-10-17T05:00:00Z')[1]['boards']['apsp']['status'], 'unread')
+        self.f.rules['bound_type'] = 'lower'
+        self.assertEqual(self.f.run('2026-10-17T06:00:00Z')[1]['boards']['apsp']['since'], '2026-10-17T06:00:00Z')
+
+
+def http_error(code, **headers):
+    return urllib.error.HTTPError('https://x', code, 'SECRET BODY', {k.replace('_', '-'): v for k, v in headers.items()}, io.BytesIO(b''))
+
+
+class ReadTest(unittest.TestCase):
+    """The transport: which errors are temporary, and the GitHub API reader."""
+    def setUp(self):
+        self.sleep = self.enterContext(mock.patch.object(p2m.time, 'sleep'))
+        self.enterContext(mock.patch.dict(os.environ, {'GITHUB_TOKEN': 'TOKEN'}))
+
+    def fails(self, *errors):
+        opener = mock.Mock(side_effect=errors)
+        with mock.patch('urllib.request.urlopen', opener), self.assertRaises(p2m.Hold) as caught:
+            p2m.fetch('https://prove2.me/campaigns/x')
+        return type(caught.exception), str(caught.exception), opener.call_count
+
+    def test_temporary_errors_are_tried_again_and_other_errors_hold_at_once(self):
+        for error, text in ((lambda: http_error(429), 'HTTP 429'), (lambda: http_error(503), 'HTTP 503'), (lambda: http_error(403, Retry_After='60'), 'HTTP 403'),
+                            (TimeoutError, 'TimeoutError'), (lambda: http.client.IncompleteRead(b''), 'IncompleteRead')):
+            self.assertEqual(self.fails(error(), error(), error()), (p2m.Unread, 'cannot read https://prove2.me/campaigns/x: ' + text, 3))
+        for code in (403, 404):
+            self.assertEqual(self.fails(http_error(code)), (p2m.Hold, f'cannot read https://prove2.me/campaigns/x: HTTP {code}', 1))
+
+    def test_no_read_starts_after_the_deadline(self):
+        with mock.patch('urllib.request.urlopen') as opener, self.assertRaises(p2m.Unread):
+            p2m.fetch('https://prove2.me/campaigns/x', deadline=p2m.time.monotonic() - 1)
+        opener.assert_not_called()
+
+    def export(self, files, ref='main', cut=512000):
+        """An Export of a stand-in for the GitHub API, and the requests that it got."""
+        requests = []
+        by_id = {p2m.blob_id(raw): raw for raw in files.values()}
+        def answer(request, timeout):
+            requests.append(request)
+            path = request.full_url.removeprefix('https://api.github.com/')
+            if path != 'graphql':
+                return io.BytesIO(by_id[path.removeprefix('repos/o/r/git/blobs/')])
+            query = json.loads(request.data)['query']
+            found = {}
+            for name, expression in re.findall(r'(\w+):object\(expression:"([^"]*)"\)', query):
+                raw = files.get(expression.removeprefix('c1:'))
+                found[name] = dict(oid='c1') if name == 'commit' else None if raw is None else dict(
+                    oid=p2m.blob_id(raw), byteSize=len(raw), text=raw[:cut].decode('utf-8', 'replace'))
+            return io.BytesIO(json.dumps(dict(data=dict(repository=found))).encode())
+        export = p2m.Export('o/r', ref)
+        self.enterContext(mock.patch.object(urllib.request.OpenerDirector, 'open', side_effect=answer))
+        return export, requests
+
+    def test_the_export_gives_the_exact_bytes_of_one_commit(self):
+        files = {f'f{i}': b'text %d' % i for i in range(p2m.QUERY_FILES + 5)}
+        files |= {'long': b'x' * 600000, 'binary': b'\xff\xfe', 'unicode': '\u211d \u2264'.encode(), 'empty': b''}
+        export, requests = self.export(files)
+        paths = sorted(files) + ['missing']
+        self.assertEqual(export(paths), files | {'missing': None})
+        queries = [json.loads(r.data)['query'] for r in requests if r.data]
+        self.assertEqual((len(queries), len(requests)), (3, 5))  # the commit, two parts, and a GET for the long and the binary file
+        self.assertIn('object(expression:"main")', queries[0])
+        self.assertTrue(all('expression:"main' not in q for q in queries[1:]))
+        self.assertEqual({r.get_header('Authorization') for r in requests}, {'Bearer TOKEN'})
+
+    def test_bytes_that_do_not_match_the_object_id_hold(self):
+        export, _ = self.export({})
+        export.request = lambda *args, **kwargs: b'other'
+        with self.assertRaisesRegex(p2m.Hold, 'does not match its git object id'):
+            export.content('p', dict(oid='a' * 40, byteSize=3, text='abc'))
+
+    def test_graphql_errors(self):
+        for errors, kind in (([dict(type='RATE_LIMITED')], p2m.Unread), ([dict(message='Something went wrong')], p2m.Unread), ([dict(type='NOT_FOUND')], p2m.Hold)):
+            export = p2m.Export('o/r', 'main')
+            export.request = lambda *args: json.dumps(dict(data=None, errors=errors)).encode()
+            with self.assertRaises(p2m.Hold) as caught:
+                export(['p'])
+            self.assertIs(type(caught.exception), kind)
+
+    def test_the_token_is_required_and_no_redirect_is_followed(self):
+        def redirect(*args):
+            headers = email.message_from_string('Location: https://evil.example/\n\n')
+            response = urllib.response.addinfourl(io.BytesIO(b''), headers, 'https://api.github.com/graphql', 302)
+            response.msg = 'Found'
+            return response
+        with mock.patch.object(urllib.request.HTTPSHandler, 'https_open', side_effect=redirect) as opened, \
+                self.assertRaisesRegex(p2m.Hold, 'HTTP 302'):
+            p2m.Export('o/r', 'main')(['p'])
+        self.assertEqual(opened.call_count, 1)
+        with mock.patch.dict(os.environ, {'GITHUB_TOKEN': ''}), self.assertRaisesRegex(p2m.Hold, 'GITHUB_TOKEN is not set'):
+            p2m.Export('o/r', 'main')(['p'])
+
 
 class OtherFixture:
     """An Other bounds row with one claim and four campaign entries: skip, row, row, wait."""
@@ -598,6 +747,7 @@ class OtherFixture:
             claims=[dict(handle='c1', display=self.CLAIM, value='x', date='2026-10-15T07:52:00Z')])])))
         self.rules = dict(id='c9', slug='camp', name='N', status='active', value_type='real', bound_type='lower' if self.DIRECTION == 'higher' else 'upper',
                           value_direction=self.DIRECTION)
+        self.reads = []
         self.files = {DEF: formalpedia(['Prove2me | d', 'status  : Definition'], DEF_BODY)}
         self.export_at = '2026-10-19T12:00:00+00:00'
         self.live, entries = [], []
@@ -624,18 +774,21 @@ class OtherFixture:
         (self.root / 'prove2me-trust.json').write_text(json.dumps(self.trust))
         (self.root / 'registry.json').write_text(json.dumps(dict(updated_at='x', checked_at='x', problems=[])))
 
-    def get(self, url):
+    def get(self, url, deadline=None):
         if url == p2m.CAMPAIGN_URL + 'camp':
             return page(self.live, self.rules)
-        prefix = p2m.RAW_URL + 'prove2me/formalpedia/main/'
-        if url == prefix + 'MANIFEST.json':
-            return json.dumps(dict(generated_at=self.export_at)).encode()
-        if url.startswith(prefix) and url[len(prefix):] in self.files:
-            return self.files[url[len(prefix):]]
         raise p2m.Hold('cannot read ' + url)
 
+    def export(self, repo, ref, deadline=None):
+        assert (repo, ref) == ('prove2me/formalpedia', 'main')
+        def read(paths):
+            self.reads.append(paths)
+            manifest = json.dumps(dict(generated_at=self.export_at)).encode()
+            return {path: self.files.get(path, manifest if path == 'MANIFEST.json' else None) for path in paths}
+        return read
+
     def go(self, now='2026-10-19T12:00:00Z'):
-        return p2m.run(self.root, self.get, now=now)
+        return p2m.run(self.root, self.get, now=now, export=self.export)
 
     def save(self):
         (self.root / 'prove2me-trust.json').write_text(json.dumps(self.trust))

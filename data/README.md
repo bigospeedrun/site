@@ -41,11 +41,14 @@ over the stored status, so a merge makes the claim Human Verified at the next re
 The script exits 1 when a read fails, and it reports a pull request closed without a merge.
 
 Run `python3 data/prove2me_import.py` to import reviewed prove2.me campaign
-results. It reads the public campaign pages and the prove2me/formalpedia export
-with anonymous GET requests. `prove2me-trust.json` lists each reviewed entry and
+results. It reads the public campaign pages with anonymous GET requests, and the
+prove2me/formalpedia export through the GitHub API (read only, with `GITHUB_TOKEN`).
+`prove2me-trust.json` lists each reviewed entry and
 the sha256 of each statement, definition and solution file. When a board differs
 from that file, the board keeps its last import, `prove2me.json` records the
-reason, and the script exits with code 3. To accept a change, review the entry
+reason with the status `held`, and the dead-man check alerts the lead. A temporary
+read error (HTTP 429 or 5xx, a timeout) also keeps the last import, with the status
+`unread`; it becomes `held` only when it lasts more than 6 hours. To accept a change, review the entry
 and update the trust file. A trust board with `"kind": "other"` imports an Other bounds
 row: its results become Lean Verified claims in `prove2me.json`, which the site merges
 into the row at build time (`src/lib/other-merge.ts`); `src/lib/other-bounds.json` is not
