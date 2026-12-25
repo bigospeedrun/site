@@ -13,7 +13,7 @@
       },
       "verification": {
         "decision": "lean-verified",
-        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
         "id": "direct-433-671990e5e2baeccecbf0a156540723aed4029b6fce63de60d94c4039830c818b",
         "problem_id": "3sum/word-ram",
         "score": "9999999999999999999999690751502664301710/5497557528813352946000978989605400000001",
@@ -21,23 +21,23 @@
         "source_commit": "faf1024870d8c479ca7d1e226ff79d67769aeb2a",
         "source_url": "https://github.com/samcamwilliams/3-xor-sum-bounds",
         "authors": [],
-        "workflow_conclusion": null,
+        "workflow_conclusion": "success",
         "issue_submitter": "samcamwilliams",
         "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51641540947",
-        "checked_at": "2026-12-24T22:42:51.911070Z",
+        "checked_at": "2026-12-24T23:35:08.232965Z",
         "issue_created_at": "2026-12-24T18:13:08Z",
         "issue_updated_at_at_verification": "2026-12-24T18:13:26Z",
-        "issue_updated_at_at_import": "2026-12-24T22:43:03Z",
+        "issue_updated_at_at_import": "2026-12-24T23:35:30Z",
         "derivation_hold": false,
         "review_required": [
           "authorship",
           "first publication date",
           "historical record eligibility"
         ],
-        "receipt_path": "sources/direct-issue-433-51641540947-1-lean.json",
-        "receipt_sha256": "6bfb179ec14ec9eabbd509673dfc63f68501ed8046d7e1997bcb11706daa8bac",
+        "receipt_path": "sources/direct-issue-433-51641540947-1.json",
+        "receipt_sha256": "c14df717c9a98c9a79e2d7164e46a772242f272fa8fba043a725379db46cd6fd",
         "policy_hash": "9cc76cdab965ef9119cea04c62234f6ced0c402b41de7aed7e2af875eb363c8f",
-        "result_artifact_id": 17806498730,
+        "result_artifact_id": 17809273645,
         "controller_fingerprint": "9ebfc0d0cbe846edb09ec49045297da5db3b88a1e408a867a2a04807fdd0d8d0",
         "pr_identity": null,
         "source_file": "Submission.lean"
@@ -13671,6 +13671,49 @@
         "policy_hash": "e34144a3b2114725593186267c9778f13bc2f165aa45353a1084d29b1bccdab5",
         "result_artifact_id": 17701467479,
         "controller_fingerprint": "e5273ec10fdf4733914796d66a84709be1af3727ea2052257c98d524dadc5e62",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-issue-433:671990e5e2baeccecbf0a156540723aed4029b6fce63de60d94c4039830c818b": {
+      "key": "direct-issue-433",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/samcamwilliams/3-xor-sum-bounds",
+        "commit": "faf1024870d8c479ca7d1e226ff79d67769aeb2a",
+        "bound": "9999999999999999999999690751502664301710/5497557528813352946000978989605400000001",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-433-671990e5e2baeccecbf0a156540723aed4029b6fce63de60d94c4039830c818b",
+        "problem_id": "3sum/word-ram",
+        "score": "9999999999999999999999690751502664301710/5497557528813352946000978989605400000001",
+        "score_relation": "attained",
+        "source_commit": "faf1024870d8c479ca7d1e226ff79d67769aeb2a",
+        "source_url": "https://github.com/samcamwilliams/3-xor-sum-bounds",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "samcamwilliams",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51641540947",
+        "checked_at": "2026-12-24T23:35:08.232965Z",
+        "issue_created_at": "2026-12-24T18:13:08Z",
+        "issue_updated_at_at_verification": "2026-12-24T18:13:26Z",
+        "issue_updated_at_at_import": "2026-12-24T23:35:30Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-433-51641540947-1.json",
+        "receipt_sha256": "c14df717c9a98c9a79e2d7164e46a772242f272fa8fba043a725379db46cd6fd",
+        "policy_hash": "9cc76cdab965ef9119cea04c62234f6ced0c402b41de7aed7e2af875eb363c8f",
+        "result_artifact_id": 17809273645,
+        "controller_fingerprint": "9ebfc0d0cbe846edb09ec49045297da5db3b88a1e408a867a2a04807fdd0d8d0",
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
