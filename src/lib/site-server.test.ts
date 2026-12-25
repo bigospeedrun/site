@@ -16,6 +16,7 @@ write('about/index.html', '<html><main>About</main></html>');
 write('404.html', '<html><main>Not found</main></html>');
 write('_astro/app.Bx1.js', 'console.log(1)');
 write('llms.txt', 'agents');
+for (const page of ['a-1-final', 'b-2-lean', 'b-2-final', 'd-4', 'e-5-lean', 'e-5']) write(`receipts/${page}/index.html`, `<html><main>${page}</main></html>`);
 write('sources/run.lean', 'theorem t : True := trivial');
 write('agent-pages.json', JSON.stringify({'/': {markdown: '# Home\n', html: '<main>Home</main>'}, '/about': {markdown: '# About\n', html: '<main>About</main>'}, '/404': {markdown: '# Not found\n', html: '<main>Not found</main>'}}));
 const knowledge = createKnowledge([], '2026-10-16T00:00:00Z');
@@ -54,6 +55,16 @@ test('pages, directories and the home page get the expected status and headers',
  const head = await get('/', {}, {method: 'HEAD'});
  assert.equal(head.status, 200);
  assert.equal(await head.text(), '');
+});
+
+test('a receipt page of a first stage moves to its final page only when it is gone', async () => {
+ for (const [path, final] of [['/receipts/a-1-lean', '/receipts/a-1-final'], ['/receipts/a-1-lean/', '/receipts/a-1-final'], ['/receipts/d-4-lean', '/receipts/d-4']]) for (const accept of ['text/html', 'text/markdown']) {
+  const moved = await get(path, {accept});
+  assert.equal(moved.status, 301, path);
+  assert.equal(moved.headers.get('location'), final);
+ }
+ for (const page of ['b-2-lean', 'e-5-lean']) assert.match(await (await get('/receipts/' + page)).text(), new RegExp(page));
+ for (const path of ['/receipts/c-3-lean', '/receipts/..%2F..-lean', '/a-1-lean']) assert.equal((await get(path)).status, 404, path);
 });
 
 test('static files keep the expected content types and the immutable cache for _astro', async () => {

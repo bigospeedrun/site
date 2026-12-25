@@ -88,6 +88,11 @@ export function createSiteHandler({root, env = process.env, fetcher, now}: SiteO
     let pathname: string;
     try { pathname = decodeURIComponent(url.pathname); } catch { pathname = '/404'; }
     const accept = request.headers.get('accept');
+    // A proof check has a receipt page <name>-lean for its first stage, and later <name>-final (a pull request) or
+    // <name> (an issue) in its place (2026-12-24).
+    const early = /^\/receipts\/([^/]+)-lean\/?$/.exec(pathname)?.[1];
+    if (early && !await file(`/receipts/${early}-lean`)) for (const name of [`${early}-final`, early])
+      if (await file(`/receipts/${name}`)) return new Response(null, {status: 301, headers: {'Location': `/receipts/${encodeURIComponent(name)}`, 'Cache-Control': 'public, max-age=0, must-revalidate'}});
     const match = markdownFirst.exec(pathname);
     if (match && wantsMarkdown(accept)) return markdown(request, '/' + match[1]);
     if (pathname === '/api/chat') return chat(request);
