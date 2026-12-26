@@ -1340,7 +1340,7 @@
       "kind": "improvement",
       "score": "1883799112582219444554276157557467858643/1035629400129171912428911630540604384195",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-26T19:31:07Z",
       "spec_version": "1",
       "title": "samcamwilliams direct 3sum submission",
@@ -1368,7 +1368,12 @@
       "site_observed_at": "2026-12-26T20:22:00Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/samcamwilliams/3-xor-sum-bounds/tree/94cff2203d29a27df5c13a0d2b96f8517547a839"
+        "url": "https://github.com/samcamwilliams/3-xor-sum-bounds/blob/94cff2203d29a27df5c13a0d2b96f8517547a839/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-26T23:14:06.690597Z",
+        "receipt_path": "sources/direct-issue-436-51997468321-1-lean.json"
       }
     },
     {
@@ -2187,13 +2192,13 @@
     },
     "direct-issue-436": {
       "checked_at": "2026-12-26",
-      "source_url": "https://github.com/samcamwilliams/3-xor-sum-bounds/tree/94cff2203d29a27df5c13a0d2b96f8517547a839",
+      "source_url": "https://github.com/samcamwilliams/3-xor-sum-bounds/blob/94cff2203d29a27df5c13a0d2b96f8517547a839/Submission.lean",
       "repo": "samcamwilliams/3-xor-sum-bounds",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-26T19:31:07Z",
       "publication_date_precision": "date-time",
@@ -2201,7 +2206,8 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/436",
       "direct_submission": true,
       "route": "issue",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51997468321",
+      "verification": "passed"
     },
     "direct-issue-8": {
       "checked_at": "2026-12-26",
@@ -2302,5 +2308,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-26T20:22:00Z"
+  "updated_at": "2026-12-26T23:20:51Z"
 }
