@@ -1336,6 +1336,42 @@
       }
     },
     {
+      "id": "direct-issue-436",
+      "kind": "improvement",
+      "score": "1883799112582219444554276157557467858643/1035629400129171912428911630540604384195",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-26T19:31:07Z",
+      "spec_version": "1",
+      "title": "samcamwilliams direct 3sum submission",
+      "authors": [
+        {
+          "name": "samcamwilliams",
+          "url": "https://github.com/samcamwilliams"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/436",
+      "source_commit": "94cff2203d29a27df5c13a0d2b96f8517547a839",
+      "artifact": {
+        "path": "sources/direct-issue-436-submission.json",
+        "sha256": "0d2f73de218d107bae977ada5985cbe69904ed250aed934df2487451d4ed357a"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/436",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-26T19:31:07Z",
+      "site_observed_at": "2026-12-26T20:22:00Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/samcamwilliams/3-xor-sum-bounds/tree/94cff2203d29a27df5c13a0d2b96f8517547a839"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -2149,6 +2185,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51641540947",
       "verification": "passed"
     },
+    "direct-issue-436": {
+      "checked_at": "2026-12-26",
+      "source_url": "https://github.com/samcamwilliams/3-xor-sum-bounds/tree/94cff2203d29a27df5c13a0d2b96f8517547a839",
+      "repo": "samcamwilliams/3-xor-sum-bounds",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-26T19:31:07Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/436",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2026-12-26",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -2248,5 +2302,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-26T00:20:54Z"
+  "updated_at": "2026-12-26T20:22:00Z"
 }
