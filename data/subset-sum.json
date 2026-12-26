@@ -700,6 +700,42 @@
         "checked_at": "2026-12-22T14:40:34.277521Z",
         "receipt_path": "sources/direct-issue-431-51073440331-1.json"
       }
+    },
+    {
+      "id": "direct-issue-434",
+      "kind": "improvement",
+      "score": "9647019/20000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-26T02:28:59Z",
+      "spec_version": "1",
+      "title": "HarshaMatta direct subset-sum submission",
+      "authors": [
+        {
+          "name": "Harsha Matta",
+          "url": "https://github.com/HarshaMatta"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/434",
+      "source_commit": "db33dd2c2207f7e346151383ef9dcb0e19f23230",
+      "artifact": {
+        "path": "sources/direct-issue-434-submission.json",
+        "sha256": "90456a0c08d6fa968a7fd50de3d7fe0c06e9f2c958d1890f427d35c902f93d00"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/434",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-26T02:28:59Z",
+      "site_observed_at": "2026-12-26T03:11:27Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/HarshaMatta/subset-sum-048235095-lean/tree/db33dd2c2207f7e346151383ef9dcb0e19f23230"
+      }
     }
   ],
   "record_metadata": {
@@ -1019,7 +1055,26 @@
       "credit_note": "XYSkywalker's refinement of his Lean proof of Yilin Liu's exponent \\(0.48238\\) (verifier issue 429). The algorithm is Yilin Liu's, from \"Exact Subset Sum Counting\" (17 December 2026). New: larger blocks, and when the \\(m\\) numbers of the middle block have more than \\(2^{m-0.018n}\\) distinct subset sums, the join step uses one of 14 ranges, each with its own certified parameters. It changes 23 of the 173 Lean files of issue 429 and adds none. The exponent is \\(2\\times 10^{-5}\\) below issue 429.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51073440331",
       "verification": "passed"
+    },
+    "direct-issue-434": {
+      "checked_at": "2026-12-26",
+      "source_url": "https://github.com/HarshaMatta/subset-sum-048235095-lean/tree/db33dd2c2207f7e346151383ef9dcb0e19f23230",
+      "repo": "HarshaMatta/subset-sum-048235095-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-12-26T02:28:59Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/434",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Harsha Matta's refinement of XYSkywalker's Lean proof for verifier issue 431, itself a refinement of XYSkywalker's Lean proof of Yilin Liu's exponent \\(0.48238\\) (issue 429). The algorithm is Yilin Liu's, from \"Exact Subset Sum Counting\" (17 December 2026). New: blocks of size \\(n/3\\), and one formula replaces the 14 ranges of issue 431. It changes 18 of the 173 Lean files of issue 431 and adds none. The exponent is about \\(9\\times 10^{-6}\\) below issue 431.",
+      "verification": "pending"
     }
   },
-  "updated_at": "2026-12-26T00:20:54Z"
+  "updated_at": "2026-12-26T03:11:27Z"
 }
