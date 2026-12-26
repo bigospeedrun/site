@@ -31,7 +31,9 @@ export type FeedDirection='lower'|'higher';
 // They rank and lead here, but they post on their own board, never on this one. Such a board is seeded when first seen.
 export interface FeedBoard {slug:string; name:string; url:string; leader:string|null; records:FeedRecord[]; table?:FeedTable; direction?:FeedDirection; frontier?:string[]; recordRows?:string[]; carried?:string[]}
 export interface FeedSnapshot {schema_version:1; boards:FeedBoard[]}
-export interface FeedState {schema_version:1; snapshot:FeedSnapshot; reserved:string[]; deferred?:{key:string;slug:string;authors:string[];hold?:true}[]}
+// silent: record ids whose rows never post, written by hand when the exact score of the row is not known yet, so its keys
+// cannot be reserved (Lead, 2026-12-26, verifier #436). The planner reserves the row's keys itself, and keeps the list.
+export interface FeedState {schema_version:1; snapshot:FeedSnapshot; reserved:string[]; deferred?:{key:string;slug:string;authors:string[];hold?:true}[]; silent?:string[]}
 export interface FeedMessage {key:string; content:string; x_text?:string; authors?:string[]; table?:FeedTable}
 // deleted_at: the post was taken down by hand (or by the x-delete workflow). The planner then treats it as never
 // announced: it no longer blocks the same bound (announced) or the same shown value (lastValue).
@@ -363,6 +365,10 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
    const gainedLean=record.evidence==='Lean Verified'&&prior?.evidence!=='Lean Verified'&&(!board.frontier||leads(board,record.id));
    const key=eventKey(board,record);
    if(lesser.has(key)){reserved.add(key);deferred.delete(key);continue;}
+   if(previous.silent?.includes(record.id)){
+    for(const k of [key,identity(board,record)+':record']){reserved.add(k);deferred.delete(k);}
+    continue;
+   }
    const waiting=leads(board,record.id)&&recordRow&&deferred.has(key);
    // A held direct claim (below) that now leads with Lean Verified posts once, as a new record.
    const held=leads(board,record.id)&&recordRow&&key!==identity(board,record)+':record'&&deferred.get(identity(board,record)+':record')?.hold===true;
@@ -419,7 +425,7 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
    }
   }
  }
- return {state:{schema_version:1,snapshot,reserved:[...reserved],...(deferred.size?{deferred:[...deferred.values()]}:{})},messages};
+ return {state:{schema_version:1,snapshot,reserved:[...reserved],...(deferred.size?{deferred:[...deferred.values()]}:{}),...(previous.silent?{silent:previous.silent}:{})},messages};
 }
 
 const otherBoundsColor=0x64748B;

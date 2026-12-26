@@ -26,6 +26,28 @@ test('baseline and unchanged refresh send nothing; a new leader sends once',()=>
  assert.equal(plan(result.state,next).messages.length,0);
  const restored=plan(plan(result.state,snapshot()).state,next);assert.equal(restored.messages.length,0);
 });
+test('a silent record id never posts, whatever its score, and the list stays in the state',()=>{
+ // Verifier #436 (Lead, 2026-12-26): the exact score is not known before the import, so no key can be reserved by hand.
+ const now=Date.parse('2026-12-26T20:00:00Z'),HOUR=60*60*1000;
+ const pending=(since:number)=>({verification:{state:'pending' as const,since:new Date(since).toISOString()}});
+ const step=(evidence:string,extra={})=>snapshot(board([row(),{...row('direct-issue-436',evidence,'1/900'),...extra}],'direct-issue-436'));
+ const steps=[step('Claimed',pending(now)),step('Claimed',pending(now-25*HOUR)),step('Lean Verified')];
+ const initial=baseline(snapshot());
+ const run=(state:ReturnType<typeof baseline>)=>steps.reduce((acc,next)=>{const r=plan(acc.state,next,[],now);return {state:r.state,sent:acc.sent+r.messages.length};},{state,sent:0});
+ assert.ok(run(initial).sent>0,'control: without the list the row posts');
+ const {state,sent}=run({...initial,silent:['direct-issue-436']});
+ assert.equal(sent,0);
+ assert.deepEqual(state.silent,['direct-issue-436']);
+ assert.equal(state.deferred,undefined);
+ for(const kind of ['record','lean'])assert.ok(state.reserved.includes(`["exact-dft","direct-issue-436","1/900","attained"]:${kind}`));
+ // Lean Verified in the first pass that sees the row: the same.
+ assert.equal(plan({...initial,silent:['direct-issue-436']},steps[2],[],now).messages.length,0);
+ // The next leader, and an id that only starts the same, post as usual.
+ for(const id of ['c','direct-issue-4367']){
+  const next=snapshot(board([row(),row('direct-issue-436','Lean Verified','1/900'),row(id,'Lean Verified','1/800')],id));
+  assert.equal(plan(state,next,[],now).messages.length,1,id);
+ }
+});
 test('Lean upgrade posts once, including a nonleader; leader plus upgrade is one post',()=>{
  const initial=baseline(snapshot(board([row(),row('b')])));
  const upgraded=snapshot(board([row('a','Lean Verified'),row('b','Lean Verified')],'b'));

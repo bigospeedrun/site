@@ -35,6 +35,10 @@ retried after a failed or ambiguous send, or a runner crash after the data push.
 This avoids duplicates when Discord accepted a message but the response was lost.
 The step reports sent/failed counts. The repository stores reservations, not false
 claims of successful delivery. Do not delete reservation keys to replay old posts.
+To keep one row silent before its exact score is known, add its record id (for example
+`direct-issue-436`) to the list `silent` of `data/discord-records.json`. The planner then
+reserves the keys of that row without a post, and keeps the list. When the score is
+known, reserving the two keys (`:record` and `:lean`) by hand does the same.
 
 A post that was deleted by hand (a mistaken post, for example CrocSwap #5270, 2026-10-24) is marked in
 `data/records-posts.json` and `data/x-posts.json` with `deleted_at` and `deleted_reason`. The planner then
