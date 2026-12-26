@@ -706,7 +706,7 @@
       "kind": "improvement",
       "score": "9647019/20000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-26T02:28:59Z",
       "spec_version": "1",
       "title": "HarshaMatta direct subset-sum submission",
@@ -734,7 +734,12 @@
       "site_observed_at": "2026-12-26T03:11:27Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/HarshaMatta/subset-sum-048235095-lean/tree/db33dd2c2207f7e346151383ef9dcb0e19f23230"
+        "url": "https://github.com/HarshaMatta/subset-sum-048235095-lean/blob/db33dd2c2207f7e346151383ef9dcb0e19f23230/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-26T03:30:28.815750Z",
+        "receipt_path": "sources/direct-issue-434-51884094895-1.json"
       }
     }
   ],
@@ -1058,13 +1063,13 @@
     },
     "direct-issue-434": {
       "checked_at": "2026-12-26",
-      "source_url": "https://github.com/HarshaMatta/subset-sum-048235095-lean/tree/db33dd2c2207f7e346151383ef9dcb0e19f23230",
+      "source_url": "https://github.com/HarshaMatta/subset-sum-048235095-lean/blob/db33dd2c2207f7e346151383ef9dcb0e19f23230/Submission.lean",
       "repo": "HarshaMatta/subset-sum-048235095-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "subset-sum/randomized-word-ram/v1",
       "publication_date": "2026-12-26T02:28:59Z",
       "publication_date_precision": "date-time",
@@ -1073,8 +1078,9 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Harsha Matta's refinement of XYSkywalker's Lean proof for verifier issue 431, itself a refinement of XYSkywalker's Lean proof of Yilin Liu's exponent \\(0.48238\\) (issue 429). The algorithm is Yilin Liu's, from \"Exact Subset Sum Counting\" (17 December 2026). New: blocks of size \\(n/3\\), and one formula replaces the 14 ranges of issue 431. It changes 18 of the 173 Lean files of issue 431 and adds none. The exponent is about \\(9\\times 10^{-6}\\) below issue 431.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51884094895",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-26T03:11:27Z"
+  "updated_at": "2026-12-26T04:21:49Z"
 }
