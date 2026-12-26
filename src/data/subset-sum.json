@@ -741,6 +741,42 @@
         "checked_at": "2026-12-26T03:30:28.815750Z",
         "receipt_path": "sources/direct-issue-434-51884094895-1.json"
       }
+    },
+    {
+      "id": "direct-issue-435",
+      "kind": "improvement",
+      "score": "48235089/100000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-26T10:58:43Z",
+      "spec_version": "1",
+      "title": "HarshaMatta direct subset-sum submission",
+      "authors": [
+        {
+          "name": "HarshaMatta",
+          "url": "https://github.com/HarshaMatta"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/435",
+      "source_commit": "515a63fd69650e1e18fbcb7505305c88c0a704a1",
+      "artifact": {
+        "path": "sources/direct-issue-435-submission.json",
+        "sha256": "1a2e1474a521b829ea1d8a0a14dffdecb2710f79a41f0a7af291fbfc7f431c8c"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/435",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-26T10:58:43Z",
+      "site_observed_at": "2026-12-26T11:22:48Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/HarshaMatta/subset-sum-048235095-lean/tree/515a63fd69650e1e18fbcb7505305c88c0a704a1"
+      }
     }
   ],
   "record_metadata": {
@@ -1080,7 +1116,25 @@
       "credit_note": "Harsha Matta's refinement of XYSkywalker's Lean proof for verifier issue 431, itself a refinement of XYSkywalker's Lean proof of Yilin Liu's exponent \\(0.48238\\) (issue 429). The algorithm is Yilin Liu's, from \"Exact Subset Sum Counting\" (17 December 2026). New: blocks of size \\(n/3\\), and one formula replaces the 14 ranges of issue 431. It changes 18 of the 173 Lean files of issue 431 and adds none. The exponent is about \\(9\\times 10^{-6}\\) below issue 431.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51884094895",
       "verification": "passed"
+    },
+    "direct-issue-435": {
+      "checked_at": "2026-12-26",
+      "source_url": "https://github.com/HarshaMatta/subset-sum-048235095-lean/tree/515a63fd69650e1e18fbcb7505305c88c0a704a1",
+      "repo": "HarshaMatta/subset-sum-048235095-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-12-26T10:58:43Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/435",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
     }
   },
-  "updated_at": "2026-12-26T04:21:49Z"
+  "updated_at": "2026-12-26T11:22:48Z"
 }
