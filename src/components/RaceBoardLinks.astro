@@ -1,0 +1,7 @@
+---
+import {boardUrl, boardFeedUrl} from '../lib/board';
+interface Props {slug: string}
+const {slug} = Astro.props;
+const board = boardUrl(slug);
+---
+{board && <p>Join the discussion on the <a href={board}>race board</a> or read the latest posts in the <a href={boardFeedUrl(slug)}>Markdown feed</a>.</p>}
