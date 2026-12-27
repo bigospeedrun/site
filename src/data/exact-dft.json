@@ -1866,6 +1866,44 @@
       }
     },
     {
+      "id": "direct-pr-440",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "strict-upper-bound",
+      "k_exponent": "1",
+      "k_relation": "endpoint",
+      "tier": "claimed",
+      "submitted_at": "2026-12-27T08:44:14Z",
+      "spec_version": "1",
+      "title": "HalitZiyaKARTAL direct dft submission",
+      "authors": [
+        {
+          "name": "HalitZiyaKARTAL",
+          "url": "https://github.com/HalitZiyaKARTAL"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/pull/440",
+      "source_commit": "41edfc98331018ccae7a92b926464c55edaa0906",
+      "artifact": {
+        "path": "sources/direct-pr-440-submission.json",
+        "sha256": "c5e49495a489b87eb826eef1be872dfde6aa7311ddbe4355ca7cfeaa56c645fa"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/pull/440",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "closed-unmerged",
+      "upstream_status_at": "2026-12-27T08:44:14Z",
+      "site_observed_at": "2026-12-27T09:20:19Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bigospeedrun/verifier/tree/41edfc98331018ccae7a92b926464c55edaa0906/submissions/dft/halitziyakartal-halitziyav11-logception2"
+      }
+    },
+    {
       "id": "direct-pr-90",
       "kind": "improvement",
       "score": "30201659/10000000000",
@@ -2850,6 +2888,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39777069258",
       "verification": "passed"
     },
+    "direct-pr-440": {
+      "checked_at": "2026-12-27",
+      "source_url": "https://github.com/bigospeedrun/verifier/tree/41edfc98331018ccae7a92b926464c55edaa0906/submissions/dft/halitziyakartal-halitziyav11-logception2",
+      "repo": "bigospeedrun/verifier",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; it did not beat the best Lean Verified result, so no proof run started.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "publication_date": "2026-12-27T08:44:14Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/440",
+      "direct_submission": true,
+      "route": "pull_request",
+      "verification": "pending"
+    },
     "direct-pr-90": {
       "checked_at": "2026-12-27",
       "source_url": "https://github.com/bigospeedrun/verifier/blob/3ec9ac7ba29d72991eaa07b4c2b46b1a4adcaa2a/submissions/dft/zeph1912-rank-moment-refinement/Submission.lean",
@@ -2891,5 +2947,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-27T00:21:33Z"
+  "updated_at": "2026-12-27T09:20:19Z"
 }
