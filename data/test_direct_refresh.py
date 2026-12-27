@@ -815,6 +815,90 @@ class RefreshTests(unittest.TestCase):
         other=DiscoveryAPI([dict(self.issue(104),body=body.replace('subset-sum-mitm','snaky-nineteen'),user={'login':'darkhipo'})])
         with patch.object(other,'json',side_effect=json_):self.assertEqual(self.collector(other).collect(),{})
 
+    def gone(self,status,previous=None,body=None,decisions=None,receipt=True,issue=None):
+        """(root, importer) whose previous bundle has issue 5 as Lean Verified with a receipt, and whose source commit answers
+        `status` (an HTTP status, or an exception)."""
+        from direct_github import GitHubError
+        root=self.collector(DiscoveryAPI()).root;(root/'sources').mkdir()
+        path='sources/direct-issue-5-77-1.json';raw=b'{"status":"passed"}';sub=d.parse_body(self.issue()['body'])
+        if receipt:(root/path).write_bytes(raw)
+        proof=dict(decision='lean-verified',receipt_path=path,receipt_sha256=d.sha(raw),policy_hash=d.sha(d.canonical(json.loads((root/'direct-trust.json').read_text())).encode()),
+                   checked_at='2026-10-10T12:00:00Z',receipt_url='https://github.com/bigospeedrun/verifier/actions/runs/77',reason='Lean and nanoda passed',source_file='Submission.lean')
+        state=dict(key='direct-issue-5',submission=sub,decision='lean-verified',evidence=proof)
+        saved=dict(entries={'direct-issue-5':dict(route='issue',submission=sub,verification=proof)},final_states={'direct-issue-5:'+d.sha(d.canonical(sub).encode()):state})
+        if previous:previous(saved,state)
+        (root/'direct-submissions.json').write_text(json.dumps(saved))
+        if decisions:(root/'review-decisions.json').write_text(json.dumps(decisions))
+        api=DiscoveryAPI([issue or dict(self.issue(),**({'body':body} if body else {}))])
+        error=status if isinstance(status,Exception) else GitHubError(status)
+        def json_(path,params=None):raise error
+        api.json=json_
+        return root,r.Importer(api,root)
+
+    def test_a_gone_source_keeps_its_lean_verified_row_and_waits_for_the_lead(self):
+        # Lead, 2026-12-27: verifier #94 and #104 left the Subset Sum board because their repository was deleted. 404: no such
+        # repository. 422: the repository has no such commit any more (a rewritten history).
+        fixtures=json.loads((ROOT/'direct-fixtures/board-snapshots.json').read_text())
+        kept=dict(gone_sources=[dict(id='direct-issue-5',reason='the author merged it')]);hold=dict(holds=[dict(id='direct-issue-5',reason='deleted on purpose')])
+        for status,issue,decisions,waits,listed in [(404,None,None,'waits',True),(422,None,None,'waits',True),(409,None,None,'waits',True),(404,dict(self.issue(),state='closed'),None,'waits',True),
+                                                    (404,None,kept,'decided',True),(404,None,hold,'decided',False)]:
+            with self.subTest(status=status,decisions=decisions):
+                root,importer=self.gone(status,decisions=decisions,issue=issue);claims=importer.collect()
+                self.assertEqual(set(claims),{'direct-issue-5'})
+                self.assertTrue(any(f'SOURCE GONE (HTTP {status})' in n for n in importer.notes))
+                row,meta,_=r.row_for('direct-issue-5',claims['direct-issue-5'],'2026-12-27T00:00:00Z')
+                there=dict(claims['direct-issue-5']);del there['source_gone']
+                same,plain,_=r.row_for('direct-issue-5',there,'2026-12-27T00:00:00Z')
+                self.assertEqual((row,meta),(same,dict(plain,source_gone=True)))
+                self.assertEqual((row['tier'],row['rerun_status']['receipt_path']),('verified','sources/direct-issue-5-77-1.json'))
+                for slug in r.SLUGS.values():(root/(slug+'.json')).write_bytes(r.json_bytes(fixtures[slug]))
+                (root/'registry.json').write_bytes(r.json_bytes({'checked_at':'2026-10-10','updated_at':'2026-10-10T00:00:00Z'}))
+                files=r.prepare(root,claims,{},'2026-12-27T00:00:00Z',importer.final_states)
+                self.assertEqual(json.loads(files['direct-submissions.json'])['entries']['direct-issue-5']['source_gone'],waits)
+                self.assertEqual('direct-issue-5' in json.loads(files.get('exact-dft.json',b'{}')).get('record_metadata',{}),listed)
+        # The source answers again: the mark goes, and nothing waits.
+        root,importer=self.gone(404);importer.api.json=DiscoveryAPI().json
+        self.assertNotIn('source_gone',importer.collect()['direct-issue-5'])
+
+    def test_a_gone_source_keeps_no_other_row(self):
+        # A changed submission, a result that is not Lean Verified, a pending claim and a lost receipt leave as before.
+        def blocked(saved,state):state['decision']='blocked'
+        def pending(saved,state):saved['final_states'].clear();saved['entries']['direct-issue-5'].pop('verification')
+        edited=self.issue()['body'].replace('1/1000','1/1001')
+        for status in (404,409,422):
+            for name,args in dict(edited=dict(body=edited),blocked=dict(previous=blocked),pending=dict(previous=pending),receipt=dict(receipt=False)).items():
+                with self.subTest(status=status,name=name):self.assertEqual(self.gone(status,**args)[1].collect(),{})
+        # The Lean checkpoint is on the board before the final outcome: the row stays while the issue is open.
+        def checkpoint(saved,state):saved['final_states'].clear()
+        self.assertEqual(set(self.gone(404,previous=checkpoint)[1].collect()),{'direct-issue-5'})
+
+    def test_the_port_check_does_not_hold_a_result_whose_source_is_gone(self):
+        # The README of a gone source answers 409 or 422 too, and a README that cannot be read holds the result.
+        verdict=dict(decision='lean-verified',id='direct-5-x')
+        for status in (404,409,422):
+            with self.subTest(status=status):
+                importer=self.gone(status)[1];claim=importer.collect()['direct-issue-5']
+                self.assertEqual(importer.port_hold('direct-issue-5',claim,verdict),verdict)
+
+    def test_an_error_that_is_no_answer_about_the_source_keeps_the_previous_bundle(self):
+        # 403 (no access or a rate limit), 429, 5xx and a lost connection do not say that the source is gone: the import
+        # stops before it writes, so the row stays as it was and gets no mark.
+        from direct_github import GitHubError
+        for error in (403,429,500,503,RuntimeError('GitHub GET connection failed')):
+            with self.subTest(error=error):
+                root,importer=self.gone(error);before=(root/'direct-submissions.json').read_bytes()
+                with self.assertRaises((GitHubError,RuntimeError)):importer.collect()
+                self.assertFalse(any('SOURCE GONE' in n for n in importer.notes))
+                self.assertEqual((root/'direct-submissions.json').read_bytes(),before)
+
+    def test_an_other_bounds_row_with_a_gone_source_says_so_without_a_link(self):
+        slug='van-der-waerden';sub=dict(d.parse_body(self.issue()['body']),problem=slug,bound='3')
+        claim=dict(route='issue',item=self.issue(),submission=sub,verification=dict(receipt_path='sources/x.json'))
+        scope=lambda c:r.other_claims({'direct-issue-5':c},{},{})['other-'+slug]['claims'][0]['proofScope']
+        there,gone=scope(claim),scope(dict(claim,source_gone=True))
+        self.assertTrue(there.endswith(' of '+sub['repo_url']+'.'))
+        self.assertEqual(gone,there.replace('https://github.com/','')+' This source is no longer on GitHub.')
+
     def test_exact_claim_and_verified_rows_validate_against_real_schemas(self):
         from jsonschema import Draft202012Validator,FormatChecker
         claim=dict(route='issue',item=self.issue(),submission=d.parse_body(self.issue()['body']))

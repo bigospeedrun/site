@@ -36,6 +36,10 @@ def current_repo(repo_url):
     """owner/name of the repository that has the source of a submission now."""
     repo=repo_url.removeprefix('https://github.com/')
     return MOVED_REPOS.get(repo.lower(),repo)
+# GitHub's answers for a source commit that is not there: 404 (no such repository, or a private one), 409 (the repository is
+# empty) and 422 (the repository has no such commit). Any other error (403, a rate limit, 5xx, no connection) says nothing
+# about the source: it stops the import, and the previous bundle stays.
+SOURCE_MISSING={404,409,422}
 # SLUGS (pr_record_binding.py): the boards whose direct results are rows of the board file.
 # Other bounds rows with a trusted verifier statement: a Lean Verified result (from the Lean checkpoint
 # on, as on the boards; a later nanoda rejection removes it) becomes a claim of the row in
@@ -146,6 +150,8 @@ class Importer:
         # listed id is 'held', and prepare() lists no row for the id at all (no Claimed row, no post) until the entry is
         # removed. An approval does not end it.
         self.holds={h['id']:h for h in (json.loads(decisions.read_text()).get('holds',[]) if decisions.exists() else [])}
+        # Lean Verified rows whose source is gone and that the lead decided to keep (review-decisions.json gone_sources).
+        self.kept_gone={g['id'] for g in (json.loads(decisions.read_text()).get('gone_sources',[]) if decisions.exists() else [])}
         # Entries with a reviewed note (credit decision) in data/direct-notes.json, and the port-declaration reads of this run.
         reviewed=self.root/'direct-notes.json'
         self.credited=set(json.loads(reviewed.read_text()).get('notes',{})) if reviewed.exists() else set()
@@ -257,7 +263,15 @@ class Importer:
         self.prefetch(follow)
         self.prefetch_inspect(inspect)
 
-    def discover(self):
+    def was_verified(self,key,submission,previous):
+        """Did the previous bundle have these exact submission bytes as Lean Verified? The final outcome decides; before
+        there is one, the receipt of the Lean checkpoint does. An edited submission is a new source."""
+        state=previous.get('final_states',{}).get(self.outcome_id(key,submission))
+        if state:return state['decision']=='lean-verified'
+        prior=previous.get('entries',{}).get(key,{})
+        return prior.get('submission')==submission and bool(prior.get('verification'))
+
+    def discover(self,previous=None):
         claims={}
         # Closed issues too: the verifier closes an issue after its final result (Nil
         # rule 2026-10-17). verify() lists a closed issue only with a final Lean
@@ -286,8 +300,16 @@ class Importer:
                 claims['direct-issue-'+str(item['number'])]=dict(route='issue',item=item,submission=sub,closed=item.get('state')!='open',
                                                                  commit_message=((commit.get('commit') or {}).get('message') or ''))
             except GitHubError as error:
-                if error.status != 404: raise
-                self.notes.append(f'Ignored unavailable source for issue #{item["number"]}')
+                if error.status not in SOURCE_MISSING: raise
+                key='direct-issue-'+str(item['number'])
+                if self.was_verified(key,sub,previous or {}):
+                    # Lead, 2026-12-27: a deleted source must not remove a Lean Verified row that has our receipt (#94 and
+                    # #104 left the board that way). The row stays, says that its source is gone, and waits for the lead:
+                    # an author can also delete a repository on purpose. verify() lists it only with its receipt.
+                    claims[key]=dict(route='issue',item=item,submission=sub,closed=item.get('state')!='open',commit_message='',source_gone=True)
+                    self.notes.append(f'{key}: SOURCE GONE (HTTP {error.status}); the Lean Verified row stays'+('' if key in self.kept_gone else
+                                      '; the lead decides: moved-repos.json (a new address), or review-decisions.json gone_sources (keep) or holds (remove)'))
+                else:self.notes.append(f'Ignored unavailable source for issue #{item["number"]}')
             except (Rejected,ValueError,KeyError,TypeError):
                 self.notes.append(f'Ignored invalid issue #{item["number"]}')
         for listing in prs:
@@ -435,7 +457,8 @@ class Importer:
     def port_hold(self,key,claim,verdict):
         """A passing result of an entry that declares itself a port or refile is 'held' until a note for it exists in
         data/direct-notes.json or the lead approves its digest (review-decisions.json derivations)."""
-        if verdict['decision']!='lean-verified' or key in self.credited:return verdict
+        # A source that is gone cannot be read again. Its result passed this check before (was_verified).
+        if verdict['decision']!='lean-verified' or key in self.credited or claim.get('source_gone'):return verdict
         if (key,str(verdict.get('id','')).rsplit('-',1)[-1]) in self.approved:return verdict
         if self.declares_port(key,claim):return dict(verdict,decision='held',reason=PORT_NOTE)
         return verdict
@@ -556,6 +579,8 @@ class Importer:
         kept={}
         for key,claim in claims.items():
             if not claim.get('submission') or claim.get('exclude'):continue
+            if claim.get('source_gone') and not claim.get('verification'):
+                self.notes.append(key+': its source is gone and it has no valid Lean Verified receipt; not listed');continue
             if claim['route']=='issue' and not claim.get('verification') and not self.no_verdict(key,claim) and self.not_verified(claim):
                 self.notes.append(key+': final result is Not verified; not listed (the author resubmits through a new issue)');continue
             if claim.get('closed') and not self.final_verified(key,claim):
@@ -580,7 +605,7 @@ class Importer:
     def collect(self):
         path=self.root/'direct-submissions.json'
         previous=json.loads(path.read_text()) if path.exists() else {}
-        discovered=self.discover()
+        discovered=self.discover(previous)
         # 2026-10-22 16:18Z: GitHub listed no verifier issue at all for one read, so the
         # refresh dropped 13 rows (the 3SUM leader among them). An issue or PR is never
         # removed from these lists, so a known submission that is missing means the read
@@ -635,6 +660,7 @@ def row_for(key,claim,now,old=None,note=None):
     if proof:
         row['rerun_status']=dict(state='passed',checked_at=proof['checked_at'],receipt_path=proof['receipt_path'])
         meta['receipt_url']=proof['receipt_url']
+    if claim.get('source_gone'):meta['source_gone']=True  # the site then links no source (data.ts)
     return row,meta,{path:raw}
 
 REVIEW_LABEL='verification-needs-review'
@@ -756,7 +782,9 @@ def other_claims(claims,withdrawn,notes):
             leanNote='Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).',
             # The Other page links 'at commit <sha> of <repo URL>' (src/lib/source-links.ts): keep this form.
             proofScope='The verifier checked '+(row['scope'].format(scope_bound(sub['bound'],display)) if row.get('scope') else
-                'Race.bound : '+statement+' ('+scope_bound(str(a) if row.get('degree') else sub['bound'],display)+')')+' at commit '+sub['commit']+' of https://github.com/'+current_repo(sub['repo_url'])+'.',
+                'Race.bound : '+statement+' ('+scope_bound(str(a) if row.get('degree') else sub['bound'],display)+')')+' at commit '+sub['commit']+' of '+
+                # A source that is gone has no link, so it does not have the linked form.
+                (current_repo(sub['repo_url'])+'. This source is no longer on GitHub.' if claim.get('source_gone') else 'https://github.com/'+current_repo(sub['repo_url'])+'.'),
             bound=row['bound'].format(value=shown),receiptPath=proof['receipt_path'],**({'refiledBy':refiled} if refiled else {})))
         # A reviewed upgrade (Lead, 2026-11-08, verifier #187: a port of S. Litsey's own 295 proof to the verifier's
         # toolchain): the result makes that hand claim of the row Lean Verified in place, not a second row (other-merge.ts).
@@ -795,6 +823,10 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
             files[slug+'.json']=json_bytes(doc)
     files['direct-other.json']=json_bytes(dict(schema_version=1,boards=other_claims(claims,hidden,notes)))
     state=dict(schema_version=1,entries={k:{field:v for field,v in c.items() if field in ('route','submission','verification')} for k,c in claims.items()})
+    # The dead-man check (watch repo, review-wait) alerts the lead on each entry with source_gone 'waits'.
+    decided=hidden|{g['id'] for g in (json.loads(decisions_path.read_text()).get('gone_sources',[]) if decisions_path.exists() else [])}
+    for k,c in claims.items():
+        if c.get('source_gone'):state['entries'][k]['source_gone']='decided' if k in decided else 'waits'
     state['final_states']=final_states or {}
     if claimed_cache:state['claimed_only_cache']=dict(sorted(claimed_cache.items(),key=lambda kv:int(kv[0])))
     if not_verified_cache:state['not_verified_cache']=dict(sorted(not_verified_cache.items(),key=lambda kv:int(kv[0])))

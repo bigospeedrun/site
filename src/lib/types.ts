@@ -10,6 +10,8 @@ export interface RecordEntry {
  status: string; comparisonNote: string; creditNote?: string; refiledBy?: string; methodNote?: string; upstreamStatus: string; upstreamSelected?: boolean; comparison: string; eligible: boolean; raceEventAt?: string; humanVerifiedAt?: string; certifiedBy?: string; humanVerifiedBasis?: string; rerunStatus?: {state:string;checked_at?:string;receipt_path?:string|null};
  provenance?: { model?: string; harness?: string; container_digest?: string; logs?: string[] };
  prove2me?: boolean; prove2meUrl?: string;
+ // The source repository or commit of a Lean Verified direct submission is no longer on GitHub (record_metadata.source_gone).
+ sourceGone?: boolean;
  // A row of a model that this model carries (registry `carries`): a deterministic result also counts on the randomized board.
  carried?: boolean;
  // A Claimed direct submission whose verifier check has not passed (record_metadata.verification).

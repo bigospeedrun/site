@@ -32,6 +32,9 @@ import review_hold
 _decisions=load(review_hold.DECISIONS) if (ROOT/review_hold.DECISIONS).exists() else {}
 _unreduced=review_hold.unreduced_scores(_decisions)
 assert not _unreduced,f"review-decisions.json score is not reduced (write str(Fraction(score))): {_unreduced[0]}"
+# A Lean Verified row whose source is gone and that the lead keeps (direct_refresh.py): its id and the reason.
+for g in _decisions.get('gone_sources',[]):
+ assert set(g)=={'id','reason'} and re.fullmatch(r'direct-issue-[1-9][0-9]*',g['id']) and isinstance(g['reason'],str) and g['reason'].strip(),f'review-decisions.json gone_sources entry: {g}'
 def check_rate_constant(slug,r):
  """The constant C of a rate row O(n sqrt(log n) e^{C sqrt(log log n)}) (Nil, Ask 97536155, 2026-12-02; verifier#237): the
  third ranking key of the exact DFT board only, on an open endpoint 1/2, as an exact positive rational in lowest terms."""

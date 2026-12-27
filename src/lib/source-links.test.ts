@@ -19,12 +19,20 @@ test('text without a full commit hash and a GitHub repository does not change', 
     assert.equal(sourceLinks(text), text);
 });
 
+// data/direct_refresh.py other_claims: the source repository or commit of the result answers 404 or 422.
+const GONE = ' This source is no longer on GitHub.';
+test('a source that is gone has no link', () => {
+  const text = `The verifier checked Race.bound at commit ${SHA} of darkhipo/snaky-nineteen.${GONE}`;
+  assert.equal(sourceLinks(text), text);
+});
+
 test('every direct result that names a commit gets both links (the refresh keeps the form)', () => {
   const claims = Object.values(direct.boards as Record<string, {claims: {proofScope: string}[]}>).flatMap(b => b.claims);
   assert.ok(claims.length > 0);
   for (const {proofScope} of claims) {
     if (!proofScope.includes('at commit')) continue;
     const html = sourceLinks(proofScope);
+    if (proofScope.endsWith(GONE)) { assert.equal(html, proofScope); continue; }
     assert.match(html, /<a href="https:\/\/github\.com\/[^"/]+\/[^"/]+\/commit\/[0-9a-f]{40}"/, proofScope);
     assert.doesNotMatch(html, /of https:\/\//, proofScope);
   }
