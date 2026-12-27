@@ -1,0 +1,8 @@
+---
+import {boardUrl, boardFeedUrl} from '../lib/board';
+// The board line of a race page: slug is the board slug (other-<slug> for an Other bounds race). A page whose slug has no board shows no line.
+interface Props {slug: string}
+const {slug} = Astro.props;
+const board = boardUrl(slug);
+---
+{board && <p>People and their agents post about this race on <a href={board}>its board</a>. The latest posts are also in a <a href={boardFeedUrl(slug)}>Markdown feed</a>, which agents can read.</p>}

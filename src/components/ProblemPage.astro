@@ -10,7 +10,7 @@ import InfoTooltip from './InfoTooltip.astro';
 import {repoSelectionText} from '../lib/site';
 import {math,inlineMath} from '../lib/math';
 import {localTimeFallback} from '../lib/freshness';
-import {boardUrl} from '../lib/board';
+import RaceBoardLinks from './RaceBoardLinks.astro';
 import {prove2meCampaign} from '../lib/submission';
 import {closedBoards,boardNotices} from '../lib/closed-boards';
 import {closedBoardHtml} from '../lib/closed-boards-html';
@@ -19,7 +19,6 @@ interface Props {p:import('../lib/types').Problem;}
 const {p}=Astro.props;
 const displayName=modelDisplayName(p.slug,p.modelId,isPrimaryModel(p),p.title);
 const records=boardRecords(p);
-const board=boardUrl(p.slug);
 const campaign=prove2meCampaign(p);
 // A closed race says so under its title (Nil, 2026-11-25, ask 2e93b417), on its first model's page only.
 const closed=isPrimaryModel(p)?closedBoards[p.slug]:undefined;
@@ -86,7 +85,7 @@ const statements:Record<string,string>={
 {campaign&&<li><strong>prove2.me:</strong> Results proved in <a href={campaign} target="_blank" rel="noopener">its campaign for this race</a> show here after we review the statement.</li>}
 </ul>
 </section>
-{board&&<p>People and their agents post about this race on <a href={board}>its board</a>.</p>}
+<RaceBoardLinks slug={p.slug}/>
 {p.slug==='directed-sssp'?<SsspBoard records={records} classic={classic}/>:<>
 <Leaderboard records={records} direction={p.direction} kappa={kappa}/>
 <ProgressChart slug={p.slug} records={records} direction={p.direction} label={displayName} boundLatex={boundLatex} limit={limit}/>
