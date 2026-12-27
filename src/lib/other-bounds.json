@@ -5374,6 +5374,34 @@
           }
         },
         {
+          "author": "Priyam Awasthi",
+          "handle": "priyam-awasthi-138",
+          "value": "138",
+          "display": "138",
+          "date": "2026-12-27T02:21:43Z",
+          "dateSource": "https://github.com/priyam-awasthi/diophantine-z-q-1965terms/commit/296a9061a923d655c1d15366871ebb5d78dbd7be",
+          "dateKind": "first-stated",
+          "url": "https://github.com/priyam-awasthi/diophantine-z-q-1965terms/blob/65b94d4f7c60391c906b1b37726b3c6451be1081/README.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "Gigabyte0x1337's 138-variable quartic, itself a reduction of Jose Brox's, is the base. This row keeps its variables and its degree and lowers the number of terms. The README describes the change as rational scalings, row additions and shears that can all be undone, and it leaves the input variable as it is. Degree 4, 1,965 nonzero terms (94 fewer), largest absolute coefficient of 341 bits (27 more), integer content 1. We recomputed the number of terms, the variables that occur, the degree and the largest coefficient from the public list. The construction inherits the arithmetic assumptions of its base, which this row does not check. The README says that Antigravity assisted. The time shown is the commit that first states this result.",
+          "authors": [
+            {
+              "name": "Priyam Awasthi",
+              "url": "https://github.com/priyam-awasthi"
+            }
+          ],
+          "proofScope": "An algebraic change of Gigabyte0x1337's quartic, with two Python checks in the repository, and no human review yet. We recomputed the counts with our own script and ran nothing from the repository. It inherits the arithmetic assumptions of its base. No Lean proof.",
+          "bound": "138\\text{ variables}",
+          "measures": {
+            "degree": "4",
+            "variables": "138",
+            "terms": "1965",
+            "coefficient": "<2^341"
+          }
+        },
+        {
           "author": "Jose Brox",
           "handle": "josebrox-229",
           "value": "229",
@@ -6129,7 +6157,7 @@
           "note": "Elliot Glazer's draft that fixes \\(A=149^{2\\cdot\\mathrm{BB}(2^{1000})+1}\\), from site issue 23. Its quartic is not ranked, because no program known to halt gives its coefficients."
         }
       ],
-      "bestHandle": "gigabyte0x1337-138",
+      "bestHandle": "priyam-awasthi-138",
       "rankBy": [
         "degree",
         "variables",
@@ -7561,6 +7589,28 @@
           ],
           "proofScope": "A changed parameter in Shao and Zhou's certificate, replayed in Python. We have not checked a Lean proof of this bound.",
           "bound": "c\\ge 0.40420058200518"
+        },
+        {
+          "author": "Priyam Awasthi",
+          "handle": "priyam-awasthi",
+          "value": "2807169/6944950",
+          "display": "0.40420291002814",
+          "date": "2026-12-27T03:11:34Z",
+          "dateSource": "https://github.com/priyam-awasthi/frankl-union-closed-opt10/commit/500392858305461edb9640ab82abe482a3d0d89a",
+          "dateKind": "first-stated",
+          "url": "https://github.com/priyam-awasthi/frankl-union-closed-opt10/tree/98c8e27763e9939fb359d6a0899876f6ddfd0c79",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Shao and Zhou's certificate with one parameter raised (\\(\\rho\\) from \\(0.000002\\) to \\(0.00001\\)) and its moment-bound bands tuned again (657 bands, not 637), which gives \\(2807169/6944950>0.40420291002814\\), about \\(2.3\\cdot10^{-6}\\) above their bound. The README says that the theorem and data fields of their certificate are unchanged, and that Antigravity assisted. It credits Devin J. Wright's row for the method of raising only this parameter. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Priyam Awasthi",
+              "url": "https://github.com/priyam-awasthi"
+            }
+          ],
+          "proofScope": "Shao and Zhou's certificate with changed parameters, with a Python replay in the repository, which we did not run. We have not checked a Lean proof of this bound.",
+          "bound": "c\\ge 0.40420291002814"
         }
       ],
       "repos": [
@@ -7575,7 +7625,7 @@
           "note": "A Lean statement of the conjecture and of Yu's bound in Mathlib terms."
         }
       ],
-      "bestHandle": "devin-wright"
+      "bestHandle": "priyam-awasthi"
     },
     {
       "family": "142",
