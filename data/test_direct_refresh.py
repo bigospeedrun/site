@@ -793,6 +793,28 @@ class RefreshTests(unittest.TestCase):
                 else:
                     with self.assertRaises(GitHubError):self.collector(api).collect()
 
+    def test_a_merged_source_repository_keeps_its_row(self):
+        # Verifier #94 and #104: darkhipo/subset-sum-mitm became BigO-Hunter/subset-sum, the old name answers 404, and the
+        # refresh of 2026-11-27 dropped both Lean Verified rows. The commit is read in the new repository and the row links
+        # it there; the submission, and so its final state and its snapshot, keeps the recorded address.
+        from direct_github import GitHubError
+        old='https://github.com/darkhipo/subset-sum-mitm';commit='fccd1159daf8e41f506844d4255bdebd0ccd94cc'
+        body=f'### Problem\n\nsubset-sum\n\n### Repository URL\n\n{old}\n\n### Commit SHA\n\n{commit}\n\n### Bound\n\n1/2'
+        api=DiscoveryAPI([dict(self.issue(104),body=body,user={'login':'darkhipo'})]);read=api.json
+        def json_(path,params=None):
+            if path.startswith('repos/darkhipo/'):raise GitHubError(404)
+            return read(path,params)
+        with patch.object(api,'json',side_effect=json_):claims=self.collector(api).collect()
+        claim=claims['direct-issue-104'];self.assertEqual(claim['submission']['repo_url'],old)
+        row,meta,files=r.row_for('direct-issue-104',claim,'2026-12-27T00:00:00Z')
+        self.assertEqual(row['source']['url'],'https://github.com/BigO-Hunter/subset-sum/tree/'+commit)
+        self.assertEqual((meta['source_url'],meta['repo']),(row['source']['url'],'BigO-Hunter/subset-sum'))
+        self.assertEqual(json.loads(files['sources/direct-issue-104-submission.json'])['submission']['repo_url'],old)
+        self.assertEqual(r.current_repo('https://github.com/darkhipo/snaky-nineteen'),'darkhipo/snaky-nineteen')
+        # A repository that is not in the list keeps its name, and its 404 still drops the submission.
+        other=DiscoveryAPI([dict(self.issue(104),body=body.replace('subset-sum-mitm','snaky-nineteen'),user={'login':'darkhipo'})])
+        with patch.object(other,'json',side_effect=json_):self.assertEqual(self.collector(other).collect(),{})
+
     def test_exact_claim_and_verified_rows_validate_against_real_schemas(self):
         from jsonschema import Draft202012Validator,FormatChecker
         claim=dict(route='issue',item=self.issue(),submission=d.parse_body(self.issue()['body']))

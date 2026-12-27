@@ -7,6 +7,7 @@ import otherBounds from '../../lib/other-bounds-data';
 import {receiptSlug, receiptView} from '../../lib/receipt';
 import {localTimeFallback} from '../../lib/freshness';
 import {math} from '../../lib/math';
+import {movedRepoUrl} from '../../lib/moved-repos';
 import {modelDisplayName, modelPath, isPrimaryModel} from '../../lib/navigation';
 // One page per proof check receipt that a Lean Verified row links to (its level link).
 export function getStaticPaths() {
@@ -37,6 +38,11 @@ export function getStaticPaths() {
   });
 }
 const {view, rows} = Astro.props;
+// A merged source repository: the links go to the new one, and the page also says the name that the check used.
+const movedPath = join(process.cwd(), 'src/data/moved-repos.json');
+const movedTo = movedRepoUrl(view.source.repo, existsSync(movedPath) ? JSON.parse(readFileSync(movedPath, 'utf8')).moved : {});
+const sourceRepo = movedTo ?? view.source.repo;
+const repoName = (url: string) => url.replace('https://github.com/', '');
 const commitUrl = (repo: string | undefined, commit: string | undefined) => repo && commit ? `${repo}/tree/${commit}` : undefined;
 const short = (hash: string) => hash.slice(0, 12);
 const axiomList = view.axioms.reported.length ? view.axioms.reported : view.axioms.allowed;
@@ -57,7 +63,7 @@ const early = view.nanoda === 'pending' || view.leanKernel === 'pending' || view
       {view.statement.sha256 && <> Its checksum is <code>{short(view.statement.sha256)}</code>.</>}{view.statement.commit && <> It comes from commit <code>{short(view.statement.commit)}</code> of the statement’s source repository.</>}
     </dd></>}
     {(view.source.repo || view.source.commit) && <><dt>The proof</dt><dd>
-      {view.source.repo && <>Source repository <a href={view.source.repo} target="_blank" rel="noopener">{view.source.repo.replace('https://github.com/', '')}</a></>}{view.source.commit && <> at commit {commitUrl(view.source.repo, view.source.commit) ? <a href={commitUrl(view.source.repo, view.source.commit)} target="_blank" rel="noopener"><code>{short(view.source.commit)}</code></a> : <code>{short(view.source.commit)}</code>}</>}{view.source.subdir && <>, folder <code>{view.source.subdir}</code></>}.
+      {view.source.repo && <>Source repository <a href={sourceRepo} target="_blank" rel="noopener">{repoName(sourceRepo!)}</a></>}{view.source.commit && <> at commit {commitUrl(sourceRepo, view.source.commit) ? <a href={commitUrl(sourceRepo, view.source.commit)} target="_blank" rel="noopener"><code>{short(view.source.commit)}</code></a> : <code>{short(view.source.commit)}</code>}</>}{view.source.subdir && <>, folder <code>{view.source.subdir}</code></>}.{movedTo && <> The check used the repository under its old name, {repoName(view.source.repo!)}. Its owner later merged it into this one, with the same commit.</>}
       {view.theorems.length > 0 && <> The theorem{view.theorems.length > 1 ? 's' : ''} checked: {view.theorems.map((name, i) => <>{i > 0 && ', '}<code>{name}</code></>)}.</>}
     </dd></>}
     <dt>{view.incore ? 'Lean’s comparator and the Lean kernel' : view.comparator ? 'Comparator and the Lean kernel' : 'The Lean kernel'}</dt><dd>

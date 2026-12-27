@@ -27,6 +27,15 @@ from refresh import is_silent_draft
 from direct_pr import PREFIX, archive_members, inspect_pr, validate_pr_result
 
 ROOT=Path(__file__).resolve().parent
+# Source repositories that their owner merged into another one and deleted, so GitHub does not redirect the old name (Lead,
+# 2026-12-27). An entry is added only after every pinned commit was found, with the same hash, in the new repository. The
+# refresh reads the commit there, and a row links it there. The submission and its receipt keep the recorded repo_url. Without
+# an entry the old name answers 404 and the row goes: verifier #94 and #104 left the Subset Sum board on 2026-11-27.
+MOVED_REPOS={old.lower():new for old,new in json.loads((ROOT/'moved-repos.json').read_text())['moved'].items()}
+def current_repo(repo_url):
+    """owner/name of the repository that has the source of a submission now."""
+    repo=repo_url.removeprefix('https://github.com/')
+    return MOVED_REPOS.get(repo.lower(),repo)
 # SLUGS (pr_record_binding.py): the boards whose direct results are rows of the board file.
 # Other bounds rows with a trusted verifier statement: a Lean Verified result (from the Lean checkpoint
 # on, as on the boards; a later nanoda rejection removes it) becomes a claim of the row in
@@ -261,7 +270,7 @@ class Importer:
         commits=[]
         for item in issues:
             if 'pull_request' in item or item['number'] in SMOKE_NUMBERS or not item.get('title','').startswith('[Lean submission]'):continue
-            try:sub=parse_body(item['body']);commits.append(('json',f'repos/{sub["repo_url"].removeprefix("https://github.com/")}/commits/{sub["commit"]}'))
+            try:sub=parse_body(item['body']);commits.append(('json',f'repos/{current_repo(sub["repo_url"])}/commits/{sub["commit"]}'))
             except Exception:continue
         self.prefetch(commits+[('json',PREFIX+f'pulls/{p["number"]}') for p in prs if p['number'] not in SMOKE_NUMBERS])
         for item in issues:
@@ -271,7 +280,7 @@ class Importer:
             if not item.get('title','').startswith('[Lean submission]'):continue
             try:
                 sub=parse_body(item['body'])
-                owner_repo=sub['repo_url'].removeprefix('https://github.com/')
+                owner_repo=current_repo(sub['repo_url'])
                 commit=self.fetched_json(f'repos/{owner_repo}/commits/{sub["commit"]}')
                 require(commit['sha']==sub['commit'],'Issue source pin mismatch')
                 claims['direct-issue-'+str(item['number'])]=dict(route='issue',item=item,submission=sub,closed=item.get('state')!='open',
@@ -406,7 +415,7 @@ class Importer:
         try:
             if claim['route']=='issue':
                 if PORT_DECLARATION.search(claim.get('commit_message') or ''):return True
-                sub=claim['submission'];repo=sub['repo_url'].removeprefix('https://github.com/');cache=repo+'@'+sub['commit']
+                sub=claim['submission'];repo=current_repo(sub['repo_url']);cache=repo+'@'+sub['commit']
                 if cache not in self.port_seen:
                     try:readme=base64.b64decode(self.api.json(f'repos/{repo}/readme',{'ref':sub['commit']}).get('content',''))
                     except GitHubError as error:
@@ -589,8 +598,9 @@ def row_for(key,claim,now,old=None,note=None):
     folder=(sub.get('source_subdir','')+'/' if sub.get('source_subdir') else '')
     # A receipt names the solution module it checked, so its file is in the commit. Without one nothing says that
     # Submission.lean exists (issue #89: a zip-only commit made the blob link a 404): link the commit tree.
-    source=(sub['repo_url']+'/blob/'+sub['commit']+'/'+folder+proof.get('source_file','Submission.lean') if proof
-            else sub['repo_url']+'/tree/'+sub['commit']+('/'+folder.rstrip('/') if folder else ''))
+    repo=current_repo(sub['repo_url']);repo_url='https://github.com/'+repo
+    source=(repo_url+'/blob/'+sub['commit']+'/'+folder+proof.get('source_file','Submission.lean') if proof
+            else repo_url+'/tree/'+sub['commit']+('/'+folder.rstrip('/') if folder else ''))
     snapshot=dict(route=route,number=item['number'],url=item['html_url'],submitter=login,created_at=item['created_at'],submission=sub)
     path='sources/'+key+'-submission.json';raw=json_bytes(snapshot)
     # A dft rate bound "sqrtloglog:C" or k bound "loglogpow:K[+]" is the open endpoint 1/2 with its third key (direct_import
@@ -604,7 +614,7 @@ def row_for(key,claim,now,old=None,note=None):
         upstream_status='merged' if route=='pull_request' and item.get('merged') else 'closed-unmerged' if route=='pull_request' and claim.get('closed') else 'open',
         upstream_status_at=item.get('merged_at') or item['created_at'],site_observed_at=old['site_observed_at'] if old else now,
         source=dict(kind='repo-artifact',url=source))
-    meta=dict(checked_at=now[:10],source_url=source,repo=sub['repo_url'].removeprefix('https://github.com/'),
+    meta=dict(checked_at=now[:10],source_url=source,repo=repo,
         site_badge=False,eligible_for_record=row['upstream_status']=='merged',proof_status=proof['reason'] if proof else claim.get('review_note','Submitted bound; independent verification has not passed.'),
         upstream_tier=tier,site_tier=tier,comparison_key=PROBLEMS[sub['problem']][0]+'/v1',
         publication_date=item['created_at'],publication_date_precision='date-time',publication_date_role='Submission opened',
@@ -746,7 +756,7 @@ def other_claims(claims,withdrawn,notes):
             leanNote='Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).',
             # The Other page links 'at commit <sha> of <repo URL>' (src/lib/source-links.ts): keep this form.
             proofScope='The verifier checked '+(row['scope'].format(scope_bound(sub['bound'],display)) if row.get('scope') else
-                'Race.bound : '+statement+' ('+scope_bound(str(a) if row.get('degree') else sub['bound'],display)+')')+' at commit '+sub['commit']+' of '+sub['repo_url']+'.',
+                'Race.bound : '+statement+' ('+scope_bound(str(a) if row.get('degree') else sub['bound'],display)+')')+' at commit '+sub['commit']+' of https://github.com/'+current_repo(sub['repo_url'])+'.',
             bound=row['bound'].format(value=shown),receiptPath=proof['receipt_path'],**({'refiledBy':refiled} if refiled else {})))
         # A reviewed upgrade (Lead, 2026-11-08, verifier #187: a port of S. Litsey's own 295 proof to the verifier's
         # toolchain): the result makes that hand claim of the row Lean Verified in place, not a second row (other-merge.ts).

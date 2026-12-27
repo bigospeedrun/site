@@ -18,7 +18,8 @@ const pending=new Map();
 // crocswap-certifications.json holds what CrocSwap main certifies (data/crocswap_cert.py; Human Verified on a CrocSwap PR row); bundles before 2026-10-30 have none.
 // method-notes.json holds the reviewed note on how a record is proved, by board and row id; bundles before 2026-10-23 have none.
 // maintainer-other.json holds the maintainer reruns of Other bounds claims (data/maintainer_import.py); bundles before 2026-11-05 have none.
-const names=['registry.json','submissions.json','chart-cross-check.json',...registry.problems.map(p=>p.data_file),...['prove2me.json','other-reviews.json','direct-other.json','method-notes.json','crocswap-certifications.json','maintainer-other.json'].filter(name=>existsSync(resolve(source,name)))];
+// moved-repos.json names the new repository of a source repository that its owner merged into another one; bundles before 2026-12-27 have none.
+const names=['registry.json','submissions.json','chart-cross-check.json',...registry.problems.map(p=>p.data_file),...['prove2me.json','other-reviews.json','direct-other.json','method-notes.json','crocswap-certifications.json','maintainer-other.json','moved-repos.json'].filter(name=>existsSync(resolve(source,name)))];
 // src/lib/prove2me-campaigns.ts lists the prove2.me campaigns that data/prove2me-trust.json reviews, by board
 // (the race slug, or other-<slug> for an Other bounds row). The pages link each race to its campaign. It is a
 // .ts file in src/lib because the site image copies only src/lib/*.ts, and the site server imports it.
