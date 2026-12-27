@@ -3437,6 +3437,28 @@
           ],
           "proofScope": "No Lean proof is supplied.",
           "bound": "\\gamma_L>0.1515"
+        },
+        {
+          "author": "Priyam Awasthi",
+          "handle": "priyam-awasthi",
+          "value": "0.1543337",
+          "display": "0.1543337",
+          "date": "2026-12-27T02:25:01Z",
+          "dateSource": "https://github.com/priyam-awasthi/haldane-gap-01543337/commit/0a6dc38bccef11222665956523332bbb5f5ad598",
+          "dateKind": "first-stated",
+          "url": "https://github.com/priyam-awasthi/haldane-gap-01543337/blob/dc681fd1bd01a0c51fee8a2404c35871949365a4/README.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "The README names amachino's refinement as the base: its theorem, its spatial-transfer premises and its bounds for the lengths \\(24\\le L\\le62\\). New, by the README: a table of 36 exact integer traces at \\(\\beta=13\\), with the filters and the 140 moment polynomials built from it, which covers every length from 63 on. The README says that Antigravity assisted. An earlier \\(\\beta=13\\) certificate, by another author, was retracted because its checker overwrote computed inputs with smaller values chosen by hand (see Relevant repos). The author says that this checker replaces no computed value. We read the checker and found no such replacement. The time shown is the commit that first states this bound.",
+          "authors": [
+            {
+              "name": "Priyam Awasthi",
+              "url": "https://github.com/priyam-awasthi"
+            }
+          ],
+          "proofScope": "An exact-arithmetic Python certificate in the repository, with no human review yet. We read the checker as text and did not run it or recompute the trace table. It assumes the same OpenAI spatial-transfer premises as amachino's row. No Lean proof.",
+          "bound": "\\gamma_L>0.1543337"
         }
       ],
       "repos": [
@@ -3451,7 +3473,7 @@
           "note": "Its 0.1542 certificate of November 3, 2026 was retracted by the same account on November 5, 2026. CORRECTION.md says that the shipped checker overwrote the recurrence-computed inputs i, j, r and q with smaller values chosen by hand, so the certificate is invalid for 0.1542 and does not support an improvement over the listed 0.1515. It reports that the checker passes without the overrides at 0.06743. The link goes to CORRECTION.md at commit 2242ec3e. The repository now lives at BigO-Hunter/haldane-gap-beta13."
         }
       ],
-      "bestHandle": "amachino"
+      "bestHandle": "priyam-awasthi"
     },
     {
       "slug": "binary-polynomial-multiplication",
