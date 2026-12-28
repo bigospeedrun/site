@@ -420,6 +420,47 @@
       "source_commit": "1e58f6760e647f114049f8458406b17bcf9c6fea"
     },
     {
+      "id": "direct-issue-104",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "attained",
+      "tier": "verified",
+      "submitted_at": "2026-11-02T07:24:11Z",
+      "spec_version": "1",
+      "title": "darkhipo direct subset-sum submission",
+      "authors": [
+        {
+          "name": "darkhipo",
+          "url": "https://github.com/darkhipo"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/104",
+      "source_commit": "fccd1159daf8e41f506844d4255bdebd0ccd94cc",
+      "artifact": {
+        "path": "sources/direct-issue-104-submission.json",
+        "sha256": "743bce15cd623fb624d3171c4de040f5435257fbd92590342fd79526c080dbad"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/104",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-11-02T07:24:11Z",
+      "site_observed_at": "2026-12-28T01:21:07Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/BigO-Hunter/subset-sum/blob/fccd1159daf8e41f506844d4255bdebd0ccd94cc/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-11-02T17:28:46.779135Z",
+        "receipt_path": "sources/direct-issue-104-41489680877-1.json"
+      }
+    },
+    {
       "id": "direct-issue-226",
       "kind": "improvement",
       "score": "9999/20000",
@@ -782,6 +823,47 @@
         "checked_at": "2026-12-26T12:08:05.777614Z",
         "receipt_path": "sources/direct-issue-435-51937948074-1.json"
       }
+    },
+    {
+      "id": "direct-issue-94",
+      "kind": "improvement",
+      "score": "3/4",
+      "score_relation": "attained",
+      "tier": "verified",
+      "submitted_at": "2026-11-01T19:08:37Z",
+      "spec_version": "1",
+      "title": "darkhipo direct subset-sum submission",
+      "authors": [
+        {
+          "name": "darkhipo",
+          "url": "https://github.com/darkhipo"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/94",
+      "source_commit": "8b105f01848fc0e370abfa3a23ed5c3de463f321",
+      "artifact": {
+        "path": "sources/direct-issue-94-submission.json",
+        "sha256": "bce09a4e2226082da642b276faf1e0ba7985fb9cb94dd1a6abb90563534c4702"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/94",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-11-01T19:08:37Z",
+      "site_observed_at": "2026-12-28T01:21:07Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/BigO-Hunter/subset-sum/blob/8b105f01848fc0e370abfa3a23ed5c3de463f321/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-11-02T05:25:44.130535Z",
+        "receipt_path": "sources/direct-issue-94-41393097953-1.json"
+      }
     }
   ],
   "record_metadata": {
@@ -981,6 +1063,25 @@
       "credits": "Yilin Liu (icekylinx). The paper takes its random-phase checksums and alias subtraction from OpenAI's Subset Sum paper and its phase trace from the author's own draft of November 2026, and develops the sparse-mask ideas of Annanay Kapila and Jennifer Voitle. The paper says that the author used OpenAI's GPT-6.3 Astra to develop and review the proofs. Hexagon labels the text primarily AI-generated, and says that no part of it has been checked and understood by a human.",
       "credit_note": "Agent-assisted: Yilin Liu, with GPT-6.3 Astra, which the paper credits with developing and reviewing the proofs. Hexagon labels the text primarily AI-generated, with no part checked and understood by a human. Published 2026-12-17. The exponent falls to 0.48238, from the 0.48757457 of Mathing Lab 61: the algorithm counts the solutions modulo a random prime, then subtracts those whose integer sum is not the target."
     },
+    "direct-issue-104": {
+      "checked_at": "2026-12-28",
+      "source_url": "https://github.com/BigO-Hunter/subset-sum/blob/fccd1159daf8e41f506844d4255bdebd0ccd94cc/Submission.lean",
+      "repo": "BigO-Hunter/subset-sum",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-11-02T07:24:11Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/104",
+      "direct_submission": true,
+      "route": "issue",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/41489680877",
+      "verification": "passed"
+    },
     "direct-issue-226": {
       "checked_at": "2026-12-28",
       "source_url": "https://github.com/pompompur-in/subset-sum-lean/blob/a7c2c63e3f3017e8f011d6f061f93adc6bffd947/Submission.lean",
@@ -1140,7 +1241,26 @@
       "route": "issue",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51937948074",
       "verification": "passed"
+    },
+    "direct-issue-94": {
+      "checked_at": "2026-12-28",
+      "source_url": "https://github.com/BigO-Hunter/subset-sum/blob/8b105f01848fc0e370abfa3a23ed5c3de463f321/Submission.lean",
+      "repo": "BigO-Hunter/subset-sum",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-11-01T19:08:37Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/94",
+      "direct_submission": true,
+      "route": "issue",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/41393097953",
+      "verification": "passed"
     }
   },
-  "updated_at": "2026-12-28T00:23:34Z"
+  "updated_at": "2026-12-28T01:21:07Z"
 }
