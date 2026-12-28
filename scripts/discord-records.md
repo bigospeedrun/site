@@ -13,7 +13,8 @@ Digits of a bound in a message (Lead, 2026-10-24 and 2026-11-02), scientific sav
   3.1278099e-3, not 0.00312. When rows agree for 20 or more digits the board is pinned at the cap, and the post shows only the digits
   that separate it from the row it beats (at least 3 significant digits), so it does not show 20 digits.
 - All other Big O boards (exponents) and the Lean Verified posts of Other bounds: a short post. At least 3 decimal
-  places, and more places only while the post would show the same value as the row it beats, up to the table cap.
+  places (4 on a Big O board where lower is better: APSP 2.8533, not 2.854, after a row of 2.8543), and more places only
+  while the post would show the same value as the row it beats, up to the table cap.
   The value is rounded toward the weaker bound (up on a lower-is-better board, down on a higher-is-better one), so
   a post never claims more than the score. It can show fewer digits than the site table (1.9203 for a table value of 1.920279).
 Event keys retain exact fractions. Strict endpoints and matrix exponents

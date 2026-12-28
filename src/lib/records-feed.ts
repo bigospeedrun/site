@@ -121,7 +121,8 @@ export function directedDecimal(score:string,up:boolean,{sig,places}:{sig?:numbe
  if(text.length<=shift)text='0'.repeat(shift-text.length+1)+text;
  return (text.slice(0,text.length-shift)+'.'+text.slice(text.length-shift)).replace(/0+$/,'').replace(/\.$/,'');
 }
-// The bound text of a post on a Big O board: at least 3 digits, and more while the new bound would look equal to
+// The bound text of a post on a Big O board: at least 3 digits (at least 4 decimal places of an exponent where lower is better:
+// Lead, 2026-12-27, APSP 2.85320838 after 2.8543 would post as 2.854), and more while the new bound would look equal to
 // ANY other score of the board, up to the site's table cap (displayDigits.table), so rows that agree beyond the cap
 // still show the same value. The site tables keep their board precision. Comparing only with the best other row
 // failed on #225 (Lead, 2026-11-26): 9999/20000 was kept apart from 0.4875755 at 3 places and posted as 0.5, the
@@ -138,7 +139,7 @@ export function postBound(board:FeedBoard,record:FeedRecord,minDigits=3):string 
  const same=(a:string,b:string)=>{const [an,ad='1']=a.split('/'),[bn,bd='1']=b.split('/');return BigInt(an)*BigInt(bd)===BigInt(bn)*BigInt(ad);};
  const others=board.records.filter(r=>!same(r.score,record.score));
  const shown=(score:string,digits:number)=>directedDecimal(score,up,kappa?{sig:digits}:{places:digits});
- let digits=Math.min(minDigits,displayDigits.table);
+ let digits=Math.min(up?Math.max(minDigits,4):minDigits,displayDigits.table);
  // A saving shows the digits of the site's table (Lead, 2026-11-02, after DFT posts of 0.00302 and 0.00312 for the
  // site's 3.0201659e-3 and 3.1278099e-3): boundPrecision, the fewest digits that keep every score of the board apart.
  // The site rounds a saving down too. When the board is pinned at the cap (old rows that agree for 20+ digits, #5270)

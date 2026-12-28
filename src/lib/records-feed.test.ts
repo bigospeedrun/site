@@ -678,3 +678,14 @@ test('a post keeps its bound apart from every other score of the board; rows wit
  const same={...board,records:[...rows,s('strict','9999/20000','Claimed','strict-upper-bound'),s('refile','19998/40000')]};
  assert.equal(postBound(same,rows[3]),'O(2^(0.49995n))');
 });
+// Lead, 2026-12-27 (verifier #444): APSP 2.85320838 posted as 2.854 beside the 2.8543 row it beats, almost the whole gain lost.
+test('an exponent where lower is better posts at least 4 decimal places, rounded up',()=>{
+ const row=(id:string,score:string):FeedRecord=>({id,evidence:'Claimed',score,relation:'attained',authors:['A'],bound:plainBound('apsp',score)});
+ const board=(slug:string,...scores:string[]):FeedBoard=>({slug,name:slug,url:'https://bigospeedrun.com/'+slug,leader:'r0',direction:'lower',table:'big-o',records:scores.map((s,i)=>row('r'+i,s))});
+ const shown=(b:FeedBoard)=>postBound(b,b.records[0]);
+ assert.equal(shown(board('apsp','285320838/100000000','28543/10000','3')),'O(n^2.8533)');
+ // More places while two rows would show the same value; no padding of a short exact exponent.
+ assert.equal(shown(board('apsp','285320838/100000000','285324/100000')),'O(n^2.85321)');
+ assert.equal(shown(board('apsp','14/5','3')),'O(n^2.8)');
+ assert.equal(shown(board('subset-sum','49405/100000','1/2')),'O(2^(0.4941n))');
+});
