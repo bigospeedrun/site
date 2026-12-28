@@ -2,7 +2,7 @@ import copy
 import json
 from pathlib import Path
 import unittest
-from direct_import import canonical, sha
+from direct_import import canonical, reviewed_profile, sha
 from pr_record_binding import apply_bindings, active, active_issue, active_pair, paired_issue, pair_results
 from direct_refresh import Importer, NO_VERDICT, prepare, verification_state
 
@@ -243,6 +243,13 @@ class ReviewedPairTests(unittest.TestCase):
     def test_the_live_pairs_are_active_and_name_one_pr_each(self):
         pairs=json.loads((ROOT/'direct-trust.json').read_text())['reviewed_pr_issue_pairs']
         self.assertTrue(all(active_pair(p) for p in pairs));self.assertEqual(len({p['pr_number'] for p in pairs}),len(pairs))
+
+    def test_each_live_pair_has_its_pin_for_the_check_chain(self):
+        # The pin stays for as long as the row is on the site: without it the importer refuses the issue's receipt.
+        trust=json.loads((ROOT/'direct-trust.json').read_text());self.assertTrue(trust['reviewed_pr_issue_pairs'])
+        for pair in trust['reviewed_pr_issue_pairs']:
+            profile=reviewed_profile(trust,dict(problem=pair['problem'],repo_url='https://github.com/'+pair['issue_repo'],commit=pair['commit']))
+            self.assertEqual((profile['runner'],profile['source_subdir']),('github-chain',pair['source_subdir']))
 
     def test_a_pending_issue_gives_no_row_and_leaves_the_pr_row(self):
         row,meta,_=self.one()
