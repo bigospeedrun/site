@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from direct_import import canonical, sha
 from pr_record_binding import apply_bindings, active, active_issue, active_pair, paired_issue, pair_results
-from direct_refresh import NO_VERDICT, prepare, verification_state
+from direct_refresh import Importer, NO_VERDICT, prepare, verification_state
 
 ROOT=Path(__file__).resolve().parent
 
@@ -325,6 +325,32 @@ class ReviewedPairTests(unittest.TestCase):
             self.claims['direct-pr-99']['submission'][key]=value;separate('PR '+key);restore()
         del self.claims['direct-pr-99'];separate('no PR row')
         self.assertEqual([r['id'] for r in self.board()[0]],['direct-issue-900'])
+
+    def test_the_newest_pass_wins_and_the_receipt_of_the_pr_itself_stays(self):
+        self.claims['direct-issue-901']=self.issue(901)
+        for newest in (900,901):
+            for number in (900,901):self.claims[f'direct-issue-{number}']['verification']=self.proof(number,'05' if number==newest else '04')
+            with self.subTest(newest=newest):self.assertEqual(self.one()[1]['receipt_url'][-3:],str(newest))
+        self.pr['verification']=self.proof(99,'01')
+        self.assertEqual(self.one()[1]['receipt_url'][-3:],'/99')
+
+    def test_the_end_of_a_paired_issue_is_never_dropped_by_the_importer(self):
+        # Reviewer, 2026-12-28: without a pair verify() drops an issue that closed without a pass or that the bot reported
+        # as Not verified; with one the PR's row must show that end (pair_results), so the claim stays.
+        class API:
+            def pages(self,*args,**kwargs):return []
+        def kept(decision,closed,not_verified):
+            importer=Importer(API(),ROOT);importer.config=self.config;importer.holds={}
+            importer.not_verified=lambda claim:not_verified;importer.claimed_only=lambda claim:False
+            self.states={};self.claims['direct-issue-900']['closed']=closed
+            if decision:self.end('direct-issue-900',decision)
+            claims=importer.verify(copy.deepcopy(self.claims),dict(final_states=self.states))
+            return sorted(claims),any('direct-issue-900: paired with direct-pr-99' in n and (decision or 'none yet') in n for n in importer.notes)
+        ends=[(None,False,False),('timeout',False,True),('pending',True,True),('blocked',True,False)]
+        for end in ends:
+            with self.subTest(end=end):self.assertEqual(kept(*end),(['direct-issue-900','direct-pr-99'],True))
+        self.config['reviewed_pr_issue_pairs']=[]
+        self.assertEqual([len(kept(*end)[0]) for end in ends],[2,2,1,1])
 
     def test_repeat_is_stable_and_the_claims_stay_as_read(self):
         self.claims['direct-issue-900']['verification']=self.proof(900);before=copy.deepcopy(self.claims)
