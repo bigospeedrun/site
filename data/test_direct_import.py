@@ -712,6 +712,48 @@ class DirectImportTests(unittest.TestCase):
         self.trust[self.revision]['profiles']['dft']['runner']='github-chain'
         self.env['receipt']['profile']['runner']='github-chain'
 
+    def test_a_pinned_source_is_held_to_its_pinned_profile(self):
+        # Task 752c443d (verifier #444, Lead 2026-12-27): one reviewed source of the issue route runs on a check chain with
+        # another tools file. Its receipt matches only with the same pin in the trust file; nothing else changes.
+        repo,commit='https://github.com/chafreaky/wht-power-saving-lean','837dc3130adc79f7b7ab4ddd56c15576bbd766b0'
+        execution={'runner':'github-chain','tools_file':'profiles/tools-chain-v4.33.1.json','lake_workers_start':1,
+                   'chain':{'max_build_jobs':4,'max_check_jobs':6,'max_hours':30,'segment_parts':0},'source_subdir':'submissions/apsp/me-x'}
+        pin={'problem':'apsp','repo_url':repo,'commit':commit,'execution':execution}
+        trust=self.trust[self.revision]
+        self.configure('apsp','11/4')
+        board=copy.deepcopy(trust['profiles']['apsp'])
+        normal=copy.deepcopy(self.env)
+        self.assertEqual(self.check(env=normal)['decision'],'lean-verified')
+        chain=copy.deepcopy(self.env)
+        chain['receipt']['profile'].update(copy.deepcopy(execution))
+        chain['receipt']['kernels']['nanoda']={'status':'incomplete','reason':'not_run_chain'}
+        for t in chain['receipt']['theorems'].values():t['nanoda_kernel']='incomplete'
+        with self.assertRaisesRegex(gate.Rejected,'Trusted profile mismatch'):self.check(env=chain)  # no pin: refused
+        trust['pinned_profiles']=[pin]
+        self.assertEqual(self.check(env=chain)['decision'],'lean-verified')
+        self.assertEqual(trust['profiles']['apsp'],board)
+        with self.assertRaisesRegex(gate.Rejected,'Trusted profile mismatch'):self.check(env=normal)  # the pinned source runs only on the chain
+        for change in [{'tools_file':'profiles/anthropic-tools.json'},{'source_subdir':'submissions/apsp/other'},{'lean_toolchain':'leanprover/lean4:v4.34.1'},
+                       {'challenge_sha256':'0'*64},{'runner':'github-split'}]:
+            env=copy.deepcopy(chain);env['receipt']['profile'].update(change)
+            with self.subTest(receipt=change),self.assertRaises(gate.Rejected):self.check(env=env)
+        # Another source, or another problem, is not the pinned one: its board's profile applies.
+        for change in [{'commit':'b'*40},{'repo_url':repo+'-2'},{'problem':'3sum'}]:
+            trust['pinned_profiles']=[dict(pin,**change)]
+            with self.subTest(pin=change):
+                self.assertEqual(self.check(env=normal)['decision'],'lean-verified')
+                with self.assertRaises(gate.Rejected):self.check(env=chain)
+        # A pin cannot change the statement, and it never applies to a pull request or an entrypoint.
+        for bad in [dict(execution,challenge_sha256='0'*64),dict(execution,runner='github'),{'runner':'github-chain'},None,
+                    dict(execution,source_subdir='submissions/3sum/x')]:
+            trust['pinned_profiles']=[dict(pin,execution=bad)]
+            with self.subTest(execution=bad),self.assertRaisesRegex(gate.Rejected,'Invalid pinned profile'):self.check(env=chain)
+        trust['pinned_profiles']=[pin,pin]
+        with self.assertRaisesRegex(gate.Rejected,'Two pinned'):self.check(env=chain)
+        trust['pinned_profiles']=[pin]
+        sub=dict(self.env['submission'],source_subdir='submissions/apsp/me-x')
+        self.assertEqual(gate.reviewed_profile(trust,sub),board)
+
     def test_a_chain_stop_is_no_verdict_only_in_a_chain(self):
         # Lead, 2026-11-14 (verifier task b1457f08): a chain that stops before a verdict is no verdict. The two caps are a
         # timeout; a verifier problem (Reviewer, 2026-11-14: coverage, no segment record or receipt, no export record) is

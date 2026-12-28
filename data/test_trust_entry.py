@@ -95,6 +95,18 @@ class TrustEntryTests(unittest.TestCase):
         self.assertEqual(self.run_tool(self.commit1, '--write')[0], 0)
         self.assertEqual(text, self.trust_path.read_text())
 
+    def test_a_pinned_source_of_the_verifier_is_reported(self):
+        # Task 752c443d: the importer refuses the chain receipt of a source that the trust file does not pin with the same keys.
+        self.assertNotIn('pinned', self.run_tool(self.commit1)[1])  # a verifier before profiles/pinned.json
+        pin = {'problem': 'apsp', 'repo_url': 'https://github.com/a/b', 'commit': 'a' * 40, 'execution': {'runner': 'github-chain'}}
+        second = self.commit({'profiles/pinned.json': json.dumps([pin])}, 'two')
+        for ours, text in [(None, 'not in the trust file'), ([dict(pin, execution={})], 'DIFFERS'), ([pin], 'aaaaaaa: equal')]:
+            with self.subTest(ours=ours):
+                if ours is not None:
+                    self.trust['pinned_profiles'] = ours
+                self.save()
+                self.assertIn(text, next(l for l in self.run_tool(second)[1].splitlines() if l.startswith('pinned apsp https://github.com/a/b@')))
+
     def test_an_existing_entry_that_differs_is_never_changed(self):
         self.trust['previous_controller_blobs'][self.commit1] = {'x.py': {'sha': '3' * 40, 'mode': '100644'}}
         self.save()

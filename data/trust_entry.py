@@ -118,6 +118,20 @@ def profile_differences(trust, clone, commit):
             [n for n in theirs if n not in trust['profiles']], [n for n in trust['profiles'] if n not in theirs])
 
 
+def pinned_lines(trust, clone, commit):
+    """One line per pinned source of the verifier (profiles/pinned.json, task 752c443d): equal, differs, or not in the trust
+    file. The importer refuses a chain receipt of a source that is not pinned here with the same keys (direct_import.reviewed_profile),
+    so only a smoke source (test_only, never imported) may be absent. It prints only: a pin is added by hand, reviewed."""
+    if not git(clone, 'ls-tree', commit, '--', 'profiles/pinned.json'):
+        return []
+    ours, lines = trust.get('pinned_profiles', []), []
+    for pin in json.loads(git(clone, 'show', f'{commit}:profiles/pinned.json')):
+        same = [p for p in ours if all(p[k] == pin[k] for k in ('problem', 'repo_url', 'commit'))]
+        state = 'equal' if same == [pin] else 'DIFFERS' if same else 'not in the trust file (right only for a smoke: its receipts are refused)'
+        lines.append(f"pinned {pin['problem']} {pin['repo_url']}@{pin['commit'][:7]}: {state}")
+    return lines
+
+
 def compare(trust, clone, commit, names):
     """(entry, state, parent, profile states): state is none, equal or differs."""
     entry = blob_set(clone, commit)
@@ -186,6 +200,8 @@ def main(argv=None, trust_path=TRUST):
             warning = statement_warning(trust, name, theirs, Path(trust_path).parent / 'direct-fixtures') if state_of == 'differs' else None
             if warning:
                 print(warning)
+        for line in pinned_lines(trust, args.clone, commit):
+            print(line)
         if not args.write:
             differ = profile_differences(trust, args.clone, commit)[0]
             if differ:

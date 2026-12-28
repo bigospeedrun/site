@@ -582,8 +582,7 @@ def validate_result(archive, issue, run, artifact, trusted_revisions, *, receipt
     require(env.get('problem_id') == PROBLEMS[submission['problem']][0] and env.get('score_relation') == 'attained', 'Envelope model/relation mismatch')
     require(env.get('source_published_at') is None, 'Publication date needs independent review')
     require(env.get('workflow_conclusion') in (None, run.get('conclusion')) if early else env.get('workflow_conclusion') is None, 'Workflow conclusion mismatch')
-    key = submission.get('entrypoint', submission['problem'])
-    profile = trust['profiles'][key]
+    profile = reviewed_profile(trust, submission)
     base = trust['statements'][profile['challenge_file']]
     require(env.get('model_revision') == profile['upstream_commit'] and env.get('model_sha256') == profile['challenge_sha256'], 'Envelope model pin mismatch')
     require(env.get('theorem_names') == profile['theorem_names'], 'Envelope targets mismatch')
@@ -757,6 +756,30 @@ def same_profile(actual, reviewed):
     strip = lambda p: {k: v for k, v in p.items() if k not in EXECUTION_KEYS}
     return strip(actual) == strip(reviewed)
 
+# A pinned source (trust 'pinned_profiles', the verifier's profiles/pinned.json; task 752c443d, verifier #444, Lead 2026-12-27):
+# one reviewed issue-route source, by problem, repository and full commit, that the verifier runs on a check chain with
+# another tools file than its board. The pin changes only these keys, all about how the check runs, and optionally
+# source_subdir, the folder of the proof in a fork of the verifier (submissions/<problem>/<name>). The statement, targets,
+# toolchain and manifest stay those of the board's profile. Every other submission is held to its board's profile as before.
+PINNED_KEYS = {'runner', 'tools_file', 'lake_workers_start', 'chain'}
+
+def reviewed_profile(trust, submission):
+    key = 'dft233' if submission.get('entrypoint') == 'dft233' else submission['problem']
+    require(key in trust['profiles'], 'Unreviewed challenge profile')
+    profile = trust['profiles'][key]
+    if 'entrypoint' in submission or 'source_subdir' in submission:
+        return profile  # Never for a pull request or another entrypoint, as the verifier's pinned_execution.
+    found = [pin for pin in trust.get('pinned_profiles', [])
+             if all(pin.get(k) == submission[k] for k in ('problem', 'repo_url', 'commit'))]
+    require(len(found) <= 1, 'Two pinned profiles for one source')
+    if not found:
+        return profile
+    execution = found[0].get('execution')
+    require(isinstance(execution, dict) and set(execution) - {'source_subdir'} == PINNED_KEYS and execution['runner'] == 'github-chain'
+            and ('source_subdir' not in execution or re.fullmatch(rf"submissions/{re.escape(submission['problem'])}/[a-z0-9][a-z0-9-]{{0,79}}",
+                                                                  str(execution['source_subdir']))), 'Invalid pinned profile')
+    return {**profile, **execution}
+
 def expected_request(submission, profile):
     expected = dict(direct_submission=submission, repo_url=submission['repo_url'], commit=submission['commit'], challenge_file=profile['challenge_file'], theorem_names=','.join(profile['theorem_names']), lean_toolchain=profile['lean_toolchain'])
     if 'source_subdir' in submission:
@@ -768,9 +791,7 @@ def validate_proof(submission, receipt, trust, revision, run_url, allow_timeout=
     'timeout' instead of a rejection, one whose check chain stopped for a verifier problem (chain_stopped) the decision
     'chain', and one whose setup failed before any check (setup_failed) the decision 'setup'.
     The request, provenance and statement bindings apply as always; before prepare, only the provenance exists."""
-    key = 'dft233' if submission.get('entrypoint') == 'dft233' else submission['problem']
-    require(key in trust['profiles'], 'Unreviewed challenge profile')
-    profile = trust['profiles'][key]
+    profile = reviewed_profile(trust, submission)
     base = trust['statements'][profile['challenge_file']]
     require(sha(base) == profile['challenge_sha256'], 'Trusted statement bytes mismatch')
     if allow_timeout and setup_failed(receipt):
