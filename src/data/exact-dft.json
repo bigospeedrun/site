@@ -2888,6 +2888,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/398",
       "direct_submission": true,
       "route": "pull_request",
+      "credit_note": "Halit Ziya KARTAL's v10, after v9 (PR 367, refiled as issue 397). Our verifier checked its Lean bound Race.bound: one DFT program for every length, work \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^{1+\\varepsilon})\\). The author's own form, which the Lean proof also covers: \\(O\\left(n\\sqrt{\\log n}\\cdot\\log^{\\circ 2}n\\cdot\\left(\\log^{\\circ 3}n\\right)^{\\displaystyle\\sum_{m=4}^{\\infty}\\log^{\\circ m}(n)}\\right)\\), with logs base 2 and a sum that runs only while the logs are positive.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50274400317",
       "verification": "passed"
     },
@@ -2947,6 +2948,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/440",
       "direct_submission": true,
       "route": "pull_request",
+      "credit_note": "Halit Ziya KARTAL's v11, which the author calls a corrected version of v10 (PR 398). The author's own form: \\(O\\left(n\\sqrt{\\log n}\\cdot\\log^{\\circ 2}n\\cdot\\left(\\log^{\\circ 3}n\\right)^{\\displaystyle\\sum_{m=4}^{\\infty}\\log^{\\circ m}(n)}\\right)\\), with logs base 2 and a sum that runs only while the logs are positive. Our verifier has not run this version, because its race bound ties with PR 398, which is Lean Verified.",
       "verification": "pending"
     },
     "direct-pr-450": {
@@ -3010,5 +3012,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-28T18:21:52Z"
+  "updated_at": "2026-12-28T20:20:15Z"
 }
