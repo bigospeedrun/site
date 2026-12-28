@@ -7,7 +7,9 @@
 // so the site would fall back to the login (checked 2026-12-16).
 // rasmusrahbekoestergaard-new: his 3SUM.md and prove2.me (the block sensitivity row) name him Rasmus Østergaard; the
 // GitHub profile has no name, so verifier #408 showed and posted the login (Lead decision 2026-12-19: same name on both boards).
-export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jv1000: 'Jennifer Voitle',
+// josephbebel: verifier PR #444 says "Submitted by Joseph Bebel (GitHub josephbebel)" and the quasi-Riemann row has that name; the
+// GitHub profile has no name.
+export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', josephbebel: 'Joseph Bebel', jv1000: 'Jennifer Voitle',
  'rasmusrahbekoestergaard-new': 'Rasmus Østergaard', slitsey: 'S. Litsey'};
 
 // A GitHub profile name with no letter or digit (for example "-" or "...") is not a name: use the login.
