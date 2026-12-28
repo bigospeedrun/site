@@ -1904,6 +1904,49 @@
       }
     },
     {
+      "id": "direct-pr-450",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "strict-upper-bound",
+      "k_exponent": "1/2",
+      "k_relation": "endpoint",
+      "tier": "verified",
+      "submitted_at": "2026-12-28T17:34:07Z",
+      "spec_version": "1",
+      "title": "HalitZiyaKARTAL direct dft submission",
+      "authors": [
+        {
+          "name": "HalitZiyaKARTAL",
+          "url": "https://github.com/HalitZiyaKARTAL"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/pull/450",
+      "source_commit": "226a6fe96cf2a5bc57a755bbc03f206f80422ecc",
+      "artifact": {
+        "path": "sources/direct-pr-450-submission.json",
+        "sha256": "912bdec97a2e33696c070cb94cf0d43cac5fd2758f1d6e0c5c13ce0514c0301a"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/pull/450",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "merged",
+      "upstream_status_at": "2026-12-28T17:59:59Z",
+      "site_observed_at": "2026-12-28T18:21:52Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bigospeedrun/verifier/blob/226a6fe96cf2a5bc57a755bbc03f206f80422ecc/submissions/dft/halitziyakartal-logception3/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-28T18:00:22.841041Z",
+        "receipt_path": "sources/direct-pr-450-52350966431-1-final.json"
+      }
+    },
+    {
       "id": "direct-pr-90",
       "kind": "improvement",
       "score": "30201659/10000000000",
@@ -2906,6 +2949,26 @@
       "route": "pull_request",
       "verification": "pending"
     },
+    "direct-pr-450": {
+      "checked_at": "2026-12-28",
+      "source_url": "https://github.com/bigospeedrun/verifier/blob/226a6fe96cf2a5bc57a755bbc03f206f80422ecc/submissions/dft/halitziyakartal-logception3/Submission.lean",
+      "repo": "bigospeedrun/verifier",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
+      "comparison_key": "exact-dft/uniform-exact-arithmetic/v1",
+      "publication_date": "2026-12-28T17:34:07Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/450",
+      "direct_submission": true,
+      "route": "pull_request",
+      "credit_note": "Halit Ziya KARTAL states that this result uses ideas of Joseph Bebel and Max Petersen to a degree, and thanks both for their ideas and for their coordination.",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52350966431",
+      "verification": "passed"
+    },
     "direct-pr-90": {
       "checked_at": "2026-12-28",
       "source_url": "https://github.com/bigospeedrun/verifier/blob/3ec9ac7ba29d72991eaa07b4c2b46b1a4adcaa2a/submissions/dft/zeph1912-rank-moment-refinement/Submission.lean",
@@ -2947,5 +3010,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-28T00:23:34Z"
+  "updated_at": "2026-12-28T18:21:52Z"
 }

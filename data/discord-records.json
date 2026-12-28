@@ -5817,7 +5817,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-pr-398",
+        "leader": "direct-pr-450",
         "direction": "higher",
         "records": [
           {
@@ -6265,6 +6265,18 @@
               "state": "pending",
               "since": "2026-12-27T08:44:14Z"
             }
+          },
+          {
+            "id": "direct-pr-450",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Halit Ziya KARTAL"
+            ],
+            "bound": "O(n sqrt(log n) (log log n)^(1/2 + epsilon))",
+            "kExponent": "1/2",
+            "kRelation": "endpoint"
           },
           {
             "id": "direct-pr-90",
@@ -12727,7 +12739,8 @@
     "[\"3sum\",\"direct-issue-447\",\"909393302039/500000000000\",\"attained\"]:record",
     "[\"3sum\",\"direct-issue-447\",\"909393302039/500000000000\",\"attained\"]:lean",
     "[\"3sum\",\"direct-issue-449\",\"7974489131151716345034029871436901732603/4384527467365880431261854666467862700385\",\"attained\"]:record",
-    "[\"3sum\",\"direct-issue-449\",\"7974489131151716345034029871436901732603/4384527467365880431261854666467862700385\",\"attained\"]:lean"
+    "[\"3sum\",\"direct-issue-449\",\"7974489131151716345034029871436901732603/4384527467365880431261854666467862700385\",\"attained\"]:lean",
+    "[\"exact-dft\",\"direct-pr-450\",\"1/2\",\"strict-upper-bound\",\"k endpoint 1/2\"]:lean"
   ],
   "deferred": [
     {
