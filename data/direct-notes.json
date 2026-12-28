@@ -1546,6 +1546,12 @@
         }
       }
     },
+    "direct-pr-398": {
+      "text": "Halit Ziya KARTAL's v10, after v9 (PR 367, refiled as issue 397). Our verifier checked its Lean bound Race.bound: one DFT program for every length, work \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^{1+\\varepsilon})\\). The author's own form, which the Lean proof also covers: \\(O\\left(n\\sqrt{\\log n}\\cdot\\log^{\\circ 2}n\\cdot\\left(\\log^{\\circ 3}n\\right)^{\\displaystyle\\sum_{m=4}^{\\infty}\\log^{\\circ m}(n)}\\right)\\), with logs base 2 and a sum that runs only while the logs are positive."
+    },
+    "direct-pr-440": {
+      "text": "Halit Ziya KARTAL's v11, which the author calls a corrected version of v10 (PR 398). The author's own form: \\(O\\left(n\\sqrt{\\log n}\\cdot\\log^{\\circ 2}n\\cdot\\left(\\log^{\\circ 3}n\\right)^{\\displaystyle\\sum_{m=4}^{\\infty}\\log^{\\circ m}(n)}\\right)\\), with logs base 2 and a sum that runs only while the logs are positive. Our verifier has not run this version, because its race bound ties with PR 398, which is Lean Verified."
+    },
     "direct-pr-450": {
       "text": "Halit Ziya KARTAL states that this result uses ideas of Joseph Bebel and Max Petersen to a degree, and thanks both for their ideas and for their coordination."
     }
