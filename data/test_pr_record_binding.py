@@ -260,7 +260,15 @@ class ReviewedPairTests(unittest.TestCase):
                 # The receipt stays with the issue's entry: a pair that is removed takes it off the PR row.
                 self.assertNotIn('verification',entries['direct-pr-99']);self.assertIn('verification',entries['direct-issue-900'])
         self.config['reviewed_pr_issue_pairs']=[]
-        self.assertEqual([(r['id'],r['tier']) for r in self.board()[0]],[('direct-issue-900','verified'),('direct-pr-99','claimed')])
+        rows=self.board()[0]
+        self.assertEqual([(r['id'],r['tier']) for r in rows],[('direct-issue-900','verified'),('direct-pr-99','claimed')])
+        # A pinned issue alone links the folder that its check read, checked or not; without a pin it links the root.
+        link='https://github.com/alice/verifier/{}/'+'a'*40
+        self.assertEqual(rows[0]['source']['url'],link.format('blob')+'/submissions/apsp/alice-x/Submission.lean')
+        del self.claims['direct-issue-900']['verification']
+        self.assertEqual(self.board()[0][0]['source']['url'],link.format('tree')+'/submissions/apsp/alice-x')
+        self.config['pinned_profiles']=[]
+        self.assertEqual(self.board()[0][0]['source']['url'],link.format('tree'))
 
     def test_a_retry_counts_and_an_end_without_a_verdict_leaves_the_row_claimed(self):
         for decision in NO_VERDICT:

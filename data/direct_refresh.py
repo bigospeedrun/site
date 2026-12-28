@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from direct_github import GitHub, GitHubError
 from direct_import import (REPOSITORY, PROBLEMS, Rejected, require, read_json, sha,
     canonical, parse_body, is_test_submission, validate_result, statement_fixture, board_score, board_third, ct_bound)
-from pr_record_binding import apply_bindings, pair_results, paired_issue, SLUGS
+from pr_record_binding import apply_bindings, pair_results, paired_issue, pinned_folder, SLUGS
 from refresh import is_silent_draft
 from direct_pr import PREFIX, archive_members, inspect_pr, validate_pr_result
 
@@ -623,11 +623,12 @@ class Importer:
         claims=self.verify(discovered,previous)
         return claims
 
-def row_for(key,claim,now,old=None,note=None):
+def row_for(key,claim,now,old=None,note=None,config=None):
     sub=claim['submission'];item=claim['item'];proof=claim.get('verification');login=item['user']['login']
     require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}',login),'Invalid submitter login')
     tier='verified' if proof else 'claimed';route=claim['route']
-    folder=(sub.get('source_subdir','')+'/' if sub.get('source_subdir') else '')
+    # A PR names its folder; an issue has one only when the trust file pins it (pinned_profiles), and the check read that folder.
+    folder=sub.get('source_subdir') or pinned_folder(sub,config or {}) or '';folder+='/' if folder else ''
     # A receipt names the solution module it checked, so its file is in the commit. Without one nothing says that
     # Submission.lean exists (issue #89: a zip-only commit made the blob link a 404): link the commit tree.
     repo=current_repo(sub['repo_url']);repo_url='https://github.com/'+repo
@@ -825,7 +826,7 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
         for key,claim in sorted(listed.items()):
             if key in suppressed or key in hidden or SLUGS.get(claim['submission']['problem'])!=slug:continue
             if not claim.get('verification') and worse_than_classic(doc,board_score(claim['submission'])[0]):continue
-            row,meta,source=row_for(key,claim,now,old.get(key),notes.get(key));files.update(source)
+            row,meta,source=row_for(key,claim,now,old.get(key),notes.get(key),config);files.update(source)
             meta['verification']=verification_state(key,claim,final_states)
             doc['records'].append(row);doc['record_metadata'][key]=meta
         prior=json.loads((root/(slug+'.json')).read_text())
