@@ -1381,13 +1381,13 @@
       "kind": "improvement",
       "score": "909393302039/500000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-28T11:09:55Z",
       "spec_version": "1",
       "title": "josephbebel direct 3sum submission",
       "authors": [
         {
-          "name": "josephbebel",
+          "name": "Joseph Bebel",
           "url": "https://github.com/josephbebel"
         }
       ],
@@ -1409,7 +1409,12 @@
       "site_observed_at": "2026-12-28T11:22:18Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/josephbebel/3sum-egret-transfer/tree/9fac3532725cd7f502e23d435f5330e2e8291626"
+        "url": "https://github.com/josephbebel/3sum-egret-transfer/blob/9fac3532725cd7f502e23d435f5330e2e8291626/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-28T12:11:28.337020Z",
+        "receipt_path": "sources/direct-issue-447-52282478307-1-lean.json"
       }
     },
     {
@@ -2247,13 +2252,13 @@
     },
     "direct-issue-447": {
       "checked_at": "2026-12-28",
-      "source_url": "https://github.com/josephbebel/3sum-egret-transfer/tree/9fac3532725cd7f502e23d435f5330e2e8291626",
+      "source_url": "https://github.com/josephbebel/3sum-egret-transfer/blob/9fac3532725cd7f502e23d435f5330e2e8291626/Submission.lean",
       "repo": "josephbebel/3sum-egret-transfer",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-28T11:09:55Z",
       "publication_date_precision": "date-time",
@@ -2261,7 +2266,9 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/447",
       "direct_submission": true,
       "route": "issue",
-      "verification": "pending"
+      "credit_note": "Joseph Bebel's version of Sam Williams's proof (issue 436), with the same algorithm. New: a stronger geometric bound on the cost of tensor multiplication, from the author's APSP proof (PR 444), with the schedule parameters balanced again for it. The README also credits Tao He, Max Petersen, Luka Spinoti, Rasmus Østergaard, Jerry Jiaheng Chen, Yilin Liu, OpenAI and Anthropic. About \\(2.03\\times 10^{-4}\\) below issue 436. Claude assisted.",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52282478307",
+      "verification": "passed"
     },
     "direct-issue-8": {
       "checked_at": "2026-12-28",
@@ -2362,5 +2369,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-28T11:22:18Z"
+  "updated_at": "2026-12-28T12:21:07Z"
 }
