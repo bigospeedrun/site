@@ -13,6 +13,10 @@ the issue, the upstream repository and commit of the row, the "Ported by" line a
 number, so it can go live before the issue is filed: every issue claim with exactly these pins is suppressed (no
 submitter row), and its Lean Verified result upgrades the row in place. The row keeps its authors (Nil, 2026-11-09:
 a porter shows only as "Ported by"); meta.refiled_by holds the line while the row is verified.
+
+reviewed_pr_issue_pairs (verifier #444, Lead 2026-12-27: Joseph Bebel's APSP proof is too long for the PR route, and the
+check chain takes only issues) joins a PR and the issue of the same author with the same commit, so the files are the
+same: one row, the PR's, with its id, author and date. See paired_issue and pair_results.
 """
 import re
 from direct_import import canonical, sha, PROBLEMS
@@ -140,3 +144,80 @@ def apply_bindings(documents,claims,final_states,config):
             verification_source_url=binding['repo_url']+'/tree/'+binding['commit']+('/'+binding['source_subdir'] if binding['source_subdir'] else ''),
             proof_status=proof['reason'],refiled_by=binding['ported_by'])
     return suppressed
+
+PAIR_PINS={'pr_number','problem','bound','source_subdir','issue_repo','commit','submitter','review'}
+
+def active_pair(pair):
+    """Every pin set, in its exact form. commit is the PR's head and the issue's commit; source_subdir the PR's folder."""
+    return (isinstance(pair,dict) and set(pair)==PAIR_PINS
+        and type(pair['pr_number']) is int and pair['pr_number']>0
+        and pair['problem'] in SLUGS and isinstance(pair['bound'],str) and bool(pair['bound'])
+        and isinstance(pair['source_subdir'],str) and re.fullmatch(r'submissions/'+re.escape(pair['problem'])+r'/[a-z0-9][a-z0-9-]{0,79}',pair['source_subdir']) is not None
+        and isinstance(pair['issue_repo'],str) and re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',pair['issue_repo']) is not None
+        and hexpin(pair['commit'])
+        and isinstance(pair['submitter'],str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}',pair['submitter']) is not None
+        and isinstance(pair['review'],str) and bool(pair['review'].strip()))
+
+def paired_issue(key,claim,claims,config):
+    """The key of the PR that this issue is paired with, or None. Every pin of the pair must match the issue and the PR, and
+    the PR must be listed (open or merged). Anything else is a separate submission with its own row, as without a pair."""
+    sub=claim.get('submission') or {};login=((claim.get('item') or {}).get('user') or {}).get('login')
+    if claim.get('route')!='issue' or not key.startswith('direct-issue-'):return None
+    for pair in config.get('reviewed_pr_issue_pairs',[]):
+        if not active_pair(pair):continue
+        if not (login==pair['submitter'] and sub.get('problem')==pair['problem'] and sub.get('bound')==pair['bound']
+            and sub.get('repo_url')=='https://github.com/'+pair['issue_repo'] and sub.get('commit')==pair['commit']
+            and sub.get('source_subdir') is None and sub.get('entrypoint','Race.bound')=='Race.bound'):continue
+        pr=claims.get('direct-pr-'+str(pair['pr_number'])) or {};item=pr.get('item') or {};own=pr.get('submission') or {}
+        if (pr.get('route')=='pull_request' and item.get('number')==pair['pr_number']
+            and (item.get('user') or {}).get('login')==pair['submitter'] and (item.get('head') or {}).get('sha')==pair['commit']
+            and own.get('commit')==pair['commit'] and own.get('problem')==pair['problem'] and own.get('bound')==pair['bound']
+            and own.get('source_subdir')==pair['source_subdir'] and own.get('entrypoint','Race.bound')=='Race.bound'):
+            return 'direct-pr-'+str(pair['pr_number'])
+    return None
+
+def pinned_folder(submission,config):
+    """The folder that a check of this issue source reads (trust pinned_profiles, direct_import.reviewed_profile), or None."""
+    found=[p for p in config.get('pinned_profiles',[]) if all(p.get(k)==submission[k] for k in ('problem','repo_url','commit'))]
+    return (found[0].get('execution') or {}).get('source_subdir') if len(found)==1 else None
+
+PAIR_WAITS='Submitted bound; the result of verifier issue #{number} waits for a review. The bound remains Claimed.'
+
+def pair_results(claims,final_states,config,no_verdict):
+    """(changed, suppressed): a copy of each paired PR claim with the result of its issues, and the issues' keys (no row of
+    their own, checked or not). The claims themselves stay as they are, so each entry keeps its own receipt.
+
+    The newest Lean Verified issue result verifies the PR row, when the check read the PR's folder. An issue result without
+    a verdict (no_verdict: time, chain or setup stop) leaves the row Claimed with that status. A rejection of the PR or of an issue is
+    never overruled by another pass, and any other end without a pass is shown: the row stays Claimed and its feed state is
+    'held' (pair_review), so nothing posts before the lead has looked."""
+    decided=lambda key,claim:(final_states.get(key+':'+sha(canonical(claim['submission']).encode())) or {}).get('decision')
+    fingerprints={sha(canonical(tree).encode()) for tree in
+        [config.get('controller_blobs',{}),*config.get('previous_controller_blobs',{}).values()]}
+    groups={};changed={}
+    for key,claim in claims.items():
+        pr=paired_issue(key,claim,claims,config)
+        if pr:groups.setdefault(pr,[]).append((claim['item']['number'],key,claim))
+    for pr,issues in groups.items():
+        own=claims[pr];state=decided(pr,own);row=dict(own);passed=[];ended=[]
+        for number,key,claim in sorted(issues,key=lambda x:x[0]):
+            decision=decided(key,claim);proof=claim.get('verification')
+            if decision in (None,'lean-verified') and proof:
+                if (proof.get('decision')=='lean-verified' and proof.get('pr_identity') is None and proof.get('controller_fingerprint') in fingerprints
+                    and pinned_folder(claim['submission'],config)==own['submission']['source_subdir']):passed.append((proof['checked_at'],number,proof))
+                else:ended.append((number,'unmatched',claim))
+            elif decision not in (None,'lean-verified'):ended.append((number,decision,claim))
+        rejected=[x for x in ended if x[1]=='blocked']
+        if state in ('blocked','held') or rejected:
+            row.pop('verification',None)
+            if passed or rejected:row['pair_review']=True
+            if state not in ('blocked','held'):row['review_note']=rejected[-1][2].get('review_note') or PAIR_WAITS.format(number=rejected[-1][0])
+        elif own.get('verification'):pass  # The PR's own check passed: its receipt stays.
+        elif passed:
+            row['verification']=max(passed,key=lambda x:x[:2])[2];row.pop('review_note',None)
+        elif ended:
+            number,decision,claim=ended[-1]
+            row['review_note']=claim.get('review_note') or PAIR_WAITS.format(number=number)
+            if decision not in no_verdict:row['pair_review']=True
+        changed[pr]=row
+    return changed,{key for issues in groups.values() for _,key,_ in issues}

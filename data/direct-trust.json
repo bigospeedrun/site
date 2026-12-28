@@ -99631,5 +99631,17 @@
       "ported_by": "Ported by Big O Speedrun",
       "review": "2026-11-15 (Reviewer and Integrations, task 07840cc3; Lead approved the port on 2026-11-15): branch port-openai of bigospeedrun/verifier-smoke-3sat at 42b408a is f76c997 plus a README change only (GitHub compare). f76c997 passed the check chain smoke (verifier issue #195, run 43624031679, verifier 1c83d79): Lean in 5 segments, the axiom audit propext, Classical.choice, Quot.sound. OAI/ holds 3091 byte copies of openai/math@7ef5c0cc lean/OAI, the import closure of OAI.Algorithms.SubexponentialSAT.Main (sha256 checked by the Reviewer); Submission/ holds our copy of the statement and Bridge.lean, which derives SolvedInTime (1/2) from OpenAI's exact_count_and_sat with k = 3. The result is OpenAI's: the row keeps OpenAI as its only author."
     }
+  ],
+  "reviewed_pr_issue_pairs": [
+    {
+      "pr_number": 444,
+      "problem": "apsp",
+      "bound": "9999999999999999999999999999999868709765/3504826380749659791760460201648457484821",
+      "source_subdir": "submissions/apsp/josephbebel-apsp-shared-rows",
+      "issue_repo": "josephbebel/verifier",
+      "commit": "39b3e04ab534491b3eee0b3f69ad699f553306d1",
+      "submitter": "josephbebel",
+      "review": "2026-12-27 (Lead): the proof is too long for the PR route, and the check chain takes only issues. The author opens one issue with the PR's own fork and head commit, so the PR and the issue have the same files. The PR's row, its author and its date stay; the issue's result goes on it."
+    }
   ]
 }

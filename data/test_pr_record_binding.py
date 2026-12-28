@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import unittest
 from direct_import import canonical, sha
-from pr_record_binding import apply_bindings, active, active_issue
+from pr_record_binding import apply_bindings, active, active_issue, active_pair, paired_issue, pair_results
+from direct_refresh import NO_VERDICT, prepare, verification_state
 
 ROOT=Path(__file__).resolve().parent
 
@@ -194,5 +195,133 @@ class ReviewedIssueBindingTests(unittest.TestCase):
         row=next(r for r in doc['records'] if r['id']=='openai-eth-2026')
         self.assertEqual((row['tier'],row['authors']),('verified',[dict(name='openai',url='https://github.com/openai')]))
         self.assertEqual(doc['record_metadata']['openai-eth-2026']['refiled_by'],'Ported by Big O Speedrun')
+
+class ReviewedPairTests(unittest.TestCase):
+    """reviewed_pr_issue_pairs (verifier #444, Lead 2026-12-27): the check chain takes only issues, so the author of a long PR
+    opens an issue with the same commit. One row: the PR's id, author and date with the issue's receipt."""
+    def setUp(self):
+        self.config=json.loads((ROOT/'direct-trust.json').read_text())
+        self.config['reviewed_pr_issue_pairs']=[dict(pr_number=99,problem='apsp',bound='14/5',source_subdir='submissions/apsp/alice-x',
+            issue_repo='alice/verifier',commit='a'*40,submitter='alice',review='Same author, same commit.')]
+        self.pair=self.config['reviewed_pr_issue_pairs'][0]
+        self.config['pinned_profiles']=[dict(problem='apsp',repo_url='https://github.com/alice/verifier',commit='a'*40,
+            execution=dict(runner='github-chain',source_subdir='submissions/apsp/alice-x'))]
+        base=dict(schema_version=1,problem='apsp',bound='14/5',commit='a'*40,authors=[])
+        user={'login':'alice'}
+        self.pr=dict(route='pull_request',submission=dict(base,repo_url='https://github.com/bigospeedrun/verifier',source_subdir='submissions/apsp/alice-x'),
+            item=dict(number=99,user=user,head=dict(sha='a'*40),created_at='2026-12-28T02:27:13Z',state='open',labels=[{'name':'verification-needs-review'}],
+                html_url='https://github.com/bigospeedrun/verifier/pull/99'))
+        self.claims={'direct-pr-99':self.pr,'direct-issue-900':self.issue(900)}
+        self.states={}
+
+    def issue(self,number,**submission):
+        return dict(route='issue',submission=dict(schema_version=1,problem='apsp',bound='14/5',repo_url='https://github.com/alice/verifier',commit='a'*40,authors=[],**submission),
+            item=dict(number=number,user={'login':'alice'},created_at='2026-12-30T00:00:00Z',state='open',labels=[],
+                html_url=f'https://github.com/bigospeedrun/verifier/issues/{number}'))
+
+    def proof(self,number,hour='00',**change):
+        return dict(dict(decision='lean-verified',reason='Lean and audit passed',checked_at=f'2026-12-31T{hour}:00:00Z',source_file='Submission.lean',
+            receipt_path=f'sources/direct-issue-{number}-1-1.json',receipt_url=f'https://github.com/bigospeedrun/verifier/actions/runs/{number}',
+            controller_fingerprint=sha(canonical(self.config['controller_blobs']).encode()),pr_identity=None),**change)
+
+    def end(self,key,decision):
+        self.states[key+':'+sha(canonical(self.claims[key]['submission']).encode())]=dict(key=key,decision=decision,evidence={})
+        self.claims[key]['review_note']='note of '+decision
+
+    def board(self):
+        files=prepare(ROOT,copy.deepcopy(self.claims),{},'2027-01-01T00:00:00Z',self.states,self.config)
+        doc=json.loads(files['apsp.json']);rows=[r for r in doc['records'] if r['id'] in self.claims]
+        return rows,{r['id']:doc['record_metadata'][r['id']] for r in rows},json.loads(files['direct-submissions.json'])['entries']
+
+    def one(self):
+        rows,meta,entries=self.board()
+        self.assertEqual([r['id'] for r in rows],['direct-pr-99']);self.assertEqual(rows[0]['submitted_at'],'2026-12-28T02:27:13Z')
+        self.assertEqual(rows[0]['authors'][0]['url'],'https://github.com/alice')
+        self.assertEqual(set(self.claims),set(entries)&set(self.claims))
+        return rows[0],meta['direct-pr-99'],entries
+
+    def test_the_live_pairs_are_active_and_name_one_pr_each(self):
+        pairs=json.loads((ROOT/'direct-trust.json').read_text())['reviewed_pr_issue_pairs']
+        self.assertTrue(all(active_pair(p) for p in pairs));self.assertEqual(len({p['pr_number'] for p in pairs}),len(pairs))
+
+    def test_a_pending_issue_gives_no_row_and_leaves_the_pr_row(self):
+        row,meta,_=self.one()
+        self.assertEqual((row['tier'],meta['verification']),('claimed','held'))  # held: the bot's review label on the PR
+
+    def test_a_lean_verified_issue_verifies_the_pr_row_in_place(self):
+        self.end('direct-pr-99','timeout');self.claims['direct-issue-900']['verification']=self.proof(900)
+        for merged in (False,True):
+            self.pr['item'].update(dict(state='closed',merged=True,merged_at='2027-01-01T00:00:00Z') if merged else {})
+            with self.subTest(merged=merged):
+                row,meta,entries=self.one()
+                self.assertEqual((row['tier'],meta['verification'],meta['receipt_url']),('verified','passed','https://github.com/bigospeedrun/verifier/actions/runs/900'))
+                self.assertEqual(row['source']['url'],'https://github.com/bigospeedrun/verifier/blob/'+'a'*40+'/submissions/apsp/alice-x/Submission.lean')
+                self.assertEqual(meta['proof_status'],'Lean and audit passed')
+                # The receipt stays with the issue's entry: a pair that is removed takes it off the PR row.
+                self.assertNotIn('verification',entries['direct-pr-99']);self.assertIn('verification',entries['direct-issue-900'])
+        self.config['reviewed_pr_issue_pairs']=[]
+        self.assertEqual([(r['id'],r['tier']) for r in self.board()[0]],[('direct-issue-900','verified'),('direct-pr-99','claimed')])
+
+    def test_a_retry_counts_and_an_end_without_a_verdict_leaves_the_row_claimed(self):
+        for decision in NO_VERDICT:
+            self.states={};self.pr['item']['labels']=[];self.claims={'direct-pr-99':self.pr,'direct-issue-900':self.issue(900)}
+            self.end('direct-issue-900',decision)
+            with self.subTest(decision=decision):
+                row,meta,_=self.one()
+                self.assertEqual((row['tier'],meta['proof_status'],meta['verification']),('claimed','note of '+decision,'pending'))
+                self.claims['direct-issue-901']=self.issue(901);self.claims['direct-issue-901']['verification']=self.proof(901)
+                row,meta,_=self.one()
+                self.assertEqual((row['tier'],meta['receipt_url'][-3:]),('verified','901'))
+
+    def test_a_rejection_or_an_unclear_end_waits_for_the_lead(self):
+        self.pr['item']['labels']=[]
+        for decision in ('blocked','pending','held'):
+            self.states={};self.claims={'direct-pr-99':self.pr,'direct-issue-900':self.issue(900)};self.end('direct-issue-900',decision)
+            with self.subTest(decision=decision):
+                row,meta,_=self.one();self.assertEqual((row['tier'],meta['proof_status'],meta['verification']),('claimed','note of '+decision,'held'))
+                self.claims['direct-issue-900'].pop('review_note')
+                self.assertEqual(self.one()[1]['proof_status'],'Submitted bound; the result of verifier issue #900 waits for a review. The bound remains Claimed.')
+        # A pass never overrules a rejection, of another issue or of the PR.
+        self.claims['direct-issue-901']=self.issue(901);self.claims['direct-issue-901']['verification']=self.proof(901)
+        self.states={};self.end('direct-issue-900','blocked')
+        self.assertEqual((self.one()[0]['tier'],self.one()[1]['verification']),('claimed','held'))
+        self.states={};self.end('direct-pr-99','blocked')
+        self.assertEqual((self.one()[0]['tier'],self.one()[1]['verification']),('claimed','held'))
+
+    def test_a_result_of_another_folder_or_controller_never_verifies(self):
+        issue=self.claims['direct-issue-900']
+        for change in [dict(controller_fingerprint='0'*64),dict(pr_identity=dict(number=1)),dict(decision='held')]:
+            issue['verification']=self.proof(900,**change)
+            with self.subTest(change=change):self.assertEqual((self.one()[0]['tier'],self.one()[1]['verification']),('claimed','held'))
+        issue['verification']=self.proof(900);pin=self.config['pinned_profiles'][0]
+        for pins in ([],[pin,pin],[dict(pin,commit='b'*40)],[dict(pin,execution=dict(source_subdir='submissions/apsp/other'))],[dict(pin,execution={})]):
+            self.config['pinned_profiles']=pins
+            with self.subTest(pins=pins):self.assertEqual(self.one()[0]['tier'],'claimed')
+
+    def test_every_mismatch_is_a_separate_submission(self):
+        self.assertEqual(paired_issue('direct-issue-900',self.claims['direct-issue-900'],self.claims,self.config),'direct-pr-99')
+        def separate(label):
+            with self.subTest(label):self.assertEqual(pair_results(self.claims,{},self.config,NO_VERDICT),({},set()))
+        saved=copy.deepcopy((self.claims,self.pair))
+        def restore():
+            self.claims,pair=copy.deepcopy(saved);self.pair.clear();self.pair.update(pair)
+        for key,value in [('pr_number',100),('problem','3sum'),('bound','3'),('source_subdir','submissions/apsp/other'),('issue_repo','alice/other'),
+                          ('commit','b'*40),('submitter','bob'),('review',' '),('extra',1)]:
+            self.pair[key]=value;separate('pair '+key);restore()
+        for key,value in [('bound','3'),('commit','b'*40),('repo_url','https://github.com/bob/verifier'),('source_subdir','submissions/apsp/alice-x'),('entrypoint','dft233')]:
+            self.claims['direct-issue-900']['submission'][key]=value;separate('issue '+key);restore()
+        self.claims['direct-issue-900']['item']['user']={'login':'mallory'};separate('issue author');restore()
+        self.claims['direct-pr-99']['item']['user']={'login':'mallory'};separate('PR author');restore()
+        self.claims['direct-pr-99']['item']['head']={'sha':'b'*40};separate('a new head of the PR');restore()
+        for key,value in [('bound','3'),('commit','b'*40),('source_subdir','submissions/apsp/other')]:
+            self.claims['direct-pr-99']['submission'][key]=value;separate('PR '+key);restore()
+        del self.claims['direct-pr-99'];separate('no PR row')
+        self.assertEqual([r['id'] for r in self.board()[0]],['direct-issue-900'])
+
+    def test_repeat_is_stable_and_the_claims_stay_as_read(self):
+        self.claims['direct-issue-900']['verification']=self.proof(900);before=copy.deepcopy(self.claims)
+        first=pair_results(self.claims,self.states,self.config,NO_VERDICT)
+        self.assertEqual(first,pair_results(self.claims,self.states,self.config,NO_VERDICT));self.assertEqual(self.claims,before)
+        self.assertEqual(verification_state('direct-pr-99',first[0]['direct-pr-99'],self.states),'passed')
 
 if __name__=='__main__':unittest.main()

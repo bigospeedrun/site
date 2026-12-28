@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from direct_github import GitHub, GitHubError
 from direct_import import (REPOSITORY, PROBLEMS, Rejected, require, read_json, sha,
     canonical, parse_body, is_test_submission, validate_result, statement_fixture, board_score, board_third, ct_bound)
-from pr_record_binding import apply_bindings, SLUGS
+from pr_record_binding import apply_bindings, pair_results, paired_issue, SLUGS
 from refresh import is_silent_draft
 from direct_pr import PREFIX, archive_members, inspect_pr, validate_pr_result
 
@@ -579,6 +579,13 @@ class Importer:
         kept={}
         for key,claim in claims.items():
             if not claim.get('submission') or claim.get('exclude'):continue
+            pair=paired_issue(key,claim,claims,self.config)
+            if pair and not claims[pair].get('exclude'):
+                # Its result goes on the PR's row (pair_results), so no end of the issue is dropped here.
+                state=self.final_states.get(self.outcome_id(key,claim['submission'])) or {}
+                self.notes.append(f"{key}: paired with {pair}, no row of its own; result: "
+                                  +(state.get('decision') or ('lean-verified' if claim.get('verification') else 'none yet')))
+                kept[key]=claim;continue
             if claim.get('source_gone') and not claim.get('verification'):
                 self.notes.append(key+': its source is gone and it has no valid Lean Verified receipt; not listed');continue
             if claim['route']=='issue' and not claim.get('verification') and not self.no_verdict(key,claim) and self.not_verified(claim):
@@ -671,6 +678,7 @@ def verification_state(key,claim,final_states):
     or pending. The records feed holds a pending direct claim's post until its verification ends, and
     a held one until the lead approves it (Nil and Lead, 2026-10-23)."""
     if claim.get('verification'):return 'passed'
+    if claim.get('pair_review'):return 'held'  # an issue result that the lead must see (pr_record_binding.pair_results)
     state=(final_states or {}).get(key+':'+sha(canonical(claim['submission']).encode()))
     labels={l.get('name') for l in claim['item'].get('labels') or [] if isinstance(l,dict)}
     if (state and state['decision']=='held') or REVIEW_LABEL in labels:return 'held'
@@ -797,6 +805,9 @@ def other_claims(claims,withdrawn,notes):
 def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=None,not_verified_cache=None):
     documents={slug:json.loads((root/(slug+'.json')).read_text()) for slug in SLUGS.values()}
     suppressed=apply_bindings(documents,claims,final_states or {},config or {})
+    # A PR and the issue of the same author and commit are one row, the PR's. The entries below keep the claims as read.
+    paired,issues=pair_results(claims,final_states or {},config or {},NO_VERDICT)
+    listed={**claims,**paired};suppressed|=issues
     notes_path=root/'direct-notes.json'
     reviewed=json.loads(notes_path.read_text()) if notes_path.exists() else {}
     notes=reviewed.get('notes',{})
@@ -811,7 +822,7 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
         old={r['id']:r for r in doc['records']}
         doc['records']=[r for r in doc['records'] if not doc['record_metadata'][r['id']].get('direct_submission')]
         doc['record_metadata']={k:v for k,v in doc['record_metadata'].items() if not v.get('direct_submission')}
-        for key,claim in sorted(claims.items()):
+        for key,claim in sorted(listed.items()):
             if key in suppressed or key in hidden or SLUGS.get(claim['submission']['problem'])!=slug:continue
             if not claim.get('verification') and worse_than_classic(doc,board_score(claim['submission'])[0]):continue
             row,meta,source=row_for(key,claim,now,old.get(key),notes.get(key));files.update(source)
