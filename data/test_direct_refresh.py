@@ -17,6 +17,7 @@ class DiscoveryAPI:
         if path.endswith('/issues'):return self.issues
         if path.endswith('/pulls'):return self.prs
         if path.endswith('/actions/artifacts'):return []
+        if path.endswith('/timeline'):return []  # Never a draft.
         if path.endswith('/comments'):return []  # No bot report: a closed claim stays off unless Lean Verified.
         raise AssertionError(path)
     def json(self,path,params=None):
@@ -361,8 +362,10 @@ class RefreshTests(unittest.TestCase):
             for slug in r.SLUGS.values():(root/(slug+'.json')).write_bytes(r.json_bytes(fixtures[slug]))
             (root/'registry.json').write_bytes(r.json_bytes({'checked_at':'2026-10-10','updated_at':'2026-10-10T00:00:00Z'}))
             cache={'52':dict(version='c'*40,updated_at='2026-10-23T20:00:00Z',claimed_only=True)}
-            files=r.prepare(root,{},{},'2026-10-23T22:00:00Z',{},{},cache)
-            self.assertEqual(json.loads(files['direct-submissions.json'])['claimed_only_cache'],cache)
+            ready={'60':dict(ready_checked='2026-12-30T09:31:00Z',ready_at='2026-12-30T09:30:00Z')}
+            files=r.prepare(root,{},{},'2026-10-23T22:00:00Z',{},{},cache,None,ready)
+            state=json.loads(files['direct-submissions.json'])
+            self.assertEqual((state['claimed_only_cache'],state['ready_cache']),(cache,ready))
 
     def test_a_listing_without_a_known_submission_keeps_the_previous_bundle(self):
         # 2026-10-22 16:18Z: GitHub listed no verifier issue for one read; the refresh dropped 13 rows,
@@ -621,7 +624,7 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(listed('setup','timeout')[0]['review_note'],r.TIMEOUT_NOTE)
 
     def test_a_draft_verifier_pr_created_from_5270_on_is_not_a_claim_until_ready(self):
-        pr=dict(number=60,state='open',merged=False,draft=True,labels=[],head={'sha':'a'*40},user={'login':'alice'},created_at='2026-10-24T00:00:00Z',html_url='https://github.com/bigospeedrun/verifier/pull/60')
+        pr=dict(number=60,state='open',merged=False,draft=True,labels=[],head={'sha':'a'*40},user={'login':'alice'},created_at='2026-10-24T00:00:00Z',updated_at='2026-10-24T00:00:00Z',html_url='https://github.com/bigospeedrun/verifier/pull/60')
         sub=dict(d.parse_body(self.issue()['body']),source_subdir='submissions/dft/alice-proof')
         with patch.object(r,'inspect_pr',return_value={'submission':sub}):
             importer=self.collector(DiscoveryAPI(prs=[pr]))
@@ -630,6 +633,47 @@ class RefreshTests(unittest.TestCase):
             self.assertIn('direct-pr-60',self.collector(DiscoveryAPI(prs=[dict(pr,draft=False)])).collect())
             # An older draft is read as before.
             self.assertIn('direct-pr-60',self.collector(DiscoveryAPI(prs=[dict(pr,created_at='2026-10-20T00:00:00Z')])).collect())
+
+    def test_a_former_draft_pr_dates_at_its_last_ready_for_review_event(self):
+        # Lead, 2026-12-29: a draft is not a claim, and the date decides between equal bounds.
+        created,ready='2026-12-29T01:00:00Z','2026-12-30T09:30:00Z'
+        pr=dict(number=60,state='open',merged=False,draft=False,labels=[],head={'sha':'a'*40},user={'login':'alice'},created_at=created,
+                updated_at='2026-12-30T09:31:00Z',html_url='https://github.com/bigospeedrun/verifier/pull/60')
+        sub=dict(d.parse_body(self.issue()['body']),source_subdir='submissions/dft/alice-proof')
+        events=[{'event':'ready_for_review','created_at':'2026-12-29T05:00:00Z'},{'event':'convert_to_draft','created_at':'2026-12-29T06:00:00Z'},
+                {'event':'ready_for_review','created_at':ready},{'event':'labeled','created_at':'2026-12-30T09:31:00Z'}]
+        reads=[]
+        class API(DiscoveryAPI):
+            def __init__(self,prs,events):super().__init__(prs=prs);self.events=events
+            def pages(self,path,params=None,key=None):
+                if path.endswith('/timeline'):reads.append(path);return self.events
+                return super().pages(path,params,key)
+        def collect(item,events,cache=None):
+            importer=self.collector(API([item],events));importer.ready_seen=cache or {}
+            claims=importer.collect();reads_now=list(reads);reads.clear()
+            return claims['direct-pr-60'],importer.ready_cache,reads_now
+        with patch.object(r,'inspect_pr',return_value={'submission':sub}):
+            claim,cache,read=collect(pr,events)
+            self.assertEqual(read,['repos/bigospeedrun/verifier/issues/60/timeline'])
+            self.assertEqual(cache,{'60':dict(ready_checked=pr['updated_at'],ready_at=ready)})
+            row,meta,files=r.row_for('direct-pr-60',claim,'2026-12-30T10:00:00Z')
+            self.assertEqual((row['submitted_at'],row['upstream_status_at'],meta['publication_date']),(ready,)*3)
+            self.assertEqual(meta['publication_date_role'],'Submission ready for review')
+            # The snapshot keeps both times, and the PR object keeps the creation time that a receipt names.
+            snapshot=json.loads(files['sources/direct-pr-60-submission.json'])
+            self.assertEqual((snapshot['created_at'],snapshot['ready_at'],claim['item']['created_at']),(created,ready,created))
+            # An untouched PR costs no second read; a changed one is read again.
+            again,kept,read=collect(pr,[],cache)
+            self.assertEqual((again['ready_at'],kept,read),(ready,cache,[]))
+            self.assertEqual(len(collect(dict(pr,updated_at='2026-12-31T00:00:00Z'),events,cache)[2]),1)
+            # Never a draft: the creation time, and a snapshot as before.
+            plain,cache,_=collect(pr,[{'event':'labeled','created_at':ready}])
+            row,meta,files=r.row_for('direct-pr-60',plain,'2026-12-30T10:00:00Z')
+            self.assertEqual((row['submitted_at'],meta['publication_date'],meta['publication_date_role']),(created,created,'Submission opened'))
+            self.assertNotIn('ready_at',json.loads(files['sources/direct-pr-60-submission.json']))
+            self.assertEqual(cache,{'60':dict(ready_checked=pr['updated_at'],ready_at=None)})
+            # Before the draft rule (refresh.DRAFT_SINCE): no read.
+            self.assertEqual(collect(dict(pr,created_at='2026-10-12T00:00:00Z'),events)[1:],({},[]))
 
     def test_open_pr_claim_and_closed_unmerged_drop(self):
         pr=dict(number=6,state='open',merged=False,labels=[],head={'sha':'a'*40},user={'login':'alice'},created_at='2026-10-10T12:00:00Z',html_url='https://github.com/bigospeedrun/verifier/pull/6')

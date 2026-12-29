@@ -23,7 +23,7 @@ from direct_github import GitHub, GitHubError
 from direct_import import (REPOSITORY, PROBLEMS, Rejected, require, read_json, sha,
     canonical, parse_body, is_test_submission, validate_result, statement_fixture, board_score, board_third, ct_bound)
 from pr_record_binding import apply_bindings, pair_results, paired_issue, pinned_folder, SLUGS
-from refresh import is_silent_draft
+from refresh import claim_date, is_silent_draft
 from direct_pr import PREFIX, archive_members, inspect_pr, validate_pr_result
 
 ROOT=Path(__file__).resolve().parent
@@ -140,6 +140,9 @@ class Importer:
         # Same idea for not_verified(): {number: {version, updated_at, not_verified}}.
         self.not_verified_seen=saved.get('not_verified_cache',{})
         self.not_verified_cache={}
+        # The ready date of a PR that was a draft (claimed_at): {number: {ready_checked, ready_at}}, read once per updated_at.
+        self.ready_seen=saved.get('ready_cache',{})
+        self.ready_cache={}
         self.policy_hash=sha(canonical(self.config).encode())
         # The lead approves a held issue result (derivation report) for its exact submission bytes: the digest
         # is in the verifier's bos-direct-v1 result marker. A held PR is approved by merging it by hand.
@@ -621,10 +624,22 @@ class Importer:
         if missing:
             raise ValueError(f'GitHub lists {len(missing)} known submission(s) no more ({", ".join(missing[:5])}); preserve previous data')
         claims=self.verify(discovered,previous)
+        for claim in claims.values():
+            if claim['route']=='pull_request':claim['ready_at']=self.ready_at(claim['item'])
         return claims
+
+    def ready_at(self,pr):
+        """The last time a PR that was a draft was marked ready for review, else None. A draft is not a claim, so its row
+        dates from then, as on the CrocSwap board (refresh.claim_date); the date decides between equal bounds (Lead,
+        2026-12-29)."""
+        _,ready,checked=claim_date(pr,self.ready_seen.get(str(pr['number']),{}),
+                                   lambda number:self.api.pages(PREFIX+f'issues/{number}/timeline'))
+        if checked:self.ready_cache[str(pr['number'])]=dict(ready_checked=checked,ready_at=ready)
+        return ready
 
 def row_for(key,claim,now,old=None,note=None,config=None):
     sub=claim['submission'];item=claim['item'];proof=claim.get('verification');login=item['user']['login']
+    ready=claim.get('ready_at');dated=ready or item['created_at']  # Importer.ready_at: a former draft PR
     require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}',login),'Invalid submitter login')
     tier='verified' if proof else 'claimed';route=claim['route']
     # A PR names its folder; an issue has one only when the trust file pins it (pinned_profiles), and the check read that folder.
@@ -634,23 +649,23 @@ def row_for(key,claim,now,old=None,note=None,config=None):
     repo=current_repo(sub['repo_url']);repo_url='https://github.com/'+repo
     source=(repo_url+'/blob/'+sub['commit']+'/'+folder+proof.get('source_file','Submission.lean') if proof
             else repo_url+'/tree/'+sub['commit']+('/'+folder.rstrip('/') if folder else ''))
-    snapshot=dict(route=route,number=item['number'],url=item['html_url'],submitter=login,created_at=item['created_at'],submission=sub)
+    snapshot=dict(route=route,number=item['number'],url=item['html_url'],submitter=login,created_at=item['created_at'],**({'ready_at':ready} if ready else {}),submission=sub)
     path='sources/'+key+'-submission.json';raw=json_bytes(snapshot)
     # A dft rate bound "sqrtloglog:C" or k bound "loglogpow:K[+]" is the open endpoint 1/2 with its third key (direct_import
     # board_score and board_third).
     score,relation,_=board_score(sub)
     row=dict(id=key,kind='improvement',score=score,score_relation=relation,**board_third(sub),tier=tier,
-        submitted_at=item['created_at'],spec_version='1',title=f'{login} direct {sub["problem"]} submission',
+        submitted_at=dated,spec_version='1',title=f'{login} direct {sub["problem"]} submission',
         authors=[dict(name=login,url='https://github.com/'+login)],predecessors=[note['predecessor']] if note and note.get('predecessor') else [],submission_url=item['html_url'],
         source_commit=sub['commit'],artifact=dict(path=path,sha256=sha(raw)),
         evidence=dict(paper_url=item['html_url'],theorem='Race.bound',certificate_path=None),dependencies=[],
         upstream_status='merged' if route=='pull_request' and item.get('merged') else 'closed-unmerged' if route=='pull_request' and claim.get('closed') else 'open',
-        upstream_status_at=item.get('merged_at') or item['created_at'],site_observed_at=old['site_observed_at'] if old else now,
+        upstream_status_at=item.get('merged_at') or dated,site_observed_at=old['site_observed_at'] if old else now,
         source=dict(kind='repo-artifact',url=source))
     meta=dict(checked_at=now[:10],source_url=source,repo=repo,
         site_badge=False,eligible_for_record=row['upstream_status']=='merged',proof_status=proof['reason'] if proof else claim.get('review_note','Submitted bound; independent verification has not passed.'),
         upstream_tier=tier,site_tier=tier,comparison_key=PROBLEMS[sub['problem']][0]+'/v1',
-        publication_date=item['created_at'],publication_date_precision='date-time',publication_date_role='Submission opened',
+        publication_date=dated,publication_date_precision='date-time',publication_date_role='Submission ready for review' if ready else 'Submission opened',
         publication_source_url=item['html_url'],direct_submission=True,route=route)
     # A reviewed credit note (data/direct-notes.json) survives the hourly rebuild of direct rows.
     if note:meta['credit_note']=note['text']
@@ -803,7 +818,7 @@ def other_claims(claims,withdrawn,notes):
             boards['other-'+sub['problem']]['claims'][-1]['upgrades']=dict(upgrades)
     return boards
 
-def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=None,not_verified_cache=None):
+def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=None,not_verified_cache=None,ready_cache=None):
     documents={slug:json.loads((root/(slug+'.json')).read_text()) for slug in SLUGS.values()}
     suppressed=apply_bindings(documents,claims,final_states or {},config or {})
     # A PR and the issue of the same author and commit are one row, the PR's. The entries below keep the claims as read.
@@ -842,6 +857,7 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
     state['final_states']=final_states or {}
     if claimed_cache:state['claimed_only_cache']=dict(sorted(claimed_cache.items(),key=lambda kv:int(kv[0])))
     if not_verified_cache:state['not_verified_cache']=dict(sorted(not_verified_cache.items(),key=lambda kv:int(kv[0])))
+    if ready_cache:state['ready_cache']=dict(sorted(ready_cache.items(),key=lambda kv:int(kv[0])))
     files['direct-submissions.json']=json_bytes(state)
     if any(slug+'.json' in files for slug in SLUGS.values()):
         registry=json.loads((root/'registry.json').read_text());registry['updated_at']=now;registry['checked_at']=now[:10]
@@ -872,7 +888,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check-only',action='store_true');args=parser.parse_args()
     importer=Importer(GitHub());claims=importer.collect()
     now=datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
-    files=prepare(ROOT,claims,importer.files,now,importer.final_states,importer.config,importer.claimed_cache,importer.not_verified_cache)
+    files=prepare(ROOT,claims,importer.files,now,importer.final_states,importer.config,importer.claimed_cache,importer.not_verified_cache,importer.ready_cache)
     from maintainer_import import collect_maintainer
     files=collect_maintainer(importer,files,now)
     transaction(ROOT,files,args.check_only)
