@@ -1459,6 +1459,42 @@
       }
     },
     {
+      "id": "direct-issue-452",
+      "kind": "improvement",
+      "score": "2314660535729124411113049065677423553615/1272646153932320120170046354046606550262",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-29T19:33:39Z",
+      "spec_version": "1",
+      "title": "samcamwilliams direct 3sum submission",
+      "authors": [
+        {
+          "name": "Sam Williams",
+          "url": "https://github.com/samcamwilliams"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/452",
+      "source_commit": "cca62f6dad6c77502d4f3133cf2e851b0c2b927c",
+      "artifact": {
+        "path": "sources/direct-issue-452-submission.json",
+        "sha256": "a195340c1a5aa1d857120b0991d8a89cbda1b8da2c977abcae85a6d29b3d1761"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/452",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-29T19:33:39Z",
+      "site_observed_at": "2026-12-29T20:22:32Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/samcamwilliams/3-xor-sum-bounds/tree/cca62f6dad6c77502d4f3133cf2e851b0c2b927c"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -2331,6 +2367,25 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52307350282",
       "verification": "passed"
     },
+    "direct-issue-452": {
+      "checked_at": "2026-12-29",
+      "source_url": "https://github.com/samcamwilliams/3-xor-sum-bounds/tree/cca62f6dad6c77502d4f3133cf2e851b0c2b927c",
+      "repo": "samcamwilliams/3-xor-sum-bounds",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-29T19:33:39Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/452",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Sam Williams's version of Joseph Bebel's proof (issue 449), which is built on Sam Williams's own proof (issue 436). New: the geometric certificate and the schedule are tuned again; the structure of the proof is the same. It changes 175 Lean files and adds none. The README also credits Tao He, Max Petersen, Luka Spinoti, Rasmus Østergaard, Jerry Jiaheng Chen, Yilin Liu, OpenAI and Anthropic. About \\(1.8\\times 10^{-6}\\) below issue 449. DeepSeek assisted.",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2026-12-29",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -2430,5 +2485,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-29T00:21:00Z"
+  "updated_at": "2026-12-29T20:22:32Z"
 }
