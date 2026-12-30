@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import data from './other-bounds.json' with {type: 'json'};
 import {boardUrl} from './board.ts';
 import {otherBoundLeader} from './other-leader.ts';
-import {otherTableRows, isTableBreakthrough} from './other-table.ts';
+import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough} from './other-table.ts';
 import {otherChart} from './other-chart.ts';
 import {chartRecords} from './chart.ts';
 
@@ -22,18 +22,17 @@ test('Busy Beaver ranks state thresholds down to 180 and keeps the historical qu
   assert.equal(race.claims.find(c => c.value === '748')!.date.slice(0, 4), '2017');
 });
 
-test('the race has no classic baseline and no Agent breakthrough row (Nil, 2026-11-17); Wade 432 is an ordinary row', () => {
+test('the race has no classic baseline (Nil, 2026-11-17); 354, the first agent claim, is the Agent-assisted breakthrough (Nil, 2026-12-30) and Wade 432 is an ordinary row', () => {
   assert.equal('baseline' in race, false);
-  assert.equal((race as {noBreakthrough?: boolean}).noBreakthrough, true);
-  assert.ok(race.claims.some(c => (c as {agent?: boolean}).agent), 'the claims keep their agent flags; the family opts out');
-  assert.ok(otherTableRows(race).every(r => !isTableBreakthrough(race, r.claim)));
+  assert.deepEqual(otherTableRows(race).filter(r => isTableBreakthrough(race, r.claim)).map(r => r.claim.value), ['354']);
+  assert.ok(isAssistedTableBreakthrough(race, race.claims.find(c => c.value === '354')!));
   const wade = otherTableRows(race).find(r => r.claim.value === '432')!;
   assert.equal(wade.claim.authors[0].name, 'Andrew James Wade');
   assert.doesNotMatch(race.statement, /baseline/i);
   const chart = otherChart(race, () => false)!;
   assert.equal(chart.classic, undefined);
   assert.equal(chart.classicBound, undefined);
-  assert.ok(chart.entries.every(e => !e.isBreakthrough));
+  assert.deepEqual(chart.entries.filter(e => e.isBreakthrough).map(e => [e.score, e.assisted]), [['354', true]]);
 });
 
 test('one row per public artifact: smaller steps of one commit sit in the best row note, with Wade named', () => {

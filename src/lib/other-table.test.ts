@@ -24,7 +24,7 @@ test('every row with an OpenAI baseline shows it once, as its Agent breakthrough
     }
     // The claims keep their order around it.
     assert.deepEqual(rows.map(r => r.claim).filter(c => !('breakthrough' in c)), rankOtherClaims(family.claims, family.direction, family.rankBy).map(r => r.claim), family.slug);
-    assert.equal(rows.filter(r => isTableBreakthrough(family, r.claim)).length, !openai && (family.noBreakthrough || !family.claims.some((c: any) => c.agent || c.baseline)) ? 0 : 1, family.slug);
+    assert.equal(rows.filter(r => isTableBreakthrough(family, r.claim)).length, !openai && !family.claims.some((c: any) => c.agent || c.baseline) ? 0 : 1, family.slug);
   }
 });
 
@@ -103,7 +103,8 @@ test('an assisted claim is the labelled breakthrough row of its race, and only t
   // Árpád Csizmadia and Elliot Glazer: named human authors, work "with substantial AI assistance" / "primarily" by agents.
   // Samuel Korsky: Hexagon labels "A mix of human-written and AI-generated text", Tools used: OpenAI ChatGPT (Lead, 2026-12-18).
   // Simone Costa: "ChatGPT (OpenAI) was used as an aid for ... proof development and checking" (Lead, 2026-12-19: first AI-assisted row that beats the record).
-  assert.deepEqual(marked.sort(), ['binary-polynomial-multiplication/arpcs', 'sparse-squares/samuel-korsky', 'union-closed/simone-costa', 'z-diophantine-in-q/elliotglazer']);
+  // Jeff Ketchersid: the source commit names Claude Opus 5.5 as its co-author (loader3229's request, Discord, 2026-12-26).
+  assert.deepEqual(marked.sort(), ['binary-polynomial-multiplication/arpcs', 'busy-beaver-zfc/jeff87654', 'sparse-squares/samuel-korsky', 'union-closed/simone-costa', 'z-diophantine-in-q/elliotglazer']);
   // A lab row (OpenAI's baseline, OpenAI's or Anthropic's first claim) keeps the plain label.
   const lab = (data.families as any[]).find(f => f.slug === 'prime-gaps');
   const first = lab.claims.filter((c: any) => c.agent).sort((a: any, b: any) => Date.parse(a.date) - Date.parse(b.date))[0];

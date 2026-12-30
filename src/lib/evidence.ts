@@ -6,7 +6,11 @@ export const breakthroughDefinition = 'The first result by AI agents that broke 
 export const assistedBreakthroughLabel = 'Agent-assisted breakthrough';
 export const assistedBreakthroughDefinition = 'The first result by AI agents working with named human authors that broke the classic bound. It starts the race.';
 export const breakthroughLabelOf = (assisted?: boolean) => assisted ? assistedBreakthroughLabel : breakthroughLabel;
-export const breakthroughDefinitionOf = (assisted?: boolean) => assisted ? assistedBreakthroughDefinition : breakthroughDefinition;
+// A race with no baseline (Z in Q, Busy Beaver ZFC) has no classic bound to break, and its first rows can be older than the first
+// result by agents, so its label says only what is true there.
+export const breakthroughDefinitionOf = (assisted?: boolean, baseline = true) => !baseline
+  ? `The first result in this race by AI agents${assisted ? ' working with named human authors' : ''}.`
+  : assisted ? assistedBreakthroughDefinition : breakthroughDefinition;
 const assistedBoardBreakthroughs = new Set(['integer-factoring/rudich-rousseau-2026']);
 export const isAssistedBreakthroughRecord = (slug: string, id: string) => assistedBoardBreakthroughs.has(slug + '/' + id);
 export const evidenceLevels = [

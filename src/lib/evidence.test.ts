@@ -110,4 +110,10 @@ test('the assisted label: Rudich and Rousseau on the factoring board, never a la
  assert.equal(breakthroughLabelOf(false),breakthroughLabel);
  assert.equal(breakthroughLabelOf(),breakthroughLabel);
  assert.notEqual(breakthroughDefinitionOf(true),breakthroughDefinitionOf(false));
+ // A race with no baseline: no classic bound to break, and the label does not say that it started the race.
+ for(const assisted of [true,false]){
+  assert.match(breakthroughDefinitionOf(assisted),/broke the classic bound/);
+  assert.doesNotMatch(breakthroughDefinitionOf(assisted,false),/classic|starts/);
+  assert.equal(breakthroughDefinitionOf(assisted,false).includes('human authors'),assisted);
+ }
 });
