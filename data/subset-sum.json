@@ -825,6 +825,42 @@
       }
     },
     {
+      "id": "direct-issue-451",
+      "kind": "improvement",
+      "score": "150734653/312500000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-29T15:38:47Z",
+      "spec_version": "1",
+      "title": "moshe48372 direct subset-sum submission",
+      "authors": [
+        {
+          "name": "Harsha Matta",
+          "url": "https://github.com/HarshaMatta"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/451",
+      "source_commit": "f0f33c8d882e58df9dd7bb4496d6dd512677f98e",
+      "artifact": {
+        "path": "sources/direct-issue-451-submission.json",
+        "sha256": "df781097030e25107d25d44adcc42a2843eec8ce901745f30979c75d8dd220ec"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/451",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-29T15:38:47Z",
+      "site_observed_at": "2026-12-30T02:01:19Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/moshe48372/subset-sum-048235095-lean/tree/f0f33c8d882e58df9dd7bb4496d6dd512677f98e"
+      }
+    },
+    {
       "id": "direct-issue-94",
       "kind": "improvement",
       "score": "3/4",
@@ -1242,6 +1278,26 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/51937948074",
       "verification": "passed"
     },
+    "direct-issue-451": {
+      "checked_at": "2026-12-30",
+      "source_url": "https://github.com/moshe48372/subset-sum-048235095-lean/tree/f0f33c8d882e58df9dd7bb4496d6dd512677f98e",
+      "repo": "moshe48372/subset-sum-048235095-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "subset-sum/randomized-word-ram/v1",
+      "publication_date": "2026-12-29T15:38:47Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/451",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "A refile of Harsha Matta's proof (issue 435) with a tighter declared constant: \\(0.4823508896\\) instead of \\(0.48235089\\). The submission says that Matta's proof already establishes this value and that it is not new mathematics.",
+      "refiled_by": "Refiled by Moshe Barak",
+      "verification": "pending"
+    },
     "direct-issue-94": {
       "checked_at": "2026-12-30",
       "source_url": "https://github.com/BigO-Hunter/subset-sum/blob/8b105f01848fc0e370abfa3a23ed5c3de463f321/Submission.lean",
@@ -1262,5 +1318,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2026-12-30T00:23:17Z"
+  "updated_at": "2026-12-30T02:01:19Z"
 }
