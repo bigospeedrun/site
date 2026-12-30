@@ -261,12 +261,12 @@ export function ratePlainBound(c:string):string {
 // k and differ (the bound title says so). The exact k stays in the data, the title and the posts.
 export const kShown=(k:string):string=>rateShown(k);
 // The bound of an exact DFT k row with its shown k, in KaTeX and as plain text for posts. An endpoint row adds epsilon to k:
-// for every real e > 0, O(n sqrt(log n) (log log n)^(k+e)).
+// for every real e > 0, O(n sqrt(log n) (log log n)^(k+e)). At k = 0 the exponent is epsilon alone.
 export function kBound(k:string,relation:KRelation):string {
- return `O(n\\sqrt{\\log n}\\,(\\log\\log n)^{${k}${relation==='endpoint'?'+\\varepsilon':''}})`;
+ return `O(n\\sqrt{\\log n}\\,(\\log\\log n)^{${relation!=='endpoint'?k:k==='0'?'\\varepsilon':k+'+\\varepsilon'}})`;
 }
 export function kPlainBound(k:string,relation:KRelation):string {
- return `O(n sqrt(log n) (log log n)^(${k}${relation==='endpoint'?' + epsilon':''}))`;
+ return `O(n sqrt(log n) (log log n)^(${relation!=='endpoint'?k:k==='0'?'epsilon':k+' + epsilon'}))`;
 }
 export function factoringBound(score:string,cap:number=displayDigits.table):string {
  const sign=compare(score,'0');

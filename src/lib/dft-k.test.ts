@@ -56,6 +56,8 @@ test('the bound shows k: KaTeX on the site, plain text in posts; an endpoint add
   assert.match(math(kBound('5/2', 'endpoint')), /class="katex"/);
   assert.doesNotMatch(math(kBound('5/2', 'endpoint')), /katex-error/);
   assert.equal(kPlainBound('5/2', 'endpoint'), 'O(n sqrt(log n) (log log n)^(5/2 + epsilon))');
+  assert.equal(kBound('0', 'endpoint'), 'O(n\\sqrt{\\log n}\\,(\\log\\log n)^{\\varepsilon})');
+  assert.equal(kPlainBound('0', 'endpoint'), 'O(n sqrt(log n) (log log n)^(epsilon))');
   assert.equal(kPlainBound('3', 'attained'), 'O(n sqrt(log n) (log log n)^(3))');
   // A long k shows rounded up to 4 decimals, so the shown bound stays true and tied rows show the same value.
   assert.equal(kShown('5/2'), '5/2');
