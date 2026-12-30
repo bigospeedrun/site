@@ -6282,17 +6282,13 @@
             "id": "direct-pr-453",
             "score": "1/2",
             "relation": "strict-upper-bound",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "Halit Ziya KARTAL"
             ],
-            "bound": "O(n sqrt(log n) (log log n)^(0 + epsilon))",
+            "bound": "O(n sqrt(log n) (log log n)^(epsilon))",
             "kExponent": "0",
-            "kRelation": "endpoint",
-            "verification": {
-              "state": "pending",
-              "since": "2026-12-30T20:16:53Z"
-            }
+            "kRelation": "endpoint"
           },
           {
             "id": "direct-pr-90",
@@ -12781,7 +12777,9 @@
     "[\"subset-sum\",\"direct-issue-451\",\"150734653/312500000\",\"attained\"]:record",
     "[\"subset-sum\",\"direct-issue-451\",\"150734653/312500000\",\"attained\"]:lean",
     "[\"3sum\",\"direct-issue-452\",\"2314660535729124411113049065677423553615/1272646153932320120170046354046606550262\",\"attained\"]:record",
-    "[\"3sum\",\"direct-issue-452\",\"2314660535729124411113049065677423553615/1272646153932320120170046354046606550262\",\"attained\"]:lean"
+    "[\"3sum\",\"direct-issue-452\",\"2314660535729124411113049065677423553615/1272646153932320120170046354046606550262\",\"attained\"]:lean",
+    "[\"exact-dft\",\"direct-pr-453\",\"1/2\",\"strict-upper-bound\",\"k endpoint 0\"]:lean",
+    "[\"exact-dft\",\"direct-pr-453\",\"1/2\",\"strict-upper-bound\",\"k endpoint 0\"]:record"
   ],
   "deferred": [
     {
@@ -12891,14 +12889,6 @@
       "slug": "3sum",
       "authors": [
         "Joseph Bebel"
-      ],
-      "hold": true
-    },
-    {
-      "key": "[\"exact-dft\",\"direct-pr-453\",\"1/2\",\"strict-upper-bound\",\"k endpoint 0\"]:record",
-      "slug": "exact-dft",
-      "authors": [
-        "Halit Ziya KARTAL"
       ],
       "hold": true
     }
