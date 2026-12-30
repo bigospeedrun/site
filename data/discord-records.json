@@ -5817,7 +5817,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-pr-450",
+        "leader": "direct-pr-453",
         "direction": "higher",
         "records": [
           {
@@ -6277,6 +6277,22 @@
             "bound": "O(n sqrt(log n) (log log n)^(1/2 + epsilon))",
             "kExponent": "1/2",
             "kRelation": "endpoint"
+          },
+          {
+            "id": "direct-pr-453",
+            "score": "1/2",
+            "relation": "strict-upper-bound",
+            "evidence": "Claimed",
+            "authors": [
+              "Halit Ziya KARTAL"
+            ],
+            "bound": "O(n sqrt(log n) (log log n)^(0 + epsilon))",
+            "kExponent": "0",
+            "kRelation": "endpoint",
+            "verification": {
+              "state": "pending",
+              "since": "2026-12-30T20:16:53Z"
+            }
           },
           {
             "id": "direct-pr-90",
@@ -12875,6 +12891,14 @@
       "slug": "3sum",
       "authors": [
         "Joseph Bebel"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"exact-dft\",\"direct-pr-453\",\"1/2\",\"strict-upper-bound\",\"k endpoint 0\"]:record",
+      "slug": "exact-dft",
+      "authors": [
+        "Halit Ziya KARTAL"
       ],
       "hold": true
     }
