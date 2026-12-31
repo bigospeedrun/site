@@ -7,6 +7,7 @@ from jsonschema import Draft202012Validator,FormatChecker
 sys.dont_write_bytecode=True  # a staged copy of the data folder must stay free of stray files
 from author_links import bad_author_links
 from direct_note_rules import credit_ok,predecessor_ok,upgrades_ok
+import overhead
 ROOT=Path(__file__).resolve().parent
 TIERS=('verified','certified-conditional','claimed')
 def load(p):return json.loads((ROOT/p).read_text())
@@ -58,6 +59,15 @@ def check_k_exponent(slug,r):
  assert isinstance(r['k_exponent'],str),'k_exponent is not a text: '+r['id']
  k=Fraction(r['k_exponent']);assert k>=0 and str(k)==r['k_exponent'],'k_exponent is not a rational k >= 0 in lowest terms: '+r['id']
  assert k>0 or r['k_relation']=='endpoint','An attained k = 0 is refused: (log log n)^0 = 1, so the bound is O(n sqrt(log n)), the attained row at 1/2. Store it as score 1/2 with relation attained and no k: '+r['id']
+def check_overhead(slug,r):
+ """The bound text of a row of the matrix multiplication board that states its full running time (Nil, Ask 7fbff652, 2026-12-31):
+ "n^9/4" with at most one factor (overhead.py), on a row with score 9/4 and relation attained, also with "0+". The third
+ ranking key of that board. A row with no overhead proves n^(9/4+e) for every e > 0 only and ranks last at 9/4."""
+ if 'overhead' not in r:return
+ assert slug=='matrix-multiplication','overhead is only for the matrix multiplication board: '+r['id']
+ assert r['score']=='9/4' and r.get('score_relation')=='attained','overhead needs score 9/4 with relation attained: '+r['id']
+ assert not {'k_exponent','k_relation','rate_constant','l_constant'}&set(r),'A row has overhead and another third key: '+r['id']
+ overhead.parse(slug,r['overhead'])
 def safe_path(rel):
  p=ROOT/rel
  assert not p.is_symlink(),rel
@@ -83,14 +93,14 @@ if (ROOT/'direct-notes.json').exists():
   if 'upgrades' in n:
    assert upgrades_ok(n['upgrades']),key
    known=load('direct-submissions.json')['entries'].get(key)
-   assert not known or known['submission']['problem'] not in ('dft','3sum','apsp','subset-sum','directed-sssp','3sat'),'An upgrade on a board row: '+key
+   assert not known or known['submission']['problem'] not in ('dft','3sum','apsp','subset-sum','directed-sssp','3sat','matrix-multiplication'),'An upgrade on a board row: '+key
   # A display credit (optional; Other bounds and Big O direct rows): a plain-text author line and names (credit_ok).
   if 'credit' in n:
    assert credit_ok(n['credit']),key
   if 'authors' in n:
    a=n['authors'];assert isinstance(a,list) and 0<len(a)<=5 and len(set(a))==len(a) and all(isinstance(x,str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}',x) for x in a),key
    known=load('direct-submissions.json')['entries'].get(key)
-   assert not known or known['submission']['problem'] not in ('dft','3sum','apsp','subset-sum','directed-sssp','3sat'),'Credited authors on a board row: '+key
+   assert not known or known['submission']['problem'] not in ('dft','3sum','apsp','subset-sum','directed-sssp','3sat','matrix-multiplication'),'Credited authors on a board row: '+key
   # Plain text, except that a note may hold KaTeX between \( and \) (every board and Other bounds page renders a credit note with inlineMath, as of 08fc83c8).
   assert 0<len(n['text'])<=500 and not re.search(r'[<>&$]',n['text']) and not re.search(r'\\',re.sub(r'\\\(.*?\\\)','',n['text'],flags=re.S)),key
 for name in ('direct-other.json','prove2me.json'):
@@ -171,6 +181,7 @@ for entry in registry['problems']:
    c=Fraction(r['l_constant']);assert c>0 and str(c)==r['l_constant'],'l_constant is not a positive rational in lowest terms: '+r['id']
   check_rate_constant(entry['slug'],r)
   check_k_exponent(entry['slug'],r)
+  check_overhead(entry['slug'],r)
   # The exact-dft race is closed (src/lib/closed-boards.ts; Nil, 2026-12-30): a lower bound says that no saving is above 1/2. A
   # row above 1/2 must not stop the refresh, but it contradicts the closed line: warn, so the run log and the reviewer see it.
   if entry['slug']=='exact-dft' and Fraction(r['score'])>Fraction(1,2):

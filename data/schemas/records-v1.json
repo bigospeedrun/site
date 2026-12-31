@@ -340,6 +340,11 @@
         ],
         "description": "Exact DFT board only, with k_exponent: attained means the bound holds with k itself; endpoint means it holds with k + e for every real e > 0, not with k."
       },
+      "overhead": {
+        "type": "string",
+        "pattern": "^n\\^9/4( (log|loglog)\\^[0-9.+]+| 2\\^\\([0-9.+]+ [a-z0-9*/^ -]+\\))?$",
+        "description": "Matrix multiplication board only (Nil, Ask 7fbff652, 2026-12-31): the bound of a row that states the full running time, on a row with score 9/4 and relation attained and no other third key. \"n^9/4\" alone is work O(n^(9/4)); with one factor, such as \"n^9/4 log^1.5\" or \"n^9/4 2^(3 log^1/2)\", it is work O(n^(9/4) * factor). data/overhead.py holds the 203 shapes, the numbers and their order (a smaller shape first, then a smaller number, 0+ first). A row with no overhead ranks after every row with one."
+      },
       "rate_constant": {
         "type": "string",
         "pattern": "^[1-9][0-9]*(/[1-9][0-9]*)?$",

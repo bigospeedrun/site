@@ -1,0 +1,62 @@
+// The bounds of the matrix multiplication board: the full running time behind n^(9/4) (Nil, Ask 7fbff652, 2026-12-31). A port of
+// data/overhead.py, which is the verifier's scripts/overhead.py and explains the forms; overhead.test.ts compares the two.
+// "n^9/4 log^1.5" is work O(n^(9/4) (log n)^1.5). 203 shapes; a smaller shape first, then a smaller number, "0+" before 0.1.
+const LOG_POWERS=['0','1/5','1/4','1/3','1/2','2/3','3/4','4/5','1'];
+const ratio=(text:string):number=>{const [n,d='1']=text.split('/').map(Number);return Number(n)/Number(d)};
+const LOGLOG_POWERS=[...new Set([2,3,4].flatMap(d=>Array.from({length:4*d+1},(_,i)=>i-2*d).map(n=>{
+ const gcd=(a:number,b:number):number=>b?gcd(b,a%b):Math.abs(a),g=gcd(n,d);return d/g===1?`${n/g}`:`${n/g}/${d/g}`;
+})))].sort((a,b)=>ratio(a)-ratio(b));
+interface Shape {name:string; a?:string; b?:string}
+const powers:Shape[]=LOG_POWERS.flatMap(a=>LOGLOG_POWERS.filter(b=>a==='0'?ratio(b)>0:a!=='1'||ratio(b)<0).map(b=>(
+ {name:[['log',a],['loglog',b]].filter(([,p])=>p!=='0').map(([name,p])=>p==='1'?name:`${name}^${p}`).join(' '),a,b})));
+export const SHAPES:readonly Shape[]=[{name:'log*'},{name:'logloglog'},...powers,{name:'log/logloglog'},{name:'log/log*'}];
+const RANK=new Map(SHAPES.map((shape,i)=>[shape.name,i+1]));
+const NUMBER='0\\+|0\\.[1-9]|[1-9](?:\\.[1-9])?|[1-9][0-9]0{0,2}';
+const FORM=new RegExp(`^n\\^9/4(?: (?:(loglog|log)\\^(${NUMBER})|2\\^\\((${NUMBER}) ([^()]+)\\)))?$`);
+// rank 0: no factor. number: the text of C, "0+" for every C > 0.
+export interface OverheadKey {rank:number; number:string}
+// The key of a bound text. Any other text is an error: a row that the site cannot rank must stop the build, not rank last.
+export function overheadKey(text:string):OverheadKey {
+ const match=text.length<=60?FORM.exec(text):null;
+ if(!match||match[0]!==text)throw new Error('Invalid overhead '+JSON.stringify(text));
+ const [,base,power,c,name]=match;
+ if(base===undefined&&name===undefined)return {rank:0,number:'0+'};
+ const rank=RANK.get(name??(base==='log'?'loglog':'logloglog'));
+ if(rank===undefined||name==='loglog'||name==='logloglog')throw new Error('Invalid overhead '+JSON.stringify(text));
+ return {rank,number:(power??c)!};
+}
+// C as a number; "0+" is 0. Every value has two significant digits, so ten times it is a small whole number.
+const value=(key:OverheadKey):number=>Math.round(10*Number(key.number.replace('+','')));
+// Positive when bound a beats bound b, 0 when they are equal.
+export function overheadOrder(a:string,b:string):number {
+ const x=overheadKey(a),y=overheadKey(b);return y.rank-x.rank||value(y)-value(x);
+}
+// The bound holds for every number above 0, and its text shows epsilon in place of the number.
+export const overheadOpen=(text:string):boolean=>{const key=overheadKey(text);return key.rank>0&&key.number==='0+'};
+// Two rows of one shape: a posts only at 10% or more below b (records-feed.ts). undefined when the shapes differ.
+export function overheadStep(a:string,b:string):'large'|'small'|undefined {
+ const x=overheadKey(a),y=overheadKey(b);return x.rank!==y.rank?undefined:10*value(x)<=9*value(y)&&value(x)<value(y)?'large':'small';
+}
+// The bound as KaTeX (tex) or as plain text for posts. All logarithms have base 2. 2^{C log n / s} shows as n^{9/4 + C/s}.
+function render(text:string,tex:boolean):string {
+ const {rank,number}=overheadKey(text),size=tex?'n^{9/4}':'n^(9/4)';
+ if(rank===0)return `O(${size})`;
+ const {name,a,b}=SHAPES[rank-1],eps=tex?'\\varepsilon':'epsilon',c=number==='0+'?eps:number;
+ const log=tex?'\\log n':'log n',loglog=tex?'\\log\\log n':'log log n',logloglog=tex?'\\log\\log\\log n':'log log log n',star=tex?'\\log^{*}n':'log* n';
+ const sup=(p:string)=>tex?`^{${p}}`:/^[\d.]+$|^epsilon$/.test(p)?`^${p}`:`^(${p})`;
+ const power=(base:string,p:string)=>p==='1'?base:`(${base})${sup(p)}`;
+ const times=(first:string,rest:string)=>first==='1'?rest:`${first}${tex?'\\,':' '}${rest}`;
+ const all=(body:string)=>`O(${size}${tex?'\\,':' '}${body})`;
+ const over=(rest:string)=>`O(n${sup(`9/4${tex?'+':' + '}${c}/${/^\(.*\)\^/.test(rest)||tex&&rest===star?rest:`(${rest})`}`)})`;
+ if(name==='logloglog')return all(power(loglog,c));
+ if(name==='loglog')return all(power(log,c));
+ if(name==='log/logloglog')return over(logloglog);
+ if(name==='log/log*')return over(star);
+ if(name==='log*')return all(`2${sup(times(c,star))}`);
+ const down=b!.startsWith('-');
+ if(a==='1')return over(power(loglog,b!.slice(1)));
+ const parts=[a==='0'?'':power(log,a!),b==='0'||down?'':power(loglog,b!)].filter(Boolean);
+ return all(`2${sup(times(c,parts.join(tex?'\\,':' '))+(down?`/${b==='-1'?`(${loglog})`:power(loglog,b!.slice(1))}`:''))}`);
+}
+export const overheadBound=(text:string):string=>render(text,true);
+export const overheadPlainBound=(text:string):string=>render(text,false)+(overheadOpen(text)?', for every fixed epsilon > 0':'');

@@ -1,4 +1,5 @@
 import {compare,kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,constantOrder,thirdKeyText,sameRankKey,rateRounded,ratePlainBound,rateShown,kPlainBound} from './ranking.ts';
+import {overheadPlainBound,overheadStep} from './overhead.ts';
 import {evidenceName,evidenceLevels} from './evidence.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import type {ChartLine,Problem,RecordEntry} from './types';
@@ -16,8 +17,9 @@ export interface FeedVerification {state:'pending'|'failed'|'held'; since:string
 // theta and different c are different bounds: c is part of the row identity and of the posted bound key. rateConstant: the C
 // of an exact DFT rate row O(n sqrt(log n) e^{C sqrt(log log n)}) at the open endpoint 1/2 (Nil, Ask 97536155), the same
 // third key (ranking.ts thirdKey). kExponent and kRelation: the k of an exact DFT k row O(n sqrt(log n) (log log n)^k), attained
-// or an endpoint (Nil, Ask 3a41d3fe), the third key of the kind k.
-export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string; kExponent?:string; kRelation?:KRelation}
+// or an endpoint (Nil, Ask 3a41d3fe), the third key of the kind k. overhead: the bound text of a full running time on the matrix
+// multiplication board, "n^9/4 log^1.5" (Nil, Ask 7fbff652), the third key of the kind overhead.
+export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string; kExponent?:string; kRelation?:KRelation; overhead?:string}
 // table: the landing-page table of the board. 'big-o' (also when absent, in older
 // snapshots) posts to the Big O records channel; 'other-bounds' to the Other bounds one.
 export type FeedTable='big-o'|'other-bounds';
@@ -77,11 +79,11 @@ export function plainBound(slug:string,score:string,relation='attained',digits?:
  if(slug==='subset-sum')return epsilon?`O(2^((${value} + epsilon)n))${epsilon}`:`O(2^(${value}n))`;
  return epsilon?`O(n^(${value} + epsilon))${epsilon}`:`O(n^${value})`;
 }
-export function feedBoard(problem:Pick<Problem,'slug'|'direction'>&Partial<Pick<Problem,'chartLines'>>,records:(Pick<RecordEntry,'id'|'score'|'scoreRelation'|'date'|'repoId'|'evidenceLevel'|'authors'>&Partial<Pick<RecordEntry,'verification'|'refiledBy'|'lConstant'|'rateConstant'|'kExponent'|'kRelation'>>)[],name:string):FeedBoard {
+export function feedBoard(problem:Pick<Problem,'slug'|'direction'>&Partial<Pick<Problem,'chartLines'>>,records:(Pick<RecordEntry,'id'|'score'|'scoreRelation'|'date'|'repoId'|'evidenceLevel'|'authors'>&Partial<Pick<RecordEntry,'verification'|'refiledBy'|'lConstant'|'rateConstant'|'kExponent'|'kRelation'|'overhead'>>)[],name:string):FeedBoard {
  if(problem.slug==='directed-sssp')return ssspFeedBoard(problem,records,name,problem.chartLines??[]);
  const digits=boundPrecision(records.map(r=>r.score),problem.slug==='integer-multiplication'||problem.slug==='exact-dft');
  return {slug:problem.slug,name,url:`https://bigospeedrun.com/${problem.slug}`,leader:ranked(records,problem.direction)[0]?.record.id??null,direction:problem.direction==='higher-is-better'?'higher':'lower',
- records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.kExponent!==undefined?kPlainBound(r.kExponent,r.kRelation??'endpoint'):r.rateConstant!==undefined?ratePlainBound(rateShown(r.rateConstant)):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):plainBound(problem.slug,r.score,r.scoreRelation,digits),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),...(r.kExponent!==undefined?{kExponent:r.kExponent,kRelation:r.kRelation??'endpoint'}:{}),
+ records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.overhead!==undefined?overheadPlainBound(r.overhead):r.kExponent!==undefined?kPlainBound(r.kExponent,r.kRelation??'endpoint'):r.rateConstant!==undefined?ratePlainBound(rateShown(r.rateConstant)):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):plainBound(problem.slug,r.score,r.scoreRelation,digits),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),...(r.kExponent!==undefined?{kExponent:r.kExponent,kRelation:r.kRelation??'endpoint'}:{}),...(r.overhead!==undefined?{overhead:r.overhead}:{}),
   ...(r.verification&&evidenceName(r.evidenceLevel)==='Claimed'?{verification:r.verification}:{})}))};
 }
 // The board of a later model of a race (Lead, 2026-11-20: the randomized APSP leaderboard). Its slug is <race>/<modelId>, so its
@@ -132,8 +134,8 @@ export function directedDecimal(score:string,up:boolean,{sig,places}:{sig?:numbe
 // so they are skipped.
 export function postBound(board:FeedBoard,record:FeedRecord,minDigits=3):string {
  // The randomized factoring board shows theta and c exactly, a DFT rate row its shown C (rateShown) and a k row its exact k
- // (Lead, 2026-12-16; feedBoard).
- if(board.frontier||board.slug==='integer-factoring-randomized'||record.rateConstant!==undefined||record.kExponent!==undefined)return record.bound;
+ // (Lead, 2026-12-16; feedBoard). An overhead shows its whole bound: the numbers have two digits.
+ if(board.frontier||board.slug==='integer-factoring-randomized'||record.rateConstant!==undefined||record.kExponent!==undefined||record.overhead!==undefined)return record.bound;
  const kappa=board.slug==='integer-multiplication'||board.slug==='exact-dft';
  // Toward the weaker bound: down on a higher-is-better board (kappa, 3-SAT alpha), up otherwise.
  const higher=kappa||board.direction==='higher';
@@ -205,7 +207,7 @@ export const HOLD_LIMIT=24*60*60*1000;
 const claimsAboveLowerBound=(board:FeedBoard,record:FeedRecord):boolean=>
  board.slug==='exact-dft'&&record.evidence==='Claimed'&&compare(record.score,'1/2')>0;
 // The key of a row: its third key when it has one (thirdKeyText: the c of L_N[theta, c], the C of a DFT rate row, or
-// "k attained 5/2" / "k endpoint 5/2" for a DFT k row). Rows before the k key keep their keys.
+// "k attained 5/2" / "k endpoint 5/2" for a DFT k row, the bound text of an overhead). Rows before the k key keep their keys.
 function identity(board:FeedBoard,record:FeedRecord):string {const third=thirdKeyText(record);return JSON.stringify([board.slug,record.id,record.score,record.relation,...(third!==undefined?[third]:[])]);}
 function eventKey(board:FeedBoard,record:FeedRecord):string {return identity(board,record)+':'+(record.evidence==='Lean Verified'?'lean':'record');}
 function clean(text:string):string {return text.replace(/[<>@]/g,' ').replace(/\s+/g,' ').trim();}
@@ -318,6 +320,24 @@ function superseded(board:FeedBoard,old:FeedBoard|undefined,reserved:Set<string>
  }
  return result;
 }
+// The third key text of an event key, or undefined.
+const thirdOfKey=(key:string)=>(JSON.parse(key.slice(0,key.lastIndexOf(':'))) as string[])[4];
+// A row with an overhead posts only when its number is at least 10% below the reference of its shape (Nil, Ask 7fbff652,
+// 2026-12-31); a row of a new shape always posts. The scores of the matrix multiplication board are all 9/4, so the 0.1% rule for
+// scores cannot apply. The reference is the best posted bound of the shape that a row of the board still has (a withdrawn result
+// is no reference). With no such post it is the first Lean Verified row of the shape, which has the largest number, because the
+// verifier runs only a better bound. The same proof sent again in a new shape stays silent by hand (FeedState.silent).
+function smallOverheadStep(board:FeedBoard,record:FeedRecord,live:Pick<RecordPost,'key'>[]):boolean {
+ const own=record.overhead;
+ if(own===undefined)return false;
+ const sameShape=(text:string|undefined):string[]=>text!==undefined&&overheadStep(own,text)!==undefined?[text]:[];
+ const onBoard=new Set(board.records.map(r=>r.overhead));
+ const posted=live.filter(post=>post.key.startsWith(JSON.stringify([board.slug]).slice(0,-1)+',')).map(post=>thirdOfKey(post.key)).filter(text=>onBoard.has(text)).flatMap(sameShape);
+ const verified=board.records.filter(r=>r.id!==record.id&&r.evidence==='Lean Verified').flatMap(r=>sameShape(r.overhead)).sort((a,b)=>constantOrder({overhead:a},{overhead:b}));
+ // The largest number of the shape among the Lean Verified rows is the first in this order.
+ const references=posted.length?posted:verified.slice(0,1);
+ return references.some(text=>overheadStep(own,text)==='small');
+}
 export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<RecordPost,'key'>&Partial<RecordPost>)[]=[],now=Date.now()):{state:FeedState;messages:FeedMessage[]} {
  const reserved=new Set(previous.reserved),messages:FeedMessage[]=[];
  // A deleted post (Lead, 2026-10-24, after #5270) says nothing public any more, so it is no announcement.
@@ -386,6 +406,7 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
     const boundKey=postedBoundKey(key);
     if(announced.has(boundKey)){reserved.add(key);deferred.delete(key);continue;}
     const verifiedUpgrade=gainedLean&&announced.has(postedBoundKey(identity(board,record)+':record'));
+    if(!verifiedUpgrade&&smallOverheadStep(board,record,live)){reserved.add(key);deferred.delete(key);continue;}
     const isNew=(newLeader||waiting||held)&&!verifiedUpgrade;
     // Nil, 2026-10-23: a direct submission goes to verification automatically, so its new-leader
     // post waits until verification ends: a pass posts once (above), a failure never posts, and a

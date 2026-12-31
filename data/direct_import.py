@@ -11,6 +11,7 @@ import re
 import zipfile
 from datetime import datetime, timezone
 from fractions import Fraction
+import overhead
 import sssp
 
 REPOSITORY = 'bigospeedrun/verifier'
@@ -66,7 +67,16 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             # family other than {∅} has an element in at least c #A of its sets (formal-conjectures union_closed.variants.yu
             # with Yu's 0.38234 replaced by c), 0 < c <= 1/2 as in the profile (above 1/2 the claim is false). A larger c is
             # better.
-            'union-closed': ('other/union-closed', Fraction(1, 2))}
+            'union-closed': ('other/union-closed', Fraction(1, 2)),
+            # A board (verifier profile matrix-multiplication; Nil, Ask 7fbff652, 2026-12-31): a bound "n^9/4" with at most one
+            # factor (data/overhead.py), not one rational, so it has no range maximum. The verifier's test-only key
+            # matrix-multiplication-cubic is not here: normalize refuses it, so a smoke run never becomes a row.
+            'matrix-multiplication': ('matrix-multiplication/arithmetic-circuit-complex', None)}
+MATRIX = 'matrix-multiplication'
+# Routes that this code knows but that are not open: normalize refuses them, as an unknown problem, so nobody can get a Claimed
+# row before the verifier takes the bound. Opening is a reviewed change, with the verifier's own (submissions.CLOSED). After the
+# first row with an overhead there is no way back to code that does not read it.
+NOT_OPEN = {MATRIX}
 # Problems where a larger bound is better (a saving), as the verifier's HIGHER: the weakest bound of the range is 0.
 HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet', 'van-der-waerden', 'critical-line-zeros', 'union-closed'}
 # At most 40 digits per integer of a bound (Lead decision, 2026-10-21, issue #35: a reduced 3SUM bound needed 19).
@@ -184,6 +194,17 @@ def k_exponent(text):
             and str(Fraction(text)) == text, 'Invalid k exponent')
     return Fraction(text)
 
+def overhead_key(row):
+    """Third key of a matrix-multiplication row or record gate, a smaller key first, as the verifier's overhead_key and the site's
+    ranking.ts constantOrder: the key of its overhead field (overhead.parse). A row with no field proves n^(9/4+e) for every
+    e > 0 only; it ranks after every row with one."""
+    if row.get('overhead') is None:
+        return len(overhead.SHAPES) + 1, Fraction(0)
+    try:
+        return overhead.parse(MATRIX, row['overhead'])
+    except ValueError as error:
+        raise Rejected(str(error)) from error
+
 def dft_key(row):
     """Third key of a dft board row or record gate, as the site's ranking.ts constantOrder (Nil, Ask 3a41d3fe, 2026-12-16):
     the kind first, k (2) > C (1) > none (0) as max wins on dft; then a smaller value: C rounded up to RATE_PLACES decimals,
@@ -217,6 +238,10 @@ def dft_key_fields(key):
 def board_score(submission):
     """(score, score_relation, rate_constant or None) of the board row of a submission: a rate bound is the open
     endpoint 1/2 with its C, a k bound the open endpoint 1/2 (its k in board_third); any other bound is attained."""
+    if submission['problem'] == MATRIX:
+        # The exponent 9/4 with the bound text as its third key (board_third). Every such row is an attained value, also with
+        # "0+": the relation ranks before the third key, and OpenAI's row has none, which means attained.
+        return str(overhead.EXPONENTS[MATRIX]), 'attained', None
     rate = dft_rate(submission)
     if rate is not None:
         return str(RATE_SCORE), 'strict-upper-bound', str(rate)
@@ -225,7 +250,9 @@ def board_score(submission):
     return submission['bound'], 'attained', None
 
 def board_third(submission):
-    """The third-key fields of the board row of a submission: rate_constant, k_exponent and k_relation, or none."""
+    """The third-key fields of the board row of a submission: rate_constant, k_exponent and k_relation, overhead, or none."""
+    if submission['problem'] == MATRIX:
+        return {'overhead': submission['bound']}
     rate, k = dft_rate(submission), dft_k(submission)
     if k is not None:
         return {'k_exponent': str(k[0]), 'k_relation': k[1]}
@@ -246,6 +273,7 @@ def normalize(value):
     require(isinstance(value, dict) and fields <= value.keys() and not value.keys()-fields-{'entrypoint'}, 'Invalid submission fields')
     require(type(value['schema_version']) is int and value['schema_version'] == 1, 'Unsupported submission schema')
     require(isinstance(value['problem'], str) and value['problem'] in PROBLEMS, 'Unsupported problem')
+    require(value['problem'] not in NOT_OPEN, 'This route is not open yet')
     if value['problem'] == 'directed-sssp':
         return normalize_sssp(value)
     rate = dft_rate(value)
@@ -257,6 +285,10 @@ def normalize(value):
         # "A" or "A*d^p" (ct_bound); the range ends at (CT_DEGREE, maximum) in lexicographic order. bound is A.
         p, bound = ct_bound(value['bound'])
         require((p, bound) <= (CT_DEGREE, Fraction(PROBLEMS[CT][1])), 'Bound outside model range')
+    elif value['problem'] == MATRIX:
+        # The one spelling of its key (overhead.parse). bound is the exponent.
+        overhead_key({'overhead': value['bound'] if isinstance(value['bound'], str) else ''})
+        bound = overhead.EXPONENTS[MATRIX]
     else:
         require(rate is not None or k is not None or isinstance(value['bound'], str) and re.fullmatch(rf'(?:0|[1-9][0-9]{{0,{digits - 1}}})(?:/[1-9][0-9]{{0,{digits - 1}}})?', value['bound']), 'Invalid rational bound')
         bound = RATE_SCORE if rate is not None or k is not None else Fraction(value['bound'])
@@ -291,7 +323,7 @@ def normalize(value):
     require(entrypoint in ('Race.bound', 'dft233'), 'Unsupported entrypoint')
     if entrypoint == 'dft233':
         require(value['problem'] == 'dft' and rate is None and k is None and bound == Fraction('47171/62500000'), 'Legacy bound mismatch')
-    result = dict(value, bound=value['bound'] if rate is not None or k is not None or value['problem'] == CT else str(bound))
+    result = dict(value, bound=value['bound'] if rate is not None or k is not None or value['problem'] in (CT, MATRIX) else str(bound))
     if entrypoint == 'Race.bound':
         result.pop('entrypoint', None)
     return result
@@ -404,6 +436,9 @@ theorem Race.bound :
   sorry
 '''
         return base + ('\n-- Big O Speedrun exact-bound target; generated from validated integers.\n' + target).encode()
+    if submission['problem'] == MATRIX:
+        return base + ('\n-- Big O Speedrun exact-bound target; generated from the parsed bound.\n'
+                       + overhead.target(MATRIX, submission['bound'])).encode()
     rate = dft_rate(submission)
     if rate is not None:
         # The statement of the maintainer check of verifier#237 (challenges/dft/Quant237.lean on the verifier branch
@@ -863,6 +898,8 @@ def validate_kernel_receipt(receipt, names, reviewed=None):
 def range_end(problem):
     """The weakest bound of a problem's range, as the verifier's range_end: the gate while its board has no
     Lean Verified row. The range maximum, or 0 where a higher saving is better (HIGHER)."""
+    if problem == MATRIX:
+        return overhead.EXPONENTS[MATRIX]  # with no overhead: below every bound that the form takes (overhead_key)
     return Fraction(0) if problem in HIGHER else Fraction(PROBLEMS[problem][1])
 
 def open_rank(problem):
@@ -882,6 +919,7 @@ def current_record_gate(problem, data_bytes, site_commit, checked_at, exclude_is
     # Nil ruling 2026-10-20 (verifier 7f4f6bd): the gate is the best Lean Verified row; a Claimed
     # or Human Verified row never blocks a proof run. With no Lean Verified row, every bound in the
     # profile range runs (Nil ruling 2026-11-02, verifier 1b1af26): the gate is the end of the range.
+    third = {'dft': dft_key, MATRIX: overhead_key}.get(problem, lambda record: (0, 0))
     candidates = []
     for record in data['records']:
         meta = data['record_metadata'][record['id']]
@@ -897,20 +935,21 @@ def current_record_gate(problem, data_bytes, site_commit, checked_at, exclude_is
         # the HIGHER problems (max wins) and above on the exponent boards (min wins).
         # On dft the third key (dft_key): a k row is better than a rate row (RATE), which is better than an open 1/2 with no
         # third key; then a smaller k or C is better, and at an equal k attained before endpoint.
-        key = (Fraction(record['score']), open_rank(problem) if relation == 'strict-upper-bound' else 0,
-               dft_key(record) if problem == 'dft' else (0, 0))
+        # On matrix-multiplication it is the overhead (overhead_key).
+        key = (Fraction(record['score']), open_rank(problem) if relation == 'strict-upper-bound' else 0, third(record))
         verified = (meta.get('site_tier') == 'verified' and record.get('rerun_status', {}).get('state') == 'passed'
                     and bool(record['rerun_status'].get('receipt_path')))
         if verified:
             candidates.append((key, record['id'], verified))
     if not candidates:
-        candidates = [((range_end(problem), 0, (0, 0)), 'profile-range', False)]
+        candidates = [((range_end(problem), 0, third({})), 'profile-range', False)]
     leader_key = (max if problem in HIGHER else min)(row[0] for row in candidates)
     leaders = [row for row in candidates if row[0] == leader_key]
     return dict(schema_version=1, problem_id=data['problem_id'], site_commit=site_commit,
                 data_sha256=sha(data_bytes), checked_at=checked_at, direction=direction,
                 score=str(leader_key[0]), score_relation='strict-upper-bound' if leader_key[1] != 0 else 'attained',
-                **dft_key_fields(leader_key[2]),
+                **(dft_key_fields(leader_key[2]) if problem == 'dft' else {}),
+                **({'overhead': overhead.spell(MATRIX, leader_key[2])} if problem == MATRIX and leader_key[2][0] <= len(overhead.SHAPES) else {}),
                 leader_ids=sorted(row[1] for row in leaders), any_lean_verified_at_bound=any(row[2] for row in leaders))
 
 
@@ -942,6 +981,12 @@ def qualifies_for_run(submission, record_gate):
         # As the verifier (#371): (p, A) lexicographic; the record names the exponent of its best claim ('degree').
         require(re.fullmatch(r'0|[1-9][0-9]?', str(record_gate.get('degree'))), 'Current record has no exponent')
         candidate, current = ct_bound(submission['bound']), (int(record_gate['degree']), Fraction(record_gate['score']))
+        return not record_gate['any_lean_verified_at_bound'] if candidate == current else candidate < current
+    if submission['problem'] == MATRIX:
+        # As the verifier: the exponent, then the overhead; every bound of this board is an attained value.
+        require(record_gate['score_relation'] == 'attained', 'Current record has another relation')
+        candidate = (overhead.EXPONENTS[MATRIX], overhead_key(board_third(submission)))
+        current = (Fraction(record_gate['score']), overhead_key(record_gate))
         return not record_gate['any_lean_verified_at_bound'] if candidate == current else candidate < current
     rate, k = dft_rate(submission), dft_k(submission)
     candidate = ((RATE_SCORE, open_rank('dft'), dft_key(board_third(submission))) if rate is not None or k is not None

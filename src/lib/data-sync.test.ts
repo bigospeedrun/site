@@ -35,7 +35,7 @@ test('the synced file list matches scripts/sync-data.mjs', () => {
 // the bundle sync-data.mjs reads.
 test('npm run validate-data and a bare validate-data.mjs check data/, the bundle sync-data.mjs reads', () => {
   const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {scripts: Record<string, string>};
-  assert.equal(pkg.scripts['validate-data'], 'node scripts/validate-data.mjs data');
+  assert.equal(pkg.scripts['validate-data'], 'node --experimental-strip-types scripts/validate-data.mjs data');
   const validate = readFileSync(new URL('../../scripts/validate-data.mjs', import.meta.url), 'utf8');
   assert.ok(validate.includes("validateData(process.argv[2]??'data')"), 'validate-data.mjs: the default path must be data');
   const sync = readFileSync(new URL('../../scripts/sync-data.mjs', import.meta.url), 'utf8');
