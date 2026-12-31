@@ -1500,6 +1500,42 @@
       }
     },
     {
+      "id": "direct-issue-455",
+      "kind": "improvement",
+      "score": "5995908367307763043255507938061080182260/3296912244940650141084359902846802197881",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-31T06:51:00Z",
+      "spec_version": "1",
+      "title": "josephbebel direct 3sum submission",
+      "authors": [
+        {
+          "name": "Joseph Bebel",
+          "url": "https://github.com/josephbebel"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/455",
+      "source_commit": "b8ff185f0f914ce8bcc257260dfbd0e43191200d",
+      "artifact": {
+        "path": "sources/direct-issue-455-submission.json",
+        "sha256": "44001f515b7785f47c3794efbd335ba657de3ff354011a85479597496d90d9f7"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/455",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-31T06:51:00Z",
+      "site_observed_at": "2026-12-31T07:20:21Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/josephbebel/3sum-egret-transfer/tree/b8ff185f0f914ce8bcc257260dfbd0e43191200d"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -2392,6 +2428,25 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52597571433",
       "verification": "passed"
     },
+    "direct-issue-455": {
+      "checked_at": "2026-12-31",
+      "source_url": "https://github.com/josephbebel/3sum-egret-transfer/tree/b8ff185f0f914ce8bcc257260dfbd0e43191200d",
+      "repo": "josephbebel/3sum-egret-transfer",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-31T06:51:00Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/455",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Joseph Bebel's stronger version of the author's own proof for issue 449, with search settings and local step sizes from Sam Williams's issue 452. The algorithm is that of Sam Williams's issue 436. New: a stronger geometric bound on the cost of tensor multiplication and a schedule balanced again for it. The README also credits Tao He, Max Petersen, Luka Spinoti, Rasmus Østergaard, Jerry Jiaheng Chen and others. About \\(1.34\\times 10^{-4}\\) below issue 452. OpenAI Codex assisted.",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2026-12-31",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -2491,5 +2546,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-31T00:23:01Z"
+  "updated_at": "2026-12-31T07:20:21Z"
 }
