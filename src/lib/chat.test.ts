@@ -410,7 +410,10 @@ test('contribution routes send new results to Discord and Lean proofs to the ver
   assert.deepEqual(contribute.prove2me.problems, ['/3sum']);
   assert.deepEqual(contribute.prove2me.campaigns, [{problem: '/3sum', url: 'https://prove2.me/campaigns/3sum-exponent'}]);
   assert.match(contribute.prove2me.text, /additional way/); assert.match(contribute.leanProof.text, /main path/); assert.doesNotMatch(JSON.stringify(contribute), /first path|second path/i);
-  assert.doesNotMatch(JSON.stringify(contribute), /issues/);
+  // Only the Lean proof route names an issue: the verifier's form. It takes every problem; a pull request takes only some.
+  assert.doesNotMatch(JSON.stringify({...contribute, leanProof: undefined}), /issues/);
+  assert.equal(contribute.leanProof.issueForm, 'https://github.com/bigospeedrun/verifier/issues/new?template=lean-submission.yml');
+  assert.deepEqual(contribute.leanProof.pullRequestProblems, ['/3sum']);
   assert.match(buildSystemPrompt(knowledge, '/', false), /use the contribute facts\. They replace any GitHub issue route/);
 });
 

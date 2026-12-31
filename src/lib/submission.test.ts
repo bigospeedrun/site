@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {prove2meCampaigns, prove2meCampaign, prove2meCampaignForOther, verifierProblems, verifierOtherRows, verifierIssueUrl} from './submission.ts';
+import {prove2meCampaigns, prove2meCampaign, prove2meCampaignForOther, verifierProblems, pullRequestProblems, verifierOtherRows, verifierIssueUrl} from './submission.ts';
 
 // data/prove2me-trust.json is the reviewed list of campaigns the importer reads. The pages take their
 // prove2.me links from src/lib/prove2me-campaigns.ts, which scripts/sync-data.mjs derives from it.
@@ -26,6 +26,10 @@ test('lookups by race and by Other bounds row', () => {
 
 test('the verifier races that have a campaign keep the verifier as their main path', () => {
   for (const slug of ['3sum', 'apsp']) assert.ok(verifierProblems.has(slug) && prove2meCampaign({slug}), slug);
+});
+
+test('the races that take a pull request are verifier races', () => {
+  assert.deepEqual([...pullRequestProblems].filter(slug => !verifierProblems.has(slug)), []);
 });
 
 // An Other bounds row shows the verifier submit line exactly when the site imports its verifier results: the

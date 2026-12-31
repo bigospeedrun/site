@@ -10,6 +10,10 @@ export const submitChannel = '#submit-a-result';
 // Add a site slug here when the verifier accepts submissions for its statement.
 export const verifierProblems: ReadonlySet<string> = new Set(['exact-dft', '3sum', 'apsp', 'subset-sum', 'directed-sssp', '3sat', 'matrix-multiplication']);
 
+// The verifier takes a pull request only for these (PR_PROBLEMS in its scripts/pr_submissions.py, checked on 2026-12-31).
+// Its issue form takes every problem, so a new problem needs a change here only when a pull request works for it too.
+export const pullRequestProblems: ReadonlySet<string> = new Set(['exact-dft', '3sum', 'apsp']);
+
 // Other bounds rows whose verifier route is open: the verifier's issue form lists them, and data/direct-trust.json
 // has their profile. Our verifier is the main path (Nil, 2026-10-19). guide: how to convert an existing proof repository.
 export const verifierIssueUrl = verifierUrl + '/issues/new?template=lean-submission.yml';
