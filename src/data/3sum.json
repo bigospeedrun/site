@@ -1623,6 +1623,42 @@
       }
     },
     {
+      "id": "direct-issue-468",
+      "kind": "improvement",
+      "score": "363081/200000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-31T21:43:51Z",
+      "spec_version": "1",
+      "title": "luce442 direct 3sum submission",
+      "authors": [
+        {
+          "name": "luce442",
+          "url": "https://github.com/luce442"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/468",
+      "source_commit": "987ed7abddd8d01bc0e2fe80edc537b3b5a8c904",
+      "artifact": {
+        "path": "sources/direct-issue-468-submission.json",
+        "sha256": "4cc142511a464c1b212edf92cacaf201761eb06d4ea031ea933ff60333dc865c"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/468",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-31T21:43:51Z",
+      "site_observed_at": "2026-12-31T21:59:59Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/luce442/3sum-1815405-lean/tree/987ed7abddd8d01bc0e2fe80edc537b3b5a8c904"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -2575,6 +2611,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52950440483",
       "verification": "passed"
     },
+    "direct-issue-468": {
+      "checked_at": "2026-12-31",
+      "source_url": "https://github.com/luce442/3sum-1815405-lean/tree/987ed7abddd8d01bc0e2fe80edc537b3b5a8c904",
+      "repo": "luce442/3sum-1815405-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-31T21:43:51Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/468",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2026-12-31",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -2674,5 +2728,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-31T15:20:24Z"
+  "updated_at": "2026-12-31T21:59:59Z"
 }
