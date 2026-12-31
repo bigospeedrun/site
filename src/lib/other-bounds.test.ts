@@ -117,7 +117,7 @@ test('only Quasi-Riemann is closed: its best claim is exactly 1/2, Lean Verified
 // hypothesis proof. Its one {link} points to the Quasi-Riemann race page, which must exist and be closed. Three races carry
 // a note: the others state the chain our contingency-tables statement fixes (Nil, 2026-12-16, ask f296ccfd) and what the Z in Q Lean proof covers (site#41).
 test('the critical-line note has one link to the closed Quasi-Riemann race', () => {
-  assert.deepEqual(data.families.filter(f => 'note' in f).map(f => f.slug), ['contingency-tables', 'critical-line-zeros', 'z-diophantine-in-q']);
+  assert.deepEqual(data.families.filter(f => 'note' in f).map(f => f.slug), ['contingency-tables', 'critical-line-zeros', 'z-diophantine-in-q', 'walsh-hadamard-depth-two']);
   const row = data.families.find(f => f.slug === 'critical-line-zeros')!;
   assert.equal(row.note?.text.split('{link}').length, 2, 'one {link} in the text');
   const href = row.note?.link.href ?? '';

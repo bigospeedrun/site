@@ -7721,6 +7721,141 @@
         }
       ],
       "bestHandle": "josebrox"
+    },
+    {
+      "slug": "walsh-hadamard-depth-two",
+      "name": "Depth-two Walsh-Hadamard transform",
+      "quantity": "a\\text{ in }O(N^{a})",
+      "direction": "lower",
+      "note": {
+        "label": "Lower bound",
+        "text": "By a note of xingzhicn of 25 November 2026 and a {link}, every depth-two circuit for \\(H_n\\) has size at least \\(2N^{(1+\\sqrt2)/2}\\), so no exponent can be below \\((1+\\sqrt2)/2\\approx1.2071\\). The proof uses a theorem from OpenAI's preprint on Fourier transforms of 24 November 2026. We have not checked this proof.",
+        "link": {
+          "text": "research note of Yuki Obuchi",
+          "href": "https://github.com/ObuchiYuki/fourier-bounded-depth/blob/d84c4dd0e1bd60fca9d82d6086114fb3905b4cb0/PROOF.md"
+        }
+      },
+      "statement": "Let \\(N=2^n\\). The Walsh-Hadamard matrix \\(H_n\\) is the \\(N\\times N\\) matrix with the entry \\((-1)^{x\\cdot y}\\) in row \\(x\\) and column \\(y\\). Here \\(x\\) and \\(y\\) are strings of \\(n\\) bits, and \\(x\\cdot y\\) counts the places where both have a 1. A depth-two circuit for \\(H_n\\) is a pair of matrices of complex numbers with \\(H_n=LR\\), where \\(L\\) is \\(N\\times m\\) and \\(R\\) is \\(m\\times N\\), for any \\(m\\). Its size is the number of nonzero entries of \\(L\\) plus the number of nonzero entries of \\(R\\). The quantity is an exponent \\(a\\) for which there is one constant \\(C\\) such that, for every \\(n\\ge1\\), some depth-two circuit for \\(H_n\\) has size at most \\(C\\,N^{a}\\). A lower exponent is better. A proof only has to show that these circuits exist; it does not have to say how to compute them. Circuits with integer, rational or real entries count, because these are complex numbers. A result that holds only over a finite field does not count. The exponents in the table are rounded up, so each one holds with a constant \\(C\\). For the classic bound we rely on Lixi Ye's paper, which cites I. J. Good for it. We could not open the 1958 paper. The classic circuit uses only the entries 0, 1 and \\(-1\\). Pavel Pudlák proved in 2000 that no circuit with entries below a fixed limit has a lower exponent. All results in the table use entries that grow with \\(N\\). Our verifier does not accept Lean proofs for this race yet.",
+      "baseline": {
+        "label": "Classic baseline",
+        "by": "I. J. Good",
+        "value": "O(N^{3/2})",
+        "bound": "O(N^{3/2})",
+        "url": "https://doi.org/10.1111/j.2517-6161.1958.tb00300.x",
+        "date": "1958",
+        "exactValue": "3/2"
+      },
+      "claims": [
+        {
+          "author": "Josh Alman",
+          "handle": "josh-alman",
+          "value": "18449/12500",
+          "display": "1.47592",
+          "date": "2021-02-24T00:25:47Z",
+          "dateSource": "https://arxiv.org/abs/2102.11992v1",
+          "url": "https://arxiv.org/abs/2102.11992",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No.",
+          "note": "Preprint arXiv:2102.11992, later in the proceedings of STOC 2021. Its introduction states size \\(O(N^{1.47592})\\) for depth two, over every field. It uses the fact that a change of few entries gives these matrices a low rank.",
+          "authors": [
+            {
+              "name": "Josh Alman"
+            }
+          ],
+          "proofScope": "A written proof in a conference paper. No Lean proof is supplied.",
+          "bound": "O(N^{1.47592})"
+        },
+        {
+          "author": "Josh Alman, Yunfeng Guan and Ashwin Padaki",
+          "handle": "alman-guan-padaki",
+          "value": "288447/200000",
+          "display": "1.442235",
+          "date": "2022-11-09T21:58:36Z",
+          "dateSource": "https://arxiv.org/abs/2211.05217v1",
+          "url": "https://arxiv.org/abs/2211.05217",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No.",
+          "note": "Preprint arXiv:2211.05217, later in the proceedings of SODA 2023. Theorem 5.5 with \\(k=6\\) gives the exponent \\(\\tfrac16\\log_2\\bigl(64(1+2\\sqrt7)\\bigr)=1.4422341\\ldots\\), over every field. The paper states it as \\(O(N^{1.443})\\).",
+          "authors": [
+            {
+              "name": "Josh Alman"
+            },
+            {
+              "name": "Yunfeng Guan"
+            },
+            {
+              "name": "Ashwin Padaki"
+            }
+          ],
+          "proofScope": "A written proof in a conference paper. No Lean proof is supplied.",
+          "bound": "O(N^{1.442235})"
+        },
+        {
+          "author": "Masamichi Iizumi",
+          "handle": "iizumi",
+          "value": "69661/50000",
+          "display": "1.39322",
+          "date": "2026-12-15T03:34:24Z",
+          "dateSource": "https://doi.org/10.5281/zenodo.25220519",
+          "url": "https://doi.org/10.5281/zenodo.25220519",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No.",
+          "note": "Preprint on Zenodo, version 1.0. It states size \\(O(N^{1+\\gamma}(\\log N)^{\\gamma})\\) over every field, with \\(\\gamma=\\frac{1}{2\\log_2(1+\\sqrt2)}=0.3932198\\ldots\\). The exponent in the table is rounded up, and this also covers the factor \\((\\log N)^{\\gamma}\\). The time shown is when the record got its DOI.",
+          "authors": [
+            {
+              "name": "Masamichi Iizumi",
+              "url": "https://github.com/miosync-masa"
+            }
+          ],
+          "proofScope": "A written proof in a preprint, not refereed. The author's public script checks finite cases and constants; we have not run it. No Lean proof is supplied.",
+          "bound": "O(N^{1.39322})"
+        },
+        {
+          "author": "Lixi Ye",
+          "handle": "lixi-ye",
+          "value": "688929/500000",
+          "display": "1.377858",
+          "date": "2026-12-16T18:58:41Z",
+          "dateSource": "https://arxiv.org/abs/2612.27217v1",
+          "url": "https://arxiv.org/abs/2612.27217",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No.",
+          "note": "Preprint arXiv:2612.27217. Theorem 14.3 states size \\(O(N^{1.378})\\) with integer matrices, and Theorem 18.14 gives the exponent \\(1.3778576650\\ldots\\). The paper starts from Masamichi Iizumi's construction and shares middle gates between its terms. It also says that the best exponent for depth two is still open.",
+          "authors": [
+            {
+              "name": "Lixi Ye"
+            }
+          ],
+          "proofScope": "A written proof in a preprint. A program in the paper computes the constants. No Lean proof is supplied.",
+          "bound": "O(N^{1.377858})"
+        }
+      ],
+      "repos": [
+        {
+          "name": "ObuchiYuki/fourier-bounded-depth",
+          "url": "https://github.com/ObuchiYuki/fourier-bounded-depth",
+          "note": "The lower bound, with a Lean check that builds on OpenAI's Lean library."
+        },
+        {
+          "name": "xingzhicn/mathematical-conjectures",
+          "url": "https://github.com/xingzhicn/mathematical-conjectures",
+          "note": "A note with the lower bound, in the file on rigidity and range sums."
+        },
+        {
+          "name": "miosync-masa/walsh-duality",
+          "url": "https://github.com/miosync-masa/walsh-duality",
+          "note": "Masamichi Iizumi's script for the finite checks of the preprint."
+        }
+      ],
+      "bestHandle": "lixi-ye"
     }
   ],
   "followups": [

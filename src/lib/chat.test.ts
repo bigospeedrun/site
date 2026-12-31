@@ -388,7 +388,7 @@ test('a QRH question reaches the quasi-Riemann Other bounds row with its leader,
     rule: 'A result is Human Verified when GTimG/QuasiRiemannTracker merges its pull request. A result in an open pull request is Claimed.'});
   // A leader that is not a tracker pull request (a result stated on the author's own page) has no pull request link.
   const reviewPr = (row.current as {reviewPullRequest?: string}).reviewPullRequest;
-  if (leader.review) assert.match(reviewPr ?? '', /^https:\/\/github\.com\/GTimG\/QuasiRiemannTracker\/pull\/\d+$/);
+  if ((leader as {review?: object}).review) assert.match(reviewPr ?? '', /^https:\/\/github\.com\/GTimG\/QuasiRiemannTracker\/pull\/\d+$/);
   else assert.equal(reviewPr, undefined);
   assert.equal(rows.filter(r => 'reviewRepository' in r).length, 1);
   assert.match(knowledge.otherBounds.about, /unless its row names a review repository/);
