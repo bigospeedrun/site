@@ -200,7 +200,7 @@ export function otherFeedBoard(row:OtherRow):FeedBoard {
 }
 const isOther=(slug:string)=>slug.startsWith('other-');
 export const HOLD_LIMIT=24*60*60*1000;
-// A Claimed exact DFT row above 1/2 contradicts the lower bound that the board note cites (closed-boards.ts). It never posts as a
+// A Claimed exact DFT row above 1/2 contradicts the lower bound that closed the race (closed-boards.ts). It never posts as a
 // claim, also after the hold limit and without our check; once it is Lean Verified it posts once (Lead, 2026-12-30).
 const claimsAboveLowerBound=(board:FeedBoard,record:FeedRecord):boolean=>
  board.slug==='exact-dft'&&record.evidence==='Claimed'&&compare(record.score,'1/2')>0;

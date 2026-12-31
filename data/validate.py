@@ -171,11 +171,10 @@ for entry in registry['problems']:
    c=Fraction(r['l_constant']);assert c>0 and str(c)==r['l_constant'],'l_constant is not a positive rational in lowest terms: '+r['id']
   check_rate_constant(entry['slug'],r)
   check_k_exponent(entry['slug'],r)
-  # The exact-dft note (src/lib/closed-boards.ts boardNotices) says that an exact 1/2 is the best Lean Verified saving and that only
-  # a saving above 1/2 beats it. A row above 1/2 is legal and must not stop the refresh, but the note then needs a look: warn, so
-  # the run log and the reviewer see it (Lead, 2026-12-30).
+  # The exact-dft race is closed (src/lib/closed-boards.ts; Nil, 2026-12-30): a lower bound says that no saving is above 1/2. A
+  # row above 1/2 must not stop the refresh, but it contradicts the closed line: warn, so the run log and the reviewer see it.
   if entry['slug']=='exact-dft' and Fraction(r['score'])>Fraction(1,2):
-   print('Warning: exact-dft has a row above 1/2; check the exact-dft note in src/lib/closed-boards.ts:',r['id'])
+   print('Warning: exact-dft has a row above 1/2; it contradicts the closed line in src/lib/closed-boards.ts:',r['id'])
   if p['score']['encoding']=='density-time':
    # directed-sssp (data/sssp.py): a point row "D ; T" in the verifier's normal form, or a function row (the
    # classic, papers) in function_text normal form. Only a point row can be Lean Verified. A point row whose T is
