@@ -21,9 +21,16 @@ export const closedBoards: Record<string, ClosedBoardStatus> = {
 export const isClosedBoard = (row: {slug: string; modelId?: string}): boolean => row.modelId === undefined && Object.hasOwn(closedBoards, row.slug);
 
 // A short factual note under the board title, for a race that is not closed. Same text form as a closed line. A note has no label.
-// exact-dft (Lead, 2026-11-25): OpenAI's linear-circuit result bounds our kappa from above and leaves the race open.
+// exact-dft (Lead, 2026-12-30): the board has a Lean Verified row with an exact 1/2 (verifier PR 454). OpenAI's lower bound would make
+// it the best possible kappa, but we have not rebuilt that proof, so the race stays open.
+// Why that bound holds in our model (challenges/dft/UniformFourier233.lean in the verifier, DFTProgram; OpenAI: FiniteFourier/
+// Circuit.lean and FourierTheorem.lean). A DFTProgram is a Prog false: the input is of type `c left`, and only add, sub, scale by a
+// scalar and the zero constant make a `c left` value. The product `cross` needs allow = true, and no operation takes a `c left` value
+// to a scalar or an integer, so tests, loop counts and addresses do not depend on the input. For a fixed n a run is a linear circuit
+// over C with at most W(n) gates. OpenAI's circuits allow any coefficients in C and reuse of values, and their bound is for every
+// finite abelian group with N >= 2, so for Z/n: W(n) >= c n sqrt(log n).
 export const boardNotices: Record<string, string> = {
-  'exact-dft': `OpenAI's [new preprint](https://github.com/openai/math/tree/${OPENAI_COMMIT}/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026) shows that linear circuits compute a Fourier transform of length \\(N\\) with \\(N(\\log N)^{1/2+o(1)}\\) gates, and that they need at least \\(c\\,N\\sqrt{\\log N}\\) gates. It counts only the linear gates. Our model also charges indexing and scalar preparation, so the preprint is not a row here. If its lower bound holds, it holds in our model too: no row can have \\(\\kappa > 1/2\\). For a verifier submission, whose bound has at most 40 digits per number, the best value below \\(1/2\\) is \\(1/2-1/(2(10^{40}-1))\\), so there only an exact \\(1/2\\) can beat it. A row with every saving below \\(1/2\\), shown as \\(O(n \\log^{1/2+\\varepsilon} n)\\), also ranks above it: Halit Ziya KARTAL's proof from verifier PR 228 is Lean Verified (we rebuilt it unchanged). OpenAI's [Lean proof](https://github.com/openai/math/blob/${OPENAI_COMMIT}/lean/OAI/LinearAlgebra/FiniteFourier/Main.lean#L17) is public, and we have not rebuilt it.`,
+  'exact-dft': `The exact \\(\\kappa = 1/2\\), a bound of \\(O(n\\sqrt{\\log n})\\), is Lean Verified. On this board, only a row with \\(\\kappa > 1/2\\) can beat it: a power of \\(\\log n\\) below \\(1/2\\). OpenAI's [preprint](https://github.com/openai/math/tree/${OPENAI_COMMIT}/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026) states that linear circuits need at least \\(c\\,N\\sqrt{\\log N}\\) gates for a Fourier transform of length \\(N\\). It counts only the linear gates. Our model also charges indexing and scalar preparation, so if this lower bound holds, it holds in our model too, and no row can have \\(\\kappa > 1/2\\). OpenAI's [Lean proof](https://github.com/openai/math/blob/${OPENAI_COMMIT}/lean/OAI/LinearAlgebra/FiniteFourier/Main.lean#L17) is public, but we have not rebuilt it, so we do not say that the race is over.`,
 };
 
 export const CLOSED_LINK = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;

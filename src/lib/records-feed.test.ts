@@ -5,7 +5,7 @@ import {baseline,plan,plainBound,message,deliver,feedBoard,appendRecordPost,xMes
 import type {OtherClaim,OtherRow} from './records-feed.ts';
 import discordState from '../../data/discord-records.json' with {type:'json'};
 import otherBounds from './other-bounds.json' with {type:'json'};
-import type {FeedSnapshot,FeedBoard,FeedRecord} from './records-feed.ts';
+import type {FeedState,FeedSnapshot,FeedBoard,FeedRecord} from './records-feed.ts';
 const row=(id='a',evidence='Claimed',score='1/1000'):FeedRecord=>({id,evidence,score,relation:'attained',authors:['Alice'],bound:plainBound('exact-dft',score)});
 const board=(records=[row()],leader='a'):FeedBoard=>({slug:'exact-dft',name:'Fourier Transform',url:'https://bigospeedrun.com/exact-dft',leader,records});
 const snapshot=(b=board()):FeedSnapshot=>({schema_version:1,boards:[b]});
@@ -521,6 +521,27 @@ test('a direct claim posts once when verification ends: pass is New record, fail
  // Claims without our verification post at once, as before.
  const crocswap=plan(initial,snapshot(board([row(),row('crocswap-pr-9','Claimed','1/900')],'crocswap-pr-9')),[],t0);
  assert.match(crocswap.messages[0].content,/^\*\*New claim\*\*/);
+});
+test('a Claimed exact DFT row above 1/2 never posts; Lean Verified it posts once, and 1/2 or another board is as before',()=>{
+ const t0=Date.parse('2026-12-31T00:00:00Z'),hour=60*60*1000;
+ const above='5000000000000000000000000000000000000001/10000000000000000000000000000000000000000';
+ const claim=(score:string,verification?:FeedRecord['verification'],evidence='Claimed'):FeedRecord=>({...row('direct-pr-9',evidence,score),...(verification?{verification}:{})});
+ const pending={state:'pending' as const,since:'2026-12-31T00:00:00Z'};
+ const at=(state:FeedState,r:FeedRecord,when:number,slug='exact-dft')=>plan(state,snapshot({...board([row(),r],r.id),slug}),[],when);
+ for(const verification of [undefined,pending]){
+  const first=at(baseline(snapshot()),claim(above,verification),t0);
+  assert.deepEqual(first.messages,[]);
+  const late=at(first.state,claim(above,verification),t0+HOLD_LIMIT+hour);
+  assert.deepEqual(late.messages,[]);
+  const passed=at(late.state,claim(above,undefined,'Lean Verified'),t0+HOLD_LIMIT+2*hour);
+  assert.equal(passed.messages.length,1);
+  assert.match(passed.messages[0].content,/^\*\*New record\*\* .*\| Lean Verified \|/);
+  assert.deepEqual(at(passed.state,claim(above,undefined,'Lean Verified'),t0+HOLD_LIMIT+3*hour).messages,[]);
+ }
+ // The limit is above 1/2 and on this board only.
+ assert.equal(at(baseline(snapshot()),claim('1/2'),t0).messages.length,1);
+ const other={...board(),slug:'integer-multiplication'};
+ assert.equal(plan(baseline(snapshot(other)),snapshot({...board([row(),claim(above)],'direct-pr-9'),slug:'integer-multiplication'}),[],t0).messages.length,1);
 });
 test('a held direct claim keeps the 3-hour author window when it passes',()=>{
  const t0=Date.parse('2026-10-21T19:50:00Z'),hour=60*60*1000;

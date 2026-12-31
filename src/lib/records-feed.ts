@@ -1,4 +1,4 @@
-import {kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,constantOrder,thirdKeyText,sameRankKey,rateRounded,ratePlainBound,rateShown,kPlainBound} from './ranking.ts';
+import {compare,kappaExponentFraction,ranked,boundPrecision,boundExponent,scientificSaving,displayDigits,factoringPlainBound,shortFraction,thetaPlainBound,lPlainBound,constantOrder,thirdKeyText,sameRankKey,rateRounded,ratePlainBound,rateShown,kPlainBound} from './ranking.ts';
 import {evidenceName,evidenceLevels} from './evidence.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import type {ChartLine,Problem,RecordEntry} from './types';
@@ -200,6 +200,10 @@ export function otherFeedBoard(row:OtherRow):FeedBoard {
 }
 const isOther=(slug:string)=>slug.startsWith('other-');
 export const HOLD_LIMIT=24*60*60*1000;
+// A Claimed exact DFT row above 1/2 contradicts the lower bound that the board note cites (closed-boards.ts). It never posts as a
+// claim, also after the hold limit and without our check; once it is Lean Verified it posts once (Lead, 2026-12-30).
+const claimsAboveLowerBound=(board:FeedBoard,record:FeedRecord):boolean=>
+ board.slug==='exact-dft'&&record.evidence==='Claimed'&&compare(record.score,'1/2')>0;
 // The key of a row: its third key when it has one (thirdKeyText: the c of L_N[theta, c], the C of a DFT rate row, or
 // "k attained 5/2" / "k endpoint 5/2" for a DFT k row). Rows before the k key keep their keys.
 function identity(board:FeedBoard,record:FeedRecord):string {const third=thirdKeyText(record);return JSON.stringify([board.slug,record.id,record.score,record.relation,...(third!==undefined?[third]:[])]);}
@@ -388,12 +392,13 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
     // check still running after HOLD_LIMIT posts as Claimed. The hold is a deferred entry, not a
     // reservation, and is decided again on every plan.
     const hold=record.verification;
-    if(isNew&&hold&&record.evidence==='Claimed'){
-     if(hold.state==='failed'){reserved.add(key);deferred.delete(key);continue;}
-     const since=Date.parse(hold.since);
+    const unlikely=claimsAboveLowerBound(board,record);
+    if(isNew&&(hold||unlikely)&&record.evidence==='Claimed'){
+     if(hold?.state==='failed'){reserved.add(key);deferred.delete(key);continue;}
+     const since=Date.parse(hold?.since??'');
      // A held submission (a suspected copy under review) never posts as a claim; after approval it
      // gains Lean Verified and posts once as a new record.
-     if(hold.state==='held'||!Number.isFinite(since)||now-since<HOLD_LIMIT){deferred.set(key,{key,slug:board.slug,authors:record.authors,hold:true});continue;}
+     if(unlikely||hold?.state==='held'||!Number.isFinite(since)||now-since<HOLD_LIMIT){deferred.set(key,{key,slug:board.slug,authors:record.authors,hold:true});continue;}
     }
     // Digits: an Other bounds post shows the bound as the row displays it (otherPostBound, Lead, 2026-12-02). Safety net:
     // when the text equals a live post of the board, one more digit each round; if no round gives a new text, nothing

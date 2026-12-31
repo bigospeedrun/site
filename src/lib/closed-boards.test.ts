@@ -8,14 +8,6 @@ import type {Problem, RecordEntry} from './types.ts';
 import {landingRecords, closedLandingRecords} from './landing-records.ts';
 
 const matrix = JSON.parse(readFileSync(new URL('../data/matrix-multiplication.json', import.meta.url), 'utf8'));
-// Sign of (score - 1/2), exact: the score is a/b or a decimal.
-const versusHalf = (score: string) => {
-  const [a, b = '1'] = score.split('/');
-  const [whole, frac = ''] = a.split('.');
-  const num = BigInt(whole + frac), den = BigInt(b) * 10n ** BigInt(frac.length);
-  const d = 2n * num - den;
-  return d > 0n ? 1 : d < 0n ? -1 : 0;
-};
 const value = (score: string) => score.includes('/') ? Number(score.split('/')[0]) / Number(score.split('/')[1]) : Number(score);
 
 // Nil, 2026-11-25 (ask 2e93b417): the matrix multiplication race is closed; Lean Verified since two independent rebuilds
@@ -87,72 +79,52 @@ test('a closed race shows its leading row in Latest, the breakthrough row too', 
   assert.deepEqual(closedLandingRecords([], 'lower-is-better'), []);
 });
 
-// Lead, 2026-11-25: OpenAI's linear-circuit Fourier result is a note on the exact-dft board, not a row and not a closed line.
+// Lead, 2026-11-25: OpenAI's linear-circuit Fourier result is in a note on the exact-dft board, not a row and not a closed line.
 const dft = JSON.parse(readFileSync(new URL('../data/exact-dft.json', import.meta.url), 'utf8'));
 type DftRow = {id: string; score: string; score_relation?: string; rate_constant?: string; k_exponent?: string; l_constant?: string; rerun_status?: {state?: string}};
 type DftBoard = {records: DftRow[]; record_metadata: Record<string, {site_tier?: string}>};
-// The row the exact-dft note names: present, a strict 1/2 with no third key, and Lean Verified (a passed rerun of a verified row).
-// The rows of the board against the note (OpenAI's lower bound: no row can have kappa > 1/2). A row above 1/2 fails: the note
-// would be false, and the row likely wrong. An attained 1/2 passes (the note says an exact 1/2 is the one value that beats the best
-// verifier value); it makes the note's text stale, which data/validate.py reports as a warning, never as a refresh failure (Lead,
-// 2026-12-17).
-function dftRowsHold(board: DftBoard) {
-  // Exact, not float: direct-pr-223's 4999...9/9999...9 (40 digits each) is 1/2 - 1/(2(10^40-1)), and a double rounds it to 1/2 (2026-11-25: the hourly refresh failed on this).
-  assert.deepEqual(board.records.filter(r => versusHalf(r.score) > 0).map(r => r.id), [], 'the note says no row can exceed 1/2');
-  noteRowHolds(board);
-}
+// The row behind the exact-dft note: verifier#454, an attained 1/2 with no third key, Lean Verified (a passed rerun of a verified row).
+// The check is on that row only: the hourly import adds other rows, and a new row must never fail the refresh. The note does not say
+// that a row above 1/2 is impossible, so such a row passes here; data/validate.py warns about it (Lead, 2026-12-30).
 function noteRowHolds(board: DftBoard) {
-  const row = board.records.find(r => r.id === 'halit-dft-routeb-228');
-  assert.ok(row, 'the note names verifier#228; its row must be on the board');
-  assert.deepEqual([row.score, row.score_relation, row.rate_constant, row.k_exponent], ['1/2', 'strict-upper-bound', undefined, undefined]);
+  const row = board.records.find(r => r.id === 'direct-pr-454');
+  assert.ok(row, 'the note rests on verifier#454; its row must be on the board');
+  assert.deepEqual([row.score, row.score_relation, row.rate_constant, row.k_exponent], ['1/2', 'attained', undefined, undefined]);
   assert.equal(board.record_metadata[row.id]?.site_tier, 'verified');
   assert.equal(row.rerun_status?.state, 'passed');
 }
-test('the exact-dft board carries one note, links OpenAI at the pinned commit, and no row exceeds 1/2', () => {
+test('the exact-dft board carries one note, links OpenAI at the pinned commit, and does not call the race over', () => {
   assert.deepEqual(Object.keys(boardNotices), ['exact-dft']);
   assert.equal(closedBoards['exact-dft'], undefined, 'the race is not closed');
   const text = boardNotices['exact-dft'];
   const links = closedBoardLinks(text);
-  assert.deepEqual(links.map(l => l.label), ['new preprint', 'Lean proof']);
+  assert.deepEqual(links.map(l => l.label), ['preprint', 'Lean proof']);
   assert.equal(links[0].url, 'https://github.com/openai/math/tree/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026');
   assert.equal(links[1].url, 'https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/OAI/LinearAlgebra/FiniteFourier/Main.lean#L17');
   assert.doesNotMatch(text.replace(/\\\(.*?\\\)/g, ''), /[<>&]/);
   assert.match(closedBoardHtml(text), /class="katex"/);
-  // Lead, 2026-11-25 (verifier #223): for a verifier submission (at most 40 digits per number) the best value below 1/2; only an exact 1/2 beats it there. Papers have no digit limit.
-  assert.match(text, /1\/2-1\/\(2\(10\^\{40\}-1\)\)/);
-  assert.match(text, /For a verifier submission, whose bound has at most 40 digits per number, the best value below/);
-  assert.match(text, /so there only an exact \\\(1\/2\\\) can beat it/);
-  assert.doesNotMatch(text, /stays open/);
+  assert.doesNotMatch(closedBoardHtml(text), /katex-error/);
+  assert.match(text, /^The exact \\\(\\kappa = 1\/2\\\), a bound of \\\(O\(n\\sqrt\{\\log n\}\)\\\), is Lean Verified\./);
+  assert.match(text, /only a row with \\\(\\kappa > 1\/2\\\) can beat it/);
+  assert.match(text, /we have not rebuilt it, so we do not say that the race is over\.$/);
   assert.equal(dft.score.direction, 'higher-is-better');
-  // The note names Halit Ziya KARTAL's verifier#228 row as a Lean Verified strict 1/2 with no third key. The check is on that row
-  // only, not on the list of 1/2 rows: the hourly import adds each new verifier submission at 1/2 (an open 1/2, a rate row or a k
-  // row, Claimed while it runs), and a pinned list failed every refresh from 2026-12-17 16:17Z on direct-issue-397 (Lead).
-  dftRowsHold(dft);
-  assert.match(text, /Halit Ziya KARTAL's proof from verifier PR 228 is Lean Verified \(we rebuilt it unchanged\)\./);
-  assert.equal(versusHalf('4999999999999999999999999999999999999999/9999999999999999999999999999999999999999'), -1);
-  assert.equal(versusHalf('1/2'), 0);
+  noteRowHolds(dft);
 });
 
-// The refresh of 2026-12-17 16:17Z added the pending Claimed k row of verifier#397 (an open 1/2) and the test failed on it. A new
-// submission row at 1/2 (open, rate, k or attained) or below it must pass; a row above 1/2 must still fail. These cases call the
-// same check as the test above (dftRowsHold).
-test('the exact-dft checks pass with a new submission row at 1/2 and fail on a row above 1/2', () => {
+test('the exact-dft note check passes with other new rows and fails without its own Lean Verified row', () => {
   const board = structuredClone(dft) as DftBoard;
-  board.records.push({id: 'direct-issue-397', score: '1/2', score_relation: 'strict-upper-bound', k_exponent: '5/2'},
-    {id: 'direct-issue-999', score: '1/2', score_relation: 'strict-upper-bound'}, {id: 'direct-issue-996', score: '1/2', score_relation: 'attained'});
-  board.record_metadata['direct-issue-397'] = {site_tier: 'claimed'};
-  dftRowsHold(board);
-  const above = {id: 'direct-issue-998', score: '5000000000000000000000000000000000000001/10000000000000000000000000000000000000000'};
-  assert.throws(() => dftRowsHold({...board, records: [...board.records, above]}), /the note says no row can exceed 1\/2/);
-  // The named row must still hold: without it, or with a third key on it, the check fails.
-  assert.throws(() => dftRowsHold({...board, records: board.records.filter(r => r.id !== 'halit-dft-routeb-228')}));
-  assert.throws(() => dftRowsHold({...board, records: board.records.map(r => r.id === 'halit-dft-routeb-228' ? {...r, rate_constant: '6'} : r)}));
+  board.records.push({id: 'direct-issue-999', score: '1/2', score_relation: 'strict-upper-bound', k_exponent: '5/2'},
+    {id: 'direct-issue-998', score: '1/2', score_relation: 'attained'}, {id: 'direct-issue-997', score: '3/5', score_relation: 'attained'});
+  noteRowHolds(board);
+  assert.throws(() => noteRowHolds({...board, records: board.records.filter(r => r.id !== 'direct-pr-454')}));
+  assert.throws(() => noteRowHolds({...board, records: board.records.map(r => r.id === 'direct-pr-454' ? {...r, score_relation: 'strict-upper-bound'} : r)}));
+  assert.throws(() => noteRowHolds({...board, record_metadata: {...board.record_metadata, 'direct-pr-454': {site_tier: 'claimed'}}}));
 });
 
 test('the chat knowledge carries the exact-dft note, and no other board', () => {
   const problem = (slug: string) => ({slug, title: slug, scope: '', symbol: 'kappa', direction: 'higher-is-better', lastDataCheck: '2026-11-25', records: [], repos: []}) as unknown as Problem;
   const rows = createKnowledge(['3sum', 'matrix-multiplication', 'exact-dft'].map(problem), '2026-11-25').problems;
   assert.deepEqual(rows.filter(r => 'note' in r).map(r => r.path), ['/exact-dft']);
-  assert.match(String(rows.find(r => r.path === '/exact-dft')?.note), /new preprint \(https:\/\/github\.com\/openai\/math\/tree\/92b516ef8e/);
+  assert.match(String(rows.find(r => r.path === '/exact-dft')?.note), /preprint \(https:\/\/github\.com\/openai\/math\/tree\/92b516ef8e/);
   assert.equal('closed' in (rows.find(r => r.path === '/exact-dft') ?? {}), false);
 });
