@@ -1577,8 +1577,44 @@
       },
       "rerun_status": {
         "state": "passed",
-        "checked_at": "2026-12-31T10:17:28.810823Z",
-        "receipt_path": "sources/direct-issue-456-52938146482-1-lean.json"
+        "checked_at": "2026-12-31T10:20:47.048383Z",
+        "receipt_path": "sources/direct-issue-456-52938146482-1.json"
+      }
+    },
+    {
+      "id": "direct-issue-457",
+      "kind": "improvement",
+      "score": "199713609615199637/109999999999999999",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-31T10:45:07Z",
+      "spec_version": "1",
+      "title": "josephbebel direct 3sum submission",
+      "authors": [
+        {
+          "name": "Joseph Bebel",
+          "url": "https://github.com/josephbebel"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/457",
+      "source_commit": "0051d5bd5ef32a7003c76bb9990a8831fd6f35bf",
+      "artifact": {
+        "path": "sources/direct-issue-457-submission.json",
+        "sha256": "e31743a7bebdac5593c4e246d69c886cf7a6d577e24aae54fe0bd17d3ee0b0ad"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/457",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-31T10:45:07Z",
+      "site_observed_at": "2026-12-31T11:22:16Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/josephbebel/3sum-word-ram-speedrun/tree/0051d5bd5ef32a7003c76bb9990a8831fd6f35bf"
       }
     },
     {
@@ -2500,7 +2536,7 @@
       "repo": "LamKappa/3sum-word-ram-speedrun",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
       "upstream_tier": "verified",
       "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
@@ -2513,6 +2549,25 @@
       "credit_note": "Chang Xu's own Lean proof, adapted from version 2 of the author's paper \"Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank\" (31 December 2026). By the README, it uses no code of the other submissions. The paper's pages credit ideas of Yilin Liu and Tao He and a rank bound of Alman and coauthors; the proof adapts modules of OpenAI's Lean library. About \\(2.8\\times 10^{-3}\\) below issue 455. The author says that the proof is AI-generated, with OpenAI Codex.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52938146482",
       "verification": "passed"
+    },
+    "direct-issue-457": {
+      "checked_at": "2026-12-31",
+      "source_url": "https://github.com/josephbebel/3sum-word-ram-speedrun/tree/0051d5bd5ef32a7003c76bb9990a8831fd6f35bf",
+      "repo": "josephbebel/3sum-word-ram-speedrun",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-31T10:45:07Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/457",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Joseph Bebel's stronger version of Chang Xu's proof (issue 456); it keeps the construction, the bound on rectangular tensor rank and the compiler of that proof. New: masks on eleven positions, and a split of the work that balances three costs. The README also credits Tao He, Yilin Liu, Alman and coauthors, Huanyi Zhou, OpenAI and Anthropic. About \\(2.2\\times 10^{-4}\\) below issue 456. OpenAI Codex developed the new design, the parameters and the Lean changes.",
+      "verification": "pending"
     },
     "direct-issue-8": {
       "checked_at": "2026-12-31",
@@ -2613,5 +2668,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-31T10:22:16Z"
+  "updated_at": "2026-12-31T11:22:16Z"
 }
