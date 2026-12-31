@@ -14,10 +14,10 @@ import {otherChart} from './other-chart.ts';
 import {chartRecords} from './chart.ts';
 import {baseline, plan, otherFeedBoard, type FeedState} from './records-feed.ts';
 
-// The row with its three claims of 2026-12-31, whatever is added later.
+// The row with its three claims of 2026-12-31, whatever is added later (also an exact 1/2 by Luka Spinoti: the same handle and value).
 const f2 = () => {
   const row = structuredClone(data.families.find(f => f.slug === 'binary-polynomial-multiplication')!) as any;
-  const claims = row.claims.filter((c: any) => ['arpcs:1/274877906944', 'arpcs:1/1302', 'LSpinoti:1/2'].includes(c.handle + ':' + c.value));
+  const claims = row.claims.filter((c: any) => ['arpcs:1/274877906944', 'arpcs:1/1302', 'LSpinoti:1/2'].includes(c.handle + ':' + c.value) && (c.handle !== 'LSpinoti' || c.attained === false));
   return {...row, bestHandle: 'LSpinoti', claims: claims.map((c: any) => ({...c, evidence: 'claimed'}))};
 };
 const NOW = Date.parse('2027-01-02T00:00:00Z');
