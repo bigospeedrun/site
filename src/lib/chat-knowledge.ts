@@ -5,7 +5,7 @@ import {evidenceLevels, evidenceName, isBoardEntry, breakthroughLabel, breakthro
 import {verifierUrl, verifierProblems, verifierIssueUrl, verifierOtherRows, discordUrl, submitChannel, prove2meCampaigns, prove2meCampaignForOther} from './submission.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import {problemLinks, modelPath, modelDisplayName, isPrimaryModel} from './navigation.ts';
-import {closedBoards, closedBoardText} from './closed-boards.ts';
+import {closedBoards, closedBoardText, boardNotices, CLOSED_LINK} from './closed-boards.ts';
 
 // Integer factoring ranks every bound on one scale s, higher is better (scaleBand of each row names its band and value).
 const FACTORING_SCALE = 'One scale s, higher is better: time N^{c+o(1)} scores -c; N^{o(1)} scores 0; N^{1/(log log N)^{alpha-o(1)}} scores alpha (at most 100); 2^{(log N)^{theta+o(1)}} = 2^{b^{theta+o(1)}} with 0 <= theta < 1 scores 101 - theta, so it ranks above every alpha, and a lower theta ranks higher. Time is multitape Turing machine time; a word RAM bound gives the same score except for -c, because squaring the time doubles c. exactScore is s; scaleBand gives the band and its value.';
@@ -155,8 +155,9 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
       // name: the short name of the landing table and the Problems menu (the race board uses it).
       // A later model of a race has its own page and path; it is not a race (the race board lists /<slug> paths only).
       path: modelPath(p.slug, p.modelId, isPrimaryModel(p)), title: p.title, name: modelDisplayName(p.slug, p.modelId, isPrimaryModel(p), p.title), scope: p.scope, updatedAt: p.lastDataCheck,
-      // A closed race says so, so the chat does not call it open (Nil, 2026-11-25 matrix multiplication, 2026-12-30 exact DFT).
+      // A closed race says so, so the chat does not call it open (Nil, 2026-12-30: the exact DFT board).
       ...(isPrimaryModel(p) && closedBoards[p.slug] ? {closed: closedBoardText(closedBoards[p.slug])} : {}),
+      ...(isPrimaryModel(p) && boardNotices[p.slug] ? {note: boardNotices[p.slug].replace(CLOSED_LINK, '$1 ($2)')} : {}),
       ...(p.records.some(r => r.carried) ? {carriesPaths: ['/' + p.slug], carriesNote: 'Every result of the board in carriesPaths also counts on this board, because a deterministic algorithm is a randomized one.'} : {}),
       ...(p.slug === 'integer-factoring' ? {scoreScale: FACTORING_SCALE} : p.slug === 'integer-factoring-randomized' ? {scoreScale: RANDOMIZED_FACTORING_SCALE} : {}),
       baseline: p.records.find(r => r.id === 'classical-baseline')?.bound ?? null,

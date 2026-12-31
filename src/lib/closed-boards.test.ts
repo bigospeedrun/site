@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {closedBoards, closedBoardLead, closedBoardLinks, closedBoardText, isClosedBoard} from './closed-boards.ts';
+import {closedBoards, boardNotices, closedBoardLead, closedBoardLinks, closedBoardText, isClosedBoard} from './closed-boards.ts';
 import {closedBoardHtml} from './closed-boards-html.ts';
 import {createKnowledge} from './chat-knowledge.ts';
 import type {Problem, RecordEntry} from './types.ts';
@@ -10,59 +10,55 @@ import {landingRecords, closedLandingRecords} from './landing-records.ts';
 const matrix = JSON.parse(readFileSync(new URL('../data/matrix-multiplication.json', import.meta.url), 'utf8'));
 const value = (score: string) => score.includes('/') ? Number(score.split('/')[0]) / Number(score.split('/')[1]) : Number(score);
 
-// Nil, 2026-11-25 (ask 2e93b417): the matrix multiplication race is closed; Lean Verified since two independent rebuilds
-// passed (Lead, 2026-11-25). The line stays true only while the board's best row is exactly 9/4, the value the line calls
-// the best possible exponent.
-test('matrix multiplication and exact DFT are the closed Big O races, and the best matrix row is exactly 9/4', () => {
-  assert.deepEqual(Object.keys(closedBoards), ['matrix-multiplication', 'exact-dft']);
-  const status = closedBoards['matrix-multiplication'];
-  assert.equal(status.label, 'Race closed! (Lean Verified)');
-  assert.match(status.text, /^OpenAI's \[new preprint\]\([^)]+\) proves that \\\(t = 9\/4\\\) is the best possible exponent for division-free circuits, the model of this board: /);
-  assert.match(status.text, /Two independent rebuilds of the \[Lean proof\]\([^)]+\) passed: \[our verifier run\]\([^)]+\) \(with its \[stored receipt\]\([^)]+\)\) and \[Carlos Toledo's check\]\([^)]+\)\.$/);
+// Nil, 2026-12-31: the matrix multiplication race is open again, for the factor behind n^(9/4). The exponent stays settled, so its
+// note is true only while the best row is exactly 9/4.
+test('exact DFT is the only closed Big O race, matrix multiplication has the only note, and its best row is exactly 9/4', () => {
+  assert.deepEqual(Object.keys(closedBoards), ['exact-dft']);
+  assert.deepEqual(Object.keys(boardNotices), ['matrix-multiplication']);
   assert.equal(matrix.score.direction, 'lower-is-better');
   assert(matrix.records.some((r: {id: string; score: string}) => r.id === 'openai-matrix-nine-fourths-2026' && r.score === '9/4'));
   assert.deepEqual(matrix.records.filter((r: {score: string}) => value(r.score) < 2.25).map((r: {id: string}) => r.id), [], 'no row below 9/4');
 });
 
-test('the closed line links OpenAI\'s preprint and Lean proof at one pinned commit, both rebuilds, and holds no raw HTML', () => {
-  const {text} = closedBoards['matrix-multiplication'];
+test('the matrix multiplication note links both rebuilds and the preprint, and does not call the bound for each n verified', () => {
+  const text = boardNotices['matrix-multiplication'];
   const links = closedBoardLinks(text);
-  assert.deepEqual(links.map(l => l.label), ['new preprint', 'Lean proof', 'our verifier run', 'stored receipt', 'Carlos Toledo\'s check']);
-  assert.equal(links[0].url, 'https://github.com/openai/math/tree/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026');
-  assert.equal(links[1].url, 'https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean#L11');
-  assert.equal(links[2].url, 'https://github.com/bigospeedrun/verifier/actions/runs/45538609390');
-  assert.equal(links[3].url, 'https://bigospeedrun.com/sources/matrix-exponent-45538609390-1-source.json');
+  assert.deepEqual(links.map(l => l.label), ['Lean proof', 'our verifier run', 'stored receipt', 'Carlos Toledo\'s check', 'preprint', 'submit such a result']);
+  assert.equal(links[0].url, 'https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean#L11');
+  assert.equal(links[1].url, 'https://github.com/bigospeedrun/verifier/actions/runs/45538609390');
+  assert.equal(links[2].url, 'https://bigospeedrun.com/sources/matrix-exponent-45538609390-1-source.json');
   assert(existsSync(new URL('../../public/sources/matrix-exponent-45538609390-1-source.json', import.meta.url)), 'the stored receipt is in public/');
-  assert.equal(links[4].url, 'https://github.com/carlostoledo1891/cert-machine/tree/801cd9c19c7dfa3ff339088bebe1e5c1bf07d1cf/corpus/omega-nine-fourths/runs/p1/pod');
+  assert.equal(links[3].url, 'https://github.com/carlostoledo1891/cert-machine/tree/801cd9c19c7dfa3ff339088bebe1e5c1bf07d1cf/corpus/omega-nine-fourths/runs/p1/pod');
+  assert.equal(links[4].url, 'https://github.com/openai/math/tree/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026');
+  assert.equal(links[5].url, 'https://bigospeedrun.com/about#submit');
+  // Readers took "9/4 is proved" as "n^2.25 is reached" (Discord, 2026-12-31).
+  assert.ok(text.includes('the leading row, but not \\(O(n^{9/4})\\) itself.'));
+  assert.match(text, /That bound is from the paper only, and we have not verified it\./);
   assert.doesNotMatch(text.replace(/\\\(.*?\\\)/g, ''), /[<>&]/);
   const html = closedBoardHtml(text);
-  assert.equal(html.match(/<a href="https:\/\/github\.com\/openai\/math\/[^"]+" target="_blank" rel="noopener">/g)?.length, 2);
-  assert.equal(html.match(/<a href="https:\/\/github\.com\/[^"]+" target="_blank" rel="noopener">/g)?.length, 4);
-  assert.equal(html.match(/<a href="https:\/\/bigospeedrun\.com\/sources\/[^"]+" target="_blank" rel="noopener">/g)?.length, 1);
+  assert.equal(html.match(/<a href="https:\/\/[^"]+" target="_blank" rel="noopener">/g)?.length, 6);
   assert.match(html, /class="katex"/);
-  assert.doesNotMatch(html, /\]\(|\\\(/, 'no link or math source is left');
-  assert.equal(closedBoardText(closedBoards['matrix-multiplication']).startsWith('Race closed! (Lean Verified): OpenAI\'s new preprint (https://github.com/openai/math/tree/'), true);
-  assert.match(closedBoardText(closedBoards['matrix-multiplication']), /Lean proof \(https:\/\/github\.com\/openai\/math\/blob\/92b516ef8e2abf66c3db7aa31438d3010bc7956f\/lean\/OAI\/LinearAlgebra\/SpectralBooks\/ExactExponent\.lean#L11\) passed/);
+  assert.doesNotMatch(html, /katex-error|\]\(|\\\(/, 'no link or math source is left');
 });
 
-// A closed race says so in the chat knowledge, so the chat does not call it open; no other board carries the field.
-test('the chat knowledge marks the matrix multiplication and exact DFT boards as closed, and no other board', () => {
+// A closed race says so in the chat knowledge, so the chat does not call it open; the note of an open race is there too.
+test('the chat knowledge marks only the exact DFT board as closed, and carries the matrix multiplication note', () => {
   const problem = (slug: string) => ({slug, title: slug, scope: '', symbol: 'omega', direction: 'lower-is-better', lastDataCheck: '2026-11-25', records: [], repos: []}) as unknown as Problem;
   const rows = createKnowledge(['3sum', 'matrix-multiplication', 'exact-dft'].map(problem), '2026-11-25').problems;
-  assert.deepEqual(rows.filter(r => 'closed' in r).map(r => r.path), ['/matrix-multiplication', '/exact-dft']);
+  assert.deepEqual(rows.filter(r => 'closed' in r).map(r => r.path), ['/exact-dft']);
   assert.equal(rows.find(r => r.path === '/exact-dft')?.closed, closedBoardText(closedBoards['exact-dft']));
-  assert.deepEqual(rows.filter(r => 'note' in r), []);
-  assert.equal(rows.find(r => r.path === '/matrix-multiplication')?.closed, closedBoardText(closedBoards['matrix-multiplication']));
+  assert.deepEqual(rows.filter(r => 'note' in r).map(r => r.path), ['/matrix-multiplication']);
+  assert.match(String(rows.find(r => r.path === '/matrix-multiplication')?.note), /Lean proof \(https:\/\/github\.com\/openai\/math\/blob\/92b516ef8e/);
 });
 
 // Discord #matrix-multiplication, 2026-12-14: the board said "Race closed!" but the landing page kept it in the open Big O
 // table. The landing page (index.astro) moves each row that isClosedBoard marks to the Closed races group.
-test('the landing page moves the matrix multiplication and exact DFT rows, and no other Big O row, to the Closed races group', () => {
+test('the landing page moves the exact DFT row, and no other Big O row, to the Closed races group', () => {
   const index = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   const slugs = [...index.matchAll(/\{slug:'([a-z0-9-]+)'(?:, modelId:'([a-z0-9-]+)')?/g)].map(([, slug, modelId]) => ({slug, ...(modelId ? {modelId} : {})}));
   assert(slugs.length >= 10, 'the landing rows are found');
-  assert.deepEqual(slugs.filter(isClosedBoard).map(r => r.slug).sort(), ['exact-dft', 'matrix-multiplication']);
-  assert.equal(isClosedBoard({slug: 'matrix-multiplication', modelId: 'other-model'}), false, 'only the first model row moves');
+  assert.deepEqual(slugs.filter(isClosedBoard).map(r => r.slug), ['exact-dft']);
+  assert.equal(isClosedBoard({slug: 'exact-dft', modelId: 'other-model'}), false, 'only the first model row moves');
   assert.equal(isClosedBoard({slug: 'toString'}), false);
   assert.match(index, /const rows=allRows\.filter\(row=>!isClosedBoard\(row\)\)/);
   assert.match(index, /<OtherBounds closedBigO=\{allRows\.filter\(isClosedBoard\)\}/);

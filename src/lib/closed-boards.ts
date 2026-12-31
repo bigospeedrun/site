@@ -1,7 +1,6 @@
-// A Big O race whose leader is claimed to be the best possible value shows one status line under its board title, as
-// /other/quasi-riemann did from 2026-11-20 (Nil, 2026-11-25, ask 2e93b417: matrix multiplication). The line was Claimed
-// until two independent rebuilds of the Lean proof passed; it is Lean Verified since 2026-11-25 (Lead: our verifier run
-// and Carlos Toledo's cert-machine). Links in the text are [label](https URL); math uses \( \).
+// A Big O race whose leader is the best possible value shows one status line under its board title, as /other/quasi-riemann did from
+// 2026-11-20 (closedBoards). A race that is open can show a short factual note there (boardNotices). Links in the text are
+// [label](https URL); math uses \( \).
 // The site server loads this file (chat-knowledge.ts), so it imports no package: the HTML form is in closed-boards-html.ts.
 export interface ClosedBoardStatus {label: string; text: string}
 
@@ -10,10 +9,6 @@ const OPENAI_COMMIT = '92b516ef8e2abf66c3db7aa31438d3010bc7956f';
 const CERT_MACHINE_COMMIT = '801cd9c19c7dfa3ff339088bebe1e5c1bf07d1cf';
 
 export const closedBoards: Record<string, ClosedBoardStatus> = {
-  'matrix-multiplication': {
-    label: 'Race closed! (Lean Verified)',
-    text: `OpenAI's [new preprint](https://github.com/openai/math/tree/${OPENAI_COMMIT}/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026) proves that \\(t = 9/4\\) is the best possible exponent for division-free circuits, the model of this board: for each \\(t \\lt 9/4\\), the number of operations is not \\(O(n^t)\\). This matches the \\(9/4\\) upper bound of the leading row. Two independent rebuilds of the [Lean proof](https://github.com/openai/math/blob/${OPENAI_COMMIT}/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean#L11) passed: [our verifier run](https://github.com/bigospeedrun/verifier/actions/runs/45538609390) (with its [stored receipt](https://bigospeedrun.com/sources/matrix-exponent-45538609390-1-source.json)) and [Carlos Toledo's check](https://github.com/carlostoledo1891/cert-machine/tree/${CERT_MACHINE_COMMIT}/corpus/omega-nine-fourths/runs/p1/pod).`,
-  },
   // Nil, 2026-12-30 (ask 374b9f43): the race is over. We trust OpenAI's lower bound and do not rebuild its Lean proof, so the label
   // names no evidence level and the text says that we have not run it.
   // Why that bound holds in our model (challenges/dft/UniformFourier233.lean in the verifier, DFTProgram; OpenAI: FiniteFourier/
@@ -31,6 +26,14 @@ export const closedBoards: Record<string, ClosedBoardStatus> = {
 // A closed Big O race leaves the open Big O table of the landing page for its Closed races group, as a closed Other bounds
 // race does (Nil, 2026-11-20). Only the first model of a race carries the closed line, so only that landing row moves.
 export const isClosedBoard = (row: {slug: string; modelId?: string}): boolean => row.modelId === undefined && Object.hasOwn(closedBoards, row.slug);
+
+// A short factual note under the board title, for a race that is not closed. Same text form as a closed line. A note has no label.
+// matrix-multiplication: closed from 2026-11-25 (Nil, ask 2e93b417) to 2026-12-31, when Nil reopened it for the full running time
+// (Discord). The exponent 9/4 stays settled: two independent rebuilds of OpenAI's square_exponent passed. The bound n^(9/4)/2 for each n
+// is in the paper only, so the text does not call it Lean Verified. Change the last sentences when the board has a score for the factor.
+export const boardNotices: Record<string, string> = {
+  'matrix-multiplication': `The exponent \\(9/4\\) is settled, but the exact running time is open. OpenAI proves \\(O(n^{9/4+\\varepsilon})\\) for every \\(\\varepsilon > 0\\), the leading row, but not \\(O(n^{9/4})\\) itself. No exponent below \\(9/4\\) is possible in the model of this board. This is Lean Verified: two independent rebuilds of OpenAI's [Lean proof](https://github.com/openai/math/blob/${OPENAI_COMMIT}/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean#L11) passed, [our verifier run](https://github.com/bigospeedrun/verifier/actions/runs/45538609390) (with its [stored receipt](https://bigospeedrun.com/sources/matrix-exponent-45538609390-1-source.json)) and [Carlos Toledo's check](https://github.com/carlostoledo1891/cert-machine/tree/${CERT_MACHINE_COMMIT}/corpus/omega-nine-fourths/runs/p1/pod). OpenAI's [preprint](https://github.com/openai/math/tree/${OPENAI_COMMIT}/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026) also states that at least \\(n^{9/4}/2\\) multiplications are needed for every \\(n \\ge 2\\). That bound is from the paper only, and we have not verified it. The race is now for the factor behind \\(n^{9/4}\\): a result such as \\(O(n^{9/4}(\\log n)^k)\\), with a fixed \\(k\\), beats the leading row. We are preparing the score for it. Until it is ready, [submit such a result](https://bigospeedrun.com/about#submit) as a link on our Discord. We review it by hand and list it as Claimed.`,
+};
 
 export const CLOSED_LINK = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
 

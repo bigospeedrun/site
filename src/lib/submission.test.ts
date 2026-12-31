@@ -8,7 +8,7 @@ import {prove2meCampaigns, prove2meCampaign, prove2meCampaignForOther, verifierP
 test('prove2.me campaign links match the active campaigns the importer reviews', () => {
   const trust = JSON.parse(readFileSync(new URL('../../data/prove2me-trust.json', import.meta.url), 'utf8'));
   const reviewed = Object.fromEntries(Object.entries(trust.boards as Record<string, {campaign: {slug: string; status: string}}>)
-    .filter(([, {campaign}]) => campaign.status === 'active')
+    .filter(([board, {campaign}]) => campaign.status === 'active' && board !== 'matrix-multiplication')
     .map(([board, {campaign}]) => [board, 'https://prove2.me/campaigns/' + campaign.slug]));
   assert.deepEqual(prove2meCampaigns, reviewed);
   assert.ok(Object.keys(reviewed).length >= 4);
@@ -18,6 +18,8 @@ test('lookups by race and by Other bounds row', () => {
   assert.equal(prove2meCampaign({slug: '3sum'}), 'https://prove2.me/campaigns/3sum-exponent');
   assert.equal(prove2meCampaign({slug: 'integer-multiplication'}), 'https://prove2.me/campaigns/integer-multiplication-kappa');
   assert.equal(prove2meCampaign({slug: 'exact-dft'}), undefined);
+  // Its campaign is for the exponent only, which is settled (submission.ts).
+  assert.equal(prove2meCampaign({slug: 'matrix-multiplication'}), undefined);
   assert.equal(prove2meCampaignForOther('block-sensitivity'), 'https://prove2.me/campaigns/block-sensitivity-vs-sensitivity');
   assert.equal(prove2meCampaignForOther('catalan'), undefined);
 });

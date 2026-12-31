@@ -37,7 +37,10 @@ export function submissionRoute(problem: Pick<Problem, 'slug' | 'repos'>) {
 // data/prove2me-trust.json reviews (scripts/sync-data.mjs writes src/lib/prove2me-campaigns.ts), so
 // a new campaign there shows on the pages by itself. Board keys: a race slug, or other-<slug> for an
 // Other bounds row.
+// The campaign of matrix multiplication is only for the exponent, which is settled at 9/4. The race is for the factor behind
+// n^(9/4) (Nil, 2026-12-31), so the pages do not send people there. The importer still reads that campaign.
+const settledCampaigns: ReadonlySet<string> = new Set(['matrix-multiplication']);
 export const prove2meCampaigns: Readonly<Record<string, string>> = Object.fromEntries(
-  Object.entries(campaignSlugs).map(([board, slug]) => [board, 'https://prove2.me/campaigns/' + slug]));
+  Object.entries(campaignSlugs).filter(([board]) => !settledCampaigns.has(board)).map(([board, slug]) => [board, 'https://prove2.me/campaigns/' + slug]));
 export const prove2meCampaign = (problem: Pick<Problem, 'slug'>): string | undefined => prove2meCampaigns[problem.slug];
 export const prove2meCampaignForOther = (rowSlug: string): string | undefined => prove2meCampaigns['other-' + rowSlug];
