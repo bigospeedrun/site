@@ -12,30 +12,12 @@ const value = (score: string) => score.includes('/') ? Number(score.split('/')[0
 
 // Nil, 2026-12-31: the matrix multiplication race is open again, for the factor behind n^(9/4). The exponent stays settled, so its
 // note is true only while the best row is exactly 9/4.
-test('exact DFT is the only closed Big O race, only two open races have a note, and the best matrix multiplication row is exactly 9/4', () => {
+test('exact DFT is the only closed Big O race, matrix multiplication has the only note, and its best row is exactly 9/4', () => {
   assert.deepEqual(Object.keys(closedBoards), ['exact-dft']);
-  assert.deepEqual(Object.keys(boardNotices), ['integer-factoring-randomized', 'matrix-multiplication']);
+  assert.deepEqual(Object.keys(boardNotices), ['matrix-multiplication']);
   assert.equal(matrix.score.direction, 'lower-is-better');
   assert(matrix.records.some((r: {id: string; score: string}) => r.id === 'openai-matrix-nine-fourths-2026' && r.score === '9/4'));
   assert.deepEqual(matrix.records.filter((r: {score: string}) => value(r.score) < 2.25).map((r: {id: string}) => r.id), [], 'no row below 9/4');
-});
-
-// Nil, 2026-12-31 (ask d5712607): the rows that name the Riemann hypothesis or the Dirichlet GRH no longer assume an unproved
-// hypothesis. The note must say so, point at the Quasi-Riemann race, and claim no check of our own.
-test('the factoring note points at the Quasi-Riemann race and claims no check of ours', () => {
-  const text = boardNotices['integer-factoring-randomized'];
-  const links = closedBoardLinks(text);
-  assert.deepEqual(links.map(l => l.label), ['Quasi-Riemann race']);
-  assert.equal(links[0].url, 'https://bigospeedrun.com/other/quasi-riemann');
-  assert.match(text, /no longer assume an unproved hypothesis/);
-  assert.match(text, /We have not checked the combined proofs ourselves/);
-  // The board still has rows whose titles name the hypotheses, or the note has nothing to explain.
-  const board = JSON.parse(readFileSync(new URL('../data/integer-factoring-randomized.json', import.meta.url), 'utf8')) as {records: {title: string}[]};
-  assert(board.records.some(r => /\bGRH\b|Riemann/.test(r.title)), 'a row still names a hypothesis');
-  assert.doesNotMatch(text.replace(/\\\(.*?\\\)/g, ''), /[<>&]/);
-  const html = closedBoardHtml(text);
-  assert.equal(html.match(/<a href="https:\/\/[^"]+" target="_blank" rel="noopener">/g)?.length, 1);
-  assert.doesNotMatch(html, /katex-error|\]\(|\\\(/, 'no link or math source is left');
 });
 
 test('the matrix multiplication note links both rebuilds and the preprint, and does not call the bound for each n verified', () => {
