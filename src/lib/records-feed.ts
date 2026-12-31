@@ -190,14 +190,14 @@ export function plainTex(tex:string):string {
 // An Other bounds row (src/lib/other-bounds.json) as a feed board. Its slug is 'other-<slug>',
 // so it never meets a Big O slug. A claim's id is its author handle and exact value: a later
 // date edit keeps the id. The leader is the row's newest claim by its best author, or an equal claim with a higher evidence level (other-leader.ts).
-export interface OtherClaim {handle:string; value:string; display:string; bound:string; evidence:string; date:string; authors:{name:string}[]; refiledBy?:string}
+export interface OtherClaim {handle:string; value:string; display:string; bound:string; evidence:string; date:string; authors:{name:string}[]; refiledBy?:string; attained?:boolean}
 export interface OtherRow {slug:string; name:string; bestHandle:string; claims:OtherClaim[]; direction?:string}
 export function otherFeedBoard(row:OtherRow):FeedBoard {
  const id=(c:OtherClaim)=>c.handle+':'+c.value;
  const level=(e:string)=>evidenceLevels.some(l=>l.id===e)?evidenceName(e as typeof evidenceLevels[number]['id']):'Claimed';
  const leader=otherBoundLeader(row);
  return {slug:'other-'+row.slug,name:row.name,url:`https://bigospeedrun.com/other/${row.slug}`,leader:leader?id(leader):null,table:'other-bounds',...(row.direction==='lower'||row.direction==='higher'?{direction:row.direction}:{}),
-  records:row.claims.map(c=>({id:id(c),score:c.value,relation:c.display.startsWith('<')?'strict-upper-bound':'attained',evidence:level(c.evidence),
+  records:row.claims.map(c=>({id:id(c),score:c.value,relation:c.attained===false||c.display.startsWith('<')?'strict-upper-bound':'attained',evidence:level(c.evidence),
    authors:c.authors.map(a=>a.name),...(c.refiledBy?{refiledBy:c.refiledBy}:{}),bound:plainTex(c.bound),...(c.display?{display:c.display}:{})}))};
 }
 const isOther=(slug:string)=>slug.startsWith('other-');

@@ -10,7 +10,7 @@ import type {ChartEntry} from './chart.ts';
 
 type Author = {name: string; avatar?: string};
 type Claim = {handle: string; display: string; value: string; bound: string; date: string; dateKind?: string; url: string; measures?: Measures;
-  evidence?: string; agent?: boolean; authors: Author[]};
+  evidence?: string; agent?: boolean; attained?: boolean; authors: Author[]};
 type Family = {direction: string; claims: Claim[]; rankBy?: string[]; noChart?: boolean;
   baseline?: {label?: string; value: string; display?: string; exactValue: string; bound: string; url: string; date: string}};
 
@@ -103,7 +103,7 @@ export function otherChart(family: Family, reviewed: (claim: object) => boolean,
     const author = claim.authors[0] as Author | undefined;
     // Preserve day-only publications so the tooltip cannot invent a midnight time.
     const date = /^\d{4}-\d{2}-\d{2}$/.test(claim.date) ? claim.date : new Date(claim.date).toISOString();
-    return [{id: ids[i], repoId: i, score: scores[i]!, ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim, reviewed(claim)), time: Date.parse(date), date,
+    return [{id: ids[i], repoId: i, score: scores[i]!, ...(claim.attained === false ? {scoreRelation: 'strict-upper-bound'} : {}), ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim, reviewed(claim)), time: Date.parse(date), date,
       author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), url: claim.url,
       isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
   });

@@ -12,9 +12,9 @@ import {otherClaimNumber, parseDegreeClaim, rankOtherClaims} from './other-rank.
 import avatars from './author-avatars.json' with {type: 'json'};
 
 type Baseline = {label?: string; value: string; display?: string; exactValue: string; bound: string; url: string; date: string};
-type Claim = {handle: string; display: string; value: string; date: string; evidence?: string; agent?: boolean; assisted?: boolean; baseline?: boolean};
+type Claim = {handle: string; display: string; value: string; date: string; evidence?: string; agent?: boolean; assisted?: boolean; baseline?: boolean; attained?: boolean};
 export type BaselineClaim = {handle: string; display: string; value: string; bound: string; date: string; dateSource: string; dateKind: string;
-  url: string; evidence: 'claimed'; note: string; proofScope: string; authors: {name: string; url: string; avatar?: string}[]; breakthrough: true};
+  url: string; evidence: 'claimed'; note: string; proofScope: string; authors: {name: string; url: string; avatar?: string}[]; attained?: boolean; breakthrough: true};
 
 export const isClassicBaseline = (baseline: {label?: string} | undefined) => Boolean(baseline?.label);
 // A baseline without a label is OpenAI's release, shown as the row's Agent breakthrough.

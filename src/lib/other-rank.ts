@@ -17,9 +17,17 @@
 // agrees with the display's number, and claims compare by these values in integer arithmetic (compareExactValues). A
 // claim without such a value compares as its display's number, which is itself an exact binary fraction. So the order
 // is the order of real numbers, and transitive; two claims tie only when they are equal.
-type Claim = {display: string; value: string; date: string; evidence?: string};
+//
+// A claim with `attained: false` proves every value up to its value, but not the value itself (Luka Spinoti's F2 row:
+// every fixed kappa < 1/2). At an equal value it ranks after a claim that attains the value, whatever the evidence
+// levels, and does not tie with it, as an open endpoint on a Big O board (Lead, 2026-12-31). A claim without the field
+// attains its value.
+type Claim = {display: string; value: string; date: string; evidence?: string; attained?: boolean};
 
 import {evidenceOrder} from './evidence.ts';
+
+// The order of two claims at an equal value: negative when only a attains it.
+export const attainedOrder = (a: {attained?: boolean}, b: {attained?: boolean}) => Number(a.attained === false) - Number(b.attained === false);
 
 const DEGREE_CLAIM = /^(\d+(?:\{,\}\d{3})*(?:\.\d+)?)d\^\{(-?\d+)\}$/;
 
@@ -137,10 +145,11 @@ export function rankOtherClaims<C extends Claim>(claims: C[], direction: string,
   if (claims.length > 0 && degrees.every(d => d !== null)) {
     const sign = direction === 'higher' ? -1 : 1;
     const items = claims.map((claim, index) => ({claim, index, degree: degrees[index]!}));
-    const sorted = [...items].sort((a, b) => sign * compareDegree(a.degree, b.degree) || evidenceOrder(b.claim.evidence) - evidenceOrder(a.claim.evidence) || a.index - b.index);
+    const order = (a: typeof items[number], b: typeof items[number]) => sign * compareDegree(a.degree, b.degree) || attainedOrder(a.claim, b.claim);
+    const sorted = [...items].sort((a, b) => order(a, b) || evidenceOrder(b.claim.evidence) - evidenceOrder(a.claim.evidence) || a.index - b.index);
     let rank = 0;
     return sorted.map((item, i) => {
-      const tie = i > 0 && compareDegree(item.degree, sorted[i - 1].degree) === 0;
+      const tie = i > 0 && order(item, sorted[i - 1]) === 0;
       if (!tie) rank = i + 1;
       return {claim: item.claim, rank, tie};
     });
@@ -151,7 +160,7 @@ export function rankOtherClaims<C extends Claim>(claims: C[], direction: string,
   });
   const sign = direction === 'higher' ? -1 : 1;
   const known = entries.every(e => e.number !== null);
-  const order = (a: typeof entries[number], b: typeof entries[number]) => sign * compareKeys(a.key!, b.key!);
+  const order = (a: typeof entries[number], b: typeof entries[number]) => sign * compareKeys(a.key!, b.key!) || attainedOrder(a.claim, b.claim);
   const sorted = [...entries].sort((a, b) => known ? order(a, b) || evidenceOrder(b.claim.evidence) - evidenceOrder(a.claim.evidence) || a.index - b.index : b.index - a.index);
   let rank = 0;
   return sorted.map((entry, i) => {
@@ -219,7 +228,7 @@ export function compareMeasures(a: Measures | undefined, b: Measures | undefined
 }
 export function rankByMeasures<C extends Claim & {measures?: Measures}>(claims: C[], rankBy: string[]): {claim: C; rank: number; tie: boolean}[] {
   const items = claims.map((claim, index) => ({claim, index}));
-  const order = (a: typeof items[number], b: typeof items[number]) => compareMeasures(a.claim.measures, b.claim.measures, rankBy);
+  const order = (a: typeof items[number], b: typeof items[number]) => compareMeasures(a.claim.measures, b.claim.measures, rankBy) || attainedOrder(a.claim, b.claim);
   const sorted = [...items].sort((a, b) => order(a, b) || evidenceOrder(b.claim.evidence) - evidenceOrder(a.claim.evidence) || a.index - b.index);
   let rank = 0;
   return sorted.map((item, i) => {

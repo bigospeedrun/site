@@ -5,11 +5,11 @@
 // of a row is the newest claim of its best handle, so a prove2.me claim that beats the
 // current leader by more than the display precision becomes the best handle.
 import {classifyOtherEvidence, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
-import {compareDegree, compareExactValues, exactNumber, otherClaimNumber, parseDegreeClaim, parseExact, type Exact} from './other-rank.ts';
+import {attainedOrder, compareDegree, compareExactValues, exactNumber, otherClaimNumber, parseDegreeClaim, parseExact, type Exact} from './other-rank.ts';
 import {receiptPageUrl} from './receipt.ts';
 export const OTHER_EPSILON = 0.00001;
 
-type Claim = {handle: string; display: string; value: string; date: string; evidence: string; url: string};
+type Claim = {handle: string; display: string; value: string; date: string; evidence: string; url: string; attained?: boolean};
 type Family = {slug: string; direction: string; bestHandle: string; claims: Claim[]};
 
 // The number of a claim as the row order reads it (other-rank.ts): a power of ten ("\approx1.98\cdot10^{-8}",
@@ -129,15 +129,16 @@ function mergeImported<D extends {families: Family[]}>(data: D, state: {boards?:
       // with a number do not compare: the leader stays.
       const degree = parseDegreeClaim(claim.display), leaderDegree = leader ? parseDegreeClaim(leader.display) : null;
       if (leader && (degree || leaderDegree)) {
-        if (degree && leaderDegree && sign * compareDegree(degree, leaderDegree) > 0) { best = claim.handle; leader = claim; }
+        if (degree && leaderDegree && (sign * compareDegree(degree, leaderDegree) || attainedOrder(leader, claim)) > 0) { best = claim.handle; leader = claim; }
         continue;
       }
       const number = claimNumber(claim)!;
       const leaderNumber = leader ? claimNumber(leader) : null;
       const exact = exactValue(claim), leaderExact = leader ? exactValue(leader) : null;
-      // Two exact values compare exactly: a strict improvement leads, a tie keeps the leader. Otherwise the number
+      // Two exact values compare exactly: a strict improvement leads, a tie keeps the leader; at an equal value a claim
+      // that attains it leads one that does not (attainedOrder). Otherwise the number
       // must beat the leader's display by more than its precision.
-      const better = leaderNumber === null ? true : exact && leaderExact ? sign * compareExactValues(exact, leaderExact) > 0
+      const better = leaderNumber === null ? true : exact && leaderExact ? (sign * compareExactValues(exact, leaderExact) || attainedOrder(leader!, claim)) > 0
         : sign * (number - leaderNumber) > margin(leader!.display);
       if (better) { best = claim.handle; leader = claim; }
     }
