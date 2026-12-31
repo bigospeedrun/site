@@ -1470,6 +1470,12 @@ class RefreshTests(unittest.TestCase):
                                     ('1/3000000000','3.33333\\cdot10^{-10}','\\approx3.33333\\cdot10^{-10}'),
                                     ('1/300000000','0.00000000333333','\\approx0.00000000333333')]:
             with self.subTest(bound=bound):self.assertEqual(r.decimal_down(bound,14),(shown,display))
+        # The depth-two Walsh-Hadamard transform: the exponent a, lower is better, in the form of the hand claims, rounded up.
+        for bound,shown in [('688929/500000','1.377858'),('7/5','1.4'),('13778576651/10000000000','1.377858'),('137785/100000','1.37785')]:
+            wh=dict(sub,problem='walsh-hadamard-depth-two',bound=bound)
+            listed=r.other_claims({'direct-issue-480':dict(route='issue',item=self.issue(480),submission=wh,verification=proof)},{},{})['other-walsh-hadamard-depth-two']['claims']
+            self.assertEqual((listed[0]['value'],listed[0]['display'],listed[0]['bound']),(bound,shown,'O(N^{'+shown+'})'))
+        self.assertTrue(listed[0]['proofScope'].startswith('The verifier checked Race.bound : BigOSpeedrun.WalshHadamard.Bound ('))
         # Contingency-table sampling (verifier #321): the constant A of gap^-1 <= A d^17, lower is better. The display has the
         # A d^p form of the row's claims (80{,}000d^{17}), so src/lib/other-rank.ts ranks it by p, then A; A is rounded up.
         ct=dict(sub,problem='contingency-tables',bound='20400')

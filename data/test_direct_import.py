@@ -449,6 +449,26 @@ class DirectImportTests(unittest.TestCase):
         # The row has no Lean Verified claim yet, so the gate is the end of the range: 0, below every attained score.
         self.assertEqual((gate.range_end('union-closed'),gate.open_rank('union-closed')),(0,-1))
 
+    def test_walsh_hadamard_target_and_reviewed_statement(self):
+        # Nil and Lead, 2026-12-31: the exponent a, a smaller a is better, 1 <= a < 3/2 as the verifier's form (submissions.PROVED
+        # and FLOOR). The maintainer runs at 3/2 are test_only; the range refuses them here too.
+        trust=json.loads((FIXTURES.parent/'direct-trust.json').read_text())
+        key='walsh-hadamard-depth-two';profile=trust['profiles'][key]
+        raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
+        self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
+        self.assertEqual((profile['maximum'],profile['lean_toolchain'],profile['bound_kind']),('3/2','leanprover/lean4:v4.34.1','exponent'))
+        self.assertEqual(gate.PROBLEMS[key],('other/'+key,Fraction(3,2)))
+        self.assertNotIn(key,gate.HIGHER)
+        sub=dict(schema_version=1,problem=key,bound='688929/500000',repo_url='https://github.com/u/p',commit='a'*40,authors=[])
+        self.assertEqual(gate.challenge_bytes(gate.normalize(sub),raw),raw+(
+            '\n-- Big O Speedrun exact-bound target; generated from validated integers.\n'
+            'theorem Race.bound : BigOSpeedrun.WalshHadamard.Bound ((688929 : ℚ) / 500000) := by\n  sorry\n').encode())
+        for bound in ['1','7/5','149/100']:
+            with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
+        for bound in ['3/2','2','0','999/1000','1.4']:
+            with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        self.assertEqual(gate.range_end(key),Fraction(3,2))
+
     def test_contingency_tables_target_and_reviewed_statement(self):
         # Verifier #321 (Nil opened the route 2026-12-12, ask 7deb7b20): the constant A of the inverse spectral gap bound
         # A d^17, 0 < A <= 80000, smaller is better. The maintainer runs (#351 to #354) are test_only and never imported, so

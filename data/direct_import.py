@@ -68,6 +68,10 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             # with Yu's 0.38234 replaced by c), 0 < c <= 1/2 as in the profile (above 1/2 the claim is false). A larger c is
             # better.
             'union-closed': ('other/union-closed', Fraction(1, 2)),
+            # An Other bounds row (verifier profile walsh-hadamard-depth-two; Nil and Lead, 2026-12-31): the exponent a of N^a, the
+            # nonzero entries of two matrices with product H_N. A smaller a is better. 1 <= a < 3/2, as the verifier's form: our
+            # public check file proves 3/2, and below 1 the claim is false.
+            'walsh-hadamard-depth-two': ('other/walsh-hadamard-depth-two', Fraction(3, 2)),
             # A board (verifier profile matrix-multiplication; Nil, Ask 7fbff652, 2026-12-31): a bound "n^9/4" with at most one
             # factor (data/overhead.py), not one rational, so it has no range maximum. The verifier's test-only key
             # matrix-multiplication-cubic is not here: normalize refuses it, so a smoke run never becomes a row.
@@ -312,6 +316,9 @@ def normalize(value):
     require(value['problem'] != 'contingency-tables' or bound > 0, 'Contingency tables bound must be positive')
     # A union-closed constant must be positive (verifier ZERO_REFUSED): c = 0 needs no proof (target_zero).
     require(value['problem'] != 'union-closed' or bound > 0, 'Union-closed bound must be positive')
+    # The verifier's PROVED and FLOOR (Lead, 2026-12-31): 3/2 is proved in Lean in our check file, and below 1 the claim is false.
+    require(value['problem'] != 'walsh-hadamard-depth-two' or 1 <= bound < Fraction(3, 2),
+            'Walsh-Hadamard exponent must be at least 1 and below 3/2')
     # The verifier FLOOR (Reviewer and Lead, 2026-12-09, verifier #264): a critical-line bound must beat Anthropic's Lean
     # Verified H (maintainer binding, which the gate cannot read): c > H, checked as c >= 0.672500703679412, H rounded UP.
     require(value['problem'] != 'critical-line-zeros' or bound >= Fraction(672500703679412, 10**15),
@@ -502,6 +509,8 @@ theorem Race.bound : ∃ order solve W, DFTProgram order solve W ∧
     ∃ i : n, (({n} : ℚ) / {d}) * #A ≤ #{{x ∈ A | i ∈ x}} := by
   sorry
 '''
+    elif submission['problem'] == 'walsh-hadamard-depth-two':
+        target = f'theorem Race.bound : BigOSpeedrun.WalshHadamard.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == 'heilbronn-triangle':
         target = f'theorem Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == '3sat':

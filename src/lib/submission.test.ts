@@ -46,6 +46,6 @@ test('the Other rows with a submit line are the rows with a reviewed verifier pr
   const other = Object.keys(trust.profiles).filter(key => !(key in boards) && !notOpenYet.has(key)).sort();
   for (const key of notOpenYet) assert.ok(trust.profiles[key] && !(key in verifierOtherRows), key);
   assert.deepEqual(Object.keys(verifierOtherRows).sort(), other);
-  assert.deepEqual(other, ['average-sensitivity', 'catalan', 'contingency-tables', 'critical-line-zeros', 'heilbronn-triangle', 'matroid-prophet', 'prime-gaps', 'snaky', 'union-closed', 'unit-distance-grid', 'van-der-waerden']);
+  assert.deepEqual(other, ['average-sensitivity', 'catalan', 'contingency-tables', 'critical-line-zeros', 'heilbronn-triangle', 'matroid-prophet', 'prime-gaps', 'snaky', 'union-closed', 'unit-distance-grid', 'van-der-waerden', 'walsh-hadamard-depth-two']);
   assert.equal(verifierIssueUrl, 'https://github.com/bigospeedrun/verifier/issues/new?template=lean-submission.yml');
 });

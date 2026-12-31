@@ -140,3 +140,6 @@ archive did not hold the audit.log that its receipt named, so the site refused i
 is refused the same way ("Unchecked kernel/audit log").
 Matrix multiplication (challenges/matrix-multiplication/OverheadStatement.lean, sha256 c06e3d56, verifier 69c186f, 2026-12-31) is
 MatrixOverheadStatement.lean: OpenAI's MatrixMultiplication.lean, then our definitions of the running time behind n^(9/4).
+
+WalshHadamardStatement.lean is a byte copy of the verifier's challenges/other-walsh-hadamard-depth-two/Statement.lean (Nil and Lead,
+2026-12-31). Its route opens after the maintainer runs of smoke.WH_FIXTURE and smoke.WH_MUTATIONS.
