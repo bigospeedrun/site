@@ -1,6 +1,17 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-456": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/LamKappa/3sum-word-ram-speedrun",
+        "commit": "58aadcbcb28a2ff72d33ae28bf82279ec9942396",
+        "bound": "9079/5000",
+        "authors": []
+      }
+    },
     "direct-issue-455": {
       "route": "issue",
       "submission": {
@@ -10,6 +21,37 @@
         "commit": "b8ff185f0f914ce8bcc257260dfbd0e43191200d",
         "bound": "5995908367307763043255507938061080182260/3296912244940650141084359902846802197881",
         "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-455-9d573a1e94702f8361d8470d3ee9fd8b9441b3f386f41858b91707e08cc28a86",
+        "problem_id": "3sum/word-ram",
+        "score": "5995908367307763043255507938061080182260/3296912244940650141084359902846802197881",
+        "score_relation": "attained",
+        "source_commit": "b8ff185f0f914ce8bcc257260dfbd0e43191200d",
+        "source_url": "https://github.com/josephbebel/3sum-egret-transfer",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "josephbebel",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52918849870",
+        "checked_at": "2026-12-31T08:51:31.356713Z",
+        "issue_created_at": "2026-12-31T06:51:00Z",
+        "issue_updated_at_at_verification": "2026-12-31T06:51:18Z",
+        "issue_updated_at_at_import": "2026-12-31T08:52:01Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-455-52918849870-1.json",
+        "receipt_sha256": "be3568f8476fd001b31649c22a6a27c5a92ed34c974f414c33d1ac963f4bc60c",
+        "policy_hash": "89ed34e1e5adedacb9236ead7272d59491be0f171f1a7a9b9427014d8edef02c",
+        "result_artifact_id": 18316029303,
+        "controller_fingerprint": "22312e6b5ea4a1f42db8e6747f4728fd36d299c7b9643fb2291ee297b58dd186",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
       }
     },
     "direct-issue-452": {
@@ -14786,6 +14828,49 @@
         },
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-455:9d573a1e94702f8361d8470d3ee9fd8b9441b3f386f41858b91707e08cc28a86": {
+      "key": "direct-issue-455",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/josephbebel/3sum-egret-transfer",
+        "commit": "b8ff185f0f914ce8bcc257260dfbd0e43191200d",
+        "bound": "5995908367307763043255507938061080182260/3296912244940650141084359902846802197881",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-455-9d573a1e94702f8361d8470d3ee9fd8b9441b3f386f41858b91707e08cc28a86",
+        "problem_id": "3sum/word-ram",
+        "score": "5995908367307763043255507938061080182260/3296912244940650141084359902846802197881",
+        "score_relation": "attained",
+        "source_commit": "b8ff185f0f914ce8bcc257260dfbd0e43191200d",
+        "source_url": "https://github.com/josephbebel/3sum-egret-transfer",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "josephbebel",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52918849870",
+        "checked_at": "2026-12-31T08:51:31.356713Z",
+        "issue_created_at": "2026-12-31T06:51:00Z",
+        "issue_updated_at_at_verification": "2026-12-31T06:51:18Z",
+        "issue_updated_at_at_import": "2026-12-31T08:52:01Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-455-52918849870-1.json",
+        "receipt_sha256": "be3568f8476fd001b31649c22a6a27c5a92ed34c974f414c33d1ac963f4bc60c",
+        "policy_hash": "89ed34e1e5adedacb9236ead7272d59491be0f171f1a7a9b9427014d8edef02c",
+        "result_artifact_id": 18316029303,
+        "controller_fingerprint": "22312e6b5ea4a1f42db8e6747f4728fd36d299c7b9643fb2291ee297b58dd186",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -15391,9 +15476,9 @@
       "updated_at": "2026-12-17T17:17:44Z",
       "not_verified": false
     },
-    "455": {
-      "version": "9d573a1e94702f8361d8470d3ee9fd8b9441b3f386f41858b91707e08cc28a86",
-      "updated_at": "2026-12-31T06:51:41Z",
+    "456": {
+      "version": "ef0178dec0b4c4486f2139817946a6569fe28594330115434ec20a0329075e2d",
+      "updated_at": "2026-12-31T09:17:38Z",
       "not_verified": false
     }
   },

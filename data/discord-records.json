@@ -6327,7 +6327,7 @@
         "slug": "3sum",
         "name": "3SUM",
         "url": "https://bigospeedrun.com/3sum",
-        "leader": "direct-issue-455",
+        "leader": "direct-issue-456",
         "direction": "lower",
         "records": [
           {
@@ -6666,14 +6666,24 @@
             "id": "direct-issue-455",
             "score": "5995908367307763043255507938061080182260/3296912244940650141084359902846802197881",
             "relation": "attained",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "Joseph Bebel"
             ],
-            "bound": "O(n^1.8186436040294725178)",
+            "bound": "O(n^1.8186436040294725178)"
+          },
+          {
+            "id": "direct-issue-456",
+            "score": "9079/5000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Chang Xu"
+            ],
+            "bound": "O(n^1.8158)",
             "verification": {
               "state": "pending",
-              "since": "2026-12-31T06:51:00Z"
+              "since": "2026-12-31T08:36:30Z"
             }
           },
           {
@@ -12916,6 +12926,14 @@
       "slug": "3sum",
       "authors": [
         "Joseph Bebel"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"3sum\",\"direct-issue-456\",\"9079/5000\",\"attained\"]:record",
+      "slug": "3sum",
+      "authors": [
+        "Chang Xu"
       ],
       "hold": true
     }
