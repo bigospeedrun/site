@@ -124,4 +124,7 @@ test('the exact bound of authors who already have the open endpoint of the same 
  assert.deepEqual(result.messages.map(m => m.key), [key(exact)]);
  assert.match(result.messages[0].content, /New record/);
  assert.deepEqual(pass(exact, open).messages, []);
+ // Also when the open row has a third key (a DFT rate C or k): a row with none is worse only at the same relation.
+ assert.deepEqual(pass(exact, {...open, rateConstant: '7'} as FeedRecord).messages, []);
+ assert.deepEqual(pass({...open, rateConstant: '7'} as FeedRecord, exact).messages.map(m => m.key), [key(exact)]);
 });

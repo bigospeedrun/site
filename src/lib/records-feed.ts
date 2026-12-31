@@ -301,12 +301,9 @@ function superseded(board:FeedBoard,old:FeedBoard|undefined,reserved:Set<string>
   if(a.relation!==b.relation)return a.relation==='attained';
   return constantOrder(a,b)>0;
  };
- // At least as good: not worse (at an equal score, a c that is not higher). An open endpoint is worse than an attained row
- // of the same score: the exact bound of the same authors is a new result and posts (2026-12-31).
- const atLeastAsGood=(a:FeedRecord,b:FeedRecord)=>{
-  const [an,ad]=ratio(a.score)!,[bn,bd]=ratio(b.score)!,x=an*bd,y=bn*ad;
-  return x===y&&(a.relation===b.relation||a.relation==='attained')&&constantOrder(a,b)>=0||(board.direction==='higher'?x>y:x<y);
- };
+ // At least as good: b is not better. An open endpoint is worse than an attained row of the same score, so the exact bound of
+ // the same authors is a new result and posts; the reverse does not, whatever the third key of the open row (2026-12-31).
+ const atLeastAsGood=(a:FeedRecord,b:FeedRecord)=>!better(b,a);
  for(const [group,gaining] of groups){
   const prior=(existing.get(group)??[]).filter(r=>ratio(r.score));
   let rows=gaining.filter(r=>ratio(r.score));
