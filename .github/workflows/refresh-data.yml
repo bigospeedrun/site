@@ -122,6 +122,7 @@ jobs:
           npm test
           npm run build
       - name: Plan Discord record notifications
+        id: records-plan
         continue-on-error: true
         env:
           DISCORD_RECORDS_WEBHOOK: ${{ secrets.DISCORD_RECORDS_WEBHOOK }}
@@ -182,6 +183,13 @@ jobs:
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
         run: node --experimental-strip-types scripts/x-records.ts plan "$RUNNER_TEMP/x-records.json"
+      # Both plan steps are continue-on-error, so the jobs API shows a crash as a success, and no board posts until it is
+      # fixed (Reviewer, 2026-12-30). This step runs only after such a crash, so its presence (not skipped) is the signal the
+      # dead-man check (watch repo, post-plan) reads. Keep the name. A crash does not change the saved state,
+      # so the next good plan sends the current records.
+      - name: Report a failed record post plan
+        if: ${{ !cancelled() && (steps.records-plan.outcome == 'failure' || steps.x-plan.outcome == 'failure') }}
+        run: echo "discord plan ${{ steps.records-plan.outcome }}, x plan ${{ steps.x-plan.outcome }}"
       - name: Commit X reservations before sending
         id: x-reserve
         if: ${{ steps.x-plan.outcome == 'success' }}
