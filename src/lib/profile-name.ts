@@ -9,7 +9,9 @@
 // GitHub profile has no name, so verifier #408 showed and posted the login (Lead decision 2026-12-19: same name on both boards).
 // josephbebel: verifier PR #444 says "Submitted by Joseph Bebel (GitHub josephbebel)" and the quasi-Riemann row has that name; the
 // GitHub profile has no name.
-export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', josephbebel: 'Joseph Bebel', jv1000: 'Jennifer Voitle',
+// jalman: the GitHub profile and verifier PR #454 both name the author Josh Alman. The profile is not in author-profiles.json
+// before the first listed row, so without this entry the first record post would show the login, and nobody can change a post.
+export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jalman: 'Josh Alman', josephbebel: 'Joseph Bebel', jv1000: 'Jennifer Voitle',
  'rasmusrahbekoestergaard-new': 'Rasmus Østergaard', slitsey: 'S. Litsey'};
 
 // A GitHub profile name with no letter or digit (for example "-" or "...") is not a name: use the login.
