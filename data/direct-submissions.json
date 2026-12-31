@@ -1,6 +1,17 @@
 {
   "schema_version": 1,
   "entries": {
+    "direct-issue-458": {
+      "route": "issue",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/luce442/3sum-181838-lean",
+        "commit": "6561661e8e93cb061c798a496bdd3bc752d6e593",
+        "bound": "90919/50000",
+        "authors": []
+      }
+    },
     "direct-issue-457": {
       "route": "issue",
       "submission": {
@@ -10,6 +21,37 @@
         "commit": "0051d5bd5ef32a7003c76bb9990a8831fd6f35bf",
         "bound": "199713609615199637/109999999999999999",
         "authors": []
+      },
+      "verification": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-457-66a60437ac7ed709613935ab408ff8a3ba311134d69bfa02fe78dea2770269ae",
+        "problem_id": "3sum/word-ram",
+        "score": "199713609615199637/109999999999999999",
+        "score_relation": "attained",
+        "source_commit": "0051d5bd5ef32a7003c76bb9990a8831fd6f35bf",
+        "source_url": "https://github.com/josephbebel/3sum-word-ram-speedrun",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "josephbebel",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52950440483",
+        "checked_at": "2026-12-31T11:43:26.332035Z",
+        "issue_created_at": "2026-12-31T10:45:07Z",
+        "issue_updated_at_at_verification": "2026-12-31T10:45:24Z",
+        "issue_updated_at_at_import": "2026-12-31T11:43:57Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-457-52950440483-1.json",
+        "receipt_sha256": "6768f384c0747656cd05654111a0319b15f14d273df824cc2537582c9be0d81d",
+        "policy_hash": "89ed34e1e5adedacb9236ead7272d59491be0f171f1a7a9b9427014d8edef02c",
+        "result_artifact_id": 18326342963,
+        "controller_fingerprint": "22312e6b5ea4a1f42db8e6747f4728fd36d299c7b9643fb2291ee297b58dd186",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
       }
     },
     "direct-issue-456": {
@@ -14956,6 +14998,49 @@
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
+    },
+    "direct-issue-457:66a60437ac7ed709613935ab408ff8a3ba311134d69bfa02fe78dea2770269ae": {
+      "key": "direct-issue-457",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/josephbebel/3sum-word-ram-speedrun",
+        "commit": "0051d5bd5ef32a7003c76bb9990a8831fd6f35bf",
+        "bound": "199713609615199637/109999999999999999",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and nanoda passed; permitted-axiom audit passed",
+        "id": "direct-457-66a60437ac7ed709613935ab408ff8a3ba311134d69bfa02fe78dea2770269ae",
+        "problem_id": "3sum/word-ram",
+        "score": "199713609615199637/109999999999999999",
+        "score_relation": "attained",
+        "source_commit": "0051d5bd5ef32a7003c76bb9990a8831fd6f35bf",
+        "source_url": "https://github.com/josephbebel/3sum-word-ram-speedrun",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "josephbebel",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52950440483",
+        "checked_at": "2026-12-31T11:43:26.332035Z",
+        "issue_created_at": "2026-12-31T10:45:07Z",
+        "issue_updated_at_at_verification": "2026-12-31T10:45:24Z",
+        "issue_updated_at_at_import": "2026-12-31T11:43:57Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-457-52950440483-1.json",
+        "receipt_sha256": "6768f384c0747656cd05654111a0319b15f14d273df824cc2537582c9be0d81d",
+        "policy_hash": "89ed34e1e5adedacb9236ead7272d59491be0f171f1a7a9b9427014d8edef02c",
+        "result_artifact_id": 18326342963,
+        "controller_fingerprint": "22312e6b5ea4a1f42db8e6747f4728fd36d299c7b9643fb2291ee297b58dd186",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
     }
   },
   "claimed_only_cache": {
@@ -15308,6 +15393,11 @@
       "version": "41edfc98331018ccae7a92b926464c55edaa0906",
       "updated_at": "2026-12-27T09:49:45Z",
       "claimed_only": true
+    },
+    "458": {
+      "version": "a23fd905b79c0251353c9b0b2084ed32b44f4aa4622f28ff2abcdf42a669b551",
+      "updated_at": "2026-12-31T12:03:15Z",
+      "claimed_only": true
     }
   },
   "not_verified_cache": {
@@ -15561,9 +15651,9 @@
       "updated_at": "2026-12-17T17:17:44Z",
       "not_verified": false
     },
-    "457": {
-      "version": "66a60437ac7ed709613935ab408ff8a3ba311134d69bfa02fe78dea2770269ae",
-      "updated_at": "2026-12-31T10:47:28Z",
+    "458": {
+      "version": "a23fd905b79c0251353c9b0b2084ed32b44f4aa4622f28ff2abcdf42a669b551",
+      "updated_at": "2026-12-31T12:03:15Z",
       "not_verified": false
     }
   },

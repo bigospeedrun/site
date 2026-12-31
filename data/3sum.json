@@ -1586,7 +1586,7 @@
       "kind": "improvement",
       "score": "199713609615199637/109999999999999999",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-31T10:45:07Z",
       "spec_version": "1",
       "title": "josephbebel direct 3sum submission",
@@ -1614,7 +1614,48 @@
       "site_observed_at": "2026-12-31T11:22:16Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/josephbebel/3sum-word-ram-speedrun/tree/0051d5bd5ef32a7003c76bb9990a8831fd6f35bf"
+        "url": "https://github.com/josephbebel/3sum-word-ram-speedrun/blob/0051d5bd5ef32a7003c76bb9990a8831fd6f35bf/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-31T11:43:26.332035Z",
+        "receipt_path": "sources/direct-issue-457-52950440483-1.json"
+      }
+    },
+    {
+      "id": "direct-issue-458",
+      "kind": "improvement",
+      "score": "90919/50000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2026-12-31T12:02:25Z",
+      "spec_version": "1",
+      "title": "luce442 direct 3sum submission",
+      "authors": [
+        {
+          "name": "luce442",
+          "url": "https://github.com/luce442"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/458",
+      "source_commit": "6561661e8e93cb061c798a496bdd3bc752d6e593",
+      "artifact": {
+        "path": "sources/direct-issue-458-submission.json",
+        "sha256": "33fa8770ce959350b9029323d7fa0b8ab1a43a7ddb85f145f79d5d6024e5d2ef"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/458",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2026-12-31T12:02:25Z",
+      "site_observed_at": "2026-12-31T12:21:14Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/luce442/3sum-181838-lean/tree/6561661e8e93cb061c798a496bdd3bc752d6e593"
       }
     },
     {
@@ -2552,13 +2593,13 @@
     },
     "direct-issue-457": {
       "checked_at": "2026-12-31",
-      "source_url": "https://github.com/josephbebel/3sum-word-ram-speedrun/tree/0051d5bd5ef32a7003c76bb9990a8831fd6f35bf",
+      "source_url": "https://github.com/josephbebel/3sum-word-ram-speedrun/blob/0051d5bd5ef32a7003c76bb9990a8831fd6f35bf/Submission.lean",
       "repo": "josephbebel/3sum-word-ram-speedrun",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-31T10:45:07Z",
       "publication_date_precision": "date-time",
@@ -2567,6 +2608,25 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Joseph Bebel's stronger version of Chang Xu's proof (issue 456); it keeps the construction, the bound on rectangular tensor rank and the compiler of that proof. New: masks on eleven positions, and a split of the work that balances three costs. The README also credits Tao He, Yilin Liu, Alman and coauthors, Huanyi Zhou, OpenAI and Anthropic. About \\(2.2\\times 10^{-4}\\) below issue 456. OpenAI Codex developed the new design, the parameters and the Lean changes.",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52950440483",
+      "verification": "passed"
+    },
+    "direct-issue-458": {
+      "checked_at": "2026-12-31",
+      "source_url": "https://github.com/luce442/3sum-181838-lean/tree/6561661e8e93cb061c798a496bdd3bc752d6e593",
+      "repo": "luce442/3sum-181838-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; it did not beat the best Lean Verified result, so no proof run started.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2026-12-31T12:02:25Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/458",
+      "direct_submission": true,
+      "route": "issue",
       "verification": "pending"
     },
     "direct-issue-8": {
@@ -2668,5 +2728,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-31T11:22:16Z"
+  "updated_at": "2026-12-31T12:21:14Z"
 }
