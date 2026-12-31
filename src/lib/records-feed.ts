@@ -450,23 +450,35 @@ export const discordRecordColors:Readonly<Record<string,number>>={
 };
 // The webhook of each table's records channel: #records-big-o and #records-other-bounds.
 const validWebhook=(url:string|undefined)=>/^https:\/\/discord\.com\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+$/.test(url??'');
-export async function deliver(webhook:string,messages:FeedMessage[],send:typeof fetch=fetch,onAccepted?:(entry:FeedMessage)=>void,otherWebhook?:string):Promise<{sent:number;failed:number}> {
+// data/discord-unsent.json: each planned post that Discord has not confirmed, by event key. The plan writes it as 'unknown, reserved
+// before send', a confirmed post leaves it. What stays is lost without an alert, because a reserved event is never sent again: the
+// dead-man check (watch repo, record-posts) tells the lead, who sends it by hand (scripts/discord-records.md; Lead, 2026-12-30).
+export interface UnsentPost {status:'unknown'|'failed'; at:string; reason:string; code?:number; text:string; x_text?:string; authors?:string[]; table?:FeedTable}
+export type UnsentLog=Record<string,UnsentPost>;
+type SendState=Pick<UnsentPost,'status'|'reason'|'code'>;
+export const unsentPost=(entry:FeedMessage,at:string,state:SendState={status:'unknown',reason:'reserved before send'}):UnsentPost=>
+ ({...state,at,text:entry.content,...(entry.x_text?{x_text:entry.x_text}:{}),...(entry.authors?{authors:entry.authors}:{}),...(entry.table?{table:entry.table}:{})});
+export async function deliver(webhook:string,messages:FeedMessage[],send:typeof fetch=fetch,onAccepted?:(entry:FeedMessage)=>void,otherWebhook?:string,onUnsent?:(entry:FeedMessage,state:SendState)=>void):Promise<{sent:number;failed:number}> {
  if(!validWebhook(webhook))throw new Error('Missing or invalid records webhook');
  if(messages.some(m=>m.table==='other-bounds')&&!validWebhook(otherWebhook))throw new Error('Missing or invalid Other bounds records webhook');
  let sent=0,failed=0,logFailed=false;
  for(const entry of messages){
   let accepted=false;
   const target=entry.table==='other-bounds'?otherWebhook!:webhook;
+  const unsent=(state:SendState)=>{try{onUnsent?.(entry,state);}catch{logFailed=true;}};
+  unsent({status:'unknown',reason:'request outcome unknown'});
   try {
    // Event keys start with the board slug. Unrecognized boards get an uncolored embed.
    const slug=entry.key.match(/^\["([^"]+)"/)?.[1]??'';
    const color=discordRecordColors[slug]??(isOther(slug)?otherBoundsColor:undefined);
    const response=await send(target+'?wait=true',{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({content:'',embeds:[{description:entry.content,color}],allowed_mentions:{parse:[]}})});
-   if(response.ok){sent++;accepted=true;}else failed++;
+   if(response.ok){sent++;accepted=true;}
+   // A 4xx is a refusal. After a 5xx the post can still be in the channel.
+   else{failed++;unsent(response.status<500?{status:'failed',reason:'refused',code:response.status}:{status:'unknown',reason:'server error',code:response.status});}
   }catch{failed++;} // Never log a URL, response body or exception containing a secret.
   // Keep sending the reserved batch even if the local acceptance log fails.
   if(accepted&&onAccepted){try{onAccepted(entry);}catch{logFailed=true;}}
  }
- if(logFailed)throw new Error('Accepted Discord message log could not be saved');
+ if(logFailed)throw new Error('Discord message log could not be saved');
  return {sent,failed};
 }

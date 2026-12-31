@@ -238,9 +238,46 @@ test('send CLI persists accepted posts even when another Discord send fails',asy
   assert.equal(posts.length,1);assert.equal(posts[0].key,'accepted');assert.equal(posts[0].text,content);
   assert.equal(posts[0].x_text,xText);assert.match(result.stderr,/X post exceeds 280 characters/);
   assert.equal(new Date(posts[0].posted_at).toISOString(),posts[0].posted_at);
+  // The post that got a server error stays on the list of unsent posts, with its text; the accepted one is not there.
+  const unsent=JSON.parse(readFileSync(join(root,'data/discord-unsent.json'),'utf8'));
+  assert.deepEqual(Object.keys(unsent),['failed']);
+  assert.deepEqual({...unsent.failed,at:''},{status:'unknown',reason:'server error',code:500,at:'',text:'Not posted'});
  }finally{rmSync(root,{recursive:true,force:true});}
 });
 
+
+test('plan and send CLIs keep each reserved post on the unsent list until Discord confirms it',async()=>{
+ const {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync}=await import('node:fs');
+ const {tmpdir}=await import('node:os');
+ const {join}=await import('node:path');
+ const {spawnSync}=await import('node:child_process');
+ const root=mkdtempSync(join(tmpdir(),'records-unsent-test-'));
+ try{
+  mkdirSync(join(root,'data'));mkdirSync(join(root,'dist'));
+  const old={old:{status:'failed',at:'2026-12-31T00:00:00.000Z',reason:'refused',code:400,text:'Earlier post'}};
+  writeFileSync(join(root,'data/discord-records.json'),JSON.stringify(baseline(snapshot())));
+  writeFileSync(join(root,'data/records-posts.json'),'[]\n');
+  writeFileSync(join(root,'data/discord-unsent.json'),JSON.stringify(old));
+  writeFileSync(join(root,'dist/records-feed.json'),JSON.stringify(snapshot(board([row(),row('b','Claimed','1/900')],'b'))));
+  const script=new URL('../../scripts/discord-records.ts',import.meta.url).href;
+  const cli=(mode:string,status:number|'throw',webhook='https://discord.com/api/webhooks/123/fake')=>spawnSync(process.execPath,['--experimental-strip-types','--input-type=module','-e',
+   `process.chdir(${JSON.stringify(root)});process.argv=['node','script','${mode}','batch.json'];globalThis.fetch=async()=>{${status==='throw'?"throw new Error('timeout')":`return new Response('',{status:${status}})`}};await import(${JSON.stringify(script)});`],
+   {encoding:'utf8',env:{...process.env,DISCORD_RECORDS_WEBHOOK:webhook,DISCORD_RECORDS_OTHER_WEBHOOK:''}});
+  const unsent=()=>JSON.parse(readFileSync(join(root,'data/discord-unsent.json'),'utf8'));
+  const key='["exact-dft","b","1/900","attained"]:record';
+  assert.equal(cli('plan',200).status,0);
+  const planned=unsent();
+  assert.deepEqual(Object.keys(planned),['old',key]);
+  assert.deepEqual([planned[key].status,planned[key].reason,planned[key].authors],['unknown','reserved before send',['Alice']]);
+  assert.match(planned[key].text,/^\*\*New claim\*\*/);assert.match(planned[key].x_text,/^New claim!/);
+  // A missing webhook stops the send before the first request: the post stays on the list as never tried.
+  assert.equal(cli('send',200,'').status,1);assert.equal(unsent()[key].reason,'reserved before send');
+  assert.equal(cli('send','throw').status,1);assert.deepEqual([unsent()[key].status,unsent()[key].reason],['unknown','request outcome unknown']);
+  assert.equal(cli('send',404).status,1);assert.deepEqual([unsent()[key].status,unsent()[key].code],['failed',404]);
+  assert.equal(cli('send',200).status,0);assert.deepEqual(unsent(),old);
+  assert.equal(JSON.parse(readFileSync(join(root,'data/records-posts.json'),'utf8'))[0].key,key);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
 
 test('X new-record wording matches the approved template and preserves Discord text',()=>{
  const b={...board(),name:'Integer Multiplication',url:'https://bigospeedrun.com/integer-multiplication'};

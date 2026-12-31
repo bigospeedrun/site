@@ -36,6 +36,17 @@ retried after a failed or ambiguous send, or a runner crash after the data push.
 This avoids duplicates when Discord accepted a message but the response was lost.
 The step reports sent/failed counts. The repository stores reservations, not false
 claims of successful delivery. Do not delete reservation keys to replay old posts.
+
+A post that Discord did not confirm stays in `data/discord-unsent.json` (Lead, 2026-12-30). The plan adds each new post
+there, and a confirmed post leaves it. `failed` with a `code` is a refusal. `unknown` means that the post can be in the
+channel, or that the send step did not reach it (`reserved before send`). Nothing sends it again. The dead-man check
+`record-posts` of the watch repository alerts the lead with the channel, the board and the row. To send it by hand:
+
+1. Look in the channel. If the post is there, do not post again.
+2. If not, post `text` in the channel that `table` names (`other-bounds`: #records-other-bounds, else #records-big-o).
+3. In a reviewed commit, move the entry to the end of `data/records-posts.json` as `key`, `text`, `x_text`, `posted_at` (the time of
+   the post, ISO, UTC) and `authors`. The next refresh then plans the X post by itself, because X never had it.
+4. If the post must not go out, only delete the entry. Its key stays reserved.
 To keep one row silent before its exact score is known, add its record id (for example
 `direct-issue-436`) to the list `silent` of `data/discord-records.json`. The planner then
 reserves the keys of that row without a post, and keeps the list. When the score is

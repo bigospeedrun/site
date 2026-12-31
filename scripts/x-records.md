@@ -44,8 +44,11 @@ Existing keys in any terminal status are never selected again.
 
 Timeouts, transport errors, unreadable confirmations, and runner interruptions
 leave an `unknown` entry. A crash can therefore omit an unsent entry, but it cannot
-cause the next run to repeat an uncertain POST. Inspect unknown entries and the
-X account manually; do not delete a key merely to retry it. If a status push fails,
+cause the next run to repeat an uncertain POST. The dead-man check `record-posts` of the
+watch repository alerts the lead about each new `failed` or `unknown` entry, and about an accepted Discord post
+with no entry here after 6 hours. Look at the X account first. After a post by hand, set the entry to
+`status: posted` with its `id` and `at` in a reviewed commit; if it must not go out, set `skipped` with a `reason`.
+Do not delete a key merely to retry it. If a status push fails,
 the earlier remote reservation still prevents a repeat.
 
 Confirmed HTTP 402, 429 and 5xx responses remove the reservation, leaving the entry
