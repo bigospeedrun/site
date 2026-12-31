@@ -138,3 +138,5 @@ fields used by validation. The proof archive holds the chain jobs' files (audit.
 and the real result validates as Lean Verified. The #204 run (43669454457, verifier 486a851) passed, but its
 archive did not hold the audit.log that its receipt named, so the site refused it; a copy of #205 in that layout
 is refused the same way ("Unchecked kernel/audit log").
+Matrix multiplication (challenges/matrix-multiplication/OverheadStatement.lean, sha256 c06e3d56, verifier 69c186f, 2026-12-31) is
+MatrixOverheadStatement.lean: OpenAI's MatrixMultiplication.lean, then our definitions of the running time behind n^(9/4).
