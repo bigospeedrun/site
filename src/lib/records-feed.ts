@@ -67,6 +67,8 @@ export function plainBound(slug:string,score:string,relation='attained',digits?:
  if(kappa){
   // A short exact 1 - kappa shows as the exponent itself (ranking.ts kappaExponentFraction), on the site and here.
   const exponent=kappaExponentFraction(score)??`1 - ${value}`;
+  // An attained saving 1/2 shows as a square root, as in the site's table (tableBound) and in the DFT k rows.
+  if(exponent==='1/2'&&!epsilon)return 'O(n sqrt(log n))';
   return `O(n log^(${exponent}${epsilon?' + epsilon':''}) n)${epsilon}`;
  }
  if(slug==='matrix-multiplication')return `O(n^(${value} + epsilon)), for every fixed epsilon > 0`;

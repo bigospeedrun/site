@@ -297,6 +297,8 @@ export function tableBound(record:{score:string;scoreRelation?:string;bound:stri
  const power=exponent+(record.scoreRelation==='strict-upper-bound'||record.bound.includes('\\varepsilon')?'+\\varepsilon':'');
  // 3-SAT alpha is higher-is-better: round it down.
  if(record.bound.includes('-o(1)'))return `O^*(2^{n/(\\log n)^{${shortFraction(record.score,cap)??exactExponentDown(record.score,cap)}-o(1)}})`;
+ // An attained saving 1/2 shows as a square root, as in the DFT k rows below it (Lead, 2026-12-30, verifier #454).
+ if(kappa&&power==='1/2')return 'O(n\\sqrt{\\log n})';
  if(kappa||record.bound.includes('\\log'))return `O(n \\log^{${power}} n)`;
  if(record.bound.includes('2^{'))return `O${record.bound.startsWith('O^*')?'^*':''}(2^{${power.includes('+')?`(${power})`:power}n})`;
  return `O(n^{${power}})`;
