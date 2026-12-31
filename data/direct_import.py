@@ -74,9 +74,10 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             'matrix-multiplication': ('matrix-multiplication/arithmetic-circuit-complex', None)}
 MATRIX = 'matrix-multiplication'
 # Routes that this code knows but that are not open: normalize refuses them, as an unknown problem, so nobody can get a Claimed
-# row before the verifier takes the bound. Opening is a reviewed change, with the verifier's own (submissions.CLOSED). After the
-# first row with an overhead there is no way back to code that does not read it.
-NOT_OPEN = {MATRIX}
+# row before the verifier takes the bound. Matrix multiplication opened with the verifier's route (Nil, Ask 7fbff652). Do not put a
+# problem back here to stop new submissions: the refresh reads every issue again, so its rows would go too (use the verifier's
+# submissions.CLOSED). After the first row with an overhead there is no way back to code that does not read it.
+NOT_OPEN = set()
 # Problems where a larger bound is better (a saving), as the verifier's HIGHER: the weakest bound of the range is 0.
 HIGHER = {'dft', 'heilbronn-triangle', '3sat', 'matroid-prophet', 'van-der-waerden', 'critical-line-zeros', 'union-closed'}
 # At most 40 digits per integer of a bound (Lead decision, 2026-10-21, issue #35: a reduced 3SUM bound needed 19).

@@ -18,7 +18,6 @@ KEY = d.MATRIX
 FIXTURE = ROOT / 'src/lib/fixtures/overhead.json'
 SHA = 'a' * 40
 NOW = '2026-12-31T12:00:00Z'
-OPEN = patch.object(d, 'NOT_OPEN', set())
 REFUSED = ['9/4', 'n^3', 'n^(9/4)', 'n^9/4 ', 'n^9/4\n', 'n^9/4 log', 'n^9/4 log^0', 'n^9/4 log^1.0', 'n^9/4 log^1.55', 'n^9/4 log^101',
            'n^9/4 log^10000', 'n^9/4 log^3/2', 'n^9/4 log^2+', 'n^9/4 2^(3 loglog)', 'n^9/4 2^(3 logloglog)', 'n^9/4 2^(3 log)',
            'n^9/4 logloglog^2', 'n^9/4 2^(3 log^2/4)', 'n^9/4 2^(3 log^1/2 loglog^0)', 'n^9/4 2^(3 loglog log^1/2)', 'n^9/4 2^(3 log*) x', '']
@@ -65,12 +64,11 @@ class OverheadTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=text):
                 o.parse(KEY, text)
 
-    def test_the_route_is_not_open(self):
-        # Until the verifier takes the bound, an issue with this problem is no submission, so no row can come from it.
-        with self.assertRaisesRegex(d.Rejected, 'not open yet'):
+    def test_a_route_that_is_not_open_gives_no_submission(self):
+        self.assertEqual(d.NOT_OPEN, set())
+        with patch.object(d, 'NOT_OPEN', {KEY}), self.assertRaisesRegex(d.Rejected, 'not open yet'):
             d.normalize(sub('n^9/4 log^2'))
 
-    @OPEN
     def test_normalize_and_the_row(self):
         for text in ['n^9/4', 'n^9/4 log^1.5', 'n^9/4 2^(0+ log^2/3 loglog^-1)']:
             value = d.normalize(sub(text))
@@ -80,7 +78,6 @@ class OverheadTests(unittest.TestCase):
             with self.assertRaises(d.Rejected, msg=repr(text)):
                 d.normalize(sub(text))
 
-    @OPEN
     def test_the_test_key_of_the_verifier_is_never_a_submission(self):
         # The maintainer smoke at the exponent 3 runs under its own problem key. It can never become a row or a post.
         self.assertIn('matrix-multiplication-cubic', o.EXPONENTS)
@@ -89,7 +86,6 @@ class OverheadTests(unittest.TestCase):
             with self.assertRaises(d.Rejected):
                 d.normalize(sub(bound, problem))
 
-    @OPEN
     def test_the_target(self):
         self.assertEqual(d.challenge_bytes(sub('n^9/4 log^1.5'), b'BASE\n').decode(),
                          'BASE\n\n-- Big O Speedrun exact-bound target; generated from the parsed bound.\n'
@@ -109,7 +105,6 @@ class OverheadTests(unittest.TestCase):
         self.assertEqual(gate([('all', 'n^9/4')])['overhead'], 'n^9/4')
         self.assertFalse(d.qualifies_for_run(sub('n^9/4'), gate([('all', 'n^9/4')])))
 
-    @OPEN
     def test_the_refresh_writes_a_valid_row(self):
         self.assertEqual(refresh.SLUGS[KEY], 'matrix-multiplication')
         item = {'number': 999, 'html_url': 'https://github.com/bigospeedrun/verifier/issues/999', 'created_at': NOW, 'user': {'login': 'someone', 'id': 1}}

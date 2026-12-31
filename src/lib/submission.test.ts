@@ -29,17 +29,16 @@ test('the verifier races that have a campaign keep the verifier as their main pa
 });
 
 // An Other bounds row shows the verifier submit line exactly when the site imports its verifier results: the
-// reviewed profiles in data/direct-trust.json, less the Big O boards (dft, 3sum, apsp, subset-sum, directed-sssp, 3sat and the legacy dft233).
+// reviewed profiles in data/direct-trust.json, less the Big O boards (dft, 3sum, apsp, subset-sum, directed-sssp, 3sat, matrix-multiplication and the legacy dft233).
 test('the Other rows with a submit line are the rows with a reviewed verifier profile', () => {
   const trust = JSON.parse(readFileSync(new URL('../../data/direct-trust.json', import.meta.url), 'utf8'));
-  const boards: Record<string, string> = {dft: 'exact-dft', '3sum': '3sum', apsp: 'apsp', 'subset-sum': 'subset-sum', 'directed-sssp': 'directed-sssp', '3sat': '3sat', dft233: 'exact-dft'};
+  const boards: Record<string, string> = {dft: 'exact-dft', '3sum': '3sum', apsp: 'apsp', 'subset-sum': 'subset-sum', 'directed-sssp': 'directed-sssp', '3sat': '3sat', 'matrix-multiplication': 'matrix-multiplication', dft233: 'exact-dft'};
   // Each Big O board profile has the verifier submit route on its race page.
   for (const [key, slug] of Object.entries(boards)) assert.ok(trust.profiles[key] && verifierProblems.has(slug), key);
   // A reviewed profile whose verifier route is not open yet (the verifier keeps it in submissions.CLOSED until its
-  // maintainer smoke passes) has no submit line before its opening commit: matrix multiplication now (a Big O board,
-  // Nil, Ask 7fbff652), and a new closed profile names itself here.
-  const notOpenYet = new Set<string>(['matrix-multiplication']);
-  assert.ok(!verifierProblems.has('matrix-multiplication'));
+  // maintainer smoke passes) has no submit line before its opening commit: the set is empty now (matrix multiplication
+  // opened after its maintainer runs, Nil, Ask 7fbff652), and a new closed profile names itself here.
+  const notOpenYet = new Set<string>();
   const other = Object.keys(trust.profiles).filter(key => !(key in boards) && !notOpenYet.has(key)).sort();
   for (const key of notOpenYet) assert.ok(trust.profiles[key] && !(key in verifierOtherRows), key);
   assert.deepEqual(Object.keys(verifierOtherRows).sort(), other);

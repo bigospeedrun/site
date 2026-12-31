@@ -23,16 +23,16 @@ test('exact DFT is the only closed Big O race, matrix multiplication has the onl
 test('the matrix multiplication note links both rebuilds and the preprint, and does not call the bound for each n verified', () => {
   const text = boardNotices['matrix-multiplication'];
   const links = closedBoardLinks(text);
-  assert.deepEqual(links.map(l => l.label), ['Lean proof', 'our verifier run', 'stored receipt', 'Carlos Toledo\'s check', 'preprint', 'submit such a result']);
+  assert.deepEqual(links.map(l => l.label), ['Lean proof', 'our verifier run', 'stored receipt', 'Carlos Toledo\'s check', 'preprint', 'Submit a Lean proof']);
   assert.equal(links[0].url, 'https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean#L11');
   assert.equal(links[1].url, 'https://github.com/bigospeedrun/verifier/actions/runs/45538609390');
   assert.equal(links[2].url, 'https://bigospeedrun.com/sources/matrix-exponent-45538609390-1-source.json');
   assert(existsSync(new URL('../../public/sources/matrix-exponent-45538609390-1-source.json', import.meta.url)), 'the stored receipt is in public/');
   assert.equal(links[3].url, 'https://github.com/carlostoledo1891/cert-machine/tree/801cd9c19c7dfa3ff339088bebe1e5c1bf07d1cf/corpus/omega-nine-fourths/runs/p1/pod');
   assert.equal(links[4].url, 'https://github.com/openai/math/tree/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026');
-  assert.equal(links[5].url, 'https://bigospeedrun.com/about#submit');
+  assert.equal(links[5].url, 'https://github.com/bigospeedrun/verifier#submit');
   // Readers took "9/4 is proved" as "n^2.25 is reached" (Discord, 2026-12-31).
-  assert.ok(text.includes('the leading row, but not \\(O(n^{9/4})\\) itself.'));
+  assert.ok(text.includes('for every \\(\\varepsilon > 0\\), but not \\(O(n^{9/4})\\) itself.'));
   assert.match(text, /That bound is from the paper only, and we have not verified it\./);
   assert.doesNotMatch(text.replace(/\\\(.*?\\\)/g, ''), /[<>&]/);
   const html = closedBoardHtml(text);

@@ -117,6 +117,9 @@ test('posts: inside one shape only from 10% below the last posted number; the ot
   const later = (text: string) => plan(first.state, {schema_version: 1, boards: [board([OPENAI, row('same', 'n^9/4 log^3'), row('b', text)])]}, [], NOW);
   assert.deepEqual(keys(later('n^9/4 log^2.8')), []);
   assert.deepEqual(keys(later('n^9/4 log^2.7')), [key('b', 'n^9/4 log^2.7')]);
+  // The reference stays the first number, not the last one: 2.6 is 13% below 3 and only 7% below the silent 2.8.
+  const two = [OPENAI, row('same', 'n^9/4 log^3'), row('b', 'n^9/4 log^2.8')];
+  assert.deepEqual(keys(step(two, [...two, row('c', 'n^9/4 log^2.6')])), [key('c', 'n^9/4 log^2.6')]);
 });
 
 test('posts: a claim waits for its check, and one that was posted posts once more as Record verified', () => {
