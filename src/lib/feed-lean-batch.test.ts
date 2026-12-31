@@ -115,3 +115,13 @@ test('the feed boards carry their direction', () => {
  assert.equal(other.direction, 'lower');
  assert.equal('direction' in otherFeedBoard({slug: 'x', name: 'X', bestHandle: 'x', claims: []}), false);
 });
+
+test('the exact bound of authors who already have the open endpoint of the same score Lean Verified posts; the reverse does not', () => {
+ const rel = (id: number, relation: string) => ({...row(id, '1/2'), relation});
+ const open = rel(70, 'strict-upper-bound'), exact = rel(71, 'attained');
+ const pass = (saved: FeedRecord, gained: FeedRecord) => plan(state(board([saved], saved.id, 'higher')), snapshot(board([saved, gained], exact.id, 'higher')), [], NOW);
+ const result = pass(open, exact);
+ assert.deepEqual(result.messages.map(m => m.key), [key(exact)]);
+ assert.match(result.messages[0].content, /New record/);
+ assert.deepEqual(pass(exact, open).messages, []);
+});
