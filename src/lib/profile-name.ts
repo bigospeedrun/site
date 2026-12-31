@@ -11,7 +11,8 @@
 // GitHub profile has no name.
 // jalman: the GitHub profile and verifier PR #454 both name the author Josh Alman. The profile is not in author-profiles.json
 // before the first listed row, so without this entry the first record post would show the login, and nobody can change a post.
-export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jalman: 'Josh Alman', josephbebel: 'Joseph Bebel', jv1000: 'Jennifer Voitle',
+// lamkappa: the README of verifier #456 and the page of the paper (3sum/word-ram/v2) give the name Chang Xu; the GitHub profile says ChangXu.
+export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jalman: 'Josh Alman', josephbebel: 'Joseph Bebel', jv1000: 'Jennifer Voitle', lamkappa: 'Chang Xu',
  'rasmusrahbekoestergaard-new': 'Rasmus Østergaard', slitsey: 'S. Litsey'};
 
 // A GitHub profile name with no letter or digit (for example "-" or "...") is not a name: use the login.
