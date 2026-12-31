@@ -5817,7 +5817,7 @@
         "slug": "exact-dft",
         "name": "Fourier Transform",
         "url": "https://bigospeedrun.com/exact-dft",
-        "leader": "direct-pr-453",
+        "leader": "direct-pr-454",
         "direction": "higher",
         "records": [
           {
@@ -6289,6 +6289,16 @@
             "bound": "O(n sqrt(log n) (log log n)^(epsilon))",
             "kExponent": "0",
             "kRelation": "endpoint"
+          },
+          {
+            "id": "direct-pr-454",
+            "score": "1/2",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Josh Alman"
+            ],
+            "bound": "O(n sqrt(log n))"
           },
           {
             "id": "direct-pr-90",
@@ -12779,7 +12789,8 @@
     "[\"3sum\",\"direct-issue-452\",\"2314660535729124411113049065677423553615/1272646153932320120170046354046606550262\",\"attained\"]:record",
     "[\"3sum\",\"direct-issue-452\",\"2314660535729124411113049065677423553615/1272646153932320120170046354046606550262\",\"attained\"]:lean",
     "[\"exact-dft\",\"direct-pr-453\",\"1/2\",\"strict-upper-bound\",\"k endpoint 0\"]:lean",
-    "[\"exact-dft\",\"direct-pr-453\",\"1/2\",\"strict-upper-bound\",\"k endpoint 0\"]:record"
+    "[\"exact-dft\",\"direct-pr-453\",\"1/2\",\"strict-upper-bound\",\"k endpoint 0\"]:record",
+    "[\"exact-dft\",\"direct-pr-454\",\"1/2\",\"attained\"]:lean"
   ],
   "deferred": [
     {
