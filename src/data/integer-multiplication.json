@@ -193,6 +193,45 @@
       }
     },
     {
+      "id": "mvp593-sharp-multitape-224c1fe8",
+      "kind": "improvement",
+      "score": "1/2",
+      "tier": "claimed",
+      "submitted_at": "2026-12-14T11:28:51Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-12-14T11:28:51Z",
+      "site_observed_at": "2026-12-31T23:20:00Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/mvp593/math/blob/224c1fe8b061bbec4d823eed8bffd802318bfe35/Submission.lean"
+      },
+      "spec_version": "1",
+      "title": "Max Petersen sharp multitape multiplication: an explicit factor behind n sqrt(log n) (verifier#363)",
+      "authors": [
+        {
+          "name": "Max Petersen",
+          "url": "https://github.com/mvp593"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/build/intro.tex"
+      ],
+      "artifact": {
+        "path": "sources/mvp593-uniform-multitape-224c1fe8-Submission.lean",
+        "sha256": "b43aa54205d667e34c7f3508b14a7a94857c88a53ecf14baff3c78878460b999"
+      },
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/363",
+      "evidence": {
+        "paper_url": "https://github.com/mvp593/math/tree/224c1fe8b061bbec4d823eed8bffd802318bfe35",
+        "theorem": "sharp_bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "source_commit": "224c1fe8b061bbec4d823eed8bffd802318bfe35",
+      "score_relation": "attained",
+      "overhead": "n log^1/2 2^(C loglog^5/6 logloglog^1/3)"
+    },
+    {
       "id": "crocswap-frozen-154",
       "kind": "improvement",
       "score": "1/22835963083295358096932575511191922182123945984",
@@ -74212,7 +74251,7 @@
       "scope": "Correct for every positive length n; one machine for all n; for all large n, worst-case time at most n(1+log n)^(1/2+d(n)) for one fixed d(n) that tends to 0; at most O(n) tape cells. Unconditional.",
       "exact_statement": "One deterministic multitape Turing machine multiplies two n-bit integers in worst-case time n(1+log n)^(1/2+o(1)). Therefore O(n (log n)^(1-kappa)) for each fixed kappa < 1/2. The value kappa = 1/2 is not claimed.",
       "credits": "Max Petersen.",
-      "credit_note": "Max Petersen's Lean proof of OpenAI's November 24 statement, by a separate route. Max Petersen's Lean also states an explicit rate, worst-case time \\(O(n\\sqrt{\\log n}\\,e^{C(\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3}})\\) for some \\(C\\gt 0\\), in the author's own definition SharpWorstCaseSpec. That statement is not part of this board's statement, and we did not check it against a pinned statement. The proof builds on OpenAI's NearSquareRoot development, its patched PrimeNumberTheoremAnd and StrongPNT files and its other dependencies.",
+      "credit_note": "Max Petersen's Lean proof of OpenAI's November 24 statement, by a separate route. The same commit also states the stronger bound \\(n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})}\\), which has its own row. The proof builds on OpenAI's NearSquareRoot development, its patched PrimeNumberTheoremAnd and StrongPNT files and its other dependencies.",
       "publication_date_precision": "date-time",
       "publication_date_role": "Commit of the rerun source on github.com/mvp593/math, not scientific priority",
       "publication_date": "2026-12-14T11:28:51Z",
@@ -74225,6 +74264,31 @@
       "upstream_tier": "claimed",
       "site_tier": "verified",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49277928392"
+    },
+    "mvp593-sharp-multitape-224c1fe8": {
+      "checked_at": "2026-12-31",
+      "source_url": "https://github.com/mvp593/math/tree/224c1fe8b061bbec4d823eed8bffd802318bfe35",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "record_eligibility_note": "Eligible as a stated bound in the same fixed-multitape model, with a full running time. Its bound is better than every fixed kappa < 1/2, so it ranks before the rows that state only that.",
+      "proof_status": "Claimed: our check of the author's statement against a statement of ours is still to come. In our run of 14 December 2026 (bigospeedrun/verifier run 49277928392) Lean's kernel and nanoda accepted the theorem adaptiveMultiplier_sharp in the author's own definition SharpWorstCaseSpec, because the checked theorem uniform_bound is proved from it. We have not compared this definition with a statement of ours yet.",
+      "comparison_key": "integer-multiplication/v1",
+      "comparison_status": "Same machine model as OpenAI's November 24 statement (UniformWorstCaseSpec, byte copy at 92b516ef). Only the time clause differs: it states the factor behind n sqrt(log n) explicitly.",
+      "scope": "Correct for every positive length n; one machine for all n; for all large n, worst-case time at most C n (1+log n)^(1/2) exp(C (log(1+log n))^(5/6) (log log(1+log n))^(1/3)) for one constant C that the statement does not name; linear space. Unconditional. Natural logarithms in the author's file; base 2 changes only C.",
+      "exact_statement": "One deterministic multitape Turing machine multiplies two n-bit integers in worst-case time n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3))). The time O(n sqrt(log n)) is not claimed.",
+      "credits": "Max Petersen.",
+      "credit_note": "Max Petersen states the bound \\(n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})}\\) in Lean, as the theorem sharp_bound. Our run of 14 December accepted this theorem in the author's own definition of the bound. We have not compared that definition with a statement of ours yet, so the row is Claimed. The proof builds on OpenAI's NearSquareRoot development and its dependencies.",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Commit 224c1fe8b061bbec4d823eed8bffd802318bfe35 of github.com/mvp593/math, the first version that we could build; not scientific priority. The author first stated this rate in bigospeedrun/verifier issue 363 on 13 December 2026.",
+      "publication_date": "2026-12-14T11:28:51Z",
+      "publication_source_url": "https://github.com/mvp593/math/tree/224c1fe8b061bbec4d823eed8bffd802318bfe35",
+      "listing_status": "published-repository",
+      "open_race": false,
+      "observed_pr_count": 0,
+      "submission_rules": "Filed in bigospeedrun/verifier issue 363 (no public route for this board).",
+      "notes_url": "https://github.com/bigospeedrun/verifier/issues/363",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed"
     }
   },
   "updated_at": "2026-12-28T12:17:32Z"

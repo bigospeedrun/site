@@ -15,6 +15,17 @@ const NUMBER='0\\+|0\\.[1-9]|[1-9](?:\\.[1-9])?|[1-9][0-9]0{0,2}';
 const FORM=new RegExp(`^n\\^9/4(?: (?:(loglog|log)\\^(${NUMBER})|2\\^\\((${NUMBER}) ([^()]+)\\)))?$`);
 // rank 0: no factor. number: the text of C, "0+" for every C > 0.
 export interface OverheadKey {rank:number; number:string}
+// The integer multiplication board (Nil, 2026-12-31): the full running time behind n sqrt(log n), the best first. Only these two texts
+// for now; the full form follows when an author has a finished proof. C is a constant that the statement does not name ("for some C"),
+// so the bound shows it as an O() in the exponent. KaTeX can break the line after \cdot, for phones. data/validate.py TAPE_BOUNDS holds the same texts.
+export const TAPE_EXACT='n log^1/2';
+const TAPE=[
+ {text:TAPE_EXACT,tex:'O(n\\sqrt{\\log n})',plain:'O(n sqrt(log n))'},
+ {text:'n log^1/2 2^(C loglog^5/6 logloglog^1/3)',tex:'n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})}',
+  plain:'n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3)))'},
+];
+export const TAPE_BOUNDS:readonly string[]=TAPE.map(bound=>bound.text);
+const tape=(text:string)=>TAPE.find(bound=>bound.text===text);
 // The key of a bound text. Any other text is an error: a row that the site cannot rank must stop the build, not rank last.
 export function overheadKey(text:string):OverheadKey {
  const match=text.length<=60?FORM.exec(text):null;
@@ -29,16 +40,19 @@ export function overheadKey(text:string):OverheadKey {
 const value=(key:OverheadKey):number=>Math.round(10*Number(key.number.replace('+','')));
 // Positive when bound a beats bound b, 0 when they are equal.
 export function overheadOrder(a:string,b:string):number {
+ if(tape(a)&&tape(b))return TAPE_BOUNDS.indexOf(b)-TAPE_BOUNDS.indexOf(a);
  const x=overheadKey(a),y=overheadKey(b);return y.rank-x.rank||value(y)-value(x);
 }
 // The bound holds for every number above 0, and its text shows epsilon in place of the number.
-export const overheadOpen=(text:string):boolean=>{const key=overheadKey(text);return key.rank>0&&key.number==='0+'};
+export const overheadOpen=(text:string):boolean=>{if(tape(text))return false;const key=overheadKey(text);return key.rank>0&&key.number==='0+'};
 // Two rows of one shape: a posts only at 10% or more below b (records-feed.ts). undefined when the shapes differ.
 export function overheadStep(a:string,b:string):'large'|'small'|undefined {
+ if(tape(a)&&tape(b))return a===b?'small':undefined;
  const x=overheadKey(a),y=overheadKey(b);return x.rank!==y.rank?undefined:10*value(x)<=9*value(y)&&value(x)<value(y)?'large':'small';
 }
 // The bound as KaTeX (tex) or as plain text for posts. All logarithms have base 2. 2^{C log n / s} shows as n^{9/4 + C/s}.
 function render(text:string,tex:boolean):string {
+ const fixed=tape(text);if(fixed)return tex?fixed.tex:fixed.plain;
  const {rank,number}=overheadKey(text),size=tex?'n^{9/4}':'n^(9/4)';
  if(rank===0)return `O(${size})`;
  const {name,a,b}=SHAPES[rank-1],eps=tex?'\\varepsilon':'epsilon',c=number==='0+'?eps:number;

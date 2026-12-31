@@ -18,7 +18,7 @@ export interface FeedVerification {state:'pending'|'failed'|'held'; since:string
 // of an exact DFT rate row O(n sqrt(log n) e^{C sqrt(log log n)}) at the open endpoint 1/2 (Nil, Ask 97536155), the same
 // third key (ranking.ts thirdKey). kExponent and kRelation: the k of an exact DFT k row O(n sqrt(log n) (log log n)^k), attained
 // or an endpoint (Nil, Ask 3a41d3fe), the third key of the kind k. overhead: the bound text of a full running time on the matrix
-// multiplication board, "n^9/4 log^1.5" (Nil, Ask 7fbff652), the third key of the kind overhead.
+// multiplication board, "n^9/4 log^1.5" (Nil, Ask 7fbff652), or on integer multiplication, the third key of the kind overhead.
 export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string; kExponent?:string; kRelation?:KRelation; overhead?:string}
 // table: the landing-page table of the board. 'big-o' (also when absent, in older
 // snapshots) posts to the Big O records channel; 'other-bounds' to the Other bounds one.
@@ -206,6 +206,9 @@ export const HOLD_LIMIT=24*60*60*1000;
 // claim, also after the hold limit and without our check; once it is Lean Verified it posts once (Lead, 2026-12-30).
 const claimsAboveLowerBound=(board:FeedBoard,record:FeedRecord):boolean=>
  board.slug==='exact-dft'&&record.evidence==='Claimed'&&compare(record.score,'1/2')>0;
+// Claimed rows that wait for our own Lean run (Lead, 2026-12-31): no post as a claim, also after the hold limit. When the same row
+// is Lean Verified, it posts once, as a new record.
+const waitsForOurRun=(record:FeedRecord):boolean=>record.evidence==='Claimed'&&record.id==='mvp593-sharp-multitape-224c1fe8';
 // The key of a row: its third key when it has one (thirdKeyText: the c of L_N[theta, c], the C of a DFT rate row, or
 // "k attained 5/2" / "k endpoint 5/2" for a DFT k row, the bound text of an overhead). Rows before the k key keep their keys.
 function identity(board:FeedBoard,record:FeedRecord):string {const third=thirdKeyText(record);return JSON.stringify([board.slug,record.id,record.score,record.relation,...(third!==undefined?[third]:[])]);}
@@ -411,13 +414,13 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
     // check still running after HOLD_LIMIT posts as Claimed. The hold is a deferred entry, not a
     // reservation, and is decided again on every plan.
     const hold=record.verification;
-    const unlikely=claimsAboveLowerBound(board,record);
-    if(isNew&&(hold||unlikely)&&record.evidence==='Claimed'){
+    const silentClaim=claimsAboveLowerBound(board,record)||waitsForOurRun(record);
+    if(isNew&&(hold||silentClaim)&&record.evidence==='Claimed'){
      if(hold?.state==='failed'){reserved.add(key);deferred.delete(key);continue;}
      const since=Date.parse(hold?.since??'');
      // A held submission (a suspected copy under review) never posts as a claim; after approval it
      // gains Lean Verified and posts once as a new record.
-     if(unlikely||hold?.state==='held'||!Number.isFinite(since)||now-since<HOLD_LIMIT){deferred.set(key,{key,slug:board.slug,authors:record.authors,hold:true});continue;}
+     if(silentClaim||hold?.state==='held'||!Number.isFinite(since)||now-since<HOLD_LIMIT){deferred.set(key,{key,slug:board.slug,authors:record.authors,hold:true});continue;}
     }
     // Digits: an Other bounds post shows the bound as the row displays it (otherPostBound, Lead, 2026-12-02). Safety net:
     // when the text equals a live post of the board, one more digit each round; if no round gives a new text, nothing

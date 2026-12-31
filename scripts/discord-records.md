@@ -133,3 +133,6 @@ after the submission (`HOLD_LIMIT`) posts as Claimed. A `held` submission (a der
 `verification-needs-review` label) never posts while held, with no 24-hour limit; once the lead approves it,
 it gains Lean Verified and posts once by the usual rule (New record if it leads, else Record verified). The three-hour author window and the event keys
 are unchanged. CrocSwap, Other bounds tracker, prove2.me and written-proof claims post as before.
+
+As of 2026-12-31 (Lead), a Claimed row that waits for our own Lean run (`waitsForOurRun` in `src/lib/records-feed.ts`, one row id)
+stays on hold in the same way, with no 24-hour limit. When the same row is Lean Verified, it posts once, as "New record".

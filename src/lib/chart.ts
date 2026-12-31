@@ -8,7 +8,7 @@ export interface ChartEntry {
  rateConstant?: string;
  // The k and its relation of an exact DFT k row, the third key of the kind k (ranking.ts thirdKey). It plots at 1/2 too.
  kExponent?: string; kRelation?: 'attained' | 'endpoint';
- // The bound text of a full running time on the matrix multiplication board (ranking.ts thirdKey). It plots at 9/4.
+ // The bound text of a full running time on the matrix or integer multiplication board (ranking.ts thirdKey). It plots at 9/4 or 1/2.
  overhead?: string;
  date: string; author: string; boundHtml: string; url: string; isBreakthrough?: boolean; assisted?: boolean;
  // The first author's avatar path, or initials when the author has no personal GitHub avatar.

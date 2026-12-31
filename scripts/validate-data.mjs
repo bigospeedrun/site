@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import Ajv from 'ajv/dist/2020.js';
-import {overheadKey} from '../src/lib/overhead.ts';
+import {overheadKey,TAPE_BOUNDS} from '../src/lib/overhead.ts';
 
 export function validateData(directory,{artifacts=true}={}) {
  const root=realpathSync(directory);
@@ -70,13 +70,15 @@ export function validateData(directory,{artifacts=true}={}) {
     assert.equal(gcd(n,d),1n,'k_exponent is not in lowest terms');
     assert(n>0n||record.k_relation==='endpoint','an attained k = 0 is refused: (log log n)^0 = 1, so the bound is O(n sqrt(log n)), the attained row at 1/2. Store it as score 1/2 with relation attained and no k');
    }
-   // overhead, the bound text of a full running time on the matrix multiplication board only (Nil, Ask 7fbff652; data/validate.py
-   // check_overhead).
+   // overhead, the bound text of a full running time on the matrix and integer multiplication boards only (Nil, Ask 7fbff652 and
+   // 2026-12-31; data/validate.py check_overhead).
    if(record.overhead!==undefined){
-    assert.equal(entry.slug,'matrix-multiplication','overhead is only for the matrix multiplication board');
-    assert.ok(record.score==='9/4'&&record.score_relation==='attained','overhead needs score 9/4 with relation attained');
+    const score={'matrix-multiplication':'9/4','integer-multiplication':'1/2'}[entry.slug];
+    assert.ok(score,'overhead is only for the matrix and integer multiplication boards');
+    assert.ok(record.score===score&&record.score_relation==='attained',`overhead needs score ${score} with relation attained`);
     assert.ok(['k_exponent','k_relation','rate_constant','l_constant'].every(field=>record[field]===undefined),'a row has overhead and another third key');
-    overheadKey(record.overhead);
+    if(entry.slug==='integer-multiplication')assert.ok(TAPE_BOUNDS.includes(record.overhead),'overhead is not a bound of the integer multiplication board');
+    else overheadKey(record.overhead);
    }
    if(record.l_constant!==undefined){
     assert.equal(entry.slug,'integer-factoring-randomized','l_constant is only for the randomized integer factoring board');

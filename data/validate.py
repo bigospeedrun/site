@@ -59,15 +59,20 @@ def check_k_exponent(slug,r):
  assert isinstance(r['k_exponent'],str),'k_exponent is not a text: '+r['id']
  k=Fraction(r['k_exponent']);assert k>=0 and str(k)==r['k_exponent'],'k_exponent is not a rational k >= 0 in lowest terms: '+r['id']
  assert k>0 or r['k_relation']=='endpoint','An attained k = 0 is refused: (log log n)^0 = 1, so the bound is O(n sqrt(log n)), the attained row at 1/2. Store it as score 1/2 with relation attained and no k: '+r['id']
+# Integer multiplication: the full running time behind n sqrt(log n) (Nil, 2026-12-31), on an attained 1/2. src/lib/overhead.ts
+# (TAPE_BOUNDS) holds the same texts and their order. C is a constant that the statement does not name.
+TAPE_BOUNDS=('n log^1/2','n log^1/2 2^(C loglog^5/6 logloglog^1/3)')
 def check_overhead(slug,r):
  """The bound text of a row of the matrix multiplication board that states its full running time (Nil, Ask 7fbff652, 2026-12-31):
  "n^9/4" with at most one factor (overhead.py), on a row with score 9/4 and relation attained, also with "0+". The third
  ranking key of that board. A row with no overhead proves n^(9/4+e) for every e > 0 only and ranks last at 9/4."""
  if 'overhead' not in r:return
- assert slug=='matrix-multiplication','overhead is only for the matrix multiplication board: '+r['id']
- assert r['score']=='9/4' and r.get('score_relation')=='attained','overhead needs score 9/4 with relation attained: '+r['id']
+ assert slug in ('matrix-multiplication','integer-multiplication'),'overhead is only for the matrix and integer multiplication boards: '+r['id']
+ score='9/4' if slug=='matrix-multiplication' else '1/2'
+ assert r['score']==score and r.get('score_relation')=='attained',f'overhead needs score {score} with relation attained: '+r['id']
  assert not {'k_exponent','k_relation','rate_constant','l_constant'}&set(r),'A row has overhead and another third key: '+r['id']
- overhead.parse(slug,r['overhead'])
+ if slug=='matrix-multiplication':overhead.parse(slug,r['overhead'])
+ else:assert r['overhead'] in TAPE_BOUNDS,'overhead is not a bound of the integer multiplication board: '+r['id']
 def safe_path(rel):
  p=ROOT/rel
  assert not p.is_symlink(),rel

@@ -39,7 +39,8 @@ function better(a:Keys,b:Keys,direction:string):number {
 //   at the open endpoint 1/2 on the exact DFT board (Nil, Ask 97536155, 2026-12-02; verifier#237).
 // - kind 'overhead' (matrix multiplication board, Nil, Ask 7fbff652, 2026-12-31): the bound text of a row that states its full
 //   running time behind n^(9/4), an attained value (overhead.ts overheadOrder). It is the only kind of that board, and a row
-//   with none proves n^(9/4+e) for every e > 0 only.
+//   with none proves n^(9/4+e) for every e > 0 only. Integer multiplication (Nil, 2026-12-31) uses it too, for the factor behind
+//   n sqrt(log n) at the attained saving 1/2.
 // Kind order, best first: overhead, k, then C, then no third key. Every k row beats every rate row: (log log n)^k grows slower than
 // e^{C sqrt(log log n)} for every k and C > 0. A row with no third key ranks after both at the same score and relation.
 export type ThirdKey={kind:'k';value:string;relation:KRelation}|{kind:'C'|'overhead';value:string};
