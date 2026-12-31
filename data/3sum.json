@@ -1627,7 +1627,7 @@
       "kind": "improvement",
       "score": "363081/200000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-31T21:43:51Z",
       "spec_version": "1",
       "title": "luce442 direct 3sum submission",
@@ -1655,7 +1655,12 @@
       "site_observed_at": "2026-12-31T21:59:59Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/luce442/3sum-1815405-lean/tree/987ed7abddd8d01bc0e2fe80edc537b3b5a8c904"
+        "url": "https://github.com/luce442/3sum-1815405-lean/blob/987ed7abddd8d01bc0e2fe80edc537b3b5a8c904/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2026-12-31T22:51:09.476978Z",
+        "receipt_path": "sources/direct-issue-468-53043112794-1.json"
       }
     },
     {
@@ -2613,13 +2618,13 @@
     },
     "direct-issue-468": {
       "checked_at": "2026-12-31",
-      "source_url": "https://github.com/luce442/3sum-1815405-lean/tree/987ed7abddd8d01bc0e2fe80edc537b3b5a8c904",
+      "source_url": "https://github.com/luce442/3sum-1815405-lean/blob/987ed7abddd8d01bc0e2fe80edc537b3b5a8c904/Submission.lean",
       "repo": "luce442/3sum-1815405-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2026-12-31T21:43:51Z",
       "publication_date_precision": "date-time",
@@ -2628,7 +2633,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "luce442's version, built on the Lean modules of Chang Xu's proof (issue 456), which include parts of OpenAI's Lean library. One part comes from Joseph Bebel's proof for issue 449, which builds on work by Sam Williams, Tao He, Max Petersen and others. The credits file says that the other parts also adapt earlier work, and does not name it. About \\(1.7\\times 10^{-4}\\) below issue 457. OpenAI Codex assisted in the formalization and the checks.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53043112794",
+      "verification": "passed"
     },
     "direct-issue-8": {
       "checked_at": "2026-12-31",
@@ -2729,5 +2735,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2026-12-31T22:21:36Z"
+  "updated_at": "2026-12-31T23:22:21Z"
 }
