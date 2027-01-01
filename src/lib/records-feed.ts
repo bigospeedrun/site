@@ -35,7 +35,7 @@ export interface FeedBoard {slug:string; name:string; url:string; leader:string|
 export interface FeedSnapshot {schema_version:1; boards:FeedBoard[]}
 // silent: record ids whose rows never post, written by hand when the exact score of the row is not known yet, so its keys
 // cannot be reserved (Lead, 2026-12-26, verifier #436). The planner reserves the row's keys itself, and keeps the list.
-export interface FeedState {schema_version:1; snapshot:FeedSnapshot; reserved:string[]; deferred?:{key:string;slug:string;authors:string[];hold?:true}[]; silent?:string[]}
+export interface FeedState {schema_version:1; snapshot:FeedSnapshot; reserved:string[]; deferred?:{key:string;slug:string;authors:string[];hold?:true;lesser?:true}[]; silent?:string[]}
 export interface FeedMessage {key:string; content:string; x_text?:string; authors?:string[]; table?:FeedTable}
 // deleted_at: the post was taken down by hand (or by the x-delete workflow). The planner then treats it as never
 // announced: it no longer blocks the same bound (announced) or the same shown value (lastValue).
@@ -275,6 +275,26 @@ function sameBound(board:FeedBoard,a:FeedRecord,b:FeedRecord):boolean {
  const x=ratio(a.score),y=ratio(b.score);
  return x&&y?x[0]*y[1]===y[0]*x[1]:a.score===b.score;
 }
+// Is the score of row a better than that of b by the direction of the board? Both scores are numbers. At an equal score: an attained
+// row beats an open endpoint, then the better third key (constantOrder: a DFT k row first, then the lower c of L_N[theta, c] or C of
+// a DFT rate row).
+function betterRow(board:FeedBoard,a:FeedRecord,b:FeedRecord):boolean {
+ const [an,ad]=ratio(a.score)!,[bn,bd]=ratio(b.score)!,x=an*bd,y=bn*ad;
+ if(x!==y)return board.direction==='higher'?x>y:x<y;
+ if(a.relation!==b.relation)return a.relation==='attained';
+ return constantOrder(a,b)>0;
+}
+// The Lean Verified row of the board that is ahead of this one, whoever its authors are, or undefined when this row is the best Lean
+// Verified row (Lead, 2027-01-01, after verifier #476 and #479: one refresh gave two posts of one race, the second for a row that was
+// never the best). Of equal rows, the leader is ahead, then one that was Lean Verified in the saved state, then the first of the board.
+// A board without direction, or a score that is not a number, compares nothing.
+function betterLean(board:FeedBoard,old:FeedBoard|undefined,record:FeedRecord):FeedRecord|undefined {
+ if(!board.direction||!ratio(record.score))return undefined;
+ const wasLean=(r:FeedRecord)=>old?.records.some(x=>identity(old,x)===identity(board,r)&&x.evidence==='Lean Verified')??false;
+ const place=(r:FeedRecord)=>leads(board,r.id)?-2:wasLean(r)?-1:board.records.indexOf(r);
+ const ahead=(a:FeedRecord,b:FeedRecord)=>betterRow(board,a,b)||!betterRow(board,b,a)&&place(a)<place(b);
+ return board.records.filter(r=>r!==record&&r.evidence==='Lean Verified'&&ratio(r.score)&&ahead(r,record)).reduce<FeedRecord|undefined>((best,r)=>!best||ahead(r,best)?r:best,undefined);
+}
 // Burst of sharpenings (darkhipo's average-sensitivity rounds #60-#63, 2026-10-24, Lead): rows of one board with the
 // exact same author list that gain Lean Verified post only the best by the board's direction. Returns the event keys
 // of the others, which are reserved without a post. Two cases: (1) in one pass, only the best of the rows that gain
@@ -296,14 +316,7 @@ function superseded(board:FeedBoard,old:FeedBoard|undefined,reserved:Set<string>
   if(reserved.has(key)||announced.has(postedBoundKey(key)))continue;
   groups.set(group,[...(groups.get(group)??[]),record]);
  }
- // Is the score of record a better than b by the direction? At an equal score: an attained row beats an open endpoint,
- // then the better third key (constantOrder: a DFT k row first, then the lower c of L_N[theta, c] or C of a DFT rate row).
- const better=(a:FeedRecord,b:FeedRecord)=>{
-  const [an,ad]=ratio(a.score)!,[bn,bd]=ratio(b.score)!,x=an*bd,y=bn*ad;
-  if(x!==y)return board.direction==='higher'?x>y:x<y;
-  if(a.relation!==b.relation)return a.relation==='attained';
-  return constantOrder(a,b)>0;
- };
+ const better=(a:FeedRecord,b:FeedRecord)=>betterRow(board,a,b);
  // At least as good: b is not better. An open endpoint is worse than an attained row of the same score, so the exact bound of
  // the same authors is a new result and posts; the reverse does not, whatever the third key of the open row (2026-12-31).
  const atLeastAsGood=(a:FeedRecord,b:FeedRecord)=>!better(b,a);
@@ -403,7 +416,16 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
    // Rows imported from prove2.me (data/prove2me_import.py) are old results. When its
    // LEAN_VERIFIED switch flips, a row that does not lead its board posts nothing.
    if(gainedLean&&!newLeader&&!waiting&&record.id.startsWith('prove2me-')&&!leads(board,record.id)){reserved.add(key);continue;}
-   if((newLeader||gainedLean||waiting||held)&&!reserved.has(key)){
+   // A row that gains Lean Verified behind another author's better Lean Verified row posts nothing (betterLean). It waits as a
+   // 'lesser' entry as long as the better row has not posted: if the better row goes away first, this one posts after all.
+   const freed=deferred.get(key)?.lesser===true;
+   if((gainedLean||freed)&&!leads(board,record.id)&&!reserved.has(key)&&betterLean(board,old,record)){
+    deferred.set(key,{key,slug:board.slug,authors:record.authors,lesser:true});
+    const claimKey=identity(board,record)+':record';
+    if(deferred.delete(claimKey))reserved.add(claimKey);
+    continue;
+   }
+   if((newLeader||gainedLean||waiting||held||freed)&&!reserved.has(key)){
     const boundKey=postedBoundKey(key);
     if(announced.has(boundKey)){reserved.add(key);deferred.delete(key);continue;}
     const verifiedUpgrade=gainedLean&&announced.has(postedBoundKey(identity(board,record)+':record'));
@@ -453,6 +475,13 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
     }
     messages.push({key,content:built.content,x_text:built.x_text,authors:record.authors,...(board.table?{table:board.table}:{})});
    }
+  }
+  // The better row has posted, or never posts (a reserved key, or a carried row): the lesser row does not wait any more.
+  for(const record of board.records){
+   const key=eventKey(board,record);
+   if(!deferred.get(key)?.lesser)continue;
+   const ahead=betterLean(board,old,record);
+   if(ahead&&(reserved.has(eventKey(board,ahead))||board.carried?.includes(ahead.id))){reserved.add(key);deferred.delete(key);}
   }
  }
  return {state:{schema_version:1,snapshot,reserved:[...reserved],...(deferred.size?{deferred:[...deferred.values()]}:{}),...(previous.silent?{silent:previous.silent}:{})},messages};

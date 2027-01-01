@@ -65,7 +65,7 @@ refresh. Rows of one board with the exact same author list (same names, same ord
 one pass post only the best by the board's `direction` (`lower` or `higher`, in the feed board; an older snapshot
 has none and supersedes nothing). The other rows are reserved without a post, so a later pass does not post them.
 Only rows that would post count: a row that is already reserved or announced, or already Lean Verified, is not
-compared. Authors that differ, in names or in number, never compete. A score that is not a number (not `n`,
+compared. Authors that differ, in names or in number, never compete in this rule (but see 2027-01-01 below). A score that is not a number (not `n`,
 `n/d` or `n.m`) in a group switches the rule off for that group.
 
 Directed shortest paths (Lead, 2026-11-03 and 2026-11-06): only point rows ("D ; T") post, and the board has frontier rows
@@ -132,6 +132,12 @@ after the submission (`HOLD_LIMIT`) posts as Claimed. A `held` submission (a der
 `verification-needs-review` label) never posts while held, with no 24-hour limit; once the lead approves it,
 it gains Lean Verified and posts once by the usual rule (New record if it leads, else Record verified). The three-hour author window and the event keys
 are unchanged. CrocSwap, Other bounds tracker, prove2.me and written-proof claims post as before.
+
+As of 2027-01-01 (Lead), a row that gains Lean Verified and does not lead its board posts only when it is the best Lean Verified row of
+the board, whoever the authors are. Before that, verifier #476 and #479 gave two posts of one race in one refresh, and the first was for
+a row that was never the best. A Lean Verified row behind a better Claimed row still posts as "Record verified". A row that is not the
+best waits in the deferred list, marked `lesser`, until the better row posts; then its key is reserved. If the better row leaves the
+board before its post, the lesser row posts.
 
 As of 2026-12-31 (Lead), a Claimed row that waits for our own Lean run (`waitsForOurRun` in `src/lib/records-feed.ts`, one row id)
 stays on hold in the same way, with no 24-hour limit. When the same row is Lean Verified, it posts once, as "New record".

@@ -14,7 +14,8 @@ const snapshot = (b: FeedBoard) => ({schema_version: 1 as const, boards: [b]});
 const key = (r: FeedRecord) => JSON.stringify(['other-average-sensitivity', r.id, r.score, r.relation]) + ':lean';
 const NOW = Date.parse('2026-10-24T20:00:00Z');
 
-const lead = row(1, '399/125', ['canghaimeng']);
+// The leader is a better Claimed row, as on that day. Behind a better Lean Verified row nothing posts (feed-best-lean.test.ts).
+const lead = row(1, '399/125', ['canghaimeng'], 'Claimed');
 const r60 = row(60, '37615399/10000000'), r61 = row(61, '37615398/10000000'), r62 = row(62, '376153979/100000000');
 
 // The planner receives each pass as (saved state, new snapshot): the saved state has only the rows before the burst.
@@ -36,17 +37,16 @@ test('rows of one author list that gain Lean Verified in one pass post only the 
  assert.deepEqual(next.messages, []);
 });
 
-test('two authors: the same two-author list posts only its best; another author list, or one of the two alone, posts too', () => {
+test('two authors: of several author lists only the best row of the board posts (Lead, 2027-01-01)', () => {
  const pair = (n: number, score: string) => row(n, score, ['darkhipo', 'anchen0823']);
  const a = pair(70, '37615399/10000000'), b = pair(71, '37615398/10000000');
  assert.deepEqual(burst([a, b], 'lower').messages.map(m => m.key), [key(b)]);
- // Mixed authors never compete: darkhipo alone, darkhipo with a second author, a different author.
+ // Until 2027-01-01 each author list posted its best row: darkhipo alone, darkhipo with a second author, a different author.
  const alone = row(72, '37615397/10000000'), other = row(73, '37615396/10000000', ['someone']);
  const mixed = burst([a, b, alone, other], 'lower');
- assert.deepEqual(mixed.messages.map(m => m.key).sort(), [key(alone), key(b), key(other)].sort());
- assert.ok(mixed.state.reserved.includes(key(a)));
- // A single row of each list posts as before.
- assert.equal(burst([a, alone], 'lower').messages.length, 2);
+ assert.deepEqual(mixed.messages.map(m => m.key), [key(other)]);
+ for (const r of [a, b, alone]) assert.ok(mixed.state.reserved.includes(key(r)));
+ assert.deepEqual(burst([a, alone], 'lower').messages.map(m => m.key), [key(alone)]);
 });
 
 test('the rule needs a direction and numbers; rows that would not post do not count', () => {
@@ -58,11 +58,12 @@ test('the rule needs a direction and numbers; rows that would not post do not co
  // Decimal scores compare as numbers.
  const d1 = row(82, '2.131121719190'), d2 = row(83, '2.131121719191');
  assert.deepEqual(burst([d1, d2], 'higher').messages.map(m => m.key), [key(d2)]);
- // A better row that is already reserved (posted before) does not hide a worse new row.
+ // A better Lean Verified row that is already reserved (posted before) hides a worse new row.
  const before = state(board([lead], lead.id, 'lower'));
  before.reserved.push(key(r62));
  const next = plan(before, snapshot(board([lead, r60, r62], lead.id, 'lower')), [], NOW);
- assert.deepEqual(next.messages.map(m => m.key), [key(r60)]);
+ assert.deepEqual(next.messages, []);
+ assert.ok(next.state.reserved.includes(key(r60)));
  // A row that was Lean Verified before is not a new row: it posts nothing, and it does not join the pass.
  const r59 = row(59, '37615400/10000000');
  const oldState = state(board([lead, r59], lead.id, 'lower'));
@@ -78,9 +79,9 @@ test('a row that gains Lean Verified alone, later, does not post when the same a
  assert.ok(late.state.reserved.includes(key(r61)));
  // At an equal score the earlier row stays the record.
  assert.deepEqual(later([r62], [row(64, '376153979/100000000')]).messages, []);
- // A strictly better row posts, and so does the same score on another author list.
+ // A strictly better row posts; a worse row of another author does not.
  assert.deepEqual(later([r60], [r62]).messages.map(m => m.key), [key(r62)]);
- assert.deepEqual(later([r62], [row(65, '37615398/10000000', ['someone'])]).messages.length, 1);
+ assert.deepEqual(later([r62], [row(65, '37615398/10000000', ['someone'])]).messages.length, 0);
  // #63 (3.76153978, reduced form) is better than a saved #62 (3.76153979) on a lower-is-better board: it posts.
  const r63 = row(63, '188076989/50000000');
  assert.deepEqual(later([r62], [r63]).messages.map(m => m.key), [key(r63)]);
