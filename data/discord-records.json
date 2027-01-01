@@ -6045,9 +6045,8 @@
             "relation": "strict-upper-bound",
             "evidence": "Lean Verified",
             "authors": [
-              "Halit Ziya KARTAL"
+              "Luka Spinoti"
             ],
-            "refiledBy": "Refiled by Luka Spinoti",
             "bound": "O(n sqrt(log n) (log log n)^(5/2 + epsilon))",
             "kExponent": "5/2",
             "kRelation": "endpoint"
@@ -6328,7 +6327,7 @@
         "slug": "3sum",
         "name": "3SUM",
         "url": "https://bigospeedrun.com/3sum",
-        "leader": "virgito-3sum-2027",
+        "leader": "phyous-3sum-2027",
         "direction": "lower",
         "records": [
           {
@@ -6411,6 +6410,26 @@
               "virgito"
             ],
             "bound": "O(n^1.81453948)"
+          },
+          {
+            "id": "phyous-3sum-2027",
+            "score": "36290773/20000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Philip Youssef"
+            ],
+            "bound": "O(n^1.81453865)"
+          },
+          {
+            "id": "rasmus-oestergaard-3sum-2027",
+            "score": "453659029/250000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Rasmus Østergaard"
+            ],
+            "bound": "O(n^1.814636116)"
           },
           {
             "id": "direct-issue-14",
@@ -6746,20 +6765,6 @@
               "Philip Youssef"
             ],
             "bound": "O(n^1.8145806374)"
-          },
-          {
-            "id": "direct-issue-473",
-            "score": "453659029/250000000",
-            "relation": "attained",
-            "evidence": "Claimed",
-            "authors": [
-              "Rasmus Østergaard"
-            ],
-            "bound": "O(n^1.814636116)",
-            "verification": {
-              "state": "pending",
-              "since": "2027-01-01T09:13:19Z"
-            }
           },
           {
             "id": "direct-issue-474",
@@ -8846,7 +8851,7 @@
         "slug": "other-matroid-prophet",
         "name": "One-sample matroid prophet inequality",
         "url": "https://bigospeedrun.com/other/matroid-prophet",
-        "leader": "direct-issue-437:1/20669",
+        "leader": "direct-issue-479:4885937721668393039213/14358196187997520527360000",
         "table": "other-bounds",
         "direction": "higher",
         "records": [
@@ -9091,6 +9096,28 @@
             ],
             "bound": "E[R] ≥ 4.83816·10^(-5) E[OPT]",
             "display": "\\approx4.83816\\cdot10^{-5}"
+          },
+          {
+            "id": "direct-issue-476:1/17970",
+            "score": "1/17970",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "Philip Youssef"
+            ],
+            "bound": "E[R] ≥ 5.56483·10^(-5) E[OPT]",
+            "display": "\\approx5.56483\\cdot10^{-5}"
+          },
+          {
+            "id": "direct-issue-479:4885937721668393039213/14358196187997520527360000",
+            "score": "4885937721668393039213/14358196187997520527360000",
+            "relation": "attained",
+            "evidence": "Lean Verified",
+            "authors": [
+              "skudo492"
+            ],
+            "bound": "E[R] ≥ 3.40289·10^(-4) E[OPT]",
+            "display": "\\approx3.40289\\cdot10^{-4}"
           }
         ]
       },
@@ -9407,7 +9434,7 @@
             "relation": "attained",
             "evidence": "Lean Verified",
             "authors": [
-              "Nick Lebedev"
+              "Nikita Lebedev"
             ],
             "bound": "AS(f) ≤ 1.994712d sqrt(n)",
             "display": "1.994712"
@@ -13148,7 +13175,9 @@
     "[\"other-haldane-gap\",\"skudo492:0.37\",\"0.37\",\"attained\"]:record",
     "[\"other-walsh-hadamard-depth-two\",\"phyous:1377017273549/1000000000000\",\"1377017273549/1000000000000\",\"attained\"]:record",
     "[\"other-average-sensitivity\",\"direct-issue-483:857715902903/430000000000\",\"857715902903/430000000000\",\"attained\"]:record",
-    "[\"other-average-sensitivity\",\"direct-issue-483:857715902903/430000000000\",\"857715902903/430000000000\",\"attained\"]:lean"
+    "[\"other-average-sensitivity\",\"direct-issue-483:857715902903/430000000000\",\"857715902903/430000000000\",\"attained\"]:lean",
+    "[\"other-matroid-prophet\",\"direct-issue-476:1/17970\",\"1/17970\",\"attained\"]:lean",
+    "[\"other-matroid-prophet\",\"direct-issue-479:4885937721668393039213/14358196187997520527360000\",\"4885937721668393039213/14358196187997520527360000\",\"attained\"]:lean"
   ],
   "deferred": [
     {

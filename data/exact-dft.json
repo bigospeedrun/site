@@ -1024,8 +1024,8 @@
       "title": "LSpinoti direct dft submission",
       "authors": [
         {
-          "name": "Halit Ziya KARTAL",
-          "url": "https://github.com/HalitZiyaKARTAL"
+          "name": "Luka Spinoti",
+          "url": "https://github.com/LSpinoti"
         }
       ],
       "predecessors": [],
@@ -2633,8 +2633,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/397",
       "direct_submission": true,
       "route": "issue",
-      "credit_note": "This is Halit Ziya KARTAL's v9 algorithm and Lean proof (PR 367), of work \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^{5/2+\\varepsilon})\\) for every \\(\\varepsilon\\gt 0\\) for the exact Fourier transform; PR 367 was scored at the rate \\(C=\\frac{1}{10000}\\). Luka Spinoti added a sharper explicit remainder (Race.refined, not scored); 18 of the 26 v9 files are unchanged. OpenAI Codex assisted.",
-      "refiled_by": "Refiled by Luka Spinoti",
+      "credit_note": "Luka Spinoti's proof of the smaller remainder in the table, for every \\(c\\gt\\frac{5}{4\\ln 2}\\) with one program (natural logarithms), prepared with OpenAI Codex. It builds on Halit Ziya KARTAL's v9 algorithm and Lean proof (PR 367): 18 of the 26 v9 files are unchanged. The verifier checked the board form \\((\\log\\log n)^{5/2+\\varepsilon}\\), and our own check of the bound in the table passed.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50111715046",
       "verification": "passed"
     },
@@ -2912,7 +2911,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/367",
       "direct_submission": true,
       "route": "pull_request",
-      "credit_note": "Halit Ziya KARTAL's Lean proof of work \\(O(n\\sqrt{\\log n}\\,e^{C\\sqrt{\\log\\log n}})\\) for the exact Fourier transform with \\(C=\\frac{1}{10000}\\), below Joseph Bebel's Lean Verified \\(C\\approx 2.1676\\) (issue 365). It proves the stronger \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^3)\\), which gives every \\(C\\gt 0\\). It is a new tree of 20 Lean files on OpenAI's model and reuses some OpenAI code. The credits file is from PR 228; the author calls it stale. Written with AI help (Claude, DeepSeek and ChatGPT).",
+      "credit_note": "Halit Ziya KARTAL's Lean proof for the exact Fourier transform. The verifier checked the board form \\(e^{C\\sqrt{\\log\\log n}}\\) with \\(C=\\frac{1}{10000}\\). The bound in the table is the one that the same commit proves (natural logarithms), and our own check of it passed. It is a new tree of 20 Lean files on OpenAI's model and reuses some OpenAI code. The credits file is from PR 228; the author calls it stale. Written with AI help (Claude, DeepSeek and ChatGPT).",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49345689961",
       "verification": "passed"
     },
@@ -2972,7 +2971,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/398",
       "direct_submission": true,
       "route": "pull_request",
-      "credit_note": "Halit Ziya KARTAL's v10, after v9 (PR 367, refiled as issue 397). Our verifier checked its Lean bound Race.bound: one DFT program for every length, work \\(O(n\\sqrt{\\log n}\\,(\\log\\log n)^{1+\\varepsilon})\\). The author's own form, which the Lean proof also covers: \\(O\\left(n\\sqrt{\\log n}\\cdot\\log^{\\circ 2}n\\cdot\\left(\\log^{\\circ 3}n\\right)^{\\displaystyle\\sum_{m=4}^{\\infty}\\log^{\\circ m}(n)}\\right)\\), with logs base 2 and a sum that runs only while the logs are positive.",
+      "credit_note": "Halit Ziya KARTAL's v10, after v9 (PR 367). The table shows the author's form, and our own check of it passed. In the table, \\(\\log^{\\circ m}n\\) is the logarithm with base 2, taken \\(m\\) times, and the sum runs while these logarithms are positive. The commit also proves the stronger \\(O(n\\sqrt{\\log n}\\cdot\\log^{\\circ 2}n\\cdot(\\log^{\\circ 3}n)^{\\log^{\\circ 4}n})\\).",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/50274400317",
       "verification": "passed"
     },
@@ -3032,7 +3031,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/440",
       "direct_submission": true,
       "route": "pull_request",
-      "credit_note": "Halit Ziya KARTAL's v11, which the author calls a corrected version of v10 (PR 398). The author's own form: \\(O\\left(n\\sqrt{\\log n}\\cdot\\log^{\\circ 2}n\\cdot\\left(\\log^{\\circ 3}n\\right)^{\\displaystyle\\sum_{m=4}^{\\infty}\\log^{\\circ m}(n)}\\right)\\), with logs base 2 and a sum that runs only while the logs are positive. Our verifier has not run this version, because its race bound ties with PR 398, which is Lean Verified.",
+      "credit_note": "Halit Ziya KARTAL's v11, which the author calls a corrected version of v10 (PR 398). The table shows the author's form. In the table, \\(\\log^{\\circ m}n\\) is the logarithm with base 2, taken \\(m\\) times, and the sum runs while these logarithms are positive. Our verifier has not run this version, because its race bound ties with PR 398, which is Lean Verified.",
       "verification": "pending"
     },
     "direct-pr-450": {
@@ -3051,7 +3050,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/450",
       "direct_submission": true,
       "route": "pull_request",
-      "credit_note": "Halit Ziya KARTAL states that this result uses ideas of Joseph Bebel and Max Petersen to a degree, and thanks both for their ideas and for their coordination. The author's own form: \\(O\\left(n\\cdot\\sqrt{\\prod_{m=1}\\log^{\\circ m}n}\\cdot 2^{69\\log^{*}n}\\right)\\).",
+      "credit_note": "Halit Ziya KARTAL states that this result uses ideas of Joseph Bebel and Max Petersen to a degree, and thanks both for their ideas and for their coordination. In the table, \\(\\lceil\\log_2\\rceil^{\\circ m}n\\) applies \\(\\lceil\\log_2\\rceil\\) to \\(n\\) \\(m\\) times, the product runs while this value is above 1, and \\(\\log^{*}n\\) is the number of these steps. Our own check of this bound passed.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52350966431",
       "verification": "passed"
     },
@@ -3071,7 +3070,7 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/pull/453",
       "direct_submission": true,
       "route": "pull_request",
-      "credit_note": "Halit Ziya KARTAL credits Joseph Bebel and Max Petersen for ideas and coordination in a part of the research, and states that OpenAI's Walsh-Hadamard breakthrough is used in the tree (\\(k\\) to \\(\\sqrt{k}\\)). The author's own form: \\(O\\left(n\\sqrt{\\log n}\\cdot 2^{69\\log^{*}n}\\right)\\).",
+      "credit_note": "Halit Ziya KARTAL credits Joseph Bebel and Max Petersen for ideas and coordination in a part of the research, and states that OpenAI's Walsh-Hadamard breakthrough is used in the tree (\\(k\\) to \\(\\sqrt{k}\\)). In the table, \\(\\log^{*}n\\) is the number of times that \\(\\lceil\\log_2\\rceil\\) must be applied to \\(n\\) to reach 1. Our own check of this bound passed.",
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/52831822433",
       "verification": "passed"
     },
@@ -3136,5 +3135,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2027-01-01T00:20:54Z"
+  "updated_at": "2027-01-01T20:03:28Z"
 }

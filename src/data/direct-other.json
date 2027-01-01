@@ -1340,6 +1340,52 @@
           "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (1/20669) at commit 024ab44d5bf6503bb16478b0b13a23ef60d17880 of https://github.com/priyam-awasthi/matroid-prophet-20669.",
           "bound": "\\mathbb{E}[R]\\ge 4.83816\\cdot10^{-5}\\mathbb{E}[\\mathrm{OPT}]",
           "receiptPath": "sources/direct-issue-437-52055461297-1.json"
+        },
+        {
+          "author": "Philip Youssef",
+          "handle": "direct-issue-476",
+          "value": "1/17970",
+          "display": "\\approx5.56483\\cdot10^{-5}",
+          "date": "2027-01-01T11:32:22Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/476",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/476",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "Philip Youssef's Lean proof at \\(1/17970\\), 15.0% above Priyam Awasthi's Lean Verified \\(1/20669\\) (verifier issue 437), which is its base. New, by its README: a count of random projections replaces one estimate, a second estimate and the argument for small groups are new, and the parameters are set again. It also credits OpenAI, Max Petersen, Alex Lipkinz and Jerry Jiaheng Chen. OpenAI Codex assisted.",
+          "authors": [
+            {
+              "name": "Philip Youssef",
+              "url": "https://github.com/phyous"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (1/17970) at commit 64ff6a85f0ed36276385c3dbd8c3c6211888e4b3 of https://github.com/phyous/matroid-prophet-17970-lean.",
+          "bound": "\\mathbb{E}[R]\\ge 5.56483\\cdot10^{-5}\\mathbb{E}[\\mathrm{OPT}]",
+          "receiptPath": "sources/direct-issue-476-53186205003-1.json"
+        },
+        {
+          "author": "skudo492",
+          "handle": "direct-issue-479",
+          "value": "4885937721668393039213/14358196187997520527360000",
+          "display": "\\approx3.40289\\cdot10^{-4}",
+          "date": "2027-01-01T16:30:33Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/479",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/479",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "A Lean proof by skudo492 at about \\(1/2938.7\\), 7.03 times Priyam Awasthi's Lean Verified \\(1/20669\\) (verifier issue 437), which is its base. New, by its README: an argument with expected ranks on two independent random masks, a count that needs only a basis of each sampled layer, a step-by-step bound on the growth of the rank, and new parameters. It also credits OpenAI, Max Petersen, Alex Lipkinz, Jerry Jiaheng Chen, Qiuyu Chen and Ryan Shea. OpenAI Codex assisted.",
+          "authors": [
+            {
+              "name": "skudo492",
+              "url": "https://github.com/skudo492"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : OAI.MatroidProphet.Bound (4885937721668393039213/14358196187997520527360000) at commit 8419ec81c938336eda4dc56df235e347ebc54617 of https://github.com/skudo492/matroid-prophet-rank.",
+          "bound": "\\mathbb{E}[R]\\ge 3.40289\\cdot10^{-4}\\mathbb{E}[\\mathrm{OPT}]",
+          "receiptPath": "sources/direct-issue-479-53186205003-1.json"
         }
       ]
     },
