@@ -3482,6 +3482,28 @@
           "bound": "\\eta>1.52695\\cdot10^{-4}"
         },
         {
+          "author": "Devin Wright",
+          "handle": "d3lefts",
+          "value": "2/1303",
+          "display": "\\approx1.53491\\cdot10^{-3}",
+          "date": "2026-12-17T13:10:14Z",
+          "dateSource": "https://github.com/d3lefts/d3lefts/commit/80b7e53512d28f46d536c2565ca1b516752b4fa1",
+          "dateKind": "first-stated",
+          "url": "https://github.com/d3lefts/d3lefts/blob/80b7e53512d28f46d536c2565ca1b516752b4fa1/research/optimization-constants/2026-12-17/103a/README.md",
+          "lean": false,
+          "leanNote": "No Lean proof of this bound is supplied. The README says that it is not a new Lean build.",
+          "evidence": "claimed",
+          "note": "A short written proof that changes the parameters of Alex Lipkinz's Lean Verified \\(1.52963\\cdot10^{-3}\\) (verifier issue 387). New: a smaller digit alphabet, and a changed estimate of one sum over the random digits, which absorbs the extra cost. The author states \\(4/2605\\) for the supremum; this row takes the fixed saving \\(2/1303\\), which the README also proves, because a supremum is not itself an admissible saving. The author credits Alex Lipkinz, Max Petersen, David Niedbala Giraudin, Ivan Blinov and OpenAI. AI assisted, by the README.",
+          "authors": [
+            {
+              "name": "Devin Wright",
+              "url": "https://github.com/d3lefts"
+            }
+          ],
+          "proofScope": "A written proof of the new parameter choice and of one changed estimate. The other counting estimates are taken from the Lean proof of Alex Lipkinz without a new Lean run. The README says that there was no outside review. Its scripts check the exponents, not the proof. We did not run or check them.",
+          "bound": "\\eta>1.53491\\cdot10^{-3}"
+        },
+        {
           "author": "Alswek",
           "handle": "Alswek123",
           "value": "1/88",

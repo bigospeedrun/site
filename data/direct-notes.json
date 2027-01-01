@@ -1680,7 +1680,7 @@
       }
     },
     "direct-issue-473": {
-      "text": "Rasmus Østergaard's refinement of luce442's proof (issue 468). It keeps the construction and the structure of that proof. New: other dimensions for the rectangular tensor, with one side ratio above 1, and the path and the cutoff are set again. The credits file also names Chang Xu, Joseph Bebel, Sam Williams, Tao He, Max Petersen, OpenAI and Anthropic. About \\(7.7\\times 10^{-4}\\) below issue 468. OpenAI Codex assisted in the search, the Lean changes and the checks.",
+      "text": "Rasmus Østergaard's refinement of luce442's proof (issue 468), with the same construction. New: other dimensions for the rectangular tensor, and a new path and cutoff. The credits file also names Chang Xu, Joseph Bebel, Sam Williams, Tao He, Max Petersen, OpenAI and Anthropic. OpenAI Codex assisted. This version built, but our check stopped before the kernel check: the theorem wrote the same fraction in another form. The author corrected it in commit 05e28d08, which we did not run.",
       "credit": {
         "author": "Rasmus Østergaard",
         "names": [
