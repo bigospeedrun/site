@@ -2,12 +2,16 @@ import {getEvidenceLevels,levelsToShow} from '../../lib/evidence-filters';
 import { breakthroughLabelOf } from '../../lib/evidence';
 import { opensEndpoint } from '../../lib/ranking';
 import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
+import {boundLists} from '../../lib/bound-classes';
+import {ACCENT,classAxis,type ClassAxis,type ClassSizes} from '../../lib/class-axis';
 import {Overview,type Range} from './overview';
 import {blockPng,saveFile} from './export';
 interface Payload {
  entries: ChartEntry[]; higher: boolean; limit?: number; classic?: number; integer?: boolean;
  // 'bands': integer factoring's three score bands (chart.ts bandY); limit and classic are already band y values.
  axis?: ChartAxis;
+ // The list of running time classes (bound-classes.ts): the vertical axis has one band for each class.
+ classes?: string;
  // KaTeX renders at build time; the browser puts the digits of a tick label into its template (chart.ts).
  tickTemplates: Record<string,string>;
  levels: Record<string,string>;
@@ -165,7 +169,7 @@ class ProgressChart extends HTMLElement {
   this.showEntry(mark.entry,mark.x,mark.y,plot.clientWidth||plot.getBoundingClientRect().width,plot.getBoundingClientRect().height);
  }
  private draw(){
-  const {entries,higher,limit,classic,integer,axis}=this.data;
+  const {entries,higher,limit,classic,integer,axis}=this.data,list=this.data.classes===undefined?undefined:boundLists[this.data.classes];
   const levels=new Set(this.levels);
   const key=this.levels.join();
   if(this.line.levels!==key)this.line={levels:key,records:chartRecords(entries,levels,higher)};
@@ -187,31 +191,53 @@ class ProgressChart extends HTMLElement {
   const best=records.at(-1)??carry,until=bestUntil(best,whole.records,end,day);
   this.drawLeader(best,until&&day(end)+(until==='time'?', '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date(end)):''));
   const showYear=chartShowsYear(start,end);this.showYear=showYear;
-  const mobile=width<600,height=mobile?380:330,right=width-(mobile?12:20),top=26;
+  const mobile=width<600,height=list?mobile?856:740:mobile?380:330,right=width-(mobile?list?0:12:20),top=list?10:26;
   const tickStep=mobile?Math.max(1,Math.ceil((scale.ticks.length-1)/3)):1;
-  const yTicks=scale.ticks.filter((_,i)=>i%tickStep===0||i===scale.ticks.length-1);
+  const yTicks=list?[]:scale.ticks.filter((_,i)=>i%tickStep===0||i===scale.ticks.length-1);
   const tickLabels=yTicks.map(tick=>{
    const label=document.createElement('span');label.className='axis-tick';label.innerHTML=this.tickLabel(tick.tex);labels.append(label);
    return label;
   });
+  // The height of the date labels does not depend on the width of the tick labels, so the bands come first.
+  const showTimes=chartTimeTicks(start,end,3).showTimes&&entries.some(e=>e.time>=start&&!/^\d{4}-\d{2}-\d{2}$/.test(e.date));
+  const bottom=height-(showTimes?57:40)-(mobile&&showYear?17:0),radius=mobile?10:11,inset=halo(radius);
+  const sizes:ClassSizes={top,bottom,inset,...(mobile?{gap:6,line:57,scale:173,label:18,head:{line:25,scale:43}}:{gap:8,line:42,scale:138,label:20})};
+  const regions=list&&entries.length?classAxis(list,[...(carry?[carry]:[]),...records],sizes):undefined;
+  const classLabel=(name:string,tex:string,top:number,digits?:string)=>{
+   const label=document.createElement('span'),html=(this.data.tickTemplates[tex]??'').replaceAll(ACCENT,'var(--accent)');
+   label.className=name;label.innerHTML=digits===undefined?html:html.replaceAll('88888',digits);label.style.top=`${top}px`;labels.append(label);return label;
+  };
+  // A wide plot has the formulas in a column before the values. A narrow one has each formula at the top of its band.
+  const formulas=regions?.regions.map(region=>{
+   const label=classLabel(mobile?'class-formula above':'class-formula',region.formula,mobile?region.top+1:(region.top+region.bottom)/2);
+   if(region.scale){const name=document.createElement('span');name.className='class-scale';name.textContent=`${region.scale} scale`;label.append(name)}
+   return label;
+  })??[];
+  const formulaWidth=Math.max(0,...formulas.map(label=>label.getBoundingClientRect().width));
+  for(const tick of regions?.regions.flatMap(region=>region.ticks)??[])tickLabels.push(classLabel('class-tick',tick.template,tick.y,tick.digits));
   // Reserve space for the rendered KaTeX labels, their padding, and the rotated title.
   const axisTitle=this.querySelector<HTMLElement>('.plot-axis-title')!;
   const titleRight=axisTitle.getClientRects().length?axisTitle.getBoundingClientRect().right-plot.getBoundingClientRect().left:0;
   const widestTick=Math.max(0,...tickLabels.map(label=>label.getBoundingClientRect().width));
-  const left=Math.ceil(Math.max(mobile?60:108,widestTick+(titleRight?titleRight+12:4)));
+  // The bands also hold their labels. The words of the axis stand before them.
+  const side=mobile?0:28,space=mobile?4:8;
+  const left=Math.ceil(regions?side+space+(mobile?widestTick:formulaWidth+18+widestTick)+space:Math.max(mobile?60:108,widestTick+(titleRight?titleRight+12:4)));
   const ticks=chartTimeTicks(start,end,mobile?3:Math.min(6,Math.max(3,Math.floor((right-left)/155))));
   // On narrow plots, reserve both endpoints before trying a middle label.
   const middle=ticks.times.filter(t=>t>start&&t<end).sort((a,b)=>Math.abs(a-(start+end)/2)-Math.abs(b-(start+end)/2))[0];
   const times=mobile?[...new Set([start,end,...(middle===undefined?[]:[middle])])]:dateOnlyAxis&&end-start<=86400000?[...new Set([start,end])]:ticks.times;
-  const showTimes=ticks.showTimes&&entries.some(e=>e.time>=start&&!/^\d{4}-\d{2}-\d{2}$/.test(e.date));
-  const bottom=height-(showTimes?57:40)-(mobile&&showYear?17:0);
   plot.setAttribute('viewBox',`0 0 ${width} ${height}`);
   const transform=(v:number)=>scale.log?Math.log10(v):v;
   // Values map inside an inset of one avatar halo, so no avatar crosses the axes,
   // their labels, or the top of the plot.
-  const radius=mobile?10:11,inset=halo(radius);
   const y=(v:number)=>bottom-inset-(transform(v)-scale.lo)/(scale.hi-scale.lo)*(bottom-top-2*inset);
   const x=(time:number)=>start===end?(left+right)/2:left+inset+(time-start)/(end-start)*(right-left-2*inset);
+  const place=(e:ChartEntry)=>regions?regions.y(e):y(scoreValue(e.score,axis));
+  if(regions){
+   for(const label of tickLabels)label.style.left=`${left-space}px`;
+   for(const label of formulas)label.style.left=`${side+space}px`;
+   this.drawBands(plot,regions,side,left,right);
+  }
   let previousTickBottom=-Infinity;
   for(let index=yTicks.length-1;index>=0;index--){
    const py=y(yTicks[index].value),label=tickLabels[index];
@@ -224,7 +250,7 @@ class ProgressChart extends HTMLElement {
   }
   // An Other bounds page without a classic bound has no limit and no dashed line.
   // A selected period has the dashed line only when its own results reach it.
-  const line=classic??limit,dashed=line!==undefined&&(!this.range||(transform(line)>=scale.lo&&transform(line)<=scale.hi));
+  const line=classic??limit,dashed=!list&&line!==undefined&&(!this.range||(transform(line)>=scale.lo&&transform(line)<=scale.hi));
   reference.hidden=!dashed;
   if(dashed){
    const limitY=y(line);
@@ -258,15 +284,22 @@ class ProgressChart extends HTMLElement {
    axis.textContent=dateOnlyAxis?'Date':'Date (local time)';plot.append(axis);
   }
   if(records.length||carry){
-   const path=(carry?`M ${left} ${y(scoreValue(carry.score,axis))} `:'')+records.map((e,i)=>`${i||carry?'H':'M'} ${x(e.time)} ${i||carry?'V':''} ${y(scoreValue(e.score,axis))}`).join(' ')+` H ${right}`;
+   const path=(carry?`M ${left} ${place(carry)} `:'')+records.map((e,i)=>`${i||carry?'H':'M'} ${x(e.time)} ${i||carry?'V':''} ${place(e)}`).join(' ')+` H ${right}`;
    const clipId=`chart-clip-${crypto.randomUUID()}`;
-   const clip=svg('clipPath',{id:clipId});clip.append(svg('rect',{x:left,y:top,width:right-left,height:bottom-top}));plot.append(clip);
+   const clip=svg('clipPath',{id:clipId});
+   for(const part of regions?.regions??[{top,bottom}])clip.append(svg('rect',{x:left,y:part.top,width:right-left,height:part.bottom-part.top}));plot.append(clip);
+   if(regions){
+    const between=svg('clipPath',{id:`${clipId}-gaps`});
+    regions.regions.forEach((part,i,all)=>{if(i)between.append(svg('rect',{x:left,y:all[i-1].bottom,width:right-left,height:part.top-all[i-1].bottom}))});
+    plot.append(between,svg('path',{d:path,class:'class-gap','clip-path':`url(#${clipId}-gaps)`}));
+   }
    plot.append(svg('path',{d:path,class:'plot-record','clip-path':`url(#${clipId})`}));
   }
   // The marks of the evidence levels that the plot shows.
   this.querySelectorAll<HTMLElement>('.plot-levels [data-level]').forEach(mark=>mark.hidden=!shown.has(mark.dataset.level!));
   this.querySelector<HTMLElement>('[data-range-text]')!.textContent=day(start)===day(end)?day(start):`${day(start)} to ${day(end)}`;
-  const height01=(e:ChartEntry)=>(transformWhole(scoreValue(e.score,axis))-wholeScale.lo)/(wholeScale.hi-wholeScale.lo);
+  const wholeRegions=list&&whole.records.length?classAxis(list,whole.records,sizes):undefined;
+  const height01=(e:ChartEntry)=>wholeRegions?1-(wholeRegions.y(e)-top)/(bottom-top):(transformWhole(scoreValue(e.score,axis))-wholeScale.lo)/(wholeScale.hi-wholeScale.lo);
   const transformWhole=(v:number)=>wholeScale.log?Math.log10(v):v;
   this.overview!.draw(left+inset,right-inset,whole.start,whole.end,whole.records.map(e=>({time:e.time,y:height01(e)})));
   // Every record is an avatar at its true position, drawn in date order: newer on top.
@@ -275,7 +308,7 @@ class ProgressChart extends HTMLElement {
   const clip=svg('clipPath',{id:avatarClip,clipPathUnits:'objectBoundingBox'});clip.append(svg('circle',{cx:.5,cy:.5,r:.5}));plot.append(clip);
   this.marks=[];
   records.forEach((entry,index)=>{
-   const px=x(entry.time),py=y(scoreValue(entry.score,axis));
+   const px=x(entry.time),py=place(entry);
    const point=svg('g',{transform:`translate(${px},${py})`,class:`plot-point ${entry.level}`,tabindex:0,role:'button','aria-pressed':String(this.pinnedId===entry.id),'aria-label':`Player: ${entry.author}, ${this.entryLevel(entry)}. Show bound and source.`, 'data-entry-id':entry.id});
    this.drawAvatar(point,entry,radius,avatarClip);
    const mark={entry,x:px,y:py,point};
@@ -304,6 +337,18 @@ class ProgressChart extends HTMLElement {
   this.hoverId=undefined;
   if(this.pinnedId&&!records.some(entry=>entry.id===this.pinnedId))this.unpin();
   state.textContent=!entries.length?'No publication dates are known for these entries. See the table for their bounds.':!records.length&&!carry?'No dated Lean Verified result in this period.':'';
+ }
+ // The band of each class, its grid lines, and, where there is space before the bands, the direction of the axis.
+ private drawBands(plot:SVGSVGElement,axis:ClassAxis,side:number,left:number,right:number){
+  for(const region of axis.regions){
+   plot.append(svg('rect',{x:side,y:region.top,width:right-side,height:region.bottom-region.top,class:'class-band'}));
+   for(const y of region.line===undefined?region.ticks.map(tick=>tick.y):[region.line])plot.append(svg('line',{x1:left,x2:right,y1:y,y2:y,class:'plot-grid'}));
+  }
+  if(!side)return;
+  const top=axis.regions[0].top,bottom=axis.regions.at(-1)!.bottom;
+  for(const [text,y,anchor] of [['slower →',top,'end'],['Running time',(top+bottom)/2,'middle'],['← faster',bottom,'start']] as const){
+   const word=svg('text',{transform:`translate(16,${y}) rotate(-90)`,'text-anchor':anchor,class:'plot-date'});word.textContent=text;plot.append(word);
+  }
  }
  // The ring color encodes the evidence level; its lightness differs per level too.
  // A halo in the surface color keeps overlapping avatars apart.
