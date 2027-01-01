@@ -1700,6 +1700,42 @@
       }
     },
     {
+      "id": "direct-issue-471",
+      "kind": "improvement",
+      "score": "907689273500071267/500000000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-01T02:12:08Z",
+      "spec_version": "1",
+      "title": "bcoverston direct 3sum submission",
+      "authors": [
+        {
+          "name": "bcoverston",
+          "url": "https://github.com/bcoverston"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/471",
+      "source_commit": "45c4735e8f78f22d349e00708c125da1e58b3743",
+      "artifact": {
+        "path": "sources/direct-issue-471-submission.json",
+        "sha256": "e7bb6d5024da43f81b8d014cef34b8f53a704f546092f187797179b6f1e62019"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/471",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2027-01-01T02:12:08Z",
+      "site_observed_at": "2027-01-01T02:22:09Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/45c4735e8f78f22d349e00708c125da1e58b3743"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -2691,6 +2727,24 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53043112794",
       "verification": "passed"
     },
+    "direct-issue-471": {
+      "checked_at": "2027-01-01",
+      "source_url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/45c4735e8f78f22d349e00708c125da1e58b3743",
+      "repo": "bcoverston/3sum-1815378547-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2027-01-01T02:12:08Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/471",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2027-01-01",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -2790,5 +2844,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2027-01-01T01:21:32Z"
+  "updated_at": "2027-01-01T02:22:09Z"
 }
