@@ -62,16 +62,16 @@ test('prompt uses server facts, source date, known paths and correct logging sta
 
 test('knowledge keeps the actual board winner, ties, evidence, sources and excluded submissions', () => {
   const record = (id: string, score: string, upstreamStatus = 'merged'): RecordEntry => ({
-    id, score, upstreamStatus, eligible: true, bound: 'O(n \\log n)', evidenceLevel: upstreamStatus === 'open' ? 'claimed' : 'human-verified',
+    id, score, upstreamStatus, eligible: true, bound: 'O(n \\log n)', evidenceLevel: 'claimed', ...(upstreamStatus === 'open' ? {} : {reviewedBy: {name: 'CrocSwap', url: 'https://github.com/CrocSwap/integer-mult-bounds/pull/1'}}),
     repo: 'CrocSwap/integer-mult-bounds', repoId: 1, date: '2026-10-10', dateLabel: 'Source date',
     authors: [{name: 'author', url: 'https://github.com/author'}], evidence: [{name: 'Source', url: 'https://github.com/example/proof'}],
     dependencies: [], comparisonNote: '', title: id, predecessors: [], status: '', comparison: '',
   });
   const problem = {slug: 'integer-multiplication', title: 'Integer multiplication', scope: 'Fixed tape machine', symbol: 'kappa', direction: 'higher-is-better', lastDataCheck: '2026-10-10', records: [record('old', '1/100'), record('winner', '1/50'), record('tie', '2/100'), record('open', '1/500', 'open'), record('rejected', '1/2', 'closed-unmerged'), {...record('copy', '1/2'), reproductionOf: 'winner'}]} as Problem;
   const result = createKnowledge([problem], '2026-10-10');
-  const winners = result.problems[0].current as {id: string; evidence: string; sources: unknown[]}[];
+  const winners = result.problems[0].current as {id: string; evidence: string; reviewedBy?: string; sources: unknown[]}[];
   assert.deepEqual(winners.map(r => r.id).sort(), ['tie', 'winner']);
-  assert.equal(winners[0].evidence, 'Human Verified'); assert.equal(winners[0].sources.length, 1);
+  assert.equal(winners[0].evidence, 'Claimed'); assert.equal(winners[0].reviewedBy, 'CrocSwap'); assert.equal(winners[0].sources.length, 1);
   problem.records.push(record('new-open', '1/2', 'open'));
   const next = createKnowledge([problem], '2026-10-10').problems[0].current as {id: string; evidence: string}[];
   assert.equal(next[0].id, 'new-open'); assert.equal(next[0].evidence, 'Claimed');
@@ -350,7 +350,7 @@ test('the CrocSwap contribution rules reach the chat as a dated summary of the f
   const [croc, other] = createKnowledge([problem], '2026-10-10').problems[0].repositories as {name: string; rulesSummary?: {file: string; commit: string; summary: string}}[];
   const review=(createKnowledge([problem], '2026-10-10').contribute as {reviewRepositories:string}).reviewRepositories;
   for (const part of [/review ledger/, /partially reviewed/, /archival intake/, /incorporated/, /certifies its bound/, /before the repository began archival intake/, /A merge alone does not decide it/]) assert.match(review, part);
-  assert.doesNotMatch(review, /a merge makes it Human Verified/i);
+  assert.match(review, /stays Claimed after a review/); assert.doesNotMatch(review, /Human Verified/i);
   assert.equal(croc.rulesSummary?.file, 'CONTRIBUTING.md');
   assert.match(croc.rulesSummary!.commit, /^[0-9a-f]{40}$/);
   for (const part of [/discussion board/, /Apache-2\.0/, /disclose substantial AI assistance/, /Keep upstream\//, /archival intake from validated incorporation/]) assert.match(croc.rulesSummary!.summary, part);
@@ -385,13 +385,13 @@ test('a QRH question reaches the quasi-Riemann Other bounds row with its leader,
   assert.equal(row.current.bound, leader.bound); assert.equal(row.baseline?.bound, '\\theta\\le 7/8');
   // The row names its review repository and the rule; the leader's pull request is linked with its status.
   assert.deepEqual((row as {reviewRepository?: object}).reviewRepository, {name: 'GTimG/QuasiRiemannTracker', url: 'https://github.com/GTimG/QuasiRiemannTracker',
-    rule: 'A result is Human Verified when GTimG/QuasiRiemannTracker merges its pull request. A result in an open pull request is Claimed.'});
+    rule: 'The note "reviewed by QuasiRiemannTracker" marks a Claimed result whose pull request GTimG/QuasiRiemannTracker merged. It is not an evidence level.'});
   // A leader that is not a tracker pull request (a result stated on the author's own page) has no pull request link.
   const reviewPr = (row.current as {reviewPullRequest?: string}).reviewPullRequest;
   if ((leader as {review?: object}).review) assert.match(reviewPr ?? '', /^https:\/\/github\.com\/GTimG\/QuasiRiemannTracker\/pull\/\d+$/);
   else assert.equal(reviewPr, undefined);
   assert.equal(rows.filter(r => 'reviewRepository' in r).length, 1);
-  assert.match(knowledge.otherBounds.about, /unless its row names a review repository/);
+  assert.match(knowledge.otherBounds.about, /Where a row names a review repository/);
   assert.ok(row.relevantRepos.some(repo => repo.name === 'AxiomMath/DedekindZetaZeroFree' && repo.note));
   // Initials are an alias only when the row's own repositories use them.
   assert.deepEqual(rows.filter(r => r.aliases.some(a => /^[A-Z]+$/.test(a))).map(r => r.path), ['/other/quasi-riemann']);

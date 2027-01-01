@@ -21,7 +21,7 @@ function boardEntries(slug:string) {
    publicationYear:m.publication_date_precision==='year'?m.publication_year:undefined,
    dateLabel:announcementDate?'Announcement date':sourceDate?'Commit date':m.publication_date_role?.toLowerCase().includes('commit')?'Commit date':m.publication_date_role?.includes('paper')?'Paper date':m.publication_date?'Source date':m.date_precision?.includes('observation')||r.submitted_at===r.site_observed_at?'Observed':'Source date',
    raceEventAt:m.race_event_at??(m.publication_date_precision==='date-time'?m.publication_date:undefined)??(m.upstream_selected?r.submitted_at:undefined),
-   level:classifyEvidence({slug,repo,upstreamSelected:m.upstream_selected===true,proofPassed:m.site_tier==='verified'&&r.rerun_status?.state==='passed'&&Boolean(r.rerun_status?.receipt_path)}),
+   level:classifyEvidence({proofPassed:m.site_tier==='verified'&&r.rerun_status?.state==='passed'&&Boolean(r.rerun_status?.receipt_path)}),
    author:'',boundHtml:'',url:''};
   return record;
  }).filter((r:any)=>isBoardEntry(slug,r));
@@ -48,17 +48,17 @@ test('each fixture board progression ends at its current table leader',()=>{
  }
 });
 
-test('a historical stronger claim beats a later reviewed entry; filters rebuild the line',()=>{
+test('a historical stronger claim beats a later proved entry; filters rebuild the line',()=>{
  const regression=[
   e('earlier-claim','472154791/1000000000000',1),
   e('historical-claim','6685733/10000000000',2),
-  e('later-reviewed','330942774629799/500000000000000000',3,'human-verified'),
+  e('later-proved','330942774629799/500000000000000000',3,'lean-verified'),
  ];
  const marks=chartRecords(regression,allLevels,true);
  assert.deepEqual(marks.map(r=>r.id),['earlier-claim','historical-claim']);
  assert.equal(marks.at(-1)?.level,'claimed');
- const reviewed=chartRecords(regression,new Set(['human-verified','lean-verified']),true);
- assert.deepEqual(reviewed.map(r=>r.id),['later-reviewed']);
+ const proved=chartRecords(regression,new Set(['lean-verified']),true);
+ assert.deepEqual(proved.map(r=>r.id),['later-proved']);
 });
 
 test('DFT strict endpoints and attained improvements follow score order',()=>{
@@ -75,7 +75,7 @@ test('DFT strict endpoints and attained improvements follow score order',()=>{
 });
 
 test('record selection uses table endpoint and tie rules; filters rebuild the line',()=>{
- const entries=[e('a','1/100',1),e('b','2/100',2,'human-verified'),e('c','15/1000',3),e('tie','2/100',4),e('open','1/10',5,'claimed','strict-upper-bound'),e('attained','1/10',6)];
+ const entries=[e('a','1/100',1),e('b','2/100',2,'lean-verified'),e('c','15/1000',3),e('tie','2/100',4),e('open','1/10',5,'claimed','strict-upper-bound'),e('attained','1/10',6)];
  assert.deepEqual(chartRecords(entries,allLevels,true).map(e=>e.id),['a','b','open','attained']);
  assert.deepEqual(chartRecords(entries,new Set(['claimed']),true).map(e=>e.id),['a','c','tie','open','attained']);
  assert.deepEqual(chartRecords(entries,new Set(),true),[]);
@@ -159,32 +159,14 @@ test('zoom scales fit visible marks without the limit or offscreen carried recor
 });
 
 
-test('breakthrough remains the start of progression for every evidence filter combination',()=>{
- const start={...e('breakthrough','1/1000000000000',0),isBreakthrough:true};
- const entries=[start,e('claim','1/100',1),e('review','1/10',2,'human-verified'),e('proof','1/5',3,'lean-verified')];
- for(let mask=0;mask<8;mask++){
-  const levels=new Set<string>(evidenceLevels.filter((_,i)=>mask&(1<<i)).map(l=>l.id));
-  const records=chartRecords(entries,levels,true);
-  assert.equal(records[0].id,start.id);
-  assert.ok(records.slice(1).every(r=>levels.has(r.level)));
-  if(!mask)assert.deepEqual(records.map(r=>r.id),[start.id]);
-  const view=chartWindow(entries,levels,true);
-  assert.equal(view.records[0].id,start.id);
-  const scale=chartWindowScale(view,1,false);
-  assert.ok(scale.lo<Math.log10(1e-12));
- }
-});
-
-
-test('fixture problem boards retain only their breakthrough when all evidence filters are off',()=>{
- for(const slug of ['matrix-multiplication','integer-multiplication','exact-dft','3sum','apsp','subset-sum']){
-  const board=boardEntries(slug);
-  const dated=board.filter((r:any)=>chartDate(r)).map((r:any)=>({...r,time:Date.parse(chartDate(r)!)}));
-  const records=chartRecords(dated,new Set(),['integer-multiplication','exact-dft'].includes(slug));
-  assert.equal(records.length,1,slug);
-  assert.equal(records[0].isBreakthrough,true,slug);
-  assert.equal(records[0].id,board.find((r:any)=>r.isBreakthrough).id,slug);
- }
+test('without claimed results the progression has only Lean Verified entries, and the breakthrough is no exception',()=>{
+ const entries=[{...e('breakthrough','1/1000000000000',0),isBreakthrough:true},e('claim','1/100',1),e('proof','1/20',2,'lean-verified'),e('later-claim','1/10',3),e('later-proof','1/5',4,'lean-verified')];
+ assert.deepEqual(chartRecords(entries,allLevels,true).map(r=>r.id),entries.map(r=>r.id));
+ const lean=new Set(['lean-verified']);
+ assert.deepEqual(chartRecords(entries,lean,true).map(r=>r.id),['proof','later-proof']);
+ // The dates of the axis stay those of all entries, so the two views have the same axis.
+ const view=chartWindow(entries,lean,true),all=chartWindow(entries,allLevels,true);
+ assert.deepEqual([view.start,view.end],[all.start,all.end]);
 });
 
 

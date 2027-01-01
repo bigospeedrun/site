@@ -1,4 +1,4 @@
-import {getEvidenceLevels} from '../../lib/evidence-filters';
+import {getEvidenceLevels,levelsToShow} from '../../lib/evidence-filters';
 import { breakthroughLabelOf } from '../../lib/evidence';
 import { opensEndpoint } from '../../lib/ranking';
 import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
@@ -54,19 +54,12 @@ class ProgressChart extends HTMLElement {
  };
  connectedCallback(){
   this.data=JSON.parse(this.dataset.chart!);
-  this.levels=getEvidenceLevels();
-  window.addEventListener('evidence-filter-change',this.onEvidenceChange);
-  this.setupTools();
-  const plot=this.querySelector<SVGSVGElement>('svg.progress-svg')!;
-  // One pointer handler for the whole plot: the record nearest to the pointer wins,
-  // so a record partly under newer avatars is reachable on its visible part.
-  plot.addEventListener('pointermove',event=>{
-   const mark=this.markAt(event);
-   this.setHover(mark?.entry.id);
-   if(mark&&!this.pinnedId)this.showMark(mark);
-   else if(!mark&&!this.pinnedId)this.closeTooltip();
-  });
-  plot.addEventListener('click',event=>{const mark=this.markAt(event);if(mark)this.toggle(mark)});
+  // Without the checkbox "Show claimed results" the page shows all its results.
+  const toggle=this.querySelector('claimed-toggle')!==null;
+  this.levels=toggle?getEvidenceLevels():levelsToShow(true);
+  if(toggle)window.addEventListener('evidence-filter-change',this.onEvidenceChange);
+  // Once: an element that comes back to the page keeps the listeners of its own parts.
+  if(!this.overview)this.setupTools();
   document.addEventListener('click',this.onDocumentClick);
   document.addEventListener('keydown',this.onDocumentKeydown);
   this.addEventListener('pointerleave',this.onPointerLeave);
@@ -89,6 +82,16 @@ class ProgressChart extends HTMLElement {
  }
  private closeTooltip(){this.querySelector<HTMLElement>('.plot-tooltip')!.hidden=true}
  private setupTools(){
+  const plot=this.querySelector<SVGSVGElement>('svg.progress-svg')!;
+  // One pointer handler for the whole plot: the record nearest to the pointer wins,
+  // so a record partly under newer avatars is reachable on its visible part.
+  plot.addEventListener('pointermove',event=>{
+   const mark=this.markAt(event);
+   this.setHover(mark?.entry.id);
+   if(mark&&!this.pinnedId)this.showMark(mark);
+   else if(!mark&&!this.pinnedId)this.closeTooltip();
+  });
+  plot.addEventListener('click',event=>{const mark=this.markAt(event);if(mark)this.toggle(mark)});
   const all=this.querySelector<HTMLButtonElement>('[data-range-all]')!;
   this.overview=new Overview(this.querySelector<HTMLElement>('[data-overview]')!,range=>{
    this.range=range;all.hidden=!range;
@@ -100,8 +103,8 @@ class ProgressChart extends HTMLElement {
   download.addEventListener('click',async()=>{
    download.disabled=true;error.hidden=true;
    try{
-    const day=new Date(this.range?.end??Math.max(...this.data.entries.map(e=>e.time)));
-    const date=[day.getFullYear(),day.getMonth()+1,day.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+    // The day as the plot shows it, in the form 2026-12-31.
+    const date=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',...(this.dateOnly?{timeZone:'UTC'}:{})}).format(this.range?.end??Math.max(...this.data.entries.map(e=>e.time)));
     saveFile(await this.picture(),`${this.dataset.file}-${date}.png`);
    }catch(reason){console.error(reason);error.hidden=false}
    finally{download.disabled=false}
@@ -118,6 +121,8 @@ class ProgressChart extends HTMLElement {
   try{return blockPng(copy.querySelector<HTMLElement>('[data-plot-card]')!)}
   finally{copy.remove()}
  }
+ // Every entry has a day without a time: days are then UTC days.
+ private get dateOnly(){return this.data.entries.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date))}
  private tickLabel(tex:string){
   const {template,digits}=chartTickTemplate(tex),html=this.data.tickTemplates[template];
   return html===undefined?tex:digits===undefined?html:html.replaceAll('88888',digits);
@@ -176,7 +181,7 @@ class ProgressChart extends HTMLElement {
   plot.replaceChildren();labels.replaceChildren();this.closeTooltip();
   const width=this.querySelector<HTMLElement>('.plot-area')!.clientWidth;
   if(!width)return;
-  const dateOnlyAxis=entries.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date));
+  const dateOnlyAxis=this.dateOnly;
   const day=(time:number)=>new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',...(dateOnlyAxis?{timeZone:'UTC'}:{})}).format(new Date(time));
   const shown=new Set(records.map(e=>e.level));
   const best=records.at(-1)??carry,until=bestUntil(best,whole.records,end,day);
@@ -298,7 +303,7 @@ class ProgressChart extends HTMLElement {
   }
   this.hoverId=undefined;
   if(this.pinnedId&&!records.some(entry=>entry.id===this.pinnedId))this.unpin();
-  state.textContent=!entries.length?'No publication dates are known for these entries. See the table for their bounds.':!records.length&&!carry?'No dated results match the selected evidence levels.':'';
+  state.textContent=!entries.length?'No publication dates are known for these entries. See the table for their bounds.':!records.length&&!carry?'No dated Lean Verified result in this period.':'';
  }
  // The ring color encodes the evidence level; its lightness differs per level too.
  // A halo in the surface color keeps overlapping avatars apart.

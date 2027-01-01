@@ -5,7 +5,7 @@ import data from './other-bounds.json' with {type: 'json'};
 import {rankOtherClaims} from './other-rank.ts';
 import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough, shownLevel, baselineClaim} from './other-table.ts';
 import avatars from './author-avatars.json' with {type: 'json'};
-import {isVisibleAtEvidence} from './evidence.ts';
+import {levelsToShow} from './evidence-filters.ts';
 
 const claim = (handle: string, value: string, date: string, evidence = 'claimed', agent = false) => ({handle, value, display: value, date, evidence, agent});
 const openai = (value: string) => ({value, exactValue: value, bound: value, url: 'https://github.com/openai/math', date: '2026-10-06T14:58:00-07:00'});
@@ -44,20 +44,17 @@ test('on a row with a Classic baseline, the first claim marked agent is the Agen
   assert.deepEqual(otherTableRows(family).filter(r => isTableBreakthrough(family, r.claim)).map(r => r.claim.handle), ['agent']);
 });
 
-// Nil, 2026-11-04: "why does the snaky leaderboard not have evidence level filters?". The filters read the level the table
-// shows; the Agent breakthrough row stays at every selection, and the ranks are those of all rows.
-test('the evidence filters of an Other bounds table hide rows by their shown level, never the Agent breakthrough row', () => {
-  assert.equal(shownLevel({evidence: 'lean-verified'}, false), 'lean-verified');
-  assert.equal(shownLevel({evidence: 'human-verified'}, true), 'human-verified');
-  assert.equal(shownLevel({evidence: 'human-verified'}, false), 'claimed');
-  assert.equal(shownLevel({}, false), 'claimed');
+// Nil, 2026-12-31: without "Show claimed results" a table has only its Lean Verified rows, and the ranks are those of all rows.
+test('a table hides rows by their shown level, also the Agent breakthrough row', () => {
+  assert.equal(shownLevel({evidence: 'lean-verified'}), 'lean-verified');
+  assert.equal(shownLevel({evidence: 'claimed'}), 'claimed');
+  assert.equal(shownLevel({}), 'claimed');
   const family = {baseline: openai('21'), direction: 'lower', claims: [claim('a', '20', '2026-10-07'), claim('b', '19', '2026-10-08', 'lean-verified')]};
   const visible = (levels: string[]) => otherTableRows(family)
-    .filter(({claim: c}) => isVisibleAtEvidence({isBreakthrough: isTableBreakthrough(family, c), evidenceLevel: shownLevel(c, false)}, levels))
+    .filter(({claim: c}) => levels.includes(shownLevel(c)))
     .map(({claim: c, rank}) => c.handle + ':' + rank);
-  assert.deepEqual(visible(['lean-verified', 'human-verified', 'claimed']), ['b:1', 'a:2', 'openai-baseline:3']);
-  assert.deepEqual(visible(['lean-verified']), ['b:1', 'openai-baseline:3']);
-  assert.deepEqual(visible([]), ['openai-baseline:3']);
+  assert.deepEqual(visible(levelsToShow(true)), ['b:1', 'a:2', 'openai-baseline:3']);
+  assert.deepEqual(visible(levelsToShow(false)), ['b:1']);
 });
 
 test('a claim marked baseline stands for the OpenAI baseline row: one row, the Agent breakthrough (van-der-waerden)', () => {

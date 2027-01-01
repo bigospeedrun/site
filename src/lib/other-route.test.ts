@@ -31,8 +31,8 @@ test('the Lean Verified claim of the route leads the closed race and ranks as Le
   const leader = otherBoundLeader(family)!;
   assert.equal(leader.handle, leanRoute(family)!.handle);
   assert.equal(leader.value, '1/2');
-  assert.equal(shownLevel(leader, false), 'lean-verified');
-  assert.equal(evidenceOrder(leader.evidence), 2);
+  assert.equal(shownLevel(leader), 'lean-verified');
+  assert.equal(evidenceOrder(leader.evidence), 1);
   const first = otherTableRows(family)[0];
   assert.equal(first.claim.handle, leader.handle);
   assert.equal(first.rank, 1);
@@ -43,5 +43,5 @@ test('the Lean Verified claim of the route leads the closed race and ranks as Le
 // The landing page states the rule of a closed race in full, and every closed race meets its Lean Verified half.
 test('the Closed races sentence states the full rule and every closed race has a Lean Verified leader', () => {
   assert.equal(closedRaceRule, 'A race is closed when its best bound is the best possible value and that bound is Lean Verified.');
-  for (const family of data.families.filter(isClosedRace)) assert.equal(shownLevel(otherBoundLeader(family)!, false), 'lean-verified', family.slug);
+  for (const family of data.families.filter(isClosedRace)) assert.equal(shownLevel(otherBoundLeader(family)!), 'lean-verified', family.slug);
 });

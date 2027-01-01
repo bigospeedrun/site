@@ -29,7 +29,7 @@ test('sparse squares ranks by the growth key, which the ranking reads from each 
 });
 
 test('sparse squares has no chart, labels only the first AI-assisted record, and has only Claimed rows', () => {
-  assert.equal(otherChart(race, () => false), undefined);
+  assert.equal(otherChart(race), undefined);
   // Lead, 2026-12-18: the label goes to Korsky's 2/3 (the first AI-assisted row that beats the record), not to his tie row.
   assert.deepEqual(race.claims.filter(c => isTableBreakthrough(race, c)).map(c => [c.handle, c.value]), [['samuel-korsky', '2/3']]);
   assert.ok(isAssistedTableBreakthrough(race, race.claims.find(c => c.value === '2/3')!));

@@ -2,10 +2,11 @@
 import type {RecordEntry} from '../lib/types';
 import EvidenceBoard from './EvidenceBoard.astro';
 import TrackTable from './TrackTable.astro';
+import {hasClaimedToggle} from '../lib/evidence';
 interface Props {records:RecordEntry[];direction:string;kappa:boolean;}
 const {records,direction,kappa}=Astro.props;
 ---
-<EvidenceBoard><TrackTable records={records} direction={direction} label="Results" kappa={kappa}/></EvidenceBoard>
+<EvidenceBoard toggle={hasClaimedToggle(records.map(r=>r.evidenceLevel))}><TrackTable records={records} direction={direction} label="Results" kappa={kappa}/></EvidenceBoard>
 <style>
 .info-link{display:inline-flex;width:1.3rem;height:1.3rem;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;font:italic 1rem Georgia,serif;text-decoration:none}
 </style>

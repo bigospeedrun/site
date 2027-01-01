@@ -29,7 +29,7 @@ export function pageMarkdown(html: string): string {
     if (node.type !== 1 && node.type !== 0) return '';
     if (node.type === 0) return children(node).map(render).join('');
     const {name, attributes: a} = node;
-    if (['script','style','svg','button','input','select','fieldset'].includes(name) || a['aria-hidden'] === 'true') return '';
+    if (['script','style','svg','button','input','select','fieldset','claimed-toggle'].includes(name) || a['aria-hidden'] === 'true') return '';
     if ((a.class ?? '').split(' ').includes('katex')) {
       const annotation = find(node, n => n.name === 'annotation' && n.attributes.encoding === 'application/x-tex');
       return annotation ? `$${plain(annotation)}$` : '';

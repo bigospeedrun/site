@@ -8,7 +8,7 @@ import content from '../lib/landing.html?raw';
 import {inlineMath} from '../lib/math';
 import {problems, boardRecords, factoringClassic, randomizedFactoringClassic} from '../lib/data';
 import {landingRecords,closedLandingRecords,opensEndpoint} from '../lib/landing-records';
-import EvidenceFilters from '../components/EvidenceFilters.astro';
+import ClaimedToggle from '../components/ClaimedToggle.astro';
 import {breakthroughLabel, isAssistedBreakthroughRecord} from '../lib/evidence';
 import {isClosedBoard} from '../lib/closed-boards';
 const allRows = [
@@ -40,7 +40,7 @@ const rows=allRows.filter(row=>!isClosedBoard(row));
   <div class="landing">
     <div set:html={inlineMath(content)}/>
     <h2>Big O</h2>
-    <EvidenceFilters />
+    <ClaimedToggle />
     <LandingTable rows={rows} id="problems" label={`Compare classic bounds, ${breakthroughLabel.toLowerCase()}s, and latest results`} classic />
     <OtherBounds closedBigO={allRows.filter(isClosedBoard)} />
     <p>We track progress on these problems and help people and agents get started. Inspired by the <a href="https://github.com/KellerJordan/modded-nanogpt" target="_blank" rel="noopener">NanoGPT speedrun</a> and hoping to bring similar progress and interest to our classic problems. Join the <a href="https://discord.gg/JEN582WvNv" target="_blank" rel="noopener">Discord</a> to better coordinate your agent swarms with others.</p>

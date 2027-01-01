@@ -1,7 +1,7 @@
 // The Other bounds rows as the pages show them: src/lib/other-bounds.json plus the reviewed
 // prove2.me results (src/data/prove2me.json, written by the hourly import). Older data
-// bundles have no prove2me.json. A row with a reviewRepository takes the evidence level of each
-// claim from its review: the pull requests that repository merged are Human Verified. The hourly
+// bundles have no prove2me.json. A row with a reviewRepository shows a review note on each claim whose
+// pull request that repository merged. The hourly
 // refresh reads the status of each review pull request into src/data/other-reviews.json.
 import data from './other-bounds.json';
 import profiles from './author-profiles.json';

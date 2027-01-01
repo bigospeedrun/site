@@ -1,6 +1,5 @@
 // Of equal bounds the higher evidence level leads (Nil, 2026-11-04). A row that takes the lead with the bound of the old
-// leader is no new record (Reviewer and Lead, 2026-11-04): a Lean Verified row posts once as "Record verified", a Human
-// Verified row posts nothing. The same on a Big O board, an Other bounds board and the directed-sssp frontier.
+// leader is no new record (Reviewer and Lead, 2026-11-04): a Lean Verified row posts once as "Record verified". The same on a Big O board, an Other bounds board and the directed-sssp frontier.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {baseline,plan,feedBoard,otherFeedBoard} from './records-feed.ts';
@@ -20,7 +19,6 @@ const headlines=(before:FeedSnapshot,after:FeedSnapshot)=>plan(baseline(before),
 test('Big O: a tie with the leader at a higher level takes the lead but is no new record',()=>{
  const start=[rec('claimA','2','claimed','2026-10-01',1)];
  assert.deepEqual(headlines(bigO(start),bigO([...start,rec('leanB','2','lean-verified','2026-11-01',2)])),['**Record verified**']);
- assert.deepEqual(headlines(bigO(start),bigO([...start,rec('humanB','2','human-verified','2026-11-01',2)])),[]);
  assert.deepEqual(headlines(bigO(start),bigO([...start,rec('leanB','19/10','lean-verified','2026-11-01',2)])),['**New record**']);
 });
 
@@ -29,7 +27,6 @@ test('Other bounds: a tie with the leader at a higher level takes the lead but i
  const lean=other([...start,claim('h2','19','lean-verified','2026-11-01')]);
  assert.equal(lean.boards[0].leader,'h2:19');
  assert.deepEqual(headlines(other(start),lean),['**Record verified**']);
- assert.deepEqual(headlines(other(start),other([...start,claim('h2','19','human-verified','2026-11-01')])),[]);
  assert.deepEqual(headlines(other(start),other([...start,claim('h2','18','lean-verified','2026-11-01')],'h2')),['**New record**']);
 });
 
@@ -38,6 +35,5 @@ test('directed-sssp: a tie with a frontier row at a higher level joins the front
  const lean=sssp([...start,rec('leanB','n ; n log^1/2','lean-verified','2026-11-01',2)]);
  assert.deepEqual(lean.boards[0].frontier,['seed','leanB']);
  assert.deepEqual(headlines(sssp(start),lean),['**Record verified**']);
- assert.deepEqual(headlines(sssp(start),sssp([...start,rec('humanB','n ; n log^1/2','human-verified','2026-11-01',2)])),[]);
  assert.deepEqual(headlines(sssp(start),sssp([...start,rec('leanB','n ; n log^1/3','lean-verified','2026-11-01',2)])),['**New record**']);
 });

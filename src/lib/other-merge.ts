@@ -4,7 +4,7 @@
 // for them. Each is a Lean Verified claim that links its prove2.me theorem page. The leader
 // of a row is the newest claim of its best handle, so a prove2.me claim that beats the
 // current leader by more than the display precision becomes the best handle.
-import {classifyOtherEvidence, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
+import {type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
 import {attainedOrder, compareDegree, compareExactValues, exactNumber, otherClaimNumber, parseDegreeClaim, parseExact, type Exact} from './other-rank.ts';
 import {receiptPageUrl} from './receipt.ts';
 export const OTHER_EPSILON = 0.00001;
@@ -147,10 +147,10 @@ function mergeImported<D extends {families: Family[]}>(data: D, state: {boards?:
   return {...data, families};
 }
 
-// A row with a reviewRepository takes each claim's evidence level from its review: a claim whose pull
-// request that repository merged is Human Verified (see classifyOtherEvidence). The hourly refresh
+// A claim of a row with a reviewRepository has the note "reviewed by" when that repository merged its pull request
+// (evidence.ts otherReview). The hourly refresh
 // (data/other_reviews.py) reads the status of each review pull request that is not merged yet into
-// data/other-reviews.json; that status replaces the one in other-bounds.json, so a merge flips the claim
+// data/other-reviews.json; that status replaces the one in other-bounds.json, so a merge shows the note
 // without an edit. A pull request that the rows file already lists as merged stays merged.
 type Reviewed = {slug?: string; reviewRepository?: OtherReviewRepository; claims: {evidence: string; review?: OtherClaimReview}[]};
 export type ReviewState = {rows?: Record<string, Record<string, {status?: string}>>};
@@ -159,7 +159,7 @@ export function applyReviews<D extends {families: Reviewed[]}>(data: D, state?: 
     claims: family.claims.map(claim => {
       const seen = family.slug && claim.review ? state?.rows?.[family.slug]?.[String(claim.review.pr)]?.status : undefined;
       const review = claim.review && seen && claim.review.status !== 'merged' ? {...claim.review, status: seen} : claim.review;
-      return {...claim, ...(review ? {review} : {}), evidence: classifyOtherEvidence(family.reviewRepository, {...claim, review})};
+      return {...claim, ...(review ? {review} : {})};
     })}));
   return {...data, families} as D;
 }

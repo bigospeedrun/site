@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import data from './other-bounds.json' with {type: 'json'};
 import {applyReviews} from './other-merge.ts';
 import {leanRoute, routeEvidenceUrl, MIN_REBUILDS} from './other-route.ts';
-import {classifyOtherEvidence, otherReviewPrUrl, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
+import {evidenceLevels, otherReview, otherReviewPrUrl, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
 
 // Other bounds pages render these texts with inlineMath through set:html.
 // inlineMath escapes only the math, so plain text must not hold HTML.
@@ -42,15 +42,14 @@ test('notes, proof scopes and Lean notes hold no raw LaTeX command outside math'
   }
 });
 
-// A row's review repository decides Human Verified: the data holds the pull request and its status,
-// and the stored evidence level must be what classifyOtherEvidence derives from it.
+// A row's review repository decides the review note: the data holds the pull request and its status. The note is no level.
 const reviewed = data.families as {slug: string; reviewRepository?: OtherReviewRepository;
   claims: {handle: string; evidence: string; dateSource: string; review?: OtherClaimReview}[]}[];
-test('only a row with a review repository has reviews; the stored evidence matches the review', () => {
+test('only a row with a review repository has reviews, and every stored level is one of the two levels', () => {
   for (const row of reviewed) {
     for (const c of row.claims) {
       const where = `${row.slug} ${c.handle}`;
-      assert.equal(c.evidence, classifyOtherEvidence(row.reviewRepository, c), `${where}: evidence is not the derived level`);
+      assert.ok(evidenceLevels.some(l => l.id === c.evidence), `${where}: evidence is not a level`);
       if (!c.review) continue;
       assert.ok(row.reviewRepository, `${where}: review without a review repository`);
       assert.ok(Number.isInteger(c.review.pr) && c.review.pr > 0, `${where}: review pull request number`);
@@ -61,35 +60,37 @@ test('only a row with a review repository has reviews; the stored evidence match
     }
   }
 });
-test('the quasi-Riemann row reviews through GTimG/QuasiRiemannTracker: merged pull requests are Human Verified, the open one is Claimed', () => {
+test('the quasi-Riemann row reviews through GTimG/QuasiRiemannTracker: merged pull requests have the note, the open one has none, and all are Claimed', () => {
   const row = reviewed.find(r => r.slug === 'quasi-riemann')!;
   assert.equal(row.reviewRepository?.name, 'GTimG/QuasiRiemannTracker');
   assert.equal(reviewed.filter(r => r.reviewRepository).length, 1);
   const by = (pr: number) => row.claims.find(c => c.review?.pr === pr)!;
-  for (const pr of [62, 63, 66]) { assert.equal(by(pr).review!.status, 'merged', `#${pr}`); assert.equal(by(pr).evidence, 'human-verified', `#${pr}`); }
-  assert.equal(by(67).review!.status, 'open'); assert.equal(by(67).evidence, 'claimed');
+  for (const pr of [62, 63, 66]) { assert.equal(by(pr).review!.status, 'merged', `#${pr}`); assert.equal(by(pr).evidence, 'claimed', `#${pr}`); assert.equal(otherReview(row.reviewRepository, by(pr))?.url, row.reviewRepository!.url + '/pull/' + pr); }
+  assert.equal(by(67).review!.status, 'open'); assert.equal(by(67).evidence, 'claimed'); assert.equal(otherReview(row.reviewRepository, by(67)), undefined);
   // A claim from a repository outside the tracker has no review.
   assert.equal(row.claims.find(c => c.handle === 'aster2024')!.review, undefined);
   assert.equal(row.claims.find(c => c.handle === 'aster2024')!.evidence, 'claimed');
 });
-test('applyReviews derives the level from the review and leaves other rows as they are', () => {
+test('applyReviews changes the review status only, never a level', () => {
   const repo = {name: 'o/r', url: 'https://github.com/o/r'};
-  const out = applyReviews({families: [
-    {reviewRepository: repo, claims: [{evidence: 'claimed', review: {pr: 1, status: 'merged' as const}}, {evidence: 'claimed', review: {pr: 2, status: 'open' as const}}, {evidence: 'lean-verified'}]},
-    {claims: [{evidence: 'claimed', review: {pr: 3, status: 'merged' as const}}]}]});
-  assert.deepEqual(out.families.map(f => f.claims.map(c => c.evidence)), [['human-verified', 'claimed', 'lean-verified'], ['claimed']]);
+  const rows = {families: [
+    {slug: 'row', reviewRepository: repo, claims: [{evidence: 'claimed', review: {pr: 1, status: 'merged'}}, {evidence: 'claimed', review: {pr: 2, status: 'open'}}, {evidence: 'lean-verified'}]},
+    {slug: 'other', claims: [{evidence: 'claimed', review: {pr: 3, status: 'merged'}}]}]};
+  const out = applyReviews(rows, {rows: {row: {'2': {status: 'merged'}}}});
+  assert.deepEqual(out.families.map(f => f.claims.map(c => c.evidence)), [['claimed', 'claimed', 'lean-verified'], ['claimed']]);
+  assert.deepEqual(out.families.map(f => f.claims.map(c => Boolean(otherReview(f.reviewRepository, c)))), [[true, true, false], [false]]);
 });
 
 test('a status read from GitHub replaces the stored status of a pull request that is not merged yet', () => {
   const repo = {name: 'o/r', url: 'https://github.com/o/r'};
   const rows = {families: [{slug: 'row', reviewRepository: repo, claims: [
     {evidence: 'claimed', review: {pr: 1, status: 'open'}}, {evidence: 'claimed', review: {pr: 2, status: 'open'}},
-    {evidence: 'human-verified', review: {pr: 3, status: 'merged'}}, {evidence: 'claimed'}]}]};
-  const levels = (state: Parameters<typeof applyReviews>[1]) => applyReviews(rows, state).families[0].claims.map(c => c.evidence);
-  assert.deepEqual(levels(undefined), ['claimed', 'claimed', 'human-verified', 'claimed']);
-  assert.deepEqual(levels({rows: {row: {'1': {status: 'merged'}}}}), ['human-verified', 'claimed', 'human-verified', 'claimed']);
-  // A closed pull request stays Claimed; a merged one is final even if a stale read says open; other rows are not touched.
-  assert.deepEqual(levels({rows: {row: {'2': {status: 'closed'}, '3': {status: 'open'}}, other: {'1': {status: 'merged'}}}}), ['claimed', 'claimed', 'human-verified', 'claimed']);
+    {evidence: 'claimed', review: {pr: 3, status: 'merged'}}, {evidence: 'claimed'}]}]};
+  const notes = (state: Parameters<typeof applyReviews>[1]) => applyReviews(rows, state).families[0].claims.map(c => Boolean(otherReview(repo, c)));
+  assert.deepEqual(notes(undefined), [false, false, true, false]);
+  assert.deepEqual(notes({rows: {row: {'1': {status: 'merged'}}}}), [true, false, true, false]);
+  // A closed pull request gets no note; a merged one is final even if a stale read says open; other rows are not touched.
+  assert.deepEqual(notes({rows: {row: {'2': {status: 'closed'}, '3': {status: 'open'}}, other: {'1': {status: 'merged'}}}}), [false, false, true, false]);
   assert.equal(applyReviews(rows, {rows: {row: {'1': {status: 'merged'}}}}).families[0].claims[0].review!.status, 'merged');
 });
 test('the claims in other-bounds.json hold no status text that a merge would make stale', () => {

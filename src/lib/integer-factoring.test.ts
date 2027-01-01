@@ -37,7 +37,7 @@ test('a negative score ranks below zero, and zero below a positive alpha',()=>{
 test('the chart fits the classic bound -1/5 and the claim at 0 on a linear scale',()=>{
  const entry=(id:string,score:string,time:number):ChartEntry=>({id,score,repoId:0,level:'claimed',time,date:new Date(time).toISOString(),author:'A',boundHtml:'',url:'#',isBreakthrough:id==='claim'});
  const entries=[entry('claim','0',Date.parse('2026-10-28T02:58:40Z'))];
- const levels=new Set(['claimed','human-verified','lean-verified']);
+ const levels=new Set(['claimed','lean-verified']);
  assert.deepEqual(chartRecords(entries,levels,true).map(e=>e.id),['claim']);
  const scale=chartWindowScale(chartWindow(entries,levels,true),-1/2,false,-1/5);
  assert.equal(scale.log,false);
@@ -132,7 +132,7 @@ test('the chart puts the three bands on one ordered axis, with ticks named by ba
  assert.deepEqual([-0.5,0,1/3,1.25,2].map(bandLabel),['N^{1/2}','N^{o(1)}','\\alpha=1/2','\\theta=3/4','\\theta=0']);
  const entry=(id:string,score:string,time:number):ChartEntry=>({id,score,repoId:0,level:'claimed',time,date:new Date(time).toISOString(),author:'A',boundHtml:'',url:'#'});
  const entries=[entry('alpha','1/2',Date.parse('2026-11-01T00:00:00Z')),entry('theta','401/4',Date.parse('2026-11-20T00:00:00Z')),entry('theta2','301/3',Date.parse('2026-11-25T00:00:00Z'))];
- const levels=new Set(['claimed','human-verified','lean-verified']);
+ const levels=new Set(['claimed','lean-verified']);
  const scale=chartWindowScale(chartWindow(entries,levels,true),-1/2,false,-1/5,false,'bands');
  assert.equal(scale.log,false);
  // The classic bound is on the board, so the trial-division limit N^{1/2} stays outside the axis (as on the other boards).

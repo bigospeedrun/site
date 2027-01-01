@@ -1,10 +1,11 @@
-"""What CrocSwap main says about its pull requests, for Human Verified (Lead ruling b3, 2026-10-30).
+"""What CrocSwap main says about its pull requests, for the note "reviewed by CrocSwap" on a
+Claimed row (Lead ruling b3, 2026-10-30; until 2026-12-31 it was the level Human Verified).
 
-A merged CrocSwap PR row is Claimed when CrocSwap's own ledger says partially_reviewed (archival intake: CONTRIBUTING.md
-since 43f5722f, 2026-10-16T13:32:45Z) and main does not certify its kappa. It is Human Verified when main certifies its
+A merged CrocSwap PR row has no note when CrocSwap's own ledger says partially_reviewed (archival intake: CONTRIBUTING.md
+since 43f5722f, 2026-10-16T13:32:45Z) and main does not certify its kappa. It has the note when main certifies its
 kappa (a revision of certificates/selected-result.json whose kappa equals the row kappa and whose source_prs names the PR,
 or a certificates/checkpoints/frontier<PR>.json with the row kappa), or the ledger says incorporated, or it merged before
-the policy commit and the ledger has no entry. A merge after it with no entry is Claimed. The rule itself is in
+the policy commit and the ledger has no entry. A merge after it with no entry has none. The rule itself is in
 src/lib/crocswap-cert.ts. This file keeps what it needs, so that a refresh reads only what is new:
   selected_revisions: every revision of selected-result.json, oldest first (commit, committed_at, kappa as a reduced
     fraction, source_prs as the file lists them);
@@ -14,7 +15,7 @@ src/lib/crocswap-cert.ts. This file keeps what it needs, so that a refresh reads
     docs/research/pr-intake-decisions.json, the newer ones; the second wins), as {disposition: [PR numbers]} with the blob
     sha that was read; a file is read again only when its blob sha changes;
   read_error: set while the last read failed (since, message), so that a failure shows in the committed file.
-The site reads the file (src/lib/crocswap-cert.ts); the time of the earliest certifying commit is the time of Human Verified."""
+The site reads the file (src/lib/crocswap-cert.ts); the time of the earliest certifying commit is the time of the review."""
 import json, re
 from fractions import Fraction
 

@@ -24,7 +24,7 @@ test('a PR that a revision lists with another kappa, or that no revision lists, 
  assert.equal(crocswapCertification(certs,99,'1/200'),undefined);
  assert.equal(crocswapCertification(noCertifications,10,'3/1000'),undefined);
 });
-test('the earliest certifying commit gives the time of Human Verified',()=>{
+test('the earliest certifying commit gives the time of the review',()=>{
  // Revisions a2 and a3 both certify #11 at 1/200: the first one counts.
  assert.equal(crocswapCertification(certs,11,'1/200')?.commit,'a2');
  // #12 is certified by a2 (2026-10-13T05:57Z) and by its frontier file (18:00Z): the earlier one counts.

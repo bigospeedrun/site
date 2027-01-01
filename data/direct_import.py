@@ -918,7 +918,7 @@ def current_record_gate(problem, data_bytes, site_commit, checked_at, exclude_is
     if problem == 'directed-sssp':
         return sssp_record_gate(data, data_bytes, site_commit, checked_at, exclude_issue_url)
     # Nil ruling 2026-10-20 (verifier 7f4f6bd): the gate is the best Lean Verified row; a Claimed
-    # or Human Verified row never blocks a proof run. With no Lean Verified row, every bound in the
+    # row never blocks a proof run. With no Lean Verified row, every bound in the
     # profile range runs (Nil ruling 2026-11-02, verifier 1b1af26): the gate is the end of the range.
     third = {'dft': dft_key, MATRIX: overhead_key}.get(problem, lambda record: (0, 0))
     candidates = []

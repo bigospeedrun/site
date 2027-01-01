@@ -30,11 +30,11 @@ An entry with action "link" adds a prove2.me link to an existing board row
 reviewer records the evidence in "same_proof" (the prove2.me entry names the
 row's source, or the proof content matches). An entry with action "row" adds a
 row when the result was the best on the board at its solved time, or when it beats the baseline and every
-Lean Verified row of the board at its solved time (a better Claimed or Human Verified row does not block it). A board row
+Lean Verified row of the board at its solved time (a better Claimed row does not block it). A board row
 with the same value but another proof must be listed in "same_value_rows".
 An Other bounds row takes its direction (higher or lower is better) from its family. A new claim with the
 same bound as a claim already on the row (as the page ranks them) holds the board, unless the
-reviewer lists that claim in "same_value_claims": a port of a Human Verified result would else outrank
+reviewer lists that claim in "same_value_claims": a port of a Claimed result would else outrank
 the original, because the Lean Verified row ranks first on an equal bound.
 A proved entry that the trust file does not list holds the board, unless it was proved after
 the newest export snapshot (MANIFEST.json generated_at): its goal cannot be in the export yet, so

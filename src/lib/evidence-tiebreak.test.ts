@@ -1,5 +1,5 @@
-// Nil, 2026-11-04: of two rows with an equal bound, the row with the higher evidence level ranks first (Lean Verified,
-// then Human Verified, then Claimed); inside one level the earlier row ranks first. The same rule holds in every place
+// Nil, 2026-11-04: of two rows with an equal bound, the Lean Verified row ranks before the Claimed
+// row; inside one level the earlier row ranks first. The same rule holds in every place
 // that takes a rank or a leader: the tables, the chart line, the landing page, chat-knowledge, the records feed and the
 // directed-sssp frontier.
 import {test} from 'node:test';
@@ -15,17 +15,16 @@ import {ssspFrontier} from './sssp-board.ts';
 
 const row = (id: string, score: string, date: string, evidenceLevel: string) => ({id, score, date, repoId: 0, evidenceLevel, authors: [{name: id}]});
 
-test('the evidence order: Lean Verified, then Human Verified, then Claimed; an unknown level is Claimed', () => {
-  assert.ok(evidenceOrder('lean-verified') > evidenceOrder('human-verified'));
-  assert.ok(evidenceOrder('human-verified') > evidenceOrder('claimed'));
+test('the evidence order: Lean Verified, then Claimed; an unknown level is Claimed', () => {
+  assert.ok(evidenceOrder('lean-verified') > evidenceOrder('claimed'));
   assert.equal(evidenceOrder(undefined), evidenceOrder('claimed'));
 });
 
 test('Big O table: of equal bounds the higher level ranks first, then the earlier row; ties keep the = marker', () => {
-  const rows = [row('claimed', '1/2', '2026-10-01', 'claimed'), row('human', '1/2', '2026-10-02', 'human-verified'), row('lean', '1/2', '2026-10-03', 'lean-verified'),
+  const rows = [row('claimed', '1/2', '2026-10-01', 'claimed'), row('claimed-later', '1/2', '2026-10-02', 'claimed'), row('lean', '1/2', '2026-10-03', 'lean-verified'),
     row('lean-later', '1/2', '2026-10-04', 'lean-verified'), row('better', '1/3', '2026-10-05', 'claimed')];
   assert.deepEqual(ranked(rows, 'lower-is-better').map(r => [r.record.id, r.rank, r.tie]),
-    [['better', 1, false], ['lean', 2, false], ['lean-later', 2, true], ['human', 2, true], ['claimed', 2, true]]);
+    [['better', 1, false], ['lean', 2, false], ['lean-later', 2, true], ['claimed', 2, true], ['claimed-later', 2, true]]);
   // A better bound still ranks first, whatever its level.
   assert.equal(ranked(rows, 'higher-is-better')[0].record.id, 'lean');
 });

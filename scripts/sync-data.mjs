@@ -15,7 +15,7 @@ const pending=new Map();
 // prove2me.json holds reviewed prove2.me links (data/prove2me_import.py) and other-reviews.json the status of the
 // review pull requests of Other bounds rows (data/other_reviews.py); older bundles have neither. direct-other.json holds the
 // Lean Verified direct submissions of Other bounds rows (data/direct_refresh.py); bundles before 2026-10-23 have none.
-// crocswap-certifications.json holds what CrocSwap main certifies (data/crocswap_cert.py; Human Verified on a CrocSwap PR row); bundles before 2026-10-30 have none.
+// crocswap-certifications.json holds what CrocSwap main certifies (data/crocswap_cert.py; the review note on a CrocSwap PR row); bundles before 2026-10-30 have none.
 // method-notes.json holds the reviewed note on how a record is proved, by board and row id; bundles before 2026-10-23 have none.
 // maintainer-other.json holds the maintainer reruns of Other bounds claims (data/maintainer_import.py); bundles before 2026-11-05 have none.
 // moved-repos.json names the new repository of a source repository that its owner merged into another one; bundles before 2026-12-27 have none.

@@ -1,19 +1,22 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {classifyEvidence,classifyOtherEvidence,otherReviewPrUrl,evidenceLevels,isBoardEntry,isBreakthroughRecord,isVisibleAtEvidence,breakthroughLabel,breakthroughLabelOf,breakthroughDefinitionOf,isAssistedBreakthroughRecord,assistedBreakthroughLabel} from './evidence.ts';
+import {classifyEvidence,crocswapReview,otherReview,otherReviewPrUrl,evidenceLevels,isBoardEntry,isBreakthroughRecord,hasClaimedToggle,breakthroughLabel,breakthroughLabelOf,breakthroughDefinitionOf,isAssistedBreakthroughRecord,assistedBreakthroughLabel} from './evidence.ts';
 import {logExponent} from './ranking.ts';
-test('review levels follow the named repository and proof gates',()=>{
- const base={slug:'integer-multiplication',repo:'CrocSwap/integer-mult-bounds',proofPassed:false};
+test('there are two levels, and only a checked proof gives Lean Verified (Nil, 2026-12-31)',()=>{
+ assert.deepEqual(evidenceLevels.map(l=>l.id),['claimed','lean-verified']);
+ assert.equal(classifyEvidence({proofPassed:true}),'lean-verified');
+ assert.equal(classifyEvidence({proofPassed:false}),'claimed');
+});
+test('the note "reviewed by CrocSwap" follows CrocSwap\'s own record and links the review',()=>{
+ const pr='https://github.com/CrocSwap/integer-mult-bounds/pull/42',base={slug:'integer-multiplication',repo:'CrocSwap/integer-mult-bounds',submissionUrl:pr,source:'https://example.org/source'};
  // Lead ruling b3, 2026-10-30: a merge alone is not review (crocswapVerification decides certified).
- assert.equal(classifyEvidence({...base,certified:true}),'human-verified');
- assert.equal(classifyEvidence({...base,certified:false}),'claimed');
- assert.equal(classifyEvidence({...base}),'claimed');
- assert.equal(classifyEvidence({...base,upstreamSelected:true}),'human-verified');
- assert.equal(classifyEvidence({...base,repo:'Swapnil-jain/integer-mult-kappa',certified:true}),'claimed');
- assert.equal(classifyEvidence({...base,slug:'exact-dft',certified:true}),'claimed');
- assert.equal(classifyEvidence({...base,certified:true,proofPassed:true}),'lean-verified');
- assert.equal(classifyEvidence({...base,proofPassed:true}),'lean-verified');
- assert.equal(evidenceLevels.length,3);
+ assert.deepEqual(crocswapReview({...base,certified:true}),{name:'CrocSwap',url:pr});
+ assert.equal(crocswapReview({...base,certified:false}),undefined);
+ assert.equal(crocswapReview(base),undefined);
+ // A selected README entry has no pull request: the note links its pinned source.
+ assert.deepEqual(crocswapReview({...base,upstreamSelected:true,submissionUrl:undefined}),{name:'CrocSwap',url:'https://example.org/source'});
+ assert.equal(crocswapReview({...base,repo:'Swapnil-jain/integer-mult-kappa',certified:true}),undefined);
+ assert.equal(crocswapReview({...base,slug:'exact-dft',certified:true}),undefined);
 });
 test('displayed logarithmic exponents preserve small savings and round conservatively',()=>{
  assert.equal(logExponent('6685733/10000000000'),'0.9993314267');
@@ -24,7 +27,6 @@ test('displayed logarithmic exponents preserve small savings and round conservat
 test('open review submissions join the board as Claimed; rejected results and reproductions stay off',()=>{
  const r={repo:'CrocSwap/integer-mult-bounds',upstreamStatus:'open'};
  assert.equal(isBoardEntry('integer-multiplication',r),true);
- assert.equal(classifyEvidence({...r,slug:'integer-multiplication',proofPassed:false}),'claimed');
  assert.equal(isBoardEntry('integer-multiplication',{...r,reproductionOf:'prior-result'}),false);
  assert.equal(isBoardEntry('integer-multiplication',{...r,upstreamStatus:'closed-unmerged'}),false);
  assert.equal(isBoardEntry('integer-multiplication',{...r,upstreamStatus:'merged'}),true);
@@ -62,24 +64,23 @@ test('scientific savings round down, preserve tiny improvements, and separate cl
  assert.equal(isBoardEntry('exact-dft',{id:'classical-baseline',repo:'',upstreamStatus:'not-applicable'}),false);
 });
 
-test('every board keeps only its agent breakthrough when all evidence checkboxes are off',()=>{
+test('the checkbox "Show claimed results" is there only when a race has both levels',()=>{
  assert.equal(breakthroughLabel,'Agent breakthrough');
- for(const [slug,id] of [['integer-multiplication','openai-original-109'],['exact-dft','exact-dft-2026'],['3sum','anthropic-2026'],['apsp','anthropic-2026'],['subset-sum','subset-sum-2026']]) {
-  const records=[{id,evidenceLevel:'claimed',isBreakthrough:isBreakthroughRecord(slug,id)},{id:'later',evidenceLevel:'lean-verified',isBreakthrough:isBreakthroughRecord(slug,'later')}];
-  assert.deepEqual(records.filter(r=>isVisibleAtEvidence(r,[])).map(r=>r.id),[id]);
- }
+ for(const [slug,id] of [['integer-multiplication','openai-original-109'],['exact-dft','exact-dft-2026'],['3sum','anthropic-2026'],['apsp','anthropic-2026'],['subset-sum','subset-sum-2026']])assert.equal(isBreakthroughRecord(slug,id),true);
+ assert.equal(hasClaimedToggle(['claimed','lean-verified','claimed']),true);
+ assert.equal(hasClaimedToggle(['claimed','claimed']),false);
+ assert.equal(hasClaimedToggle(['lean-verified']),false);
+ assert.equal(hasClaimedToggle([]),false);
 });
 
-test('an Other bounds claim is Human Verified only when its row names a review repository and that repository merged the pull request',()=>{
+test('an Other bounds claim has a review note only when its row names a review repository and that repository merged the pull request',()=>{
  const repo={name:'GTimG/QuasiRiemannTracker',url:'https://github.com/GTimG/QuasiRiemannTracker'};
- const claim=(status:string,evidence='claimed')=>({evidence,review:{pr:63,status}});
- assert.equal(classifyOtherEvidence(repo,claim('merged')),'human-verified');
- assert.equal(classifyOtherEvidence(repo,claim('open')),'claimed');
- assert.equal(classifyOtherEvidence(repo,claim('closed')),'claimed');
- assert.equal(classifyOtherEvidence(repo,{evidence:'claimed'}),'claimed');
- assert.equal(classifyOtherEvidence(undefined,claim('merged')),'claimed');
- assert.equal(classifyOtherEvidence(repo,claim('merged','lean-verified')),'lean-verified');
- assert.equal(classifyOtherEvidence(undefined,{evidence:'lean-verified'}),'lean-verified');
+ const claim=(status:string)=>({review:{pr:63,status}});
+ assert.deepEqual(otherReview(repo,claim('merged')),{name:'QuasiRiemannTracker',url:'https://github.com/GTimG/QuasiRiemannTracker/pull/63'});
+ assert.equal(otherReview(repo,claim('open')),undefined);
+ assert.equal(otherReview(repo,claim('closed')),undefined);
+ assert.equal(otherReview(repo,{}),undefined);
+ assert.equal(otherReview(undefined,claim('merged')),undefined);
  assert.equal(otherReviewPrUrl(repo,{pr:63,status:'merged'}),'https://github.com/GTimG/QuasiRiemannTracker/pull/63');
 });
 

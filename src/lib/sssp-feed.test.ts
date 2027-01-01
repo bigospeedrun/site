@@ -18,7 +18,7 @@ const lines: ChartLine[] = board.chart.lines;
 const problem = {slug: 'directed-sssp', direction: 'lower-is-better' as const, chartLines: lines};
 const row = (id: string, score: string, evidenceLevel = 'claimed', date = '2026-11-04') =>
  ({id, score, evidenceLevel, date, repoId: 1, authors: [{name: id}], scoreRelation: 'attained', isBreakthrough: id === 'directed-sssp-2026'}) as unknown as RecordEntry;
-const START = [row('classical-baseline', 'm + n log', 'human-verified', '1987-01-01'), row('duan-et-al-stoc-2025', 'm log^2/3 + n', 'claimed', '2025-04-23'),
+const START = [row('classical-baseline', 'm + n log', 'claimed', '1987-01-01'), row('duan-et-al-stoc-2025', 'm log^2/3 + n', 'claimed', '2025-04-23'),
  row('directed-sssp-2026', 'n log^3/4 ; n log^11/12', 'lean-verified', '2026-09-21')];
 const snap = (records: RecordEntry[]): FeedSnapshot => ({schema_version: 1, boards: [feedBoard(problem, records, 'Directed Shortest Paths')]});
 const empty: FeedState = {schema_version: 1, snapshot: {schema_version: 1, boards: []}, reserved: []};
@@ -91,7 +91,7 @@ test('a record row is faster than every row at its density, the function rows to
  assert.deepEqual(ids([...START, icalp, row('b', 'n ; n log^1/2 loglog^1/3')]), ['directed-sssp-2026', 'b']);
  // The classic counts also when the rows leave it out (the feed's boardRecords do): #147 ties it at m <= n^2.
  assert.deepEqual(ids([START[1], START[2], row('147', 'n^2 ; n^2', 'lean-verified')]), ['directed-sssp-2026']);
- // A Claimed or Human Verified function row counts as much as a Lean Verified one.
+ // A Claimed function row counts as much as a Lean Verified one.
  assert.deepEqual(ids([row('classical-baseline', 'm + n log', 'claimed'), row('c', 'n log^1/2 ; n log^3/4')]), ['c']);
 });
 

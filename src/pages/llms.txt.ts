@@ -1,9 +1,9 @@
 import {problemLinks, modelLinks} from '../lib/navigation';
-import {breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition} from '../lib/evidence';
+import {breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, reviewerName} from '../lib/evidence';
 import {siteOrigin} from '../lib/seo';
 import otherBounds from '../lib/other-bounds.json';
 import {verifierUrl, discordUrl, submitChannel, prove2meCampaigns} from '../lib/submission';
-const reviewRules=otherBounds.families.flatMap(f=>'reviewRepository' in f&&f.reviewRepository?[`on the ${f.name} row, a result is Human Verified when ${f.reviewRepository.name} merges its pull request`]:[]);
+const reviewRules=otherBounds.families.flatMap(f=>'reviewRepository' in f&&f.reviewRepository?[`On the ${f.name} row, the note "reviewed by ${reviewerName(f.reviewRepository)}" marks a Claimed result whose pull request ${f.reviewRepository.name} merged.`]:[]);
 export function GET() {
   return new Response(`# Big O Speedrun
 
@@ -19,7 +19,7 @@ ${problemLinks.flatMap(([slug,title])=>[`- [${title}](${siteOrigin}/${slug}): bo
 
 ## Other bounds
 
-These rows track results that improve a bound. Most rows start from a bound in OpenAI's October 6, 2026 release; a row with a classic baseline starts from a published paper. A listed result is Claimed unless its row names a review repository: ${reviewRules.join('; ')||'no row names one'}. Claimed means its authors published it, and we have not checked it.
+These rows track results that improve a bound. Most rows start from a bound in OpenAI's October 6, 2026 release; a row with a classic baseline starts from a published paper. A listed result is Claimed or Lean Verified. Claimed means its authors published it, and we have not checked a Lean proof of it.${reviewRules.map(rule=>' '+rule).join('')}
 
 ${otherBounds.families.map(f=>`- [${f.name}](${siteOrigin}/other/${f.slug}): ${!f.baseline?'the results':`the ${'label' in f.baseline&&f.baseline.label?f.baseline.label.toLowerCase():'OpenAI baseline'}, improvements`} with their evidence levels and relevant repositories.`).join('\n')}
 

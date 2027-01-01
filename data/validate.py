@@ -136,7 +136,7 @@ if (ROOT/'method-notes.json').exists():
  for board,shared in method_notes.get('board_notes',{}).items():
   for note in shared:
    assert set(note)=={'repo','text'} and re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',note['repo']) and note_text(note['text']),(board,note.get('repo'))
-# What CrocSwap main certifies (data/crocswap_cert.py): the site reads it to give Human Verified to a CrocSwap PR row.
+# What CrocSwap main certifies (data/crocswap_cert.py): the site reads it to show the review note on a CrocSwap PR row.
 if (ROOT/'crocswap-certifications.json').exists():
  certs=load('crocswap-certifications.json')
  assert certs['schema_version']==1 and certs['repo']=='CrocSwap/integer-mult-bounds'

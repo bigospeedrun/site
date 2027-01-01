@@ -1,0 +1,24 @@
+---
+// One checkbox for the two evidence levels (Nil, 2026-12-31): on shows all results, off only the Lean Verified ones. A race page
+// has two, above the table and below the plot, with one shared state. A page without both levels has none (hasClaimedToggle).
+import {evidenceLevels} from '../lib/evidence';
+---
+<claimed-toggle><label title={evidenceLevels[0].definition}><input type="checkbox" checked/> Show claimed results</label></claimed-toggle>
+<script>
+import {showsClaimed,setShowsClaimed,subscribeEvidenceLevels} from '../lib/evidence-filters';
+class ClaimedToggle extends HTMLElement{
+ private unsubscribe?:()=>void;
+ connectedCallback(){
+  const input=this.querySelector<HTMLInputElement>('input')!;
+  const render=()=>{input.checked=showsClaimed()};
+  input.addEventListener('change',()=>setShowsClaimed(input.checked));
+  this.unsubscribe=subscribeEvidenceLevels(render);render();
+ }
+ disconnectedCallback(){this.unsubscribe?.()}
+}
+customElements.define('claimed-toggle',ClaimedToggle);
+</script>
+<style>
+claimed-toggle{display:flex}label{display:inline-flex;gap:.4rem;align-items:center;cursor:pointer}input{width:1rem;height:1rem;accent-color:var(--accent)}
+@media(max-width:600px){label{min-height:40px}}
+</style>

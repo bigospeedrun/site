@@ -2,9 +2,9 @@
 """Keep the review status of Other bounds claims current from GitHub.
 
 A row of src/lib/other-bounds.json with a reviewRepository (today the quasi-Riemann row,
-GTimG/QuasiRiemannTracker) lists claims with review {pr, status}. The site shows a claim as
-Human Verified when the repository merged its pull request (src/lib/evidence.ts). This script
-makes a merge flip the claim by itself: each hour it reads each review pull request that is
+GTimG/QuasiRiemannTracker) lists claims with review {pr, status}. The site shows the note
+"reviewed by" on a claim when the repository merged its pull request (src/lib/evidence.ts). This
+script makes a merge show the note by itself: each hour it reads each review pull request that is
 not merged yet with one GET (repos/<repository>/pulls/<number>) and writes its status to
 other-reviews.json. The site build applies that file over the status in other-bounds.json
 (src/lib/other-merge.ts, applyReviews). A merged pull request stays merged without a read.

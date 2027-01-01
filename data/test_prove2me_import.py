@@ -994,10 +994,10 @@ class LowerOtherBoundsImportTest(OtherFixture, unittest.TestCase):
             self.assertIn(reason, self.go()[2]['other-row'], shown)
 
     def test_a_claim_with_the_same_value_holds_the_board_until_the_reviewer_lists_it(self):
-        # A Lean Verified port of a Human Verified result would rank above the original on the same bound.
+        # A Lean Verified port of a Claimed result would rank above the original on the same bound.
         for display, value in (('\\approx0.87481', 'x'), ('87481/100000', '87481/100000'), ('\\approx0.874810000001', 'x')):
             with self.subTest(display=display):
-                self.edit_family(lambda family: family['claims'][0].update(display=display, value=value, evidence='human-verified'))
+                self.edit_family(lambda family: family['claims'][0].update(display=display, value=value, evidence='claimed'))
                 self.trust['boards']['other-row']['entries'][1].pop('same_value_claims', None)
                 self.save()
                 self.assertIn('has the same value as claim c1', self.go()[2]['other-row'])

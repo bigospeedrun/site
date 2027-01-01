@@ -64,8 +64,8 @@ test('an imported exact result takes the lead from an open claim, and not from a
 
 test('a chart ends at an exact claim', () => {
   // The F2 page has no chart, because its classic baseline has no number; without the baseline the same rows have one.
-  assert.equal(otherChart(f2(), () => false), undefined);
-  const chart = (row: any) => otherChart({...row, baseline: undefined}, () => false)!;
+  assert.equal(otherChart(f2()), undefined);
+  const chart = (row: any) => otherChart({...row, baseline: undefined})!;
   assert.deepEqual(chart(f2()).entries.map(e => [e.score, e.scoreRelation]), [['1/2', 'strict-upper-bound'], ['1/1302', undefined], ['1/274877906944', undefined]]);
   const entries = chart({...withExact('claimed'), claims: withExact('claimed').claims.map((c: any) => ({...c, date: '2027-01-01T00:00:00Z'}))}).entries;
   assert.deepEqual(chartRecords(entries, new Set(['claimed']), true).map(e => e.id), ['exact:1/2']);

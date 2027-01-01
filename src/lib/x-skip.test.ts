@@ -46,10 +46,9 @@ test('a score that is not a rational logs a warning and leaves the post unchange
  assert.equal(warn.mock.callCount(),1);
  assert.match(String(warn.mock.calls[0].arguments[0]),/cannot compare the score/);
 });
-test('only Lean Verified events are held back; a Claimed or Human Verified post is not',()=>{
+test('only Lean Verified events are held back; a Claimed post is not',()=>{
  const claim={key:JSON.stringify(['subset-sum','x','3/4','attained'])+':record',x_text:'New claim!\n\nStatus: Claimed (not verified)'};
  assert.equal(worseThanBreakthrough(claim,snapshot),undefined);
- assert.equal(worseThanBreakthrough({...claim,x_text:'New record!\n\nStatus: Human Verified'},snapshot),undefined);
  // A new-record post of a row that already has Lean Verified (key ends :record) is held back as well.
  assert.ok(worseThanBreakthrough({...claim,x_text:'New record!\n\nStatus: Lean Verified'},snapshot));
  assert.equal(worseThanBreakthrough({key:'not json:lean'},snapshot),undefined);

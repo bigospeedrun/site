@@ -1,6 +1,7 @@
 ---
 import AuthorList from '../../components/AuthorList.astro';
 import EvidenceBoard from '../../components/EvidenceBoard.astro';
+import ReviewNote from '../../components/ReviewNote.astro';
 import ProgressChart from '../../components/ProgressChart.astro';
 import Layout from '../../layouts/Layout.astro';
 import data from '../../lib/other-bounds-data';
@@ -13,7 +14,7 @@ import {routeEvidenceUrl} from '../../lib/other-route';
 import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough, shownLevel} from '../../lib/other-table';
 import {exactValueText, shownBound} from '../../lib/other-rank';
 import {prove2meCampaignForOther, verifierUrl, verifierIssueUrl, verifierOtherRows} from '../../lib/submission';
-import {otherReviewPrUrl, breakthroughLabel, breakthroughLabelOf, breakthroughDefinitionOf, type OtherClaimReview, type OtherReviewRepository} from '../../lib/evidence';
+import {hasClaimedToggle, otherReview, reviewerName, breakthroughLabel, breakthroughLabelOf, breakthroughDefinitionOf, type OtherClaimReview, type OtherReviewRepository} from '../../lib/evidence';
 export function getStaticPaths(){return data.families.map(family=>({params:{slug:family.slug},props:{family}}));}
 const {family:f}=Astro.props;
 const baselineLabel=(f.baseline&&'label' in f.baseline&&f.baseline.label)||'OpenAI baseline';
@@ -27,11 +28,12 @@ const ownLean=f.claims.some(c=>c.evidence==='lean-verified'&&'maintainerReceiptP
 const campaign=prove2meCampaignForOther(f.slug);
 const verifierRow=verifierOtherRows[f.slug];
 const ranked=otherTableRows(f);
+const toggle=hasClaimedToggle(ranked.map(({claim})=>shownLevel(claim)));
 const repo=(f as {reviewRepository?:OtherReviewRepository}).reviewRepository;
-// The merged pull request a Human Verified claim links to.
-const reviewUrl=(c:object)=>{const review=(c as {review?:OtherClaimReview}).review;return repo&&review?otherReviewPrUrl(repo,review):undefined;};
+// The note "reviewed by" of a Claimed row.
+const reviewOf=(c:object)=>shownLevel(c)==='claimed'?otherReview(repo,c as {review?:OtherClaimReview}):undefined;
 // The record chart of the Big O boards, when every row has a number (other-chart.ts; Nil, 2026-11-04).
-const chart=otherChart(f,c=>Boolean(reviewUrl(c)),tex=>math(tex));
+const chart=otherChart(f,tex=>math(tex));
 // A row ranked by a key that is not the bound itself (keyLabel, sparse squares: the growth class of the bound) names that key
 // in the row details, where other rows show the exact value.
 const keyLabel='keyLabel' in f&&typeof f.keyLabel==='string'?f.keyLabel:undefined;
@@ -46,33 +48,32 @@ const keyLabel='keyLabel' in f&&typeof f.keyLabel==='string'?f.keyLabel:undefine
   {/* A classic baseline (a published paper) carries its own label and only its year. A row with no baseline shows none. */}
   {!f.baseline?null:'label' in f.baseline&&f.baseline.label?<p>{baselineLabel}: <a href={f.baseline.url} target="_blank" rel="noopener" set:html={math(f.baseline.display ?? f.baseline.value)}/>, {/^\d{4}$/.test(f.baseline.date)?<>published{'by' in f.baseline&&f.baseline.by&&<> by {f.baseline.by}</>} in {f.baseline.date}</>:<>released <time datetime={f.baseline.date} data-local-datetime>{localTimeFallback(f.baseline.date)}</time></>}.</p>:<p>This race starts from OpenAI's result, released <time datetime={f.baseline.date} data-local-datetime>{localTimeFallback(f.baseline.date)}</time>. It is the row marked {breakthroughLabel} in the table.</p>}
   {repo?<ul class="evidence-rules">
-    <li><strong>What counts as <a href="/about#evidence-levels" class="human-verified">Human Verified</a>:</strong> A result is Human Verified when <a href={repo.url} target="_blank" rel="noopener">{repo.name}</a>, an independently owned repository, merges its pull request. The level label links to the merged pull request.</li>
-    <li><strong>What counts as <a href="/about#evidence-levels" class="claimed">Claimed</a>:</strong> Any other published result, including an open pull request to that repository. Its authors published it, and we have not checked it.</li>
+    <li><strong>What counts as <a href="/about#evidence-levels" class="claimed">Claimed</a>:</strong> A published result without a Lean proof that we checked. The note “reviewed by {reviewerName(repo)}” marks a result whose pull request <a href={repo.url} target="_blank" rel="noopener">{repo.name}</a>, an independently owned repository, merged. The note links the pull request.</li>
     {hasLean&&<li><strong>What counts as <a href="/about#evidence-levels" class="lean-verified">Lean Verified</a>:</strong> A result proved on <a href="https://prove2.me" target="_blank" rel="noopener">prove2.me</a>, where Lean checks each proof, once we review that its Lean statement is this statement.{rebuildRoute&&<> A result also counts when at least two people other than its authors each publish their own build of its Lean proof and a kernel check that accepts it, and its Lean statement is this statement. The note of such a result names them.</>}</li>}
   </ul>:<p>{verifierRow||ownLean?<>A result is <a href="/about#evidence-levels" class="lean-verified">Lean Verified</a> when <a href={verifierUrl} target="_blank" rel="noopener">our verifier</a> checks its Lean proof against our Lean statement of this bound. The other results are </>:hasLean?<>A result proved on <a href="https://prove2.me" target="_blank" rel="noopener">prove2.me</a>, where Lean checks each proof, is <a href="/about#evidence-levels" class="lean-verified">Lean Verified</a> once we review that its Lean statement is this statement. The other results are </>:<>These results are </>}<a href="/about#evidence-levels" class="claimed">Claimed</a>: their authors published them, and we have not checked them.</p>}
   {verifierRow&&<p>Submit a Lean proof through a <a href={verifierIssueUrl} target="_blank" rel="noopener">submission issue</a> on our verifier.{verifierRow.guide&&<> The <a href={verifierRow.guide} target="_blank" rel="noopener">conversion guide</a> shows how to move an existing proof repository into the layout that the verifier reads.</>}</p>}
   {campaign&&<p><strong>prove2.me:</strong> Results proved in <a href={campaign} target="_blank" rel="noopener">its campaign for this race</a> show here after we review the statement.</p>}
   <RaceBoardLinks slug={'other-'+f.slug}/>
-  {/* The evidence filters and pages of the Big O boards (Nil, 2026-11-04), with their shared state. */}
-  <EvidenceBoard>
+  {/* The checkbox and the pages of the Big O boards (Nil, 2026-11-04), with their shared state. */}
+  <EvidenceBoard toggle={toggle}>
   <div class="results-scroll" role="region" aria-label={'Claims for '+f.name} tabindex="0"><table>
     <thead><tr><th scope="col">Rank</th><th scope="col">Bound</th><th scope="col">Evidence level</th><th scope="col">Author</th><th scope="col">Date</th><th scope="col">Proof scope</th></tr></thead>
-    <tbody>{ranked.map(({claim:c,rank,tie},i)=><tr data-level={shownLevel(c,Boolean(reviewUrl(c)))} data-breakthrough={isTableBreakthrough(f,c)?'true':undefined} hidden={i>=10}>
+    <tbody>{ranked.map(({claim:c,rank,tie},i)=><tr data-level={shownLevel(c)} hidden={i>=10}>
       <td class="rank">{tie?'=':''}{rank}</td><td class="bound"><a href={c.url} target="_blank" rel="noopener" set:html={math(shownBound(c))}/>{((exactValueText(c)!==c.display&&shownBound(c)===c.display)||c.note)&&<details><summary>{keyLabel?`${keyLabel} and conditions`:'Exact value and conditions'}</summary>{keyLabel?<p class="exact">{keyLabel}: <span set:html={math(exactValueText(c))}/></p>:<div class="exact" set:html={math(exactValueText(c))}/>}{c.note&&<p set:html={inlineMath(sourceLinks(c.note))}/>}</details>}</td>
-      <td>{isTableBreakthrough(f,c)?<a class="breakthrough" href={levelUrl(c)} target={levelTarget(c)} rel="noopener" title={breakthroughDefinitionOf(isAssistedTableBreakthrough(f,c),f.baseline!==undefined)+(c.evidence==='lean-verified'?' We rebuilt its Lean proof and checked with the Lean kernel that it proves our exact problem statement.':' We have not checked a full Lean proof of this bound.')}>{breakthroughLabelOf(isAssistedTableBreakthrough(f,c))}{c.evidence==='lean-verified'&&<span class="lean-verified"> · Lean Verified</span>}</a>:c.evidence==='lean-verified'?<a class="lean-verified" href={levelUrl(c)} target={levelTarget(c)} rel="noopener">Lean Verified</a>:c.evidence==='human-verified'&&reviewUrl(c)?<a class="human-verified" href={reviewUrl(c)} target="_blank" rel="noopener">Human Verified</a>:<a class="claimed" href="/about#evidence-levels">Claimed</a>}</td>
+      <td>{isTableBreakthrough(f,c)?<a class="breakthrough" href={levelUrl(c)} target={levelTarget(c)} rel="noopener" title={breakthroughDefinitionOf(isAssistedTableBreakthrough(f,c),f.baseline!==undefined)+(c.evidence==='lean-verified'?' We rebuilt its Lean proof and checked with the Lean kernel that it proves our exact problem statement.':' We have not checked a full Lean proof of this bound.')}>{breakthroughLabelOf(isAssistedTableBreakthrough(f,c))}{c.evidence==='lean-verified'&&<span class="lean-verified"> · Lean Verified</span>}</a>:c.evidence==='lean-verified'?<a class="lean-verified" href={levelUrl(c)} target={levelTarget(c)} rel="noopener">Lean Verified</a>:<a class="claimed" href="/about#evidence-levels">Claimed</a>}{reviewOf(c)&&<ReviewNote review={reviewOf(c)!}/>}</td>
       <td><AuthorList authors={c.authors} refiledBy={(c as {refiledBy?:string}).refiledBy}/></td>
       <td><a href={c.dateSource} target="_blank" rel="noopener"><time datetime={c.date} data-local-datetime={c.date.includes('T')?true:undefined}>{localTimeFallback(c.date)}</time></a>{c.dateKind==='snapshot'&&<span> (Snapshot)</span>}</td>
       <td><details><summary>Proof scope</summary><p set:html={inlineMath(sourceLinks(c.proofScope))}/></details></td>
     </tr>)}</tbody>
   </table></div>
   </EvidenceBoard>
-  {chart&&<ProgressChart label={f.name} other={{...chart,quantity:f.quantity}}/>}
+  {chart&&<ProgressChart label={f.name} other={{...chart,quantity:f.quantity}} toggle={toggle}/>}
   {f.repos.length>0&&<section class="repos"><h2>Relevant repos</h2><ul>{f.repos.map(r=><li><a href={r.url} target="_blank" rel="noopener">{r.name}</a>{'note' in r&&r.note&&<>: <span set:html={inlineMath(r.note)}/></>}</li>)}</ul></section>}
 </Layout>
 <style>
 tr[hidden]{display:none}
 .race-note{border-left:4px solid var(--line);padding:.5rem .9rem;background:var(--surface)}
 .race-closed{border-left:4px solid var(--claimed);padding:.5rem .9rem;background:var(--surface)}
-.results-scroll{border:1px solid var(--line);border-radius:.5rem}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:1rem}th,td{padding:.85rem .75rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-weight:600;background:var(--surface)}th:first-child{width:4.5rem}th:nth-child(2){width:26%}tr:last-child td{border-bottom:0}.bound :global(.katex){font-size:22px}.claimed{color:var(--claimed)}.human-verified{color:var(--human-verified)}.lean-verified{color:var(--lean-verified)}.breakthrough{color:var(--accent);font-weight:600}.evidence-rules{padding-left:1.4rem;margin:1rem 0 1.5rem}.evidence-rules li{margin:.5rem 0}details{margin-top:.5rem}summary{cursor:pointer}details p{font-size:1rem}.exact{overflow-x:auto;padding:.5rem 0}.exact :global(.katex){font-size:1.05em}li{margin:.5rem 0;overflow-wrap:anywhere}.repos{margin-top:2rem}.bound details{white-space:normal}
+.results-scroll{border:1px solid var(--line);border-radius:.5rem}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:1rem}th,td{padding:.85rem .75rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-weight:600;background:var(--surface)}th:first-child{width:4.5rem}th:nth-child(2){width:26%}tr:last-child td{border-bottom:0}.bound :global(.katex){font-size:22px}.claimed{color:var(--claimed)}.lean-verified{color:var(--lean-verified)}.breakthrough{color:var(--accent);font-weight:600}.evidence-rules{padding-left:1.4rem;margin:1rem 0 1.5rem}.evidence-rules li{margin:.5rem 0}details{margin-top:.5rem}summary{cursor:pointer}details p{font-size:1rem}.exact{overflow-x:auto;padding:.5rem 0}.exact :global(.katex){font-size:1.05em}li{margin:.5rem 0;overflow-wrap:anywhere}.repos{margin-top:2rem}.bound details{white-space:normal}
 @media(max-width:900px){table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line);padding:.5rem}td{border:0;padding:.35rem;min-width:0}tr:last-child{border:0}td.rank::before{content:'Rank ';font-weight:600}td:nth-child(4)::before{content:'Author: ';font-weight:600}td:nth-child(5)::before{content:'Date: ';font-weight:600}.bound>a{display:block;overflow-x:auto}.bound :global(.katex){font-size:22px}}
 </style>

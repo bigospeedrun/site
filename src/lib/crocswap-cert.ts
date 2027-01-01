@@ -1,10 +1,10 @@
 import {compare} from './ranking.ts';
-// Human Verified on a CrocSwap pull request row (Lead ruling b3, 2026-10-30; data/crocswap_cert.py keeps the file).
-// A merged row is Claimed when CrocSwap's own ledger says partially_reviewed (archival intake) and main does not certify its
-// kappa. It is Human Verified when main certifies its kappa (a revision of certificates/selected-result.json with the row's
+// The review note "reviewed by CrocSwap" on a CrocSwap pull request row (Lead ruling b3, 2026-10-30; data/crocswap_cert.py keeps the file).
+// A merged row has no note when CrocSwap's own ledger says partially_reviewed (archival intake) and main does not certify its
+// kappa. It has the note when main certifies its kappa (a revision of certificates/selected-result.json with the row's
 // kappa that lists the pull request in source_prs, or certificates/checkpoints/frontier<PR>.json with the row's kappa), or the
 // ledger says incorporated, or it merged before CrocSwap's archival-intake text (CONTRIBUTING.md, commit 43f5722f) and the
-// ledger has no entry. A merge after that with no entry is Claimed. A row that is not merged is Human Verified only when certified.
+// ledger has no entry. A merge after that with no entry has none. A row that is not merged has the note only when certified.
 export interface CrocswapCertifications {
   selected_revisions: {commit:string; committed_at:string; kappa:string; source_prs:number[]}[];
   frontiers: Record<string,{commit:string; committed_at:string; kappa:string}>;
@@ -15,7 +15,7 @@ export const archivalIntakePolicyAt='2026-10-16T13:32:45Z';
 export type CrocswapBasis='selected-result'|'frontier'|'ledger'|'before-ledger';
 export interface CrocswapCertification {commit?:string; at:string; via:CrocswapBasis}
 export const noCertifications:CrocswapCertifications={selected_revisions:[],frontiers:{}};
-// The earliest certifying commit of the row, or undefined. Its time is the time of Human Verified.
+// The earliest certifying commit of the row, or undefined. Its time is the time of the review.
 export function crocswapCertification(certifications:CrocswapCertifications,pr:number,score:string):CrocswapCertification|undefined {
  const found:CrocswapCertification[]=[];
  for(const revision of certifications.selected_revisions)
@@ -36,7 +36,7 @@ export function ledgerDisposition(certifications:CrocswapCertifications,pr:numbe
  }
  return map.get(pr);
 }
-// Why a CrocSwap PR row is Human Verified, or undefined when it is Claimed. at: the time of Human Verified (the certifying
+// Why a CrocSwap PR row counts as reviewed, or undefined when it does not. at: the time of the review (the certifying
 // commit; for the ledger or an early merge, the merge).
 export function crocswapVerification(certifications:CrocswapCertifications,row:{pr:number;score:string;upstreamStatus:string;mergedAt?:string}):CrocswapCertification|undefined {
  const certified=crocswapCertification(certifications,row.pr,row.score);

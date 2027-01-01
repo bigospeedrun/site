@@ -716,7 +716,7 @@ def refresh(stage, now):
         metadata[rid]=dict(checked_at=day,source_url=url,site_badge=False,eligible_for_record=True,proof_status=selected['status']+'; not independently rerun',comparison_key='crocswap/integer-multiplication-v1',race_repo=CROC,repo=CROC,upstream_tier='claimed',site_tier='claimed',publication_date_precision='date-time',date_precision='Snapshot commit time; not scientific priority',source_prs=selected['source_prs'])
     for key,m in metadata.items():
         if key.startswith('crocswap-'): m['upstream_selected'] = key==rid
-    # Human Verified on a CrocSwap PR row needs a certification on CrocSwap main (Lead ruling, 2026-10-30; crocswap_cert.py).
+    # The review note on a CrocSwap PR row needs a certification on CrocSwap main (Lead ruling, 2026-10-30; crocswap_cert.py).
     # A failed read keeps the stored file: the run goes on, and the summary names the failure.
     certifications_error = None
     try:

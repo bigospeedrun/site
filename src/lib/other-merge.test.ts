@@ -48,7 +48,7 @@ test('a prove2.me claim leads a prove2.me leader by any strict exact gain', () =
 test('invalid or absent prove2.me data changes nothing', () => {
   assert.deepEqual(mergeProve2me(base as any, undefined), base as any);
   for (const bad of [claim('2.1', '2026-10-18T00:00:00Z', {url: 'https://example.org/x'}), claim('2.1', 'not a date'), claim('2.1', '2026-10-18T00:00:00Z', {handle: 'other'}),
-    claim('2.1', '2026-10-18T00:00:00Z', {evidence: 'human-verified'}), claim('2.1', '2026-10-18T00:00:00Z', {note: 'a <b>bold</b> note'}),
+    claim('2.1', '2026-10-18T00:00:00Z', {evidence: 'unknown'}), claim('2.1', '2026-10-18T00:00:00Z', {note: 'a <b>bold</b> note'}),
     claim('2.1', '2026-10-18T00:00:00Z', {proofScope: 'x & y'}), claim('2.1', '2026-10-18T00:00:00Z', {authors: [{name: 'a>b', url: 'https://prove2.me/submissions/s'}]})]) {
     assert.deepEqual((mergeProve2me(base as any, state(bad) as any).families[0] as any).claims.length, 2);
   }

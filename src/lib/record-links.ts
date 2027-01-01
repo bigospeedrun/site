@@ -44,7 +44,5 @@ export function recordEvidenceUrl(level: EvidenceLevel, record: {submission_url?
   if (run?.startsWith('https://github.com/bigospeedrun/verifier/actions/runs/')) return run;
   return undefined;
  }
- // Accepted pull requests are the review; selected README entries use their pinned source.
- if (level === 'human-verified' && /^https:\/\/github\.com\/CrocSwap\/integer-mult-bounds\/pull\/\d+\/?$/.test(record.submission_url ?? '')) return record.submission_url;
  return source;
 }

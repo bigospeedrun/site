@@ -10,11 +10,9 @@ test('a profile name that is only punctuation gives the login, so every post and
  assert.equal(author.name,'Wang-jiong-han');
  assert.equal(authorFromProfile({name:'-',url:'https://github.com/Example'},{example:{name:'.',login:'example',twitter_username:null}}).name,'Example');
 });
-test('evidence links distinguish publication, accepted review and verifier receipt',()=>{
+test('evidence links distinguish publication and verifier receipt',()=>{
  const record={submission_url:'https://github.com/CrocSwap/integer-mult-bounds/pull/42',rerun_status:{receipt_path:'sources/receipt.json'}};
  assert.equal(recordEvidenceUrl('claimed',record,'https://example.org/paper'),'https://example.org/paper');
- assert.equal(recordEvidenceUrl('human-verified',record,'https://example.org/paper'),record.submission_url);
- assert.equal(recordEvidenceUrl('human-verified',{},'https://example.org/selected'),'https://example.org/selected');
  // A check of ours links its receipt page on the site, not the raw file or the Actions run.
  assert.equal(recordEvidenceUrl('lean-verified',record),'/receipts/receipt');
  assert.equal(recordEvidenceUrl('lean-verified',{}),undefined);

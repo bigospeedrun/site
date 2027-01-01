@@ -1,0 +1,10 @@
+---
+// A review by another repository, as a small note under the evidence level. It is no level of its own (Nil, 2026-12-31).
+import type {ReviewNote} from '../lib/evidence';
+interface Props {review:ReviewNote;}
+const {review}=Astro.props;
+---
+<a class="review-note" href={review.url} target="_blank" rel="noopener">reviewed by {review.name}</a>
+<style>
+.review-note{display:block;font-size:var(--font-min);line-height:1.35;color:var(--muted)}
+</style>

@@ -7,7 +7,7 @@ export interface RecordEntry {
  id: string; isBreakthrough?: boolean; isAssistedBreakthrough?: boolean; reproductionOf?: string; score: string; scoreRelation?: ScoreRelation; evidenceLevel: EvidenceLevel; title: string; date: string; dateLabel: string; publicationYear?: number; repo: string; repoId: number;
  authors: Author[]; evidenceUrl?: string; bound: string; shortBound?: string; scoreScale?: 'theta'; lConstant?: string; rateConstant?: string; rateShown?: string; kExponent?: string; kRelation?: 'attained' | 'endpoint'; overhead?: string; evidence: Link[]; predecessors: string[];
  dependencies: { id?: string; statement: string; source_url: string; status: string }[];
- status: string; comparisonNote: string; creditNote?: string; refiledBy?: string; methodNote?: string; upstreamStatus: string; upstreamSelected?: boolean; comparison: string; eligible: boolean; raceEventAt?: string; humanVerifiedAt?: string; certifiedBy?: string; humanVerifiedBasis?: string; rerunStatus?: {state:string;checked_at?:string;receipt_path?:string|null};
+ status: string; comparisonNote: string; creditNote?: string; refiledBy?: string; methodNote?: string; upstreamStatus: string; upstreamSelected?: boolean; comparison: string; eligible: boolean; raceEventAt?: string; reviewedBy?: {name:string;url:string}; rerunStatus?: {state:string;checked_at?:string;receipt_path?:string|null};
  provenance?: { model?: string; harness?: string; container_digest?: string; logs?: string[] };
  prove2me?: boolean; prove2meUrl?: string;
  // The source repository or commit of a Lean Verified direct submission is no longer on GitHub (record_metadata.source_gone).

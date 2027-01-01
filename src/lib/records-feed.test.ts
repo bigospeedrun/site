@@ -96,9 +96,11 @@ test('accepted bound matching survives snapshot removal and keeps board, score a
  // A reservation without acceptance does not suppress a different submission ID.
  assert.equal(plan(baseline(snapshot()),snapshot(board([row('b')],'b')),[]).messages.length,1);
 });
-test('Human Verified upgrade or author-name edit alone does not post',()=>{
- const initial=baseline(snapshot());const changed=board([row('a','Human Verified')]);changed.records[0].authors=['Alice Example'];
- assert.equal(plan(initial,snapshot(changed)).messages.length,0);
+// The saved state still has the old level of the rows that were Human Verified until 2026-12-31 (Nil: two levels).
+test('a row that was Human Verified in the saved state and is now Claimed, or an author-name edit, does not post',()=>{
+ const initial=baseline(snapshot(board([row('a','Human Verified')])));const changed=board([row('a')]);changed.records[0].authors=['Alice Example'];
+ const planned=plan(initial,snapshot(changed));
+ assert.equal(planned.messages.length,0);assert.deepEqual(planned.state.reserved,initial.reserved);
 });
 test('decimal plain bounds preserve site precision and strict endpoints for all six problems',()=>{
  assert.equal(plainBound('apsp','5989/2000','strict-upper-bound'),'O(n^(2.9945 + epsilon)), for every fixed epsilon > 0');
@@ -297,7 +299,6 @@ test('X verified posts use Value, the site evidence label, and comma-separated P
  const r={...row('a','Lean Verified'),authors:['Alice','Bob','Carol']};
  const text=xMessage(board(),r,false);
  assert.equal(text,`Record verified!\n\nProblem: Fourier Transform\nValue: ${r.bound}\nPlayers: Alice, Bob, Carol\nStatus: Lean Verified`);
- assert.match(xMessage(board(),{...r,evidence:'Human Verified'},false),/Status: Human Verified/);
  const upgrade=plan(baseline(snapshot()),snapshot(board([r]))).messages[0];
  assert.equal(upgrade.x_text,text);assert.equal(upgrade.content,message(board(),r,false));
  assert.ok(xPostLength(text)<=280);
@@ -324,7 +325,7 @@ test('Discord escapes author markdown, removes mentions, and stays on one line',
 });
 
 test('Discord and X headlines follow evidence; upgrades retain Record verified',()=>{
- for(const evidence of ['Claimed','Human Verified','Lean Verified']){
+ for(const evidence of ['Claimed','Lean Verified']){
   const r=row('a',evidence),title=evidence==='Claimed'?'New claim':'New record';
   assert.ok(message(board(),r).startsWith(`**${title}** | `));
   assert.ok(xMessage(board(),r).startsWith(`${title}!\n\nProblem: `));
@@ -495,21 +496,19 @@ test('an exponent endpoint never posts as attained and never leads an attained t
  assert.equal(posted.length,1);assert.match(posted[0].content,/epsilon/);assert.match(posted[0].x_text??'',/epsilon/);
 });
 
-// A pull request that the row's review repository merges turns its claim from Claimed to Human Verified.
-// That change never posts: the merged rows existed as Claimed, and a leader's merge is not a new event.
-test('Other bounds: a claim that becomes Human Verified posts nothing, for a past row or for the leader',()=>{
+// Nil, 2026-12-31: a claim that the saved state has as Human Verified is Claimed now. That posts nothing, for a past row or
+// for the leader, and a later leader posts as a new claim.
+test('Other bounds: a claim that loses the old level Human Verified posts nothing, for a past row or for the leader',()=>{
  const main=board();const start=Date.parse('2026-10-20T00:00:00Z');
- const merged=(c:OtherClaim):OtherClaim=>({...c,evidence:'human-verified'});
  const old=claim('alice','0.8749'),lead=claim('bob','0.8748');
  const before=plan(baseline(both(main)),both(main,otherFeedBoard(otherRow([old,lead],'bob'))),[],start).state;
- const afterOld=plan(before,both(main,otherFeedBoard(otherRow([merged(old),lead],'bob'))),[],start+60000);
- assert.deepEqual(afterOld.messages,[]);assert.deepEqual(afterOld.state.reserved,before.reserved);
- const afterLead=plan(afterOld.state,both(main,otherFeedBoard(otherRow([merged(old),merged(lead)],'bob'))),[],start+120000);
- assert.deepEqual(afterLead.messages,[]);
- assert.equal(otherFeedBoard(otherRow([merged(lead)],'bob')).records[0].evidence,'Human Verified');
- // A result first seen already merged and leading posts as a new record, with its level.
- const fresh=plan(afterLead.state,both(main,otherFeedBoard(otherRow([merged(old),merged(lead),merged(claim('carol','0.8747'))],'carol'))),[],start+180000);
- assert.equal(fresh.messages.length,1);assert.match(fresh.messages[0].content,/\*\*New record\*\* .*by carol \| Human Verified/);
+ const stored=structuredClone(before);
+ for(const b of stored.snapshot.boards.slice(1))for(const r of b.records)r.evidence='Human Verified';
+ const after=plan(stored,both(main,otherFeedBoard(otherRow([old,lead],'bob'))),[],start+60000);
+ assert.deepEqual(after.messages,[]);assert.deepEqual(after.state.reserved,before.reserved);
+ assert.ok(after.state.snapshot.boards.every(b=>b.records.every(r=>r.evidence!=='Human Verified')));
+ const fresh=plan(after.state,both(main,otherFeedBoard(otherRow([old,lead,claim('carol','0.8747')],'carol'))),[],start+4*3600000);
+ assert.equal(fresh.messages.length,1);assert.match(fresh.messages[0].content,/\*\*New claim\*\* .*by carol \| Claimed/);
 });
 
 // Nil, 2026-10-23: a direct submission (bigospeedrun/verifier) goes to verification automatically; its post

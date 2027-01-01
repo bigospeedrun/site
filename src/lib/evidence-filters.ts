@@ -1,23 +1,20 @@
 import {evidenceLevels, type EvidenceLevel} from './evidence.ts';
-export const evidenceStorageKey='bigospeedrun-evidence-levels';
-const allLevels=()=>evidenceLevels.map(level=>level.id);
-export function parseEvidenceLevels(value:string|null):EvidenceLevel[]{
- if(value===null)return allLevels();
- try{
-  const parsed:unknown=JSON.parse(value);
-  if(!Array.isArray(parsed)||!parsed.every(level=>evidenceLevels.some(item=>item.id===level)))return allLevels();
-  return allLevels().filter(level=>parsed.includes(level));
- }catch{return allLevels()}
+// "Show claimed results": one setting for all the tables and plots of the visit, on by default (Nil, 2026-12-31). It replaced a
+// list of levels under the key bigospeedrun-evidence-levels; an old list in a browser is not read.
+export const claimedStorageKey='bigospeedrun-show-claimed';
+export const parseShowsClaimed=(value:string|null):boolean=>value!=='false';
+let shown:boolean|undefined;
+export function showsClaimed():boolean{
+ if(shown===undefined){try{shown=parseShowsClaimed(sessionStorage.getItem(claimedStorageKey))}catch{shown=true}}
+ return shown;
 }
-let selected:EvidenceLevel[]|undefined;
-export function getEvidenceLevels():EvidenceLevel[]{
- if(!selected){try{selected=parseEvidenceLevels(sessionStorage.getItem(evidenceStorageKey))}catch{selected=allLevels()}}
- return [...selected];
-}
-export function setEvidenceLevels(levels:EvidenceLevel[]):void{
- selected=allLevels().filter(level=>levels.includes(level));
- try{sessionStorage.setItem(evidenceStorageKey,JSON.stringify(selected))}catch{/* Filters still work when storage is unavailable. */}
- window.dispatchEvent(new CustomEvent('evidence-filter-change',{detail:{levels:getEvidenceLevels()}}));
+export const levelsToShow=(claimed:boolean):EvidenceLevel[]=>evidenceLevels.map(level=>level.id).filter(id=>claimed||id==='lean-verified');
+export const getEvidenceLevels=():EvidenceLevel[]=>levelsToShow(showsClaimed());
+const announce=()=>window.dispatchEvent(new CustomEvent('evidence-filter-change',{detail:{levels:getEvidenceLevels()}}));
+export function setShowsClaimed(value:boolean):void{
+ shown=value;
+ try{sessionStorage.setItem(claimedStorageKey,String(value))}catch{/* The checkbox still works when storage is unavailable. */}
+ announce();
 }
 export function subscribeEvidenceLevels(callback:()=>void):()=>void{
  window.addEventListener('evidence-filter-change',callback);
@@ -26,8 +23,5 @@ export function subscribeEvidenceLevels(callback:()=>void):()=>void{
 // History navigation can restore checkbox values after custom elements initialize.
 // Reapply stored state after the browser restores the document's form controls.
 if(typeof window!=='undefined')window.addEventListener('pageshow',()=>{
- requestAnimationFrame(()=>{
-  selected=undefined;
-  window.dispatchEvent(new CustomEvent('evidence-filter-change',{detail:{levels:getEvidenceLevels()}}));
- });
+ requestAnimationFrame(()=>{shown=undefined;announce()});
 });

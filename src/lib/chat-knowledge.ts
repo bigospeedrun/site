@@ -1,7 +1,7 @@
 import type {Problem, RecordEntry} from './types.ts';
 import {boundPrecision, tableBound, factoringBand} from './ranking.ts';
 import {boardLeaders} from './sssp-board.ts';
-import {evidenceLevels, evidenceName, isBoardEntry, breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, creditLines, otherReviewPrUrl, type EvidenceLevel, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
+import {evidenceLevels, evidenceName, isBoardEntry, breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, creditLines, otherReviewPrUrl, reviewerName, type EvidenceLevel, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
 import {verifierUrl, verifierProblems, pullRequestProblems, verifierIssueUrl, verifierOtherRows, discordUrl, submitChannel, prove2meCampaigns, prove2meCampaignForOther} from './submission.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import {problemLinks, modelPath, modelDisplayName, isPrimaryModel} from './navigation.ts';
@@ -70,7 +70,7 @@ function otherBoundRows(data: OtherBoundsData) {
       baseline: f.baseline ? {kind: f.baseline.label ?? 'OpenAI baseline', bound: f.baseline.bound, source: f.baseline.url, date: f.baseline.date.slice(0, 10),
         ...(f.baseline.by ? {authors: f.baseline.by} : {})} : null,
       ...(f.reviewRepository ? {reviewRepository: {name: f.reviewRepository.name, url: f.reviewRepository.url,
-        rule: `A result is Human Verified when ${f.reviewRepository.name} merges its pull request. A result in an open pull request is Claimed.`}} : {}),
+        rule: `The note "reviewed by ${reviewerName(f.reviewRepository)}" marks a Claimed result whose pull request ${f.reviewRepository.name} merged. It is not an evidence level.`}} : {}),
       current: {bound: best.bound, ...(f.keyLabel ? {rankKey: best.value} : {exactValue: best.value}), conditions: best.note, evidence: evidenceName(best.evidence as EvidenceLevel),
         ...(f.reviewRepository && best.review ? {reviewPullRequest: otherReviewPrUrl(f.reviewRepository, best.review), reviewStatus: best.review.status} : {}),
         authors: best.authors.map(a => a.name), ...(best.refiledBy ? {refiledBy: best.refiledBy} : {}), date: best.date.slice(0, 10), source: best.url, proofScope: best.proofScope},
@@ -113,7 +113,7 @@ function contributeRoutes(problems: Problem[]) {
     leanProof: {problems: paths(p => verifierProblems.has(p.slug)), otherBoundsRows: Object.keys(verifierOtherRows).map(slug => '/other/' + slug),
       repository: verifierUrl, instructions: verifierUrl + '#submit', issueForm: verifierIssueUrl, pullRequestProblems: paths(p => pullRequestProblems.has(p.slug)),
       text: 'Submit the Lean proof to bigospeedrun/verifier with its issue form (issueForm), which works for every problem and row listed here. A pull request works only for the problems in pullRequestProblems. The proof shows as Lean Verified when it passes. A run starts only for a bound that beats the best Lean Verified result on the board. An equal bound does not run. While the board has no Lean Verified result, every bound in its range runs. A Claimed result does not block a run. It is the main path for these problems. The Other bounds rows in otherBoundsRows accept Lean submissions through our verifier too; the leanSubmission field of each row gives its link.'},
-    reviewRepositories: 'If a problem lists a repository with acceptsSubmissions true, also open a pull request there. Its maintainer reviews it. A pull request is Claimed while it is open, or when it was merged only for archival intake: the repository\'s review ledger (docs/research/pr-ledger.json and pr-intake-decisions.json) marks it partially reviewed and its main branch does not certify its bound. It becomes Human Verified when main certifies its bound (a selected result that lists it, or a checkpoint file), or when the ledger marks the merged pull request incorporated. A merge before the repository began archival intake on October 16, 2026 that the ledger does not list also counts. A merge alone does not decide it.',
+    reviewRepositories: 'If a problem lists a repository with acceptsSubmissions true, also open a pull request there. Its maintainer reviews it. A pull request is Claimed. An open pull request has no review note, unless main certifies its bound. A pull request that was merged only for archival intake has no review note: the repository\'s review ledger (docs/research/pr-ledger.json and pr-intake-decisions.json) marks it partially reviewed and its main branch does not certify its bound. It stays Claimed after a review, and its row gets the note "reviewed by CrocSwap" when main certifies its bound (a selected result that lists it, or a checkpoint file), or when the ledger marks the merged pull request incorporated. A merge before the repository began archival intake on October 16, 2026 that the ledger does not list also counts. A merge alone does not decide it.',
     newLeanStatement: {text: 'Open a pull request to bigospeedrun/verifier that adds the problem under challenges/.', instructions: verifierUrl + '/blob/main/docs/new-statements.md'},
   };
 }
@@ -129,7 +129,7 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
   return {
     updatedAt, pages: {}, evidence: evidenceLevels,
     otherBounds: {
-      about: 'Other bounds are results that improve a bound. Most rows start from a bound in OpenAI\'s October 6, 2026 release (baseline kind OpenAI baseline); a row with a Classic baseline starts from a published paper, and its agent breakthrough is its first result by AI agents, if it has one. Each row ranks one quantity against its baseline. A result is Claimed (its authors published it, and we have not checked it) unless its row names a review repository (reviewRepository): a result in a pull request that repository merged is Human Verified.',
+      about: 'Other bounds are results that improve a bound. Most rows start from a bound in OpenAI\'s October 6, 2026 release (baseline kind OpenAI baseline); a row with a Classic baseline starts from a published paper, and its agent breakthrough is its first result by AI agents, if it has one. Each row ranks one quantity against its baseline. A result is Claimed (its authors published it, and we have not checked a Lean proof of it) or Lean Verified. Where a row names a review repository (reviewRepository), a note marks each Claimed result whose pull request that repository merged.',
       list: '/#other-bounds', checkedAt: otherBounds.checkedAt, rows: otherBoundRows(otherBounds),
     },
     contribute: contributeRoutes(boards.filter(isPrimaryModel)),
@@ -145,7 +145,7 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
           id: r.id, bound: sssp ? r.bound : tableBound(r, p.symbol === 'kappa', digits), exactScore: r.score, scoreRelation: r.scoreRelation, ...(r.lConstant !== undefined ? {lConstant: r.lConstant} : {}), ...(r.rateConstant !== undefined ? {rateConstant: r.rateConstant} : {}), ...(r.kExponent !== undefined ? {kExponent: r.kExponent, kRelation: r.kRelation} : {}), ...(r.overhead !== undefined ? {overhead: r.overhead} : {}),
           // Integer factoring's exactScore is a point on its one scale (101 - theta for 2^{b^{theta+o(1)}}), not a bound value.
           ...(p.slug === 'integer-factoring' ? {scaleBand: factoringBand(r.score)} : {}),
-          evidence: evidenceName(r.evidenceLevel), authors: r.authors, ...(r.refiledBy ? {refiledBy: r.refiledBy} : {}), date: r.date,
+          evidence: evidenceName(r.evidenceLevel), ...(r.reviewedBy ? {reviewedBy: r.reviewedBy.name} : {}), authors: r.authors, ...(r.refiledBy ? {refiledBy: r.refiledBy} : {}), date: r.date,
           dateMeaning: r.dateLabel, assumptions: r.dependencies, comparisonNote: r.comparisonNote,
           ...(r.methodNote ? {method: r.methodNote} : {}),
           // The reviewed credit note that the record table shows (record_metadata credit_note), with the earlier entry it names.

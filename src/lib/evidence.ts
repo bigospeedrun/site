@@ -13,9 +13,9 @@ export const breakthroughDefinitionOf = (assisted?: boolean, baseline = true) =>
   : assisted ? assistedBreakthroughDefinition : breakthroughDefinition;
 const assistedBoardBreakthroughs = new Set(['integer-factoring/rudich-rousseau-2026']);
 export const isAssistedBreakthroughRecord = (slug: string, id: string) => assistedBoardBreakthroughs.has(slug + '/' + id);
+// Nil, 2026-12-31: two levels. "Human Verified" stopped as a level, and its rows are Claimed with a note (ReviewNote).
 export const evidenceLevels = [
- {id:'claimed', name:'Claimed', definition:'The result is published, but no review repository accepted it and we have not checked a Lean proof.'},
- {id:'human-verified', name:'Human Verified', definition:'The result meets the repository review rule stated on the problem page.'},
+ {id:'claimed', name:'Claimed', definition:'The result is published, but we have not checked a Lean proof of it. When another repository reviewed it, a note on the row names that repository.'},
  {id:'lean-verified', name:'Lean Verified', definition:'We rebuild its Lean proof from source and check, with the Lean kernel, that it proves our exact problem statement. A result also counts when prove2.me, which checks each proof with Lean on its server, proved it and we reviewed that its Lean statement is our problem statement. A result also counts when at least two people other than its authors each publish their own build of its Lean proof and a kernel check that accepts it, and we reviewed that its Lean statement is our problem statement; the note of that result names them.'},
 ] as const;
 export type EvidenceLevel = typeof evidenceLevels[number]['id'];
@@ -28,28 +28,30 @@ export const creditLines = [
 ] as const;
 export const creditLine = (line:string) => creditLines.find(item => line.startsWith(item.prefix));
 export const creditLineUrl = (line:string):string => '/about#' + (creditLine(line)?.id ?? 'credit-lines');
-// Nil, 2026-11-04: of two rows with an equal bound, the row with the higher evidence level ranks first (Lean Verified,
-// then Human Verified, then Claimed); inside one level the earlier row ranks first. Larger is higher; an unknown level is Claimed.
-export const evidenceOrder = (level?:string):number => level==='lean-verified'?2:level==='human-verified'?1:0;
+// Nil, 2026-11-04: of two rows with an equal bound, the Lean Verified row ranks before the Claimed row; inside one level the
+// earlier row ranks first. Larger is higher; an unknown level is Claimed.
+export const evidenceOrder = (level?:string):number => level==='lean-verified'?1:0;
 export const evidenceName = (level:EvidenceLevel):string => evidenceLevels.find(item=>item.id===level)!.name;
-// A CrocSwap pull request row is Human Verified by CrocSwap's own record, not by a merge alone (certified: see crocswapVerification
-// in src/lib/crocswap-cert.ts; Lead ruling b3, 2026-10-30). The selected main-branch result stays Human Verified.
-export function classifyEvidence(input:{slug:string;repo:string;upstreamSelected?:boolean;certified?:boolean;proofPassed:boolean}):EvidenceLevel {
- if(input.proofPassed)return 'lean-verified';
- if(input.slug==='integer-multiplication'&&input.repo==='CrocSwap/integer-mult-bounds'&&(input.certified===true||input.upstreamSelected===true))return 'human-verified';
- return 'claimed';
+export const classifyEvidence = (input:{proofPassed:boolean}):EvidenceLevel => input.proofPassed?'lean-verified':'claimed';
+// A review by another repository. A Claimed row shows it as a small note with a link; it changes no level and no rank.
+export interface ReviewNote {name:string; url:string}
+// The CrocSwap review of an integer multiplication row: CrocSwap's own record of a pull request, not a merge alone (certified: see
+// crocswapVerification in src/lib/crocswap-cert.ts; Lead ruling b3, 2026-10-30), or its selected main-branch result.
+export function crocswapReview(input:{slug:string;repo:string;upstreamSelected?:boolean;certified?:boolean;submissionUrl?:string;source?:string}):ReviewNote|undefined {
+ if(input.slug!=='integer-multiplication'||input.repo!=='CrocSwap/integer-mult-bounds'||(input.certified!==true&&input.upstreamSelected!==true))return undefined;
+ // An accepted pull request is the review; a selected README entry uses its pinned source.
+ const url=/^https:\/\/github\.com\/CrocSwap\/integer-mult-bounds\/pull\/\d+\/?$/.test(input.submissionUrl??'')?input.submissionUrl:input.source;
+ return url?{name:'CrocSwap',url}:undefined;
 }
-// An Other bounds row may name one review repository (reviewRepository in src/lib/other-bounds.json).
-// A claim whose pull request that repository merged (review.status 'merged') is Human Verified; an open or
-// closed pull request, and a claim with no review, stay as the data says (Claimed, or Lean Verified).
+// An Other bounds row may name one review repository (reviewRepository in src/lib/other-bounds.json). A claim whose pull
+// request that repository merged (review.status 'merged') has the note; an open or closed pull request has none.
 export interface OtherReviewRepository {name:string; url:string}
 export interface OtherClaimReview {pr:number; status:string} // status: 'open', 'merged' or 'closed'
-export function classifyOtherEvidence(reviewRepository:OtherReviewRepository|undefined,claim:{evidence:string;review?:OtherClaimReview}):EvidenceLevel {
- if(claim.evidence==='lean-verified')return 'lean-verified';
- return reviewRepository&&claim.review?.status==='merged'?'human-verified':'claimed';
-}
 export const otherReviewPrUrl=(reviewRepository:OtherReviewRepository,review:OtherClaimReview):string=>`${reviewRepository.url}/pull/${review.pr}`;
-export const integerMultiplicationClaimedRule = 'Published bounds outside CrocSwap/integer-mult-bounds, and pull requests to it, merged or open, that its main branch does not certify.';
+export const reviewerName=(reviewRepository:OtherReviewRepository):string=>reviewRepository.name.split('/').at(-1)!;
+export function otherReview(reviewRepository:OtherReviewRepository|undefined,claim:{review?:OtherClaimReview}):ReviewNote|undefined {
+ return reviewRepository&&claim.review?.status==='merged'?{name:reviewerName(reviewRepository),url:otherReviewPrUrl(reviewRepository,claim.review)}:undefined;
+}
 // Repository admission is separate from evidence strength: open submissions and independent claims remain eligible.
 export function isBoardEntry(slug:string,record:{id?:string;repo:string;upstreamStatus:string;reproductionOf?:string}):boolean {
  if(record.reproductionOf||record.id==="classical-baseline")return false;
@@ -60,6 +62,5 @@ export function isBreakthroughRecord(slug:string,id:string):boolean {
  const originals:Record<string,string>={'matrix-multiplication':'openai-matrix-nine-fourths-2026','integer-multiplication':'openai-original-109','exact-dft':'exact-dft-2026','3sum':'anthropic-2026','apsp':'anthropic-2026','subset-sum':'subset-sum-2026','3sat':'openai-eth-2026','integer-factoring':'rudich-rousseau-2026','integer-factoring-randomized':'cogentic-randomized-1-3-2026','directed-sssp':'directed-sssp-2026'};
  return originals[slug]===id;
 }
-export function isVisibleAtEvidence(record:{isBreakthrough?:boolean;evidenceLevel:string},levels:readonly string[]):boolean {
- return record.isBreakthrough===true||levels.includes(record.evidenceLevel);
-}
+// The checkbox "Show claimed results" has a use only where both levels exist (Nil, 2026-12-31). Without it a page shows all rows.
+export const hasClaimedToggle=(levels:readonly string[]):boolean=>evidenceLevels.every(level=>levels.includes(level.id));

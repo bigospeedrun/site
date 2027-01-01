@@ -45,7 +45,7 @@ test('rows follow the Z in Q rule: a record at its date or the author\'s best va
 test('the label goes to Costa, the first AI-assisted row that beat the record, and the chart ends at the leader', () => {
   assert.deepEqual(race.claims.filter(c => isTableBreakthrough(race, c)).map(c => c.handle), ['simone-costa']);
   assert.ok(isAssistedTableBreakthrough(race, race.claims.find(c => c.handle === 'simone-costa')!));
-  const chart = otherChart(race, () => false)!;
+  const chart = otherChart(race)!;
   assert.equal(chart.higher, true);
   const records = chartRecords(chart.entries, new Set(['claimed']), chart.higher);
   assert.equal(records.at(-1)!.id, 'priyam-awasthi:2807169/6944950');

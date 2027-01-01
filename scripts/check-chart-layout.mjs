@@ -21,12 +21,20 @@ try {
       // A race that is already at its limit has no plot (directed-sssp).
       if (!await page.locator('progress-chart').count()) { console.log(`${slug}: no plot`); continue; }
       await page.locator('progress-chart').waitFor();
-      const levels = await page.locator('evidence-filters input[type=checkbox]').evaluateAll(inputs => inputs.map(input => input.value));
+      // A race with both evidence levels has the checkbox "Show claimed results" twice: above the table and below the plot.
+      const toggles = page.locator('claimed-toggle input');
+      const claimedStates = await toggles.count() ? [true, false] : [true];
+      assert.ok([0, 2].includes(await toggles.count()), `${slug}: ${await toggles.count()} checkboxes`);
       for (const range of ['all', 3, 1]) {
-        for (const level of levels) {
-          const context = `${slug}, ${range}, ${level}, ${width}px`;
-          for (const candidate of levels) {
-            await page.locator(`evidence-filters input[value="${candidate}"]`).setChecked(candidate === level);
+        for (const claimed of claimedStates) {
+          const context = `${slug}, ${range}, ${claimed ? 'all results' : 'Lean Verified only'}, ${width}px`;
+          if (await toggles.count()) {
+            // One of the two controls the other, the table and the plot.
+            await toggles.nth(claimed ? 0 : 1).setChecked(claimed);
+            assert.deepEqual(await toggles.evaluateAll(inputs => inputs.map(input => input.checked)), [claimed, claimed], `${context}: the checkboxes differ`);
+            const shown = await page.evaluate(() => [...document.querySelectorAll('evidence-board tbody tr:not([hidden])')].map(row => row.dataset.level));
+            assert.ok(shown.length && (claimed || shown.every(level => level === 'lean-verified')), `${context}: table rows`);
+            assert.ok(claimed || await page.locator('.plot-point.claimed').count() === 0, `${context}: a claimed mark`);
           }
           // Empty charts still have a title; their date strip is hidden. The first date goes to the end, then back by days.
           const all = page.locator('[data-range-all]');
@@ -87,8 +95,8 @@ try {
             for (const other of geometry.ticks.slice(i + 1)) assert.equal(overlaps(tick, other), false, `${context}: y ticks overlap`);
           }
           assert.equal(overlaps(geometry.axis, geometry.title), false, `${context}: axis title overlaps plot title`);
-          if (slug === 'integer-multiplication' && range === 1 && level === 'human-verified' && width === 1280) {
-            await page.locator('progress-chart').screenshot({path: 'screenshots/chart-human-24h-2026-10-11-desktop-dark.png'});
+          if (slug === 'integer-multiplication' && range === 1 && claimed && width === 1280) {
+            await page.locator('progress-chart').screenshot({path: 'screenshots/chart-claimed-24h-desktop-dark.png'});
           }
           checked++;
         }
@@ -97,7 +105,7 @@ try {
     assert.deepEqual(errors, [], `Browser errors at ${width}px`);
     await page.close();
   }));
-  console.log(`PASS: ${checked} chart layouts; all registered problems, all dates and about the last 3 days and 1 day, each single evidence filter, 390/1280px dark.`);
+  console.log(`PASS: ${checked} chart layouts; all registered problems, all dates and about the last 3 days and 1 day, with and without claimed results, 390/1280px dark.`);
 } finally {
   await browser.close();
 }

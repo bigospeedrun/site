@@ -9,6 +9,7 @@
 // baseline) shows no baseline; like a row with a Classic baseline, its agent breakthrough is its first claim marked agent.
 // For Busy Beaver ZFC that is 354 (Nil, 2026-12-30: the label only, still no classic baseline).
 import {otherClaimNumber, parseDegreeClaim, rankOtherClaims} from './other-rank.ts';
+import type {EvidenceLevel} from './evidence.ts';
 import avatars from './author-avatars.json' with {type: 'json'};
 
 type Baseline = {label?: string; value: string; display?: string; exactValue: string; bound: string; url: string; date: string};
@@ -62,9 +63,7 @@ export function isAssistedTableBreakthrough(family: Parameters<typeof isTableBre
   return isTableBreakthrough(family, claim) && 'assisted' in claim && claim.assisted === true;
 }
 
-// The evidence level that the table shows for a claim, which the evidence filters read: a Human Verified claim without a
-// merged review pull request to link shows as Claimed.
-export function shownLevel(claim: {evidence?: string}, reviewed: boolean): 'lean-verified' | 'human-verified' | 'claimed' {
-  if (claim.evidence === 'lean-verified') return 'lean-verified';
-  return claim.evidence === 'human-verified' && reviewed ? 'human-verified' : 'claimed';
+// The evidence level that the table shows for a claim, which the evidence filters read.
+export function shownLevel(claim: {evidence?: string}): EvidenceLevel {
+  return claim.evidence === 'lean-verified' ? 'lean-verified' : 'claimed';
 }

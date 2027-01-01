@@ -81,10 +81,9 @@ export function otherChartIds(rows: Pick<Claim, 'handle' | 'value'>[]): string[]
 
 export type OtherChart = {entries: ChartEntry[]; higher: boolean; classic?: number; classicBound?: string; omitted: number; integer: boolean};
 
-// The chart of a page, or undefined when a row has no number. `reviewed` says whether a claim's review pull request
-// is known (the page's Human Verified link), as for the level the table shows; `render` makes the HTML of a bound.
+// The chart of a page, or undefined when a row has no number. `render` makes the HTML of a bound.
 // A row dated by a snapshot (the day we read it) stays in the table only, as an Observed date on the Big O boards.
-export function otherChart(family: Family, reviewed: (claim: object) => boolean, render: (tex: string) => string = tex => tex): OtherChart | undefined {
+export function otherChart(family: Family, render: (tex: string) => string = tex => tex): OtherChart | undefined {
   // A row with `noChart: true` (sparse squares, Lead, 2026-12-18) ranks by a key that has no honest axis: its rank key
   // (keyLabel) orders the classes of bounds, but the distance between two keys means nothing. It gets no chart.
   if (family.noChart) return undefined;
@@ -103,7 +102,7 @@ export function otherChart(family: Family, reviewed: (claim: object) => boolean,
     const author = claim.authors[0] as Author | undefined;
     // Preserve day-only publications so the tooltip cannot invent a midnight time.
     const date = /^\d{4}-\d{2}-\d{2}$/.test(claim.date) ? claim.date : new Date(claim.date).toISOString();
-    return [{id: ids[i], repoId: i, score: scores[i]!, ...(claim.attained === false ? {scoreRelation: 'strict-upper-bound'} : {}), ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim, reviewed(claim)), time: Date.parse(date), date,
+    return [{id: ids[i], repoId: i, score: scores[i]!, ...(claim.attained === false ? {scoreRelation: 'strict-upper-bound'} : {}), ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim), time: Date.parse(date), date,
       author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), short: shortBound(claim.bound), url: claim.url,
       isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
   });

@@ -29,7 +29,7 @@ test('the race has no classic baseline (Nil, 2026-11-17); 354, the first agent c
   const wade = otherTableRows(race).find(r => r.claim.value === '432')!;
   assert.equal(wade.claim.authors[0].name, 'Andrew James Wade');
   assert.doesNotMatch(race.statement, /baseline/i);
-  const chart = otherChart(race, () => false)!;
+  const chart = otherChart(race)!;
   assert.equal(chart.classic, undefined);
   assert.equal(chart.classicBound, undefined);
   assert.deepEqual(chart.entries.filter(e => e.isBreakthrough).map(e => [e.score, e.assisted]), [['354', true]]);
@@ -45,7 +45,7 @@ test('one row per public artifact: smaller steps of one commit sit in the best r
 });
 
 test('the historical chart preserves publication-day precision and ends at the table leader', () => {
-  const chart = otherChart(race, () => false)!;
+  const chart = otherChart(race)!;
   assert.equal(chart.integer, true);
   assert.equal(chart.higher, false);
   assert.equal(chart.entries.length, 20);

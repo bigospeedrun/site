@@ -6,7 +6,7 @@ The notification planner compares it with `data/discord-records.json`.
 
 A new board leader emits one message. A record that gains Lean Verified emits one
 message, including when it is not the leader. A simultaneous new leader and Lean
-upgrade emits one message. Human Verified upgrades alone do not emit a message.
+upgrade emits one message. A review by another repository is a note on the page, not a level: it emits no message.
 Digits of a bound in a message (Lead, 2026-10-24 and 2026-11-02), scientific savings expanded to plain decimal text:
 - Fourier Transform and Integer Multiplication (savings): the site table's digits (`boundPrecision`: the fewest that keep
   every score of the board apart), rounded down like the site, so a DFT record posts 0.0031278099 for the site's
@@ -112,12 +112,11 @@ when the window ends if it still leads. Big O boards keep the per-author window 
 Without `DISCORD_RECORDS_OTHER_WEBHOOK`, a plan keeps the previous state of the Other
 bounds boards and reserves nothing for them.
 
-As of 2026-10-20, an Other bounds row with a `reviewRepository` (today the quasi-Riemann
-row, GTimG/QuasiRiemannTracker) shows a claim as Human Verified once its pull request is
-merged (`review.status` is `merged`, read hourly from GitHub by `data/other_reviews.py`). That change never posts: the event key of a Human
-Verified record is the same `:record` key as a Claimed one, so a claim that was already
-announced or reserved stays reserved, and a merge of the current leader posts nothing new.
-A result first seen as already merged and leading posts as a new record with its level.
+Until 2026-12-31 the site had a third level, Human Verified: the results that CrocSwap reviewed
+(integer multiplication) and the merged pull requests of GTimG/QuasiRiemannTracker (quasi-Riemann).
+Nil stopped it on that day. These rows are Claimed, and the page shows a note such as "reviewed by
+CrocSwap". The event key of a Human Verified record was the same `:record` key as a Claimed one, so
+the change posts nothing. Old posts in the logs keep their text.
 Check a deploy with `node --experimental-strip-types scripts/discord-records.ts dry-run
 <batch>` after `npm run build`: it must plan 0 messages.
 

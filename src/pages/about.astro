@@ -34,7 +34,6 @@ const missingProofs = entries.filter(({problem}) => {
   const leaders = boardLeaders(problem, boardRecords(problem));
   return verifierProblems.has(problem.slug) && leaders.length > 0 && leaders.every(leader => leader.evidenceLevel !== 'lean-verified');
 });
-const reviewedOther = otherBounds.families.filter(f => 'reviewRepository' in f) as (typeof otherBounds.families[number] & {reviewRepository: {name: string; url: string}})[];
 const separator = (index: number, length: number) => index === 0 ? '' : index === length - 1 ? ' and ' : ', ';
 ---
 <Layout title="About">
@@ -93,7 +92,7 @@ const separator = (index: number, length: number) => index === 0 ? '' : index ==
     <ul>
       {reviewed.map(({problem, title}) => <li>
         <a href={'/' + problem.slug}>{title}</a>: {problem.repos.filter(repo => repo.open).map(repo => <>
-          Open a pull request in <a href={repo.submission ?? repo.url + '/pulls'} target="_blank" rel="noopener">{repo.name}</a>{repo.rules && <> and follow its <a href={repo.rules} target="_blank" rel="noopener">contribution rules</a></>}. It shows as {evidenceName('claimed')}. It becomes {evidenceName('human-verified')} when the main branch of the repository certifies its bound, or when its review ledger marks the merged pull request incorporated. A merge for archival intake alone does not count.
+          Open a pull request in <a href={repo.submission ?? repo.url + '/pulls'} target="_blank" rel="noopener">{repo.name}</a>{repo.rules && <> and follow its <a href={repo.rules} target="_blank" rel="noopener">contribution rules</a></>}. It shows as {evidenceName('claimed')}. The row gets the note “reviewed by CrocSwap” when the main branch of the repository certifies its bound, or when its review ledger marks the merged pull request incorporated. A merge for archival intake alone does not count.
         </>)}
       </li>)}
       {verified.length > 0 && <li>
@@ -109,11 +108,11 @@ const separator = (index: number, length: number) => index === 0 ? '' : index ==
     </section>
     <section aria-labelledby="verification">
       <h2 id="verification">How are results verified?</h2>
-      <p>There are two types of verification: Human and Lean.</p>
+      <p>We verify a result by its Lean proof. Every other result is {evidenceName('claimed')}.</p>
       <ul>
-        <li><strong>Human verified:</strong> Each problem page states which repository counts as review (usually an independently owned one, not affiliated with Big O Speedrun). A result is Human Verified when that repository accepts it. Submissions that repository closes without accepting them stay off the board.{reviewedOther.length > 0 && <> {reviewedOther.map((f, index) => <>{index > 0 && ' '}The <a href={'/other/' + f.slug}>{f.name}</a> page names <a href={f.reviewRepository.url} target="_blank" rel="noopener">{f.reviewRepository.name}</a>: a result is Human Verified when that repository merges its pull request.</>)}</>}</li>
         <li><strong>Lean verified:</strong> We rebuild the Lean proof from source and check, with the Lean kernel, that it proves our exact problem statement. We use <a href="https://github.com/leanprover/comparator" target="_blank" rel="noopener">Comparator</a>, the Lean community tool that checks a proof against a fixed copy of the statement. Anyone can submit a Lean proof to <a href="https://github.com/bigospeedrun/verifier" target="_blank" rel="noopener">our verifier</a>.
           <p>We also import results from <a href="https://prove2.me" target="_blank" rel="noopener">prove2.me</a>, where Lean checks each proof. A prove2.me result counts as Lean Verified once we review that it proves our exact problem statement.</p></li>
+        <li><strong>Reviewed by another repository:</strong> Some {evidenceName('claimed')} rows have a note, such as “reviewed by CrocSwap”. An independently owned repository, not affiliated with Big O Speedrun, accepted that result. The problem page states what the note means. The note does not change the evidence level or the rank. Submissions that the repository closes without accepting them stay off the board.</li>
       </ul>
     </section>
     <section aria-labelledby="missing-lean">

@@ -57,7 +57,7 @@ export function chartDate(record: {date:string;dateLabel:string;publicationYear?
 
 // At each timestamp use the table's rank-1 entry, including its endpoint and tie rules.
 export function chartRecords(entries: ChartEntry[], levels: Set<string>, higher: boolean): ChartEntry[] {
- const ordered = entries.filter(e => e.isBreakthrough || levels.has(e.level)).sort((a,b) => a.time-b.time);
+ const ordered = entries.filter(e => levels.has(e.level)).sort((a,b) => a.time-b.time);
  const result: ChartEntry[] = [];
  // Only the entries that can still be first: the rest lost to one of them, so they cannot win against a later entry.
  let seen:ChartEntry[]=[];
@@ -115,7 +115,6 @@ export function chartTimeTicks(start:number,end:number,maxTicks:number) {
  return {showTimes:true,times};
 }
 
-// `integer`: every value is a whole number (a count, such as Snaky's moves), so the linear ticks are whole numbers too.
 // A zoomed view fits its own records and the record in force at its left edge, so a late small improvement is visible.
 export function chartZoomScale(view: Pick<ReturnType<typeof chartWindow>,'carry'|'records'>, integer = false, axis?: ChartAxis) {
  const values=[...(view.carry?[view.carry]:[]),...view.records].map(r=>scoreValue(r.score,axis));
@@ -161,6 +160,7 @@ export function shortBound(tex: string): [string,string]|undefined {
  return fraction?[text,`${digits.slice(0,-6)}.${fraction}`]:undefined;
 }
 
+// `integer`: every value is a whole number (a count, such as Snaky's moves), so the linear ticks are whole numbers too.
 export function chartWindowScale(view: ReturnType<typeof chartWindow>, limit: number | undefined, zoomed: boolean, classic?: number, integer = false, axis?: ChartAxis) {
  if(axis==='bands'){
   const records=[...(view.carry?[view.carry]:[]),...view.records];
