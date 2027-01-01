@@ -1,4 +1,5 @@
 import { ranked, scoreNumber } from './ranking.ts';
+import type { PlotAs } from './bound-classes.ts';
 
 export interface ChartEntry {
  id: string; repoId: number; score: string; scoreRelation?: string; level: string; time: number;
@@ -10,6 +11,8 @@ export interface ChartEntry {
  kExponent?: string; kRelation?: 'attained' | 'endpoint';
  // The bound text of a full running time on the matrix or integer multiplication board (ranking.ts thirdKey). It plots at 9/4 or 1/2.
  overhead?: string;
+ // The place in the plot of the row's own finer bound (own-bounds.ts); the key above still ranks the row.
+ plotAs?: PlotAs;
  // The bands of this plot have no place for the bound (bound-classes.ts hasPlace): it has no mark, and it can still be the best bound.
  noPlace?: true;
  // The long decimal of the bound and its short form for the line above the plot (shortBound), when it has more than 6 decimals.

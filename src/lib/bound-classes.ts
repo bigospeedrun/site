@@ -11,8 +11,13 @@
 import {overheadBound,overheadKey,SHAPES,shapeBound,TAPE_BOUNDS,TAPE_EXACT} from './overhead.ts';
 import {compare,rankKey,type ThirdFields} from './ranking.ts';
 
+// The place in the plot of a finer bound than the key (own-bounds.ts): a k of the loglog band, or the C of the band 2^(C log* n).
+export type PlotAs={kExponent:string;kRelation:'endpoint'|'attained'}|{logStar:string};
 // form: the class of `before` that has the row, for a classic bound without a score on the scale of its race.
-export type BoundRow={score:string;scoreRelation?:string;form?:string}&ThirdFields;
+export type BoundRow={score:string;scoreRelation?:string;form?:string;plotAs?:PlotAs}&ThirdFields;
+// The fields that the classes read: those of the plot place when the row has one.
+type View=BoundRow&{logStar?:string};
+const view=(row:BoundRow):View=>!row.plotAs?row:'logStar' in row.plotAs?{...row,rateConstant:undefined,kExponent:undefined,kRelation:undefined,logStar:row.plotAs.logStar}:{...row,rateConstant:undefined,...row.plotAs};
 // The parameter of a row in its class, exact. open: the bound holds for every larger value, but not for this one.
 export interface Parameter {value:string; open:boolean}
 export interface BoundClass {
@@ -22,7 +27,7 @@ export interface BoundClass {
  // The bound with the parameter as `letter`. open: the bound holds for every larger value, so its text has an epsilon.
  tex(letter:string,open:boolean):string;
  // The parameter of a row whose main number is `stuck`, or undefined when the row belongs to another class.
- read(row:BoundRow):Parameter|undefined;
+ read(row:View):Parameter|undefined;
 }
 export interface BoundList {
  // The classic bound of an Other bounds race, for its dashed line.
@@ -42,10 +47,11 @@ export interface BoundList {
 export interface Place {score:string; index:number; value:string; open:boolean}
 
 const isOpen=(row:BoundRow)=>row.scoreRelation==='strict-upper-bound';
-const single=(takes:(row:BoundRow)=>boolean)=>(row:BoundRow):Parameter|undefined=>takes(row)?{value:'0',open:false}:undefined;
+const single=(takes:(row:View)=>boolean)=>(row:View):Parameter|undefined=>takes(row)?{value:'0',open:false}:undefined;
 
 export const classAt=({before=[],classes}:BoundList,index:number):BoundClass|undefined=>index<0?before[before.length+index]:classes[index-1];
-export function place(list:BoundList,row:BoundRow):Place {
+export function place(list:BoundList,shown:BoundRow):Place {
+ const row=view(shown);
  if(row.form!==undefined){
   const before=list.before??[],i=before.findIndex(item=>item.id===row.form);
   if(i<0)throw new Error(`No class ${row.form}`);
@@ -57,7 +63,7 @@ export function place(list:BoundList,row:BoundRow):Place {
  if(found.length!==1)throw new Error(`${found.length} classes take the row ${JSON.stringify(row)}`);
  return found[0];
 }
-export const hasPlace=(list:BoundList,row:BoundRow):boolean=>row.form!==undefined||compare(row.score,list.main.stuck)!==0||!!list.main.holds?.(row)||list.classes.filter(item=>item.read(row)).length===1;
+export const hasPlace=(list:BoundList,shown:BoundRow):boolean=>{const row=view(shown);return row.form!==undefined||compare(row.score,list.main.stuck)!==0||!!list.main.holds?.(row)||list.classes.filter(item=>item.read(row)).length===1;}
 // Positive when a is the better bound, 0 when they are equal: the main number, then the class, then the parameter, and at an equal
 // parameter the bound that holds at the value itself.
 export function boundOrder(list:BoundList,a:BoundRow,b:BoundRow):number {
@@ -71,13 +77,15 @@ const root='n\\sqrt{\\log n}';
 const dft:BoundList={
  main:{id:'power',symbol:'p',tex:p=>`n(\\log n)^{${p}}`,higher:true,stuck:'1/2',saving:true},
  classes:[
-  {id:'epsilon',tex:()=>'n(\\log n)^{1/2+\\varepsilon}',read:single(row=>isOpen(row)&&rankKey(row)===undefined)},
+  {id:'epsilon',tex:()=>'n(\\log n)^{1/2+\\varepsilon}',read:single(row=>isOpen(row)&&rankKey(row)===undefined&&row.logStar===undefined)},
   // C ranks rounded up to four decimals (rankKey).
   {id:'rate',symbol:'C',tex:C=>`${root}\\,e^{${C}\\sqrt{\\log\\log n}}`,
    read:row=>{const key=rankKey(row);return key?.kind==='C'?{value:key.value,open:false}:undefined}},
-  {id:'loglog',symbol:'k',tex:(k,open)=>`${root}\\,(\\log\\log n)^{${k}${open?'+\\varepsilon':''}}`,
+  {id:'loglog',symbol:'k',tex:(k,open)=>`${root}\\,(\\log\\log n)^{${open?k==='0'?'\\varepsilon':k+'+\\varepsilon':k}}`,
    read:row=>{const key=rankKey(row);return key?.kind==='k'?{value:key.value,open:key.relation==='endpoint'}:undefined}},
-  {id:'root',tex:()=>root,read:single(row=>!isOpen(row)&&rankKey(row)===undefined)},
+  // Below every (log log n)^epsilon (Lead, 2027-01-01): 2^(C log* n) = O((log log n)^epsilon) for every epsilon > 0.
+  {id:'logstar',symbol:'C',tex:C=>`${root}\\,2^{${C}\\log^{*}n}`,read:row=>row.logStar===undefined?undefined:{value:row.logStar,open:false}},
+  {id:'root',tex:()=>root,read:single(row=>!isOpen(row)&&rankKey(row)===undefined&&row.logStar===undefined)},
  ],
 };
 // A band has the bound without its O( ), as the powers do.
@@ -94,7 +102,7 @@ const integers:BoundList={
 const matrices:BoundList={
  main:{id:'power',symbol:'\\omega',tex:omega=>`n^{${omega}+\\varepsilon}`,higher:false,stuck:'9/4',holds:row=>row.overhead===undefined},
  classes:[
-  ...[...SHAPES.keys()].reverse().map((i):BoundClass=>({id:SHAPES[i].name,symbol:'C',tex:(C,open)=>inside(shapeBound(i+1,open?`(${C}+\\varepsilon)`:C)),
+  ...[...SHAPES.keys()].reverse().map((i):BoundClass=>({id:SHAPES[i].name,symbol:'C',tex:(C,open)=>inside(shapeBound(i+1,open?C==='0'?'\\varepsilon':`(${C}+\\varepsilon)`:C)),
    read:row=>{
     if(row.overhead===undefined)return;
     const {rank,number}=overheadKey(row.overhead);

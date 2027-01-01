@@ -6,6 +6,7 @@ import {crocswapVerification,noCertifications,type CrocswapCertifications} from 
 import type {Problem,RecordEntry,Repo} from './types';
 import {methodNoteFor,type MethodNotes} from './method-notes';
 import {decimal,logExponent,boundPrecision,tableBound,displayDigits,factoringBound,shortFraction,thetaBound,rateBound,rateShown,kBound,kShown} from './ranking';
+import {shownOwnBound} from './own-bounds';
 import {rowLatex} from './sssp.ts';
 import {overheadBound,TAPE_EXACT} from './overhead.ts';
 // This is the boundary adapter for the reviewed, data-only snapshot. No repo code runs.
@@ -88,6 +89,13 @@ const build=(p:any):Problem=>{
  for(const record of records)if(record.id!=='classical-baseline'&&!densityTime){
   record.shortBound=tableBound(record,kappa,digits,displayDigits.landing);
   record.bound=tableBound(record,kappa,digits);
+ }
+ // A row's own finer bound (own-bounds.ts): the table, the tooltip and the line "Best bound" show it; the key still ranks the row.
+ for(const record of records){
+  const own=shownOwnBound(p.slug,record.id);if(!own)continue;
+  record.boardBound=record.bound;record.bound=own.tex;record.shortBound=own.short??own.tex;
+  if(own.plotAs)record.plotAs=own.plotAs;
+  if(own.receipt){record.ownCheck=own.receipt;record.evidence=[...record.evidence,{name:'Check of this bound',url:own.receipt}]}
  }
  return {slug:p.slug,primary:registry.problems.find((e:any)=>e.slug===p.slug)===p,title:titles[p.slug],model:data.model.id.replaceAll('-',' '),modelId:data.model.id,scope:data.model.description,direction:data.score.direction,symbol:data.score.symbol==='kappa'?'kappa':'exponent',repos,records,lastDataCheck:data.updated_at,lastProofCheck:records.filter(r=>r.rerunStatus?.checked_at&&['passed','failed'].includes(r.rerunStatus.state)).map(r=>r.rerunStatus!.checked_at!).filter(Boolean).sort().at(-1)??null,sourceFetch:data.checked_at,pending:'Independent checks have not run. No site proof badges.',notes:[],...(densityTime?{chartLines:data.chart.lines.map((l:any)=>({function:l.function,up_to:l.up_to,row:l.row}))}:{})};
 };

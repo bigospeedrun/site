@@ -1,6 +1,7 @@
 import type {Problem, RecordEntry} from './types.ts';
 import {boundPrecision, tableBound, factoringBand} from './ranking.ts';
 import {rowsWithoutPlace} from './bound-classes.ts';
+import {shownOwnBound} from './own-bounds.ts';
 import {chartDate} from './chart.ts';
 import {boardLeaders} from './sssp-board.ts';
 import {evidenceLevels, evidenceName, isBoardEntry, breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, creditLines, otherReviewPrUrl, reviewerName, type EvidenceLevel, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
@@ -145,7 +146,7 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
       const digits = sssp ? 0 : boundPrecision(records.map(r => r.score), p.symbol === 'kappa');
       const leftOut = rowsWithoutPlace(p.slug, records.filter(r => chartDate(r) !== undefined));
       const leaders = (entries: RecordEntry[]) => boardLeaders(p, entries).map(r => ({
-          id: r.id, bound: sssp ? r.bound : tableBound(r, p.symbol === 'kappa', digits), exactScore: r.score, scoreRelation: r.scoreRelation, ...(r.lConstant !== undefined ? {lConstant: r.lConstant} : {}), ...(r.rateConstant !== undefined ? {rateConstant: r.rateConstant} : {}), ...(r.kExponent !== undefined ? {kExponent: r.kExponent, kRelation: r.kRelation} : {}), ...(r.overhead !== undefined ? {overhead: r.overhead} : {}),
+          id: r.id, bound: sssp ? r.bound : shownOwnBound(p.slug, r.id)?.tex ?? tableBound(r, p.symbol === 'kappa', digits), exactScore: r.score, scoreRelation: r.scoreRelation, ...(r.lConstant !== undefined ? {lConstant: r.lConstant} : {}), ...(r.rateConstant !== undefined ? {rateConstant: r.rateConstant} : {}), ...(r.kExponent !== undefined ? {kExponent: r.kExponent, kRelation: r.kRelation} : {}), ...(r.overhead !== undefined ? {overhead: r.overhead} : {}),
           // Integer factoring's exactScore is a point on its one scale (101 - theta for 2^{b^{theta+o(1)}}), not a bound value.
           ...(p.slug === 'integer-factoring' ? {scaleBand: factoringBand(r.score)} : {}),
           evidence: evidenceName(r.evidenceLevel), ...(r.reviewedBy ? {reviewedBy: r.reviewedBy.name} : {}), authors: r.authors, ...(r.refiledBy ? {refiledBy: r.refiledBy} : {}), date: r.date,

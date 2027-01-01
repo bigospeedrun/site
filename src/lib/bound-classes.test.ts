@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {boundLists,boundOrder,hasPlace,place,plotList,rowsWithoutPlace,type BoundList,type BoundRow} from './bound-classes.ts';
 import {classAxis,classHeight,classSizes,classTemplates,tickText,type ClassTick} from './class-axis.ts';
 import {ranked} from './ranking.ts';
+import {ownBounds} from './own-bounds.ts';
 
 type Row=BoundRow&{id:string;date:string;repoId:number};
 const board=(slug:string):Row[]=>JSON.parse(readFileSync(new URL(`../../data/${slug}.json`,import.meta.url),'utf8')).records.map((r:any)=>(
@@ -90,9 +91,11 @@ test('each band has its formula and values that a reader can use',()=>{
  const k=(kExponent:string,kRelation:'attained'|'endpoint')=>made('1/2',{kExponent,kRelation}),C=(rateConstant:string)=>made('1/2',{rateConstant});
  // The values of the rows. A bound that holds at k itself has no epsilon.
  assert.deepEqual(bands([k('5/2','endpoint'),k('1','endpoint'),k('1/2','endpoint'),k('0','endpoint')]),[[`${root}\\,(\\log\\log n)^{<k>+\\varepsilon}`,'k=2.5','k=1','k=0.5','k=0']]);
- assert.equal(bands([k('5/2','attained')])[0][0],`${root}\\,(\\log\\log n)^{<k>}`);
- // Round values when the rows have less than three. C=0 is the bound n sqrt(log n) itself, which is a better class.
- assert.deepEqual(bands([C('11038/5000'),C('1/10000')]),[[`${root}\\,e^{<C>\\sqrt{\\log\\log n}}`,'C=2.2076','C=1','C=0.0001']]);
+ // One value alone is one line with the value in the formula (Lead, 2027-01-01); 0 with epsilon is epsilon.
+ assert.deepEqual(bands([k('5/2','attained')]),[[`${root}\\,(\\log\\log n)^{2.5}`]]);
+ assert.deepEqual(bands([k('0','endpoint')]),[[`${root}\\,(\\log\\log n)^{\\varepsilon}`]]);
+ // Round values only when the rows give less than two labels. C=0 is the bound n sqrt(log n) itself, which is a better class.
+ assert.deepEqual(bands([C('11038/5000'),C('1/10000')]),[[`${root}\\,e^{<C>\\sqrt{\\log\\log n}}`,'C=2.2076','C=0.0001']]);
  // A value with more than four decimals gets no label, because a rounded label is not true.
  assert.ok(!bands([k('1/3','attained')])[0].some(text=>text.startsWith('k=0.33')));
  // The main number has the limit of its band when the results come near to it, and no factor 1 before a power of ten.
@@ -117,7 +120,7 @@ test('the bands of integer and matrix multiplication',()=>{
  const attained=(overhead:string)=>made('9/4',{overhead,scoreRelation:'attained'});
  // The exponent 9/4 is in the top band, so it stands there one time. A bound below 9/4 has its own band after the factors.
  assert.deepEqual(bands('matrix-multiplication',[made('2371177/1000000'),made('9/4'),attained('n^9/4 log^1.5'),attained('n^9/4 log^0.5'),attained('n^9/4 2^(0+ log*)'),attained('n^9/4'),made('11/5'),made('21/10')]),
-  [['n^{<\\omega>+\\varepsilon}','\\omega=2.4','\\omega=2.35','\\omega=2.3','\\omega=9/4'],['n^{9/4}\\,(\\log n)^{<C>}','C=1.5','C=1','C=0.5'],['n^{9/4}\\,2^{(<C>+\\varepsilon)\\,\\log^{*}n}','C=0'],['n^{9/4}'],['n^{<\\omega>+\\varepsilon}','\\omega=2.2','\\omega=2.15','\\omega=2.1']]);
+  [['n^{<\\omega>+\\varepsilon}','\\omega=2.4','\\omega=2.35','\\omega=2.3','\\omega=9/4'],['n^{9/4}\\,(\\log n)^{<C>}','C=1.5','C=0.5'],['n^{9/4}\\,2^{\\varepsilon\\,\\log^{*}n}'],['n^{9/4}'],['n^{<\\omega>+\\varepsilon}','\\omega=2.2','\\omega=2.15','\\omega=2.1']]);
  // Every row and every label has its KaTeX, and the plot has space for the bands.
  for(const [slug,rows] of Object.entries({'integer-multiplication':integers,'matrix-multiplication':[...board('matrix-multiplication'),attained('n^9/4 log^1.5')]})){
   const list=boundLists[slug],templates=new Set(classTemplates(list,rows));
@@ -148,4 +151,24 @@ test('the classic bound of polynomial multiplication over F2 has the first band'
  const templates=new Set(classTemplates(list,[classic,...rows]));
  assert.ok(regions.every(r=>templates.has(r.formula)&&r.ticks.every(t=>templates.has(t.template))));
  assert.equal(plotList(slug,[]),undefined);
+});
+// A row's own finer bound (own-bounds.ts) can move it in the plot (Lead, 2027-01-01), never past a row that ranks before it.
+test('the plot place of an own bound keeps the order of the ranking',()=>{
+ const list=boundLists['exact-dft'],rows=board('exact-dft').filter(r=>r.score!=='0');
+ const own=Object.entries(ownBounds['exact-dft']).filter(([,o])=>o.plotAs);
+ assert.ok(own.length>=2);
+ const moved=rows.map(r=>{const o=ownBounds['exact-dft'][r.id];return o?.plotAs?{...r,plotAs:o.plotAs}:r});
+ for(const [id] of own)assert.ok(rows.some(r=>r.id===id),id);
+ for(const a of moved)for(const b of moved)if(a!==b){
+  const plotted=Math.sign(boundOrder(list,a,b)),ranked=today(a,b,'higher-is-better');
+  assert.ok(plotted===0||plotted===ranked,`${a.id} and ${b.id}`);
+ }
+ // 2^(C log* n) has its own band below every (log log n)^(k+epsilon), above n sqrt(log n).
+ const star=made('1/2',{plotAs:{logStar:'69'},kExponent:'0',kRelation:'endpoint'});
+ assert.equal(place(list,star).index,list.classes.findIndex(c=>c.id==='logstar')+1);
+ assert.ok(boundOrder(list,star,made('1/2',{kExponent:'0',kRelation:'endpoint'}))>0);
+ assert.ok(boundOrder(list,made('1/2',{scoreRelation:'attained'}),star)>0);
+ const regions=classAxis(list,[made('1/3'),star,made('1/2',{scoreRelation:'attained'})],desktop).regions.map(r=>r.id);
+ assert.deepEqual(regions,['power','logstar','root']);
+ assert.equal(place(list,made('1/2',{rateConstant:'1/10000',plotAs:{kExponent:'5/2',kRelation:'endpoint'}})).index,list.classes.findIndex(c=>c.id==='loglog')+1);
 });

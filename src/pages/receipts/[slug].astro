@@ -15,6 +15,7 @@ export function getStaticPaths() {
   const publicFile = (path: string) => join(process.cwd(), 'public', path.replace(/^\/+/, ''));
   const readJson = (path: string) => existsSync(publicFile(path)) ? JSON.parse(readFileSync(publicFile(path), 'utf8')) : undefined;
   const byReceipt = new Map<string, {path: string; rows: {href: string; boardName: string; id: string; bound: string; authors: string[]; sourceGone?: boolean}[]}>();
+  // The receipt checked the board form, not an own finer bound of the row (own-bounds.ts).
   const add = (receiptPath: string, row: {href: string; boardName: string; id: string; bound: string; authors: string[]; sourceGone?: boolean}) => {
     const path = receiptPath.replace(/^\/+/, '');
     const entry = byReceipt.get(receiptSlug(path)) ?? {path, rows: []};
@@ -24,7 +25,7 @@ export function getStaticPaths() {
   for (const p of problems) for (const r of p.records) {
     // A carried row shows its receipt on its own board.
     if (r.carried || !r.evidenceUrl?.startsWith('/receipts/') || !r.rerunStatus?.receipt_path) continue;
-    add(r.rerunStatus.receipt_path, {href: modelPath(p.slug, p.modelId, isPrimaryModel(p)), boardName: modelDisplayName(p.slug, p.modelId, isPrimaryModel(p), p.title), id: r.id, bound: r.bound, authors: r.authors.map(a => a.name), sourceGone: r.sourceGone});
+    add(r.rerunStatus.receipt_path, {href: modelPath(p.slug, p.modelId, isPrimaryModel(p)), boardName: modelDisplayName(p.slug, p.modelId, isPrimaryModel(p), p.title), id: r.id, bound: r.boardBound ?? r.bound, authors: r.authors.map(a => a.name), sourceGone: r.sourceGone});
   }
   // A claim of an Other bounds row that a maintainer rerun made Lean Verified (applyMaintainer in other-merge.ts).
   for (const f of otherBounds.families) for (const c of f.claims) {

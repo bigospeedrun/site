@@ -1,11 +1,16 @@
 export type ScoreRelation = 'attained' | 'strict-upper-bound';
 import type {EvidenceLevel} from './evidence';
+import type {PlotAs} from './bound-classes';
 export interface Link { name: string; url: string }
 // An author links to its profile (GitHub, else ORCID) or has no link (data/author_links.py; Lead, 2026-11-08, site#17).
 export interface Author { name: string; url?: string; login?: string; twitterUsername?: string; avatar?: string }
 export interface RecordEntry {
  id: string; isBreakthrough?: boolean; isAssistedBreakthrough?: boolean; reproductionOf?: string; score: string; scoreRelation?: ScoreRelation; evidenceLevel: EvidenceLevel; title: string; date: string; dateLabel: string; publicationYear?: number; repo: string; repoId: number;
- authors: Author[]; evidenceUrl?: string; bound: string; shortBound?: string; scoreScale?: 'theta'; lConstant?: string; rateConstant?: string; rateShown?: string; kExponent?: string; kRelation?: 'attained' | 'endpoint'; overhead?: string; evidence: Link[]; predecessors: string[];
+ authors: Author[]; evidenceUrl?: string; bound: string; shortBound?: string; scoreScale?: 'theta'; lConstant?: string; rateConstant?: string; rateShown?: string; kExponent?: string; kRelation?: 'attained' | 'endpoint'; overhead?: string; evidence: Link[];
+ // The place in the plot of the row's own finer bound (own-bounds.ts), when it differs from that of its key.
+ plotAs?: PlotAs;
+ // A row with an own finer bound: the board form that its receipt checked, and the run that checked the finer bound.
+ boardBound?: string; ownCheck?: string; predecessors: string[];
  dependencies: { id?: string; statement: string; source_url: string; status: string }[];
  status: string; comparisonNote: string; creditNote?: string; refiledBy?: string; methodNote?: string; upstreamStatus: string; upstreamSelected?: boolean; comparison: string; eligible: boolean; raceEventAt?: string; reviewedBy?: {name:string;url:string}; rerunStatus?: {state:string;checked_at?:string;receipt_path?:string|null};
  provenance?: { model?: string; harness?: string; container_digest?: string; logs?: string[] };
