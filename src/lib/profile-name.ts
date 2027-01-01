@@ -14,7 +14,8 @@
 // skudo492: pinned to the login. Verifier #480 says "Credit for this entry goes to skudo492", and the files use the same name; the GitHub profile shows another name (Lead decision 2027-01-01).
 // virgito: pinned to the login, so that a new name in the GitHub profile does not show before we confirm the author (Lead decision 2027-01-01, verifier #474).
 // lamkappa: the README of verifier #456 and the page of the paper (3sum/word-ram/v2) give the name Chang Xu; the GitHub profile says ChangXu.
-export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jalman: 'Josh Alman', josephbebel: 'Joseph Bebel', jv1000: 'Jennifer Voitle', lamkappa: 'Chang Xu',
+// nlebedev: the README of NLebedev/ptf-sensitivity names the author Nikita Lebedev, as our notes do; the GitHub profile says Nick Lebedev (checked 2027-01-01, verifier #369).
+export const creditNames: Record<string, string> = {adam4224: 'Adam Brown', darkhipo: 'MultiAgency swarm', jalman: 'Josh Alman', josephbebel: 'Joseph Bebel', jv1000: 'Jennifer Voitle', lamkappa: 'Chang Xu', nlebedev: 'Nikita Lebedev',
  'rasmusrahbekoestergaard-new': 'Rasmus Østergaard', skudo492: 'skudo492', slitsey: 'S. Litsey', virgito: 'virgito'};
 
 // A GitHub profile name with no letter or digit (for example "-" or "...") is not a name: use the login.
