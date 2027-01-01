@@ -1751,7 +1751,7 @@
       "kind": "improvement",
       "score": "907689273500071267/500000000000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2027-01-01T02:12:08Z",
       "spec_version": "1",
       "title": "bcoverston direct 3sum submission",
@@ -1779,7 +1779,12 @@
       "site_observed_at": "2027-01-01T02:22:09Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/45c4735e8f78f22d349e00708c125da1e58b3743"
+        "url": "https://github.com/bcoverston/3sum-1815378547-lean/blob/45c4735e8f78f22d349e00708c125da1e58b3743/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2027-01-01T16:46:06.710620Z",
+        "receipt_path": "sources/direct-issue-471-53161025528-1-lean.json"
       }
     },
     {
@@ -1787,7 +1792,7 @@
       "kind": "improvement",
       "score": "9072903187/5000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2027-01-01T05:26:24Z",
       "spec_version": "1",
       "title": "phyous direct 3sum submission",
@@ -1815,7 +1820,12 @@
       "site_observed_at": "2027-01-01T06:23:06Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/phyous/3sum-18145806374-lean/tree/fe58bb7e828cc63b16175df28337ac91d8c407ff"
+        "url": "https://github.com/phyous/3sum-18145806374-lean/blob/fe58bb7e828cc63b16175df28337ac91d8c407ff/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2027-01-01T16:43:26.870658Z",
+        "receipt_path": "sources/direct-issue-472-53161025528-1-lean.json"
       }
     },
     {
@@ -1859,7 +1869,7 @@
       "kind": "improvement",
       "score": "1814566046703/1000000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2027-01-01T09:48:50Z",
       "spec_version": "1",
       "title": "virgito direct 3sum submission",
@@ -1887,7 +1897,12 @@
       "site_observed_at": "2027-01-01T10:20:25Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/virgito/integer-3sum-lean/tree/b282abf24c74acf3c61757fe8c5e0ee2961b4ffb"
+        "url": "https://github.com/virgito/integer-3sum-lean/blob/b282abf24c74acf3c61757fe8c5e0ee2961b4ffb/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2027-01-01T17:31:58.715568Z",
+        "receipt_path": "sources/direct-issue-474-53161025528-1-lean.json"
       }
     },
     {
@@ -2908,13 +2923,13 @@
     },
     "direct-issue-471": {
       "checked_at": "2027-01-01",
-      "source_url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/45c4735e8f78f22d349e00708c125da1e58b3743",
+      "source_url": "https://github.com/bcoverston/3sum-1815378547-lean/blob/45c4735e8f78f22d349e00708c125da1e58b3743/Submission.lean",
       "repo": "bcoverston/3sum-1815378547-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2027-01-01T02:12:08Z",
       "publication_date_precision": "date-time",
@@ -2923,17 +2938,18 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Ben Coverston's version of luce442's proof (issue 468). New: a theorem on rectangular tensors, which Chang Xu's and Joseph Bebel's proofs also use, is applied directly to the shared tensor of that proof, and the schedule is set again. The credits file also names Sam Williams, Tao He, Max Petersen, OpenAI and Anthropic. About \\(2.6\\times 10^{-5}\\) below issue 468. OpenAI Codex assisted in the analysis, the formalization and the checks.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53161025528",
+      "verification": "passed"
     },
     "direct-issue-472": {
       "checked_at": "2027-01-01",
-      "source_url": "https://github.com/phyous/3sum-18145806374-lean/tree/fe58bb7e828cc63b16175df28337ac91d8c407ff",
+      "source_url": "https://github.com/phyous/3sum-18145806374-lean/blob/fe58bb7e828cc63b16175df28337ac91d8c407ff/Submission.lean",
       "repo": "phyous/3sum-18145806374-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2027-01-01T05:26:24Z",
       "publication_date_precision": "date-time",
@@ -2942,7 +2958,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Philip Youssef's version of the proofs of Ben Coverston (issue 471) and luce442 (issue 468). New: the price of the large tensor keeps its unequal input costs and uses three support planes, and the schedule is set again. The README and the credits file also name Chang Xu, Joseph Bebel, Sam Williams, Tao He, Max Petersen, OpenAI and Anthropic. About \\(8.0\\times 10^{-4}\\) below issue 471. OpenAI Codex contributed the new argument, the optimization and the Lean formalization.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53161025528",
+      "verification": "passed"
     },
     "direct-issue-473": {
       "checked_at": "2027-01-01",
@@ -2960,18 +2977,18 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/473",
       "direct_submission": true,
       "route": "issue",
-      "credit_note": "Rasmus Østergaard's refinement of luce442's proof (issue 468). It keeps the construction and the structure of that proof. New: other dimensions for the rectangular tensor, with one side ratio above 1, and the path and the cutoff are set again. The credits file also names Chang Xu, Joseph Bebel, Sam Williams, Tao He, Max Petersen, OpenAI and Anthropic. About \\(7.7\\times 10^{-4}\\) below issue 468. OpenAI Codex assisted in the search, the Lean changes and the checks.",
+      "credit_note": "Rasmus Østergaard's refinement of luce442's proof (issue 468), with the same construction. New: other dimensions for the rectangular tensor, and a new path and cutoff. The credits file also names Chang Xu, Joseph Bebel, Sam Williams, Tao He, Max Petersen, OpenAI and Anthropic. OpenAI Codex assisted. This version built, but our check stopped before the kernel check: the theorem wrote the same fraction in another form. The author corrected it in commit 05e28d08, which we did not run.",
       "verification": "pending"
     },
     "direct-issue-474": {
       "checked_at": "2027-01-01",
-      "source_url": "https://github.com/virgito/integer-3sum-lean/tree/b282abf24c74acf3c61757fe8c5e0ee2961b4ffb",
+      "source_url": "https://github.com/virgito/integer-3sum-lean/blob/b282abf24c74acf3c61757fe8c5e0ee2961b4ffb/Submission.lean",
       "repo": "virgito/integer-3sum-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2027-01-01T09:48:50Z",
       "publication_date_precision": "date-time",
@@ -2980,7 +2997,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Submitted by the account virgito. We have not confirmed the author named in the repository yet. New: encodings that differ by target, a new way to find the terms to subtract, and a new bound on the cost of the tensor. It builds on Tao He's construction and Sam Williams's Lean proof (issue 433). About \\(1.5\\times 10^{-5}\\) below issue 472. The paper in the account says that the results were obtained with ChatGPT 6.3 Astra. OpenAI Codex assisted with the Lean proof.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53161025528",
+      "verification": "passed"
     },
     "direct-issue-8": {
       "checked_at": "2027-01-01",
@@ -3081,5 +3099,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2027-01-01T10:20:25Z"
+  "updated_at": "2027-01-01T18:22:29Z"
 }

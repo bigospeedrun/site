@@ -31,16 +31,6 @@
             "bound": "O(n log^(1/2 + epsilon) n), for every fixed epsilon > 0"
           },
           {
-            "id": "mvp593-uniform-multitape-224c1fe8",
-            "score": "1/2",
-            "relation": "strict-upper-bound",
-            "evidence": "Lean Verified",
-            "authors": [
-              "Max Petersen"
-            ],
-            "bound": "O(n log^(1/2 + epsilon) n), for every fixed epsilon > 0"
-          },
-          {
             "id": "mvp593-sharp-multitape-224c1fe8",
             "score": "1/2",
             "relation": "attained",
@@ -48,7 +38,7 @@
             "authors": [
               "Max Petersen"
             ],
-            "bound": "n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3)))",
+            "bound": "O(n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3))))",
             "overhead": "n log^1/2 2^(C loglog^5/6 logloglog^1/3)"
           },
           {
@@ -6741,29 +6731,21 @@
             "id": "direct-issue-471",
             "score": "907689273500071267/500000000000000000",
             "relation": "attained",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "Ben Coverston"
             ],
-            "bound": "O(n^1.815378547000142534)",
-            "verification": {
-              "state": "pending",
-              "since": "2027-01-01T02:12:08Z"
-            }
+            "bound": "O(n^1.815378547000142534)"
           },
           {
             "id": "direct-issue-472",
             "score": "9072903187/5000000000",
             "relation": "attained",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "Philip Youssef"
             ],
-            "bound": "O(n^1.8145806374)",
-            "verification": {
-              "state": "pending",
-              "since": "2027-01-01T05:26:24Z"
-            }
+            "bound": "O(n^1.8145806374)"
           },
           {
             "id": "direct-issue-473",
@@ -6783,15 +6765,11 @@
             "id": "direct-issue-474",
             "score": "1814566046703/1000000000000",
             "relation": "attained",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "virgito"
             ],
-            "bound": "O(n^1.814566046703)",
-            "verification": {
-              "state": "pending",
-              "since": "2027-01-01T09:48:50Z"
-            }
+            "bound": "O(n^1.814566046703)"
           },
           {
             "id": "direct-issue-8",
@@ -9834,7 +9812,7 @@
         "slug": "other-sidorenko",
         "name": "Sidorenko counterexample",
         "url": "https://bigospeedrun.com/other/sidorenko",
-        "leader": "skudo492:5",
+        "leader": "phyous:5",
         "table": "other-bounds",
         "direction": "lower",
         "records": [
@@ -9914,6 +9892,17 @@
             ],
             "bound": "C ≤ 8",
             "display": "8"
+          },
+          {
+            "id": "phyous:5",
+            "score": "5",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Philip Youssef"
+            ],
+            "bound": "C ≤ 5",
+            "display": "5"
           },
           {
             "id": "skudo492:5",
@@ -10154,7 +10143,7 @@
         "slug": "other-heilbronn-triangle",
         "name": "Heilbronn triangle",
         "url": "https://bigospeedrun.com/other/heilbronn-triangle",
-        "leader": "direct-issue-387:4000000000000/2615000000000001",
+        "leader": "Alswek123:1/88",
         "table": "other-bounds",
         "direction": "higher",
         "records": [
@@ -10399,6 +10388,28 @@
             ],
             "bound": "η ≥ 1.52963·10^(-3)",
             "display": "\\approx1.52963\\cdot10^{-3}"
+          },
+          {
+            "id": "d3lefts:2/1303",
+            "score": "2/1303",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Devin Wright"
+            ],
+            "bound": "η > 1.53491·10^(-3)",
+            "display": "\\approx1.53491\\cdot10^{-3}"
+          },
+          {
+            "id": "Alswek123:1/88",
+            "score": "1/88",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Alswek"
+            ],
+            "bound": "η ≥ 1/88",
+            "display": "\\approx1.13636\\cdot10^{-2}"
           }
         ]
       },
@@ -10406,7 +10417,7 @@
         "slug": "other-haldane-gap",
         "name": "Spin-one Haldane gap",
         "url": "https://bigospeedrun.com/other/haldane-gap",
-        "leader": "priyam-awasthi:0.1543337",
+        "leader": "skudo492:0.37",
         "table": "other-bounds",
         "direction": "higher",
         "records": [
@@ -10431,6 +10442,39 @@
             ],
             "bound": "γ_L > 0.1543337",
             "display": "0.1543337"
+          },
+          {
+            "id": "lm1909:0.35",
+            "score": "0.35",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Maximilian Lutz"
+            ],
+            "bound": "γ_L > 0.35",
+            "display": "0.35"
+          },
+          {
+            "id": "skudo492:0.37",
+            "score": "0.37",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "skudo492"
+            ],
+            "bound": "γ_L > 0.37",
+            "display": "0.37"
+          },
+          {
+            "id": "phyous:0.266",
+            "score": "0.266",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Philip Youssef"
+            ],
+            "bound": "γ_L > 0.266",
+            "display": "0.266"
           }
         ]
       },
@@ -12340,7 +12384,7 @@
         "slug": "other-walsh-hadamard-depth-two",
         "name": "Depth-two Walsh-Hadamard transform",
         "url": "https://bigospeedrun.com/other/walsh-hadamard-depth-two",
-        "leader": "lixi-ye:688929/500000",
+        "leader": "phyous:1377017273549/1000000000000",
         "table": "other-bounds",
         "direction": "lower",
         "records": [
@@ -12389,6 +12433,17 @@
             ],
             "bound": "O(N^1.377858)",
             "display": "1.377858"
+          },
+          {
+            "id": "phyous:1377017273549/1000000000000",
+            "score": "1377017273549/1000000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Philip Youssef"
+            ],
+            "bound": "O(N^1.377018)",
+            "display": "1.377018"
           }
         ]
       }
@@ -13082,16 +13137,14 @@
     "[\"other-sidorenko\",\"phyous:8\",\"8\",\"attained\"]:record",
     "[\"other-prime-gaps\",\"song-yue-152:152\",\"152\",\"attained\"]:record",
     "[\"apsp\",\"direct-pr-444\",\"9999999999999999999999999999999868709765/3504826380749659791760460201648457484821\",\"attained\"]:lean",
-    "[\"apsp\",\"direct-pr-444\",\"9999999999999999999999999999999868709765/3504826380749659791760460201648457484821\",\"attained\"]:record"
+    "[\"apsp\",\"direct-pr-444\",\"9999999999999999999999999999999868709765/3504826380749659791760460201648457484821\",\"attained\"]:record",
+    "[\"other-sidorenko\",\"phyous:5\",\"5\",\"attained\"]:record",
+    "[\"other-sidorenko\",\"skudo492:5\",\"5\",\"attained\"]:record",
+    "[\"other-heilbronn-triangle\",\"Alswek123:1/88\",\"1/88\",\"attained\"]:record",
+    "[\"other-haldane-gap\",\"skudo492:0.37\",\"0.37\",\"attained\"]:record",
+    "[\"other-walsh-hadamard-depth-two\",\"phyous:1377017273549/1000000000000\",\"1377017273549/1000000000000\",\"attained\"]:record"
   ],
   "deferred": [
-    {
-      "key": "[\"other-sidorenko\",\"phyous:5\",\"5\",\"attained\"]:record",
-      "slug": "other-sidorenko",
-      "authors": [
-        "Philip Youssef"
-      ]
-    },
     {
       "key": "[\"integer-multiplication\",\"crocswap-pr-2733\",\"85812783911509/50000000000000000\",\"attained\"]:record",
       "slug": "integer-multiplication",
@@ -13209,13 +13262,6 @@
         "Ben Coverston"
       ],
       "hold": true
-    },
-    {
-      "key": "[\"other-sidorenko\",\"skudo492:5\",\"5\",\"attained\"]:record",
-      "slug": "other-sidorenko",
-      "authors": [
-        "skudo492"
-      ]
     }
   ],
   "silent": [
