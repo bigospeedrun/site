@@ -1782,7 +1782,7 @@
       "title": "RasmusRahbekOestergaard-New direct 3sum submission",
       "authors": [
         {
-          "name": "RasmusRahbekOestergaard-New",
+          "name": "Rasmus Østergaard",
           "url": "https://github.com/RasmusRahbekOestergaard-New"
         }
       ],
@@ -1805,6 +1805,42 @@
       "source": {
         "kind": "repo-artifact",
         "url": "https://github.com/RasmusRahbekOestergaard-New/ErdosMath/tree/4cce313f7d47624c653e3ce3af2b2f9c4ec8476c"
+      }
+    },
+    {
+      "id": "direct-issue-474",
+      "kind": "improvement",
+      "score": "1814566046703/1000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-01T09:48:50Z",
+      "spec_version": "1",
+      "title": "virgito direct 3sum submission",
+      "authors": [
+        {
+          "name": "virgito",
+          "url": "https://github.com/virgito"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/474",
+      "source_commit": "b282abf24c74acf3c61757fe8c5e0ee2961b4ffb",
+      "artifact": {
+        "path": "sources/direct-issue-474-submission.json",
+        "sha256": "68c6dbc9533a20c8bda59b440648b61d22187a074882a23d82dfc1cf83216948"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/474",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2027-01-01T09:48:50Z",
+      "site_observed_at": "2027-01-01T10:20:25Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/virgito/integer-3sum-lean/tree/b282abf24c74acf3c61757fe8c5e0ee2961b4ffb"
       }
     },
     {
@@ -2853,6 +2889,26 @@
       "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/473",
       "direct_submission": true,
       "route": "issue",
+      "credit_note": "Rasmus Østergaard's refinement of luce442's proof (issue 468). It keeps the construction and the structure of that proof. New: other dimensions for the rectangular tensor, with one side ratio above 1, and the path and the cutoff are set again. The credits file also names Chang Xu, Joseph Bebel, Sam Williams, Tao He, Max Petersen, OpenAI and Anthropic. About \\(7.7\\times 10^{-4}\\) below issue 468. OpenAI Codex assisted in the search, the Lean changes and the checks.",
+      "verification": "pending"
+    },
+    "direct-issue-474": {
+      "checked_at": "2027-01-01",
+      "source_url": "https://github.com/virgito/integer-3sum-lean/tree/b282abf24c74acf3c61757fe8c5e0ee2961b4ffb",
+      "repo": "virgito/integer-3sum-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2027-01-01T09:48:50Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/474",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Submitted by the account virgito. We have not confirmed the author named in the repository yet. New: encodings that differ by target, a new way to find the terms to subtract, and a new bound on the cost of the tensor. It builds on Tao He's construction and Sam Williams's Lean proof (issue 433). About \\(1.5\\times 10^{-5}\\) below issue 472. The paper in the account says that the results were obtained with ChatGPT 6.3 Astra. OpenAI Codex assisted with the Lean proof.",
       "verification": "pending"
     },
     "direct-issue-8": {
@@ -2954,5 +3010,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2027-01-01T09:23:14Z"
+  "updated_at": "2027-01-01T10:20:25Z"
 }
