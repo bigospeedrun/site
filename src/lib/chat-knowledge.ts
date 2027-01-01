@@ -1,5 +1,7 @@
 import type {Problem, RecordEntry} from './types.ts';
 import {boundPrecision, tableBound, factoringBand} from './ranking.ts';
+import {rowsWithoutPlace} from './bound-classes.ts';
+import {chartDate} from './chart.ts';
 import {boardLeaders} from './sssp-board.ts';
 import {evidenceLevels, evidenceName, isBoardEntry, breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, creditLines, otherReviewPrUrl, reviewerName, type EvidenceLevel, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
 import {verifierUrl, verifierProblems, pullRequestProblems, verifierIssueUrl, verifierOtherRows, discordUrl, submitChannel, prove2meCampaigns, prove2meCampaignForOther} from './submission.ts';
@@ -30,7 +32,7 @@ export interface OtherBoundsData {
 export interface ChatKnowledge {
   updatedAt: string;
   pages: Record<string, string>;
-  problems: {path: string; title: string; name: string; scope: string; current: unknown[]; currentByEvidence: Record<string, unknown[]>; repositories: unknown[]; baseline: string | null; updatedAt: string; carriesPaths?: string[]; carriesNote?: string; closed?: string; note?: string}[];
+  problems: {path: string; title: string; name: string; scope: string; current: unknown[]; currentByEvidence: Record<string, unknown[]>; repositories: unknown[]; baseline: string | null; updatedAt: string; carriesPaths?: string[]; carriesNote?: string; closed?: string; note?: string; plotLeavesOut?: string[]}[];
   otherBounds: {about: string; list: string; checkedAt: string; rows: ReturnType<typeof otherBoundRows>};
   contribute: ReturnType<typeof contributeRoutes>;
   evidence: typeof evidenceLevels;
@@ -141,6 +143,7 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
       // Directed SSSP has no rational score: its frontier rows lead, with the board's own bound text (sssp-board.ts).
       const sssp = p.slug === 'directed-sssp';
       const digits = sssp ? 0 : boundPrecision(records.map(r => r.score), p.symbol === 'kappa');
+      const leftOut = rowsWithoutPlace(p.slug, records.filter(r => chartDate(r) !== undefined));
       const leaders = (entries: RecordEntry[]) => boardLeaders(p, entries).map(r => ({
           id: r.id, bound: sssp ? r.bound : tableBound(r, p.symbol === 'kappa', digits), exactScore: r.score, scoreRelation: r.scoreRelation, ...(r.lConstant !== undefined ? {lConstant: r.lConstant} : {}), ...(r.rateConstant !== undefined ? {rateConstant: r.rateConstant} : {}), ...(r.kExponent !== undefined ? {kExponent: r.kExponent, kRelation: r.kRelation} : {}), ...(r.overhead !== undefined ? {overhead: r.overhead} : {}),
           // Integer factoring's exactScore is a point on its one scale (101 - theta for 2^{b^{theta+o(1)}}), not a bound value.
@@ -161,6 +164,8 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
       ...(p.records.some(r => r.carried) ? {carriesPaths: ['/' + p.slug], carriesNote: 'Every result of the board in carriesPaths also counts on this board, because a deterministic algorithm is a randomized one.'} : {}),
       ...(p.slug === 'integer-factoring' ? {scoreScale: FACTORING_SCALE} : p.slug === 'integer-factoring-randomized' ? {scoreScale: RANDOMIZED_FACTORING_SCALE} : {}),
       baseline: p.records.find(r => r.id === 'classical-baseline')?.bound ?? null,
+      // The plot has no band for these rows (bound-classes.ts) and counts them in one line under it.
+      ...(leftOut.length ? {plotLeavesOut: leftOut} : {}),
       current: leaders(records),
       currentByEvidence: Object.fromEntries(evidenceLevels.map(level => [level.name, leaders(records.filter(r => r.evidenceLevel === level.id))])),
       repositories: (p.repos ?? []).map(r => ({name: r.name, url: r.url, acceptsSubmissions: r.open, submission: r.submission, rules: r.rules, agents: r.agents,

@@ -3,7 +3,7 @@ import { breakthroughLabelOf } from '../../lib/evidence';
 import { opensEndpoint } from '../../lib/ranking';
 import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
 import {boundLists} from '../../lib/bound-classes';
-import {ACCENT,classAxis,type ClassAxis,type ClassSizes} from '../../lib/class-axis';
+import {ACCENT,classAxis,classSizes,tickText,type ClassAxis,type ClassTick} from '../../lib/class-axis';
 import {Overview,type Range} from './overview';
 import {blockPng,saveFile} from './export';
 interface Payload {
@@ -49,7 +49,8 @@ class ProgressChart extends HTMLElement {
  private onPointerLeave=()=>{this.setHover(undefined);if(!this.pinnedId)this.closeTooltip()};
  private levels:string[]=[];
  // The record line of the selected levels (chartRecords), kept while the period changes.
- private line:{levels?:string;records:ChartEntry[]}={records:[]};
+ // all: the same with the results that the bands have no place for, for the line "Best bound".
+ private line:{levels?:string;records:ChartEntry[];all:ChartEntry[]}={records:[],all:[]};
  private onEvidenceChange=(event:Event)=>{
   const levels=(event as CustomEvent<{levels:string[]}>).detail?.levels;
   if(!Array.isArray(levels))return;
@@ -172,7 +173,10 @@ class ProgressChart extends HTMLElement {
   const {entries,higher,limit,classic,integer,axis}=this.data,list=this.data.classes===undefined?undefined:boundLists[this.data.classes];
   const levels=new Set(this.levels);
   const key=this.levels.join();
-  if(this.line.levels!==key)this.line={levels:key,records:chartRecords(entries,levels,higher)};
+  if(this.line.levels!==key){
+   const placed=entries.filter(e=>!e.noPlace),records=chartRecords(placed,levels,higher);
+   this.line={levels:key,records,all:placed.length===entries.length?records:chartRecords(entries,levels,higher)};
+  }
   const whole=chartWindow(entries,levels,higher,0,this.line.records),view=this.range?chartWindow(entries,levels,higher,this.range,this.line.records):whole;
   const {start,end,carry,records}=view;
   const wholeScale=chartWindowScale(whole,limit,false,classic,integer,axis);
@@ -183,15 +187,17 @@ class ProgressChart extends HTMLElement {
   const state=this.querySelector<HTMLElement>('.plot-state')!;
   const reference=this.querySelector<HTMLElement>('.plot-reference')!;
   plot.replaceChildren();labels.replaceChildren();this.closeTooltip();
-  const width=this.querySelector<HTMLElement>('.plot-area')!.clientWidth;
+  const area=this.querySelector<HTMLElement>('.plot-area')!,width=area.clientWidth;
   if(!width)return;
   const dateOnlyAxis=this.dateOnly;
   const day=(time:number)=>new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',...(dateOnlyAxis?{timeZone:'UTC'}:{})}).format(new Date(time));
   const shown=new Set(records.map(e=>e.level));
-  const best=records.at(-1)??carry,until=bestUntil(best,whole.records,end,day);
+  const best=this.line.all.filter(e=>e.time<=end).at(-1),until=bestUntil(best,this.line.all,end,day);
+  const noPlace=this.querySelector<HTMLElement>('[data-no-place]'),missing=entries.filter(e=>e.noPlace&&levels.has(e.level)).length;
+  if(noPlace){noPlace.hidden=!missing;noPlace.textContent=missing===1?'1 result is not in the plot.':`${missing} results are not in the plot.`}
   this.drawLeader(best,until&&day(end)+(until==='time'?', '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date(end)):''));
   const showYear=chartShowsYear(start,end);this.showYear=showYear;
-  const mobile=width<600,height=list?mobile?856:740:mobile?380:330,right=width-(mobile?list?0:12:20),top=list?10:26;
+  const mobile=width<600,height=list?area.clientHeight:mobile?380:330,right=width-(mobile?list?0:12:20),top=list?10:26;
   const tickStep=mobile?Math.max(1,Math.ceil((scale.ticks.length-1)/3)):1;
   const yTicks=list?[]:scale.ticks.filter((_,i)=>i%tickStep===0||i===scale.ticks.length-1);
   const tickLabels=yTicks.map(tick=>{
@@ -201,27 +207,34 @@ class ProgressChart extends HTMLElement {
   // The height of the date labels does not depend on the width of the tick labels, so the bands come first.
   const showTimes=chartTimeTicks(start,end,3).showTimes&&entries.some(e=>e.time>=start&&!/^\d{4}-\d{2}-\d{2}$/.test(e.date));
   const bottom=height-(showTimes?57:40)-(mobile&&showYear?17:0),radius=mobile?10:11,inset=halo(radius);
-  const sizes:ClassSizes={top,bottom,inset,...(mobile?{gap:6,line:57,scale:173,label:18,head:{line:25,scale:43}}:{gap:8,line:42,scale:138,label:20})};
+  const sizes=classSizes(mobile,height,height-bottom);
   const regions=list&&entries.length?classAxis(list,[...(carry?[carry]:[]),...records],sizes):undefined;
-  const classLabel=(name:string,tex:string,top:number,digits?:string)=>{
+  const classLabel=(name:string,tex:string,top:number,tick?:ClassTick)=>{
    const label=document.createElement('span'),html=(this.data.tickTemplates[tex]??'').replaceAll(ACCENT,'var(--accent)');
-   label.className=name;label.innerHTML=digits===undefined?html:html.replaceAll('88888',digits);label.style.top=`${top}px`;labels.append(label);return label;
+   label.className=name;label.innerHTML=tick?tickText(html,tick):html;label.style.top=`${top}px`;labels.append(label);return label;
   };
   // A wide plot has the formulas in a column before the values. A narrow one has each formula at the top of its band.
   const formulas=regions?.regions.map(region=>{
    const label=classLabel(mobile?'class-formula above':'class-formula',region.formula,mobile?region.top+1:(region.top+region.bottom)/2);
    if(region.scale){const name=document.createElement('span');name.className='class-scale';name.textContent=`${region.scale} scale`;label.append(name)}
+   // A formula that is wider than a narrow phone gets smaller.
+   const room=width-8,wide=label.getBoundingClientRect().width;
+   if(mobile&&wide>room)label.style.fontSize=`${Math.floor(100*room/wide)}%`;
    return label;
   })??[];
-  const formulaWidth=Math.max(0,...formulas.map(label=>label.getBoundingClientRect().width));
-  for(const tick of regions?.regions.flatMap(region=>region.ticks)??[])tickLabels.push(classLabel('class-tick',tick.template,tick.y,tick.digits));
+  // The columns of each band: its formula, then its values. The widest band sets the left end of the plot.
+  const columns=Math.max(0,...(regions?.regions.map((region,i)=>{
+   const values=region.ticks.map(tick=>classLabel('class-tick',tick.template,tick.y,tick));tickLabels.push(...values);
+   const widest=Math.max(0,...values.map(label=>label.getBoundingClientRect().width));
+   return mobile?widest:formulas[i].getBoundingClientRect().width+(widest?18+widest:0);
+  })??[]));
   // Reserve space for the rendered KaTeX labels, their padding, and the rotated title.
   const axisTitle=this.querySelector<HTMLElement>('.plot-axis-title')!;
   const titleRight=axisTitle.getClientRects().length?axisTitle.getBoundingClientRect().right-plot.getBoundingClientRect().left:0;
   const widestTick=Math.max(0,...tickLabels.map(label=>label.getBoundingClientRect().width));
   // The bands also hold their labels. The words of the axis stand before them.
   const side=mobile?0:28,space=mobile?4:8;
-  const left=Math.ceil(regions?side+space+(mobile?widestTick:formulaWidth+18+widestTick)+space:Math.max(mobile?60:108,widestTick+(titleRight?titleRight+12:4)));
+  const left=Math.ceil(regions?side+space+columns+space:Math.max(mobile?60:108,widestTick+(titleRight?titleRight+12:4)));
   const ticks=chartTimeTicks(start,end,mobile?3:Math.min(6,Math.max(3,Math.floor((right-left)/155))));
   // On narrow plots, reserve both endpoints before trying a middle label.
   const middle=ticks.times.filter(t=>t>start&&t<end).sort((a,b)=>Math.abs(a-(start+end)/2)-Math.abs(b-(start+end)/2))[0];

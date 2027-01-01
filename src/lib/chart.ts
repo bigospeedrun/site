@@ -10,6 +10,8 @@ export interface ChartEntry {
  kExponent?: string; kRelation?: 'attained' | 'endpoint';
  // The bound text of a full running time on the matrix or integer multiplication board (ranking.ts thirdKey). It plots at 9/4 or 1/2.
  overhead?: string;
+ // The bands of this plot have no place for the bound (bound-classes.ts hasPlace): it has no mark, and it can still be the best bound.
+ noPlace?: true;
  // The long decimal of the bound and its short form for the line above the plot (shortBound), when it has more than 6 decimals.
  short?: [string,string];
  date: string; author: string; boundHtml: string; url: string; isBreakthrough?: boolean; assisted?: boolean;

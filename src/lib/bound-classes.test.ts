@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {boundLists,boundOrder,listFits,place,type BoundList,type BoundRow} from './bound-classes.ts';
-import {classAxis,classTemplates,type ClassSizes} from './class-axis.ts';
+import {boundLists,boundOrder,hasPlace,place,rowsWithoutPlace,type BoundList,type BoundRow} from './bound-classes.ts';
+import {classAxis,classHeight,classSizes,classTemplates,tickText,type ClassTick} from './class-axis.ts';
 import {ranked} from './ranking.ts';
-import {overheadKey,SHAPES,TAPE_BOUNDS} from './overhead.ts';
+import {overheadKey,SHAPES} from './overhead.ts';
 
 type Row=BoundRow&{id:string;date:string;repoId:number};
 const board=(slug:string):Row[]=>JSON.parse(readFileSync(new URL(`../../data/${slug}.json`,import.meta.url),'utf8')).records.map((r:any)=>(
@@ -29,22 +29,20 @@ test('the list of the exact DFT board orders every pair of rows as the ranking d
  const sorted=(order:(a:Row,b:Row)=>number)=>[...rows].sort((a,b)=>order(b,a)||a.id.localeCompare(b.id)).map(r=>r.id);
  assert.deepEqual(sorted((a,b)=>boundOrder(boundLists['exact-dft'],a,b)),sorted((a,b)=>today(a,b,'higher-is-better')));
 });
-// The hourly refresh can bring a claim above 1/2 (data/validate.py only warns), and it must not stop on it.
-test('a row without a place gives the plot the plain axis',()=>{
- const list=boundLists['exact-dft'],unknown=made('1/2',{scoreRelation:'attained',overhead:'n log^1/2'});
- assert.throws(()=>place(list,unknown),/0 classes/);
- for(const row of [unknown,made('51/100'),made('51/100',{scoreRelation:'attained'})])assert.equal(listFits(list,[made('1/3'),row]),false,row.id);
- assert.equal(listFits(list,extra.filter(r=>r.score!=='2/3')),true);
+// The hourly refresh must not stop on a row with a new form of bound: the plot leaves it out.
+test('a row that no class takes has no place, and every other row has one',()=>{
+ const unknown=made('1/2',{scoreRelation:'attained',overhead:'n log^2/5'});
+ for(const [slug,row] of [['exact-dft',unknown],['integer-multiplication',unknown],['integer-multiplication',made('1/2',{scoreRelation:'attained'})]] as const){
+  assert.equal(hasPlace(boundLists[slug],row),false,slug);assert.throws(()=>place(boundLists[slug],row),/0 classes/);
+ }
+ assert.deepEqual(rowsWithoutPlace('integer-multiplication',[made('1/3'),unknown]),[unknown.id]);assert.deepEqual(rowsWithoutPlace('3sum',[unknown]),[]);
+ for(const row of [...extra,made('51/100')])assert.equal(hasPlace(boundLists['exact-dft'],row),true,row.id);
 });
-// Not in use yet: the same form of list holds the two boards that can move next, with the order that they have now.
-test('the lists of integer and matrix multiplication have the same form',()=>{
- const multiplication:BoundList={main:{id:'power',symbol:'p',tex:()=>'',higher:true,stuck:'1/2',saving:true},classes:[
-  {id:'epsilon',tex:()=>'',read:r=>r.overhead===undefined&&r.scoreRelation==='strict-upper-bound'?{value:'0',open:true}:undefined},
-  {id:'plain',tex:()=>'',read:r=>r.overhead===undefined&&r.scoreRelation!=='strict-upper-bound'?{value:'0',open:false}:undefined},
-  ...[...TAPE_BOUNDS].reverse().map(text=>({id:text,tex:()=>'',read:(r:BoundRow)=>r.overhead===text?{value:'0',open:false}:undefined}))]};
+test('the list of integer multiplication orders the rows as the ranking does, and so does one for matrix multiplication',()=>{
  // A sample of the 944 rows, and every row with more than a score.
- const rows=board('integer-multiplication');
- sameOrder(multiplication,rows.filter((r,i)=>i%15===0||r.score==='1/2'||r.overhead!==undefined),'higher-is-better');
+ const rows=board('integer-multiplication').filter(r=>hasPlace(boundLists['integer-multiplication'],r));
+ sameOrder(boundLists['integer-multiplication'],[made('2/3'),made('1/2',{scoreRelation:'attained',overhead:'n log^1/2'}),...rows.filter((r,i)=>i%15===0||r.score==='1/2'||r.overhead!==undefined)],'higher-is-better');
+ // Not in use yet: matrix multiplication can move here next.
  const matrix:BoundList={main:{id:'power',symbol:'p',tex:()=>'',higher:false,stuck:'9/4'},classes:[
   {id:'epsilon',tex:()=>'',read:r=>r.overhead===undefined?{value:'0',open:true}:undefined},
   ...[...SHAPES.keys(),-1].sort((a,b)=>b-a).map(i=>({id:String(i),tex:()=>'',read:(r:BoundRow)=>{
@@ -57,17 +55,18 @@ test('the lists of integer and matrix multiplication have the same form',()=>{
 });
 
 // The sizes of the plot on a desktop page and on a phone (controller.ts).
-const desktop:ClassSizes={top:10,bottom:700,inset:15.5,gap:8,line:42,scale:138,label:20};
-const phone:ClassSizes={top:10,bottom:799,inset:14.5,gap:6,line:57,scale:173,label:18,head:{line:25,scale:43}};
+const desktop=classSizes(false,740),phone=classSizes(true,856);
 // The TeX without the commands that make the spaces narrow.
 const wide=(tex:string)=>tex.replace(/\\mkern\{2mu\}\{(.*?)\}\\mkern\{2mu\}/g,'$1');
-const label=(tick:{template:string;digits?:string})=>wide(tick.template).replaceAll('88888',tick.digits??'');
+const label=(tick:ClassTick)=>tickText(wide(tick.template),tick);
+// The hourly refresh can bring claims above 1/2, and no test may stop on them: they have their own band after the classes.
+const better=[made('51/100'),made('3/5',{scoreRelation:'attained'})];
 test('the plot puts a better bound lower, in bands that do not touch, and the build renders every label',()=>{
- const list=boundLists['exact-dft'],rows=board('exact-dft').filter(r=>r.score!=='0'&&listFits(list,[r]));
+ const list=boundLists['exact-dft'],rows=[...board('exact-dft').filter(r=>r.score!=='0'&&hasPlace(list,r)),...better];
  const inOrder=[...rows].sort((a,b)=>boundOrder(list,a,b));
  // Every period and filter shows some part of the rows.
  const templates=new Set(classTemplates(list,rows));
- for(const sizes of [desktop,phone])for(const part of inOrder.flatMap((_,i)=>[inOrder.slice(i),inOrder.slice(0,i+1),inOrder.slice(i,i+3),inOrder.slice(i,i+1)])){
+ for(const sizes of [false,true].map(mobile=>classSizes(mobile,classHeight(list,rows,mobile))))for(const part of inOrder.flatMap((_,i)=>[inOrder.slice(i),inOrder.slice(0,i+1),inOrder.slice(i,i+3),inOrder.slice(i,i+1)])){
   const axis=classAxis(list,part,sizes),{regions}=axis;
   assert.ok(Math.abs(regions[0].top-sizes.top)<1e-6&&Math.abs(regions.at(-1)!.bottom-sizes.bottom)<1e-6);
   regions.forEach((r,i)=>{if(i)assert.ok(r.top>=regions[i-1].bottom+sizes.gap-1e-6);assert.ok(r.bottom-r.top>=sizes.line-1e-6)});
@@ -85,8 +84,9 @@ test('the plot puts a better bound lower, in bands that do not touch, and the bu
     // The label is true at its height: a row above its line is not better than it, and a row below is not worse.
     for(const row of part){
      const p=place(list,row);
-     if((p.index?list.classes[p.index-1].id:'power')!==r.id)continue;
-     const worse:number=(p.index?1:-1)*(Number(p.value.split('/')[0])/Number(p.value.split('/')[1]??1)-tick.value);
+     const item=list.classes[p.index-1];
+     if((item?.id??(p.index?'better':'power'))!==r.id)continue;
+     const worse:number=(item?1:-1)*(Number(p.value.split('/')[0])/Number(p.value.split('/')[1]??1)-tick.value);
      if(Math.abs(worse)>1e-9*tick.value)assert.equal(axis.y(row)<tick.y,worse>0,`${row.id} at ${label(tick)}`);
     }
    });
@@ -116,4 +116,16 @@ test('each band has its formula and values that a reader can use',()=>{
  assert.deepEqual(narrow.map(r=>r.scale),['log','linear',undefined]);
  assert.deepEqual(narrow[0].ticks.slice(0,1).concat(narrow[1].ticks[0]).map(label),['1-10^{-13}','2']);
  assert.equal(classAxis(list,[made('1/300'),made('1/310')],phone).regions[0].scale,'linear');
+});
+test('the bands of integer multiplication',()=>{
+ const bands=(slug:string,rows:BoundRow[])=>classAxis(boundLists[slug],rows,desktop).regions.map(r=>[wide(r.formula).replace(/\\textcolor\{#\w+\}\{(\w)\}/,'<$1>'),...r.ticks.map(label)]);
+ // At most five labels below 10^-4, for a range of any size.
+ const integers=[...board('integer-multiplication').filter(r=>r.score!=='0'&&hasPlace(boundLists['integer-multiplication'],r)),...better],[power,...rest]=bands('integer-multiplication',integers);
+ assert.ok(power.filter(text=>text.includes('10^')).length<=5&&power.length>=3,power.join());
+ assert.ok(rest.slice(0,-1).every(r=>r.length===1));assert.equal(rest.at(-1)![0],'n(\\log n)^{<p>}');
+ // Every row and every label has its KaTeX, and the plot has space for the bands.
+ const list=boundLists['integer-multiplication'],templates=new Set(classTemplates(list,integers));
+ for(const mobile of [false,true])for(const r of classAxis(list,integers,classSizes(mobile,classHeight(list,integers,mobile))).regions){
+  assert.ok(templates.has(r.formula)&&r.ticks.every(t=>templates.has(t.template)),r.formula);assert.ok(r.bottom-r.top>=(mobile?57:42)-1e-6);
+ }
 });
