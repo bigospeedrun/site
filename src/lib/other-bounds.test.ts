@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import data from './other-bounds.json' with {type: 'json'};
@@ -225,10 +226,9 @@ test('every leanRoute has enough different rebuilds and names a Lean Verified cl
 
 // The 19/27 row (Nil 2026-11-21, ask 176b7090: "add the row when the RH gets Lean verified"; Lead). Bui and Heath-Brown prove, assuming the
 // Riemann hypothesis, that at least 19/27 of the zeros are simple; the race lists it because the Riemann hypothesis now has a Lean Verified proof.
-test('the critical-line race lists 19/27 as a Claimed leader built on the Lean Verified Riemann hypothesis', () => {
+test('the critical-line race lists 19/27 as a Claimed row built on the Lean Verified Riemann hypothesis', () => {
   const row = data.families.find(f => f.slug === 'critical-line-zeros')!;
   const claim = row.claims.find(c => c.handle === 'bui-heath-brown-alpoge')!;
-  assert.equal(row.bestHandle, claim.handle);
   assert.equal(claim.value, '\\tfrac{19}{27}');
   assert.equal(claim.display, '\\approx0.7037037');
   assert.equal(claim.bound, '\\kappa^{*}\\ge 0.703703');
@@ -240,12 +240,29 @@ test('the critical-line race lists 19/27 as a Claimed leader built on the Lean V
   assert(!('agent' in claim), 'the bound is a 2013 human theorem');
   assert.match(claim.note, /assuming the Riemann hypothesis, at least \\\(19\/27\\\) of the zeros of the zeta function are simple \(arXiv:1302\.5018, 2013\)/);
   assert.match(claim.note, /Lean Verified on the Quasi-Riemann race through two independent public rebuilds\. We combined the two sources/);
-  // It is the newest claim (claims are in date order), the highest value, and above the old leader 0.6731.
-  assert.equal(row.claims.at(-1)!.handle, claim.handle);
+  // Claims are in date order. It was above the leader before it, 0.6731; only the row of the next test is above it here.
+  assert.equal(row.claims.at(-2)!.handle, claim.handle);
   const old = row.claims.find(c => c.handle === 'bhattacharjee-bhattacharya')!;
   assert(19 / 27 > Number(old.display.match(/\d+\.\d+/)![0]));
   // The race it depends on is closed and Lean Verified.
   assert.equal(data.families.find(f => f.slug === 'quasi-riemann')!.claims.find(c => c.handle === 'levent-alpoge')!.evidence, 'lean-verified');
+});
+
+// Verifier #495 (Lead, 2027-01-01): a refile of Max Petersen's public Lean proof with a sharper rounding. Its source is larger than our
+// verifier takes, so the bound is a Claimed row. The original authors hold the credit (Nil, 2026-11-09), and a later Lean Verified result of
+// #495 upgrades this row in place, so the bound never has two rows.
+test('the critical-line leader from verifier #495 is one Claimed row with the original authors, which #495 can upgrade', () => {
+  const row = data.families.find(f => f.slug === 'critical-line-zeros')!;
+  const claim = row.claims.at(-1)! as typeof row.claims[number] & {refiledBy?: string};
+  assert.equal(row.bestHandle, claim.handle);
+  assert.equal(claim.value, '715120912444454491/1000000000000000000');
+  assert(715120912444454491n * 27n > 19n * 10n ** 18n, 'above 19/27');
+  assert.equal(claim.evidence, 'claimed');
+  const note = JSON.parse(readFileSync('data/direct-notes.json', 'utf8')).notes['direct-issue-495'];
+  assert.deepEqual(note.upgrades, {handle: claim.handle, value: claim.value});
+  assert.deepEqual(claim.authors.map(a => a.name), note.credit.names);
+  assert.equal(claim.refiledBy, 'Ported by Max Petersen, refiled by Priyam Awasthi');
+  assert.equal(note.credit.refiledBy, claim.refiledBy);
 });
 
 // Lead, 2026-11-25 (Search Console: people search what "Z is Diophantine in Q" means): the page opens with that sentence, stated exactly.

@@ -4400,6 +4400,36 @@
           ],
           "proofScope": "The bound has a published written proof (Bui and Heath-Brown, arXiv:1302.5018; Bull. London Math. Soc. 2013). It has no Lean proof. Its only hypothesis is the Riemann hypothesis, which has a Lean proof by Levent Alpöge, working with Claude, that is Lean Verified here through two independent public rebuilds. We did not check the combination in Lean.",
           "bound": "\\kappa^{*}\\ge 0.703703"
+        },
+        {
+          "author": "Kristian Muri Knausgård, Levent Alpöge and lsernau",
+          "handle": "knausgard-alpoge-lsernau",
+          "value": "715120912444454491/1000000000000000000",
+          "display": "\\approx0.7151209",
+          "date": "2026-12-27T15:43:00Z",
+          "dateSource": "https://github.com/priyam-awasthi/critical-line-zeros-7151209/commit/222d9eec0a81556404ae66a8c4d46daf3417e67a",
+          "dateKind": "first-stated",
+          "url": "https://github.com/priyam-awasthi/critical-line-zeros-7151209/tree/b26f3d5d77044a2d1dc45207915ee6ddf04d5cdd",
+          "lean": false,
+          "leanNote": "No Lean proof checked by our verifier.",
+          "evidence": "claimed",
+          "note": "Max Petersen's public Lean proof of \\(0.715120912444453\\) (commit f9df6a4a of mvp593/math, December 2026), with only the final fraction rounded less by Priyam Awasthi: \\(+1.5\\cdot10^{-15}\\). By the README, that proof corrects a certificate of Kristian Muri Knausgård, and lsernau's Lean edition of Levent Alpöge's proof gives the Riemann hypothesis. Antigravity assisted. It is verifier issue 495. The time shown is the first public push that states this bound.",
+          "authors": [
+            {
+              "name": "Kristian Muri Knausgård",
+              "url": "https://github.com/kristianmk"
+            },
+            {
+              "name": "Levent Alpöge"
+            },
+            {
+              "name": "lsernau",
+              "url": "https://github.com/lsernau"
+            }
+          ],
+          "refiledBy": "Ported by Max Petersen, refiled by Priyam Awasthi",
+          "proofScope": "A Lean proof. The repository's own build and axiom check pass, by its public log. Our verifier has not checked it: the source has 154 MB, which is more than the verifier takes now.",
+          "bound": "\\kappa^{*}\\ge 0.715120"
         }
       ],
       "repos": [
@@ -4409,7 +4439,7 @@
           "note": "Anthropic's Lean 4 proof (folder zeta23). The README and AUDIT.md give the statements and the axiom check."
         }
       ],
-      "bestHandle": "bui-heath-brown-alpoge"
+      "bestHandle": "knausgard-alpoge-lsernau"
     },
     {
       "slug": "z-diophantine-in-q",
