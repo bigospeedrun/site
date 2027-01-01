@@ -3525,6 +3525,72 @@
           ],
           "proofScope": "An exact-arithmetic Python certificate in the repository, with no human review yet. We read the checker as text and did not run it or recompute the trace table. It assumes the same OpenAI spatial-transfer premises as amachino's row. No Lean proof.",
           "bound": "\\gamma_L>0.1543337"
+        },
+        {
+          "author": "Maximilian Lutz",
+          "handle": "lm1909",
+          "value": "0.35",
+          "display": "0.35",
+          "date": "2026-12-31T15:58:57Z",
+          "dateSource": "https://github.com/LionSR/CertifiedGaps/pull/200",
+          "dateKind": "first-stated",
+          "url": "https://github.com/lm1909/CertifiedGaps/blob/08935cd3bd39d3cc4d74002d900c43e3477cee7e/code/models/spin1_all_lengths/METHOD.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "An open pull request to the repository CertifiedGaps. It states the bound for every length \\(L\\ge2\\), and at least \\(0.3502176\\) for even \\(L\\ge8200\\). By the author: it compares partition functions at 81 lengths and 65 inverse temperatures, and it uses a triplet argument of Yuan, Li, Jiang and Qi. Codex CLI with gpt-6.3-astra assisted.",
+          "authors": [
+            {
+              "name": "Maximilian Lutz",
+              "url": "https://github.com/lm1909"
+            }
+          ],
+          "proofScope": "A written argument with a computer certificate that the author computed. The pull request says that the mathematical arguments are outside Lean. We did not run the certificate and did not check the argument.",
+          "bound": "\\gamma_L>0.35"
+        },
+        {
+          "author": "skudo492",
+          "handle": "skudo492",
+          "value": "0.37",
+          "display": "0.37",
+          "date": "2027-01-01T16:27:36Z",
+          "dateSource": "https://github.com/skudo492/spin-one-haldane-gap/commit/287420798d863638ce243ad21aa7180af0aa4bbe",
+          "dateKind": "first-stated",
+          "url": "https://github.com/skudo492/spin-one-haldane-gap/blob/287420798d863638ce243ad21aa7180af0aa4bbe/README.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "The README states the bound for every even length \\(L\\ge2\\). By the author, the first excited energy occurs at least three times on an even ring, and this triplet argument raises the \\(0.35\\) of the author's first draft. It starts from OpenAI's spatial-transfer method. The triplet argument is from a spin-two project (Yuan, Li, Jiang and Qi) and from Maximilian Lutz, whose \\(0.35\\) came first. It names amachino and Priyam Awasthi for earlier steps. OpenAI Codex did research, derivations, programming, testing and writing.",
+          "authors": [
+            {
+              "name": "skudo492",
+              "url": "https://github.com/skudo492"
+            }
+          ],
+          "proofScope": "A written proof with finite inputs that the author computed. The README says that it is unreviewed and that the analytic steps need mathematical review. We read the theorem statement, and did not run the code or check the proof. No Lean proof.",
+          "bound": "\\gamma_L>0.37"
+        },
+        {
+          "author": "Philip Youssef",
+          "handle": "phyous",
+          "value": "0.266",
+          "display": "0.266",
+          "date": "2027-01-01T16:55:40Z",
+          "dateSource": "https://github.com/phyous/haldane-gap-triplets/commit/4cdb9c5e3194833e495377e68bb32827bf29d87c",
+          "dateKind": "first-stated",
+          "url": "https://github.com/phyous/haldane-gap-triplets/blob/4cdb9c5e3194833e495377e68bb32827bf29d87c/paper.md",
+          "lean": false,
+          "leanNote": "No.",
+          "evidence": "claimed",
+          "note": "The paper states the bound for every length \\(L\\ge2\\): Theorem 7 from length 132 on, with any rotation on the closing bond, and Theorem 8 with more than \\(0.32\\) for the lengths 2 to 131. By the author, upper bounds on excited energies reserve thermal weight, so that one low state cannot take it all. It builds on OpenAI's spatial-transfer identities, amachino's four-twist method and Priyam Awasthi's integer trace engine. OpenAI Codex assisted.",
+          "authors": [
+            {
+              "name": "Philip Youssef",
+              "url": "https://github.com/phyous"
+            }
+          ],
+          "proofScope": "A written proof with finite inputs that the author computed. Its Lean file covers only auxiliary algebra. The author says that the spectral proof needs mathematical review. We read the theorem statements, and did not run the code or check the proof.",
+          "bound": "\\gamma_L>0.266"
         }
       ],
       "repos": [
@@ -3539,7 +3605,7 @@
           "note": "Its 0.1542 certificate of November 3, 2026 was retracted by the same account on November 5, 2026. CORRECTION.md says that the shipped checker overwrote the recurrence-computed inputs i, j, r and q with smaller values chosen by hand, so the certificate is invalid for 0.1542 and does not support an improvement over the listed 0.1515. It reports that the checker passes without the overrides at 0.06743. The link goes to CORRECTION.md at commit 2242ec3e. The repository now lives at BigO-Hunter/haldane-gap-beta13."
         }
       ],
-      "bestHandle": "priyam-awasthi"
+      "bestHandle": "skudo492"
     },
     {
       "slug": "binary-polynomial-multiplication",
