@@ -8082,6 +8082,28 @@
           ],
           "proofScope": "A written proof in a preprint. A program in the paper computes the constants. No Lean proof is supplied.",
           "bound": "O(N^{1.377858})"
+        },
+        {
+          "author": "Philip Youssef",
+          "handle": "phyous",
+          "value": "1377017273549/1000000000000",
+          "display": "1.377018",
+          "date": "2027-01-01T17:27:02Z",
+          "dateSource": "https://github.com/phyous/math/commit/82b65fb25c310c53010130a58a14c2295ba2e6e4",
+          "url": "https://github.com/phyous/math/blob/82b65fb25c310c53010130a58a14c2295ba2e6e4/docs/papers/tilts.pdf",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No. The author's Lean file checks twelve auxiliary steps, not the theorem.",
+          "note": "Research paper by Philip Youssef, made with OpenAI Codex. Theorem 3 states size \\(O(N^{1.377017273549})\\) with integer matrices. It starts from Lixi Ye's nested covers and takes a way to choose the connections from another paper of Lixi Ye (arXiv:2612.05835). New: that way is applied to the Walsh-Hadamard matrix, and two groups of coordinates move at different speeds. The paper also proves that this cost formula cannot give an exponent below \\(1.377017273548\\); this is a limit of the method, not of all circuits.",
+          "authors": [
+            {
+              "name": "Philip Youssef",
+              "url": "https://github.com/phyous"
+            }
+          ],
+          "proofScope": "A written proof in a research paper, without outside review. Programs of the author compute the constants with interval and integer arithmetic; we have not run them. The Lean file covers auxiliary lemmas only.",
+          "bound": "O(N^{1.377018})"
         }
       ],
       "repos": [
@@ -8101,7 +8123,7 @@
           "note": "Masamichi Iizumi's script for the finite checks of the preprint."
         }
       ],
-      "bestHandle": "lixi-ye"
+      "bestHandle": "phyous"
     }
   ],
   "followups": [
