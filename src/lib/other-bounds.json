@@ -2863,6 +2863,28 @@
           ],
           "proofScope": "The supplied Lean code bounds the cardinality of OpenAI's NonDirectPairProfile with the exponent \\(-D+8\\) for \\(D \\ge 8\\), with the center gain included (weighted_bound_8 in Bridge/Result.lean). We read the final statement and its definitions, not the proof. The condition on the 28 pairs follows from zero separation excess, by a lemma in the same code. The README reports only propext, Classical.choice and Quot.sound, with Lean v4.34.1 and Mathlib d13f23b. We did not build it. No site rerun.",
           "bound": "C\\le 8"
+        },
+        {
+          "author": "skudo492",
+          "handle": "skudo492",
+          "value": "5",
+          "display": "5",
+          "date": "2027-01-01T16:16:40Z",
+          "dateSource": "https://github.com/skudo492/sidorenko-residual-c5/commit/4af375a26b214ac364c1ee4ab9c601890739ecd3",
+          "dateKind": "first-stated",
+          "url": "https://github.com/skudo492/sidorenko-residual-c5/blob/d3b3faa9e1ede1a0b09d08043ff52a1ba33f20ec/README.md",
+          "lean": true,
+          "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as its audit file reports. It does not cover the whole counterexample (see the scope). The board has no verification route for this count yet. We did not build it.",
+          "evidence": "claimed",
+          "note": "A Lean proof by skudo492, made with OpenAI Codex, for the same count of OpenAI's nondirect residual families as the row at \\(8\\), but for all 33 pairs, when each pair space has dimension 0 or 2, with a new argument by its README. The author's Lean code also states that \\(5\\) is the least possible value for this count. We have not verified either part yet. The bound does not give a dimension for the full counterexample. By the author, the definitions and the original example are OpenAI's; Rohan Arun, floration and Max Petersen made the earlier sequential estimates, Priyam Awasthi proposed the Lean bridge to the count, and no proof code of theirs or of Philip Youssef is used.",
+          "authors": [
+            {
+              "name": "skudo492",
+              "url": "https://github.com/skudo492"
+            }
+          ],
+          "proofScope": "The supplied Lean code bounds the cardinality of OpenAI's NonDirectPairProfile with the exponent \\(-D+5\\) for \\(D \\ge 5\\), with the center gain included, for all 33 pairs (Race.bound in Submission.lean) and so for the 28 pairs of the rows at \\(26\\) and \\(8\\) (Race.supported_bound). Race.supported_optimal states that no smaller whole number works for those 28 pairs. We read the final statements and their definitions, not the proof. We did not build it. No site rerun.",
+          "bound": "C\\le 5"
         }
       ],
       "repos": [
@@ -2876,7 +2898,7 @@
           "note": "A conditional specialization of the concrete host from \\(D=7296\\) to \\(D=600\\), under the analytic inputs of an earlier recovered proof. It is a different quantity from the residual constant, and no smaller graph is built."
         }
       ],
-      "bestHandle": "phyous"
+      "bestHandle": "skudo492"
     },
     {
       "family": "167",
