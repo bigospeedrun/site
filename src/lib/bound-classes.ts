@@ -11,7 +11,8 @@
 import {overheadBound,overheadKey,SHAPES,shapeBound,TAPE_BOUNDS,TAPE_EXACT} from './overhead.ts';
 import {compare,rankKey,type ThirdFields} from './ranking.ts';
 
-export type BoundRow={score:string;scoreRelation?:string}&ThirdFields;
+// form: the class of `before` that has the row, for a classic bound without a score on the scale of its race.
+export type BoundRow={score:string;scoreRelation?:string;form?:string}&ThirdFields;
 // The parameter of a row in its class, exact. open: the bound holds for every larger value, but not for this one.
 export interface Parameter {value:string; open:boolean}
 export interface BoundClass {
@@ -24,6 +25,10 @@ export interface BoundClass {
  read(row:BoundRow):Parameter|undefined;
 }
 export interface BoundList {
+ // The classic bound of an Other bounds race, for its dashed line.
+ classic?:BoundRow;
+ // Classes that are worse than every value of the main number, the worst first.
+ before?:readonly BoundClass[];
  // The class of the main number itself. The score of a row can be a saving: then a higher score is better.
  main:{id:string;symbol:string;tex(letter:string):string;higher:boolean;stuck:string;
   // The main number of a score, when the score is not that number itself.
@@ -33,23 +38,31 @@ export interface BoundList {
  classes:readonly BoundClass[];
 }
 // index 0 is the main class; index i is classes[i-1]; after the last one comes the main class again, for a main number better than `stuck`.
+// The classes of `before` have the indexes below 0.
 export interface Place {score:string; index:number; value:string; open:boolean}
 
 const isOpen=(row:BoundRow)=>row.scoreRelation==='strict-upper-bound';
 const single=(takes:(row:BoundRow)=>boolean)=>(row:BoundRow):Parameter|undefined=>takes(row)?{value:'0',open:false}:undefined;
 
+export const classAt=({before=[],classes}:BoundList,index:number):BoundClass|undefined=>index<0?before[before.length+index]:classes[index-1];
 export function place(list:BoundList,row:BoundRow):Place {
+ if(row.form!==undefined){
+  const before=list.before??[],i=before.findIndex(item=>item.id===row.form);
+  if(i<0)throw new Error(`No class ${row.form}`);
+  return {score:row.score,index:i-before.length,value:'0',open:false};
+ }
  const side=(list.main.higher?1:-1)*compare(row.score,list.main.stuck);
  if(side||list.main.holds?.(row))return {score:row.score,index:side<=0?0:list.classes.length+1,value:row.score,open:isOpen(row)};
  const found=list.classes.flatMap((item,i)=>{const parameter=item.read(row);return parameter?[{score:row.score,index:i+1,...parameter}]:[]});
  if(found.length!==1)throw new Error(`${found.length} classes take the row ${JSON.stringify(row)}`);
  return found[0];
 }
-export const hasPlace=(list:BoundList,row:BoundRow):boolean=>compare(row.score,list.main.stuck)!==0||!!list.main.holds?.(row)||list.classes.filter(item=>item.read(row)).length===1;
+export const hasPlace=(list:BoundList,row:BoundRow):boolean=>row.form!==undefined||compare(row.score,list.main.stuck)!==0||!!list.main.holds?.(row)||list.classes.filter(item=>item.read(row)).length===1;
 // Positive when a is the better bound, 0 when they are equal: the main number, then the class, then the parameter, and at an equal
 // parameter the bound that holds at the value itself.
 export function boundOrder(list:BoundList,a:BoundRow,b:BoundRow):number {
  const x=place(list,a),y=place(list,b);
+ if(x.index<0||y.index<0)return x.index-y.index;
  return (list.main.higher?1:-1)*compare(x.score,y.score)||x.index-y.index||(compare(x.score,list.main.stuck)?0:compare(y.value,x.value))||Number(y.open)-Number(x.open);
 }
 
@@ -89,13 +102,27 @@ const matrices:BoundList={
   {id:'none',tex:()=>'n^{9/4}',read:single(row=>row.overhead!==undefined&&overheadKey(row.overhead).rank===0)},
  ],
 };
-export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices};
+// Polynomial multiplication over F2 (an Other bounds race). Its value is the saving kappa = 1 - p too. The classic bound has a factor
+// behind p = 1, so it is worse than every saving.
+const binary:BoundList={
+ classic:{score:'0',form:'log-star'},
+ before:[{id:'log-star',tex:()=>'n\\log n\\,4^{\\log^{*}n}',read:()=>undefined}],
+ main:{id:'power',symbol:'p',tex:p=>`n(\\log n)^{${p}}`,higher:true,stuck:'1/2',saving:true},
+ classes:[
+  {id:'epsilon',tex:()=>'n(\\log n)^{1/2+\\varepsilon}',read:single(isOpen)},
+  {id:'root',tex:()=>root,read:single(row=>!isOpen(row))},
+ ],
+};
+// The boards have their slug as the key, and so have the Other bounds races.
+export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices,
+ 'binary-polynomial-multiplication':binary};
 // The list for the plot of a board with these dated rows. Bands need rows of two classes (Lead, 2027-01-01). The main number and the
 // epsilon class count as one: both are a power alone. So the matrix multiplication plot has one plain axis for the
 // exponent until the first row with a factor behind n^{9/4} comes, and then it changes to bands by itself.
 export function plotList(slug:string,rows:readonly BoundRow[]):BoundList|undefined {
  const list=boundLists[slug];if(!list)return;
- const kinds=new Set(rows.filter(row=>hasPlace(list,row)).map(row=>list.classes[place(list,row).index-1]?.id??'epsilon'));
+ const all=[...rows,...(list.classic&&rows.length?[list.classic]:[])];
+ const kinds=new Set(all.filter(row=>hasPlace(list,row)).map(row=>classAt(list,place(list,row).index)?.id??'epsilon'));
  return kinds.size>1?list:undefined;
 }
 // The ids of the dated rows that the plot of a board leaves out.

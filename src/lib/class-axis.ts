@@ -2,7 +2,7 @@
 // bottom, and lower is better everywhere. Heights in two bands are not comparable, so a gap separates them. Each band has the
 // formula of its class, and the values of the letter in that formula as its scale.
 import {chartScale} from './chart.ts';
-import {place,type BoundList,type BoundRow} from './bound-classes.ts';
+import {classAt,place,type BoundList,type BoundRow} from './bound-classes.ts';
 import {scoreNumber} from './ranking.ts';
 
 // digits replace the 88888 of the template, whose KaTeX the build makes, and power replaces its 77777. value: the main number of a score or the parameter.
@@ -44,7 +44,7 @@ function parameterValues(values:number[],open:boolean):{own:number[];round:numbe
 export function classHeight(list:BoundList,rows:BoundRow[],mobile:boolean):number {
  const {top,bottom,gap,line,scale,head}=classSizes(mobile,0),places=rows.map(row=>place(list,row)),used=[...new Set(places.map(p=>p.index))];
  const heights=used.map(index=>{
-  const item=list.classes[index-1];if(item)return item.symbol?scale:line;
+  const item=classAt(list,index);if(item)return item.symbol?scale:line;
   const values=places.filter(p=>p.index===index).map(p=>scoreNumber(p.value)),range=new Set(values).size>1?chartScale(values):undefined;
   return range?(head?.scale??0)+Math.min(440,Math.max(head?262:298,range.log?8*(range.hi-range.lo):0)):scale;
  });
@@ -52,7 +52,7 @@ export function classHeight(list:BoundList,rows:BoundRow[],mobile:boolean):numbe
 }
 export function classAxis(list:BoundList,rows:BoundRow[],sizes:ClassSizes):ClassAxis {
  const places=rows.map(row=>place(list,row)),used=[...new Set(places.map(p=>p.index))].sort((a,b)=>a-b);
- const wanted=used.map(index=>list.classes[index-1]&&!list.classes[index-1].symbol?sizes.line:sizes.scale);
+ const wanted=used.map(index=>{const item=classAt(list,index);return item&&!item.symbol?sizes.line:sizes.scale});
  const free=sizes.bottom-sizes.top-sizes.gap*(used.length-1);
  // The band of the main number takes the height that is left. When it has less than two values, all bands grow.
  const all=wanted.reduce((sum,h)=>sum+h,0),fills=new Set(places.filter(p=>p.index===0).map(p=>scoreNumber(p.value))).size>1;
@@ -60,7 +60,7 @@ export function classAxis(list:BoundList,rows:BoundRow[],sizes:ClassSizes):Class
  const letters=!sizes.head,at=new Map<number,(value:string)=>number>(),regions:ClassRegion[]=[];
  let top=sizes.top;
  used.forEach((index,i)=>{
-  const bottom=top+heights[i],middle=(top+(sizes.head?.line??0)+bottom)/2,item=list.classes[index-1],mine=places.filter(p=>p.index===index);
+  const bottom=top+heights[i],middle=(top+(sizes.head?.line??0)+bottom)/2,item=classAt(list,index),mine=places.filter(p=>p.index===index);
   const values=mine.map(p=>scoreNumber(p.value)),open=mine.some(p=>p.open),letter=`\\textcolor{${ACCENT}}{${(item??list.main).symbol??''}}`;
   const formula=item?item.tex(letter,open):list.main.tex(letter),region={id:item?.id??(index?'better':list.main.id),top,bottom,formula};
   top=bottom+sizes.gap;
@@ -103,9 +103,10 @@ export const tickText=(template:string,{digits='',power=''}:Pick<ClassTick,'digi
 // The TeX that the build renders: every formula and every tick label that a period or a filter can show.
 export function classTemplates(list:BoundList,rows:BoundRow[]):string[] {
  const {main}=list,letter=(symbol='')=>`\\textcolor{${ACCENT}}{${symbol}}`,places=rows.map(row=>place(list,row)),formulas=[main.tex(letter(main.symbol))],labels=[[main.symbol,DIGITS]];
- list.classes.forEach((item,i)=>{
-  for(const open of new Set(places.filter(p=>p.index===i+1).map(p=>p.open))){formulas.push(item.tex(letter(item.symbol),open));if(item.symbol)labels.push([item.symbol,DIGITS])}
- });
+ for(const index of new Set(places.map(p=>p.index))){
+  const item=classAt(list,index);if(!item)continue;
+  for(const open of new Set(places.filter(p=>p.index===index).map(p=>p.open))){formulas.push(item.tex(letter(item.symbol),open));if(item.symbol)labels.push([item.symbol,DIGITS])}
+ }
  if(main.saving){
   for(const mark of ['',DIGITS+TIMES])labels.push([main.symbol,`1${MINUS}${mark}10^{-${EXPONENT}}`]);
  }

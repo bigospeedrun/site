@@ -6,6 +6,7 @@ import direct from '../data/direct-other.json' with {type: 'json'};
 import {mergeProve2me, mergeDirect} from './other-merge.ts';
 import {otherTableRows, isTableBreakthrough, shownLevel} from './other-table.ts';
 import {otherClaimNumber} from './other-rank.ts';
+import {boundLists} from './bound-classes.ts';
 import {evidenceLevels} from './evidence.ts';
 import {chartRecords, chartScale, chartWindow, chartWindowScale} from './chart.ts';
 import {scoreNumber} from './ranking.ts';
@@ -27,10 +28,10 @@ test('a row score is its exact fraction or integer, else the number the ranking 
   for (const display of ['+\\infty', '\\log(20)/784', '80{,}000d^{17}']) assert.equal(claimScore({display, value: display}), null);
 });
 
-test('a page has a chart exactly when every row of its table, and a classic baseline, has a number', () => {
+test('a page has a chart exactly when every row of its table, and a classic baseline, has a number or a class', () => {
   for (const f of families) {
     const rows = otherTableRows(f).map(r => r.claim);
-    const classic = f.baseline?.label ? otherClaimNumber({display: f.baseline.display ?? f.baseline.value, value: f.baseline.exactValue}) : 0;
+    const classic = boundLists[f.slug]?.classic ? 0 : f.baseline?.label ? otherClaimNumber({display: f.baseline.display ?? f.baseline.value, value: f.baseline.exactValue}) : 0;
     assert.equal(otherChart(f) !== undefined, rows.every(c => claimScore(c) !== null) && classic !== null, f.slug);
   }
 });

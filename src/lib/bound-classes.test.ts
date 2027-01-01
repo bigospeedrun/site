@@ -140,3 +140,12 @@ test('a plot has bands when its rows have two classes',()=>{
  // A plain axis has a place for every row.
  assert.deepEqual(rowsWithoutPlace('integer-multiplication',[made('1/3'),made('1/2',{scoreRelation:'attained'})]),[]);
 });
+test('the classic bound of polynomial multiplication over F2 has the first band',()=>{
+ const slug='binary-polynomial-multiplication',classic=boundLists[slug].classic!,rows=[made('1/274877906944'),made('1/1302',{scoreRelation:undefined}),made('1/2')],list=plotList(slug,rows)!;
+ for(const row of [...rows,made('0',{scoreRelation:undefined}),made('2/3'),made('1/2',{scoreRelation:undefined})]){assert.ok(hasPlace(list,row));assert.ok(boundOrder(list,row,classic)>0);assert.ok(boundOrder(list,classic,row)<0)}
+ const {regions}=classAxis(list,[classic,...rows],desktop);
+ assert.deepEqual(regions.map(r=>r.id),['log-star','power','epsilon']);assert.ok(regions[0].line!==undefined);
+ const templates=new Set(classTemplates(list,[classic,...rows]));
+ assert.ok(regions.every(r=>templates.has(r.formula)&&r.ticks.every(t=>templates.has(t.template))));
+ assert.equal(plotList(slug,[]),undefined);
+});

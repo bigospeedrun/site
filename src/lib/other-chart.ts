@@ -7,11 +7,12 @@ import {initials} from './avatars.ts';
 import {otherClaimNumber, compareMeasures, parseExact, exactNumber, type Measures} from './other-rank.ts';
 import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough, isClassicBaseline, shownLevel} from './other-table.ts';
 import {shortBound, type ChartEntry} from './chart.ts';
+import {boundLists, type BoundRow} from './bound-classes.ts';
 
 type Author = {name: string; avatar?: string};
 type Claim = {handle: string; display: string; value: string; bound: string; date: string; dateKind?: string; url: string; measures?: Measures;
   evidence?: string; agent?: boolean; attained?: boolean; authors: Author[]};
-type Family = {direction: string; claims: Claim[]; rankBy?: string[]; noChart?: boolean;
+type Family = {slug?: string; direction: string; claims: Claim[]; rankBy?: string[]; noChart?: boolean;
   baseline?: {label?: string; value: string; display?: string; exactValue: string; bound: string; url: string; date: string}};
 
 const fraction = (text: string) => /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(text);
@@ -79,7 +80,8 @@ export function otherChartIds(rows: Pick<Claim, 'handle' | 'value'>[]): string[]
   });
 }
 
-export type OtherChart = {entries: ChartEntry[]; higher: boolean; classic?: number; classicBound?: string; omitted: number; integer: boolean};
+// classicRow: the classic bound of a race with a list of classes (bound-classes.ts), whose place no single number gives.
+export type OtherChart = {slug?: string; entries: ChartEntry[]; higher: boolean; classic?: number; classicRow?: BoundRow; classicBound?: string; omitted: number; integer: boolean};
 
 // The chart of a page, or undefined when a row has no number. `render` makes the HTML of a bound.
 // A row dated by a snapshot (the day we read it) stays in the table only, as an Observed date on the Big O boards.
@@ -95,8 +97,9 @@ export function otherChart(family: Family, render: (tex: string) => string = tex
   const scores = rows.map(claimScore);
   const ids = otherChartIds(rows);
   if (!rows.length || scores.some(s => s === null)) return undefined;
-  const classic = family.baseline && isClassicBaseline(family.baseline) ? classicNumber(family.baseline) : undefined;
-  if (isClassicBaseline(family.baseline) && (classic === null || classic === undefined)) return undefined;
+  const classicRow = boundLists[family.slug ?? '']?.classic;
+  const classic = !classicRow && family.baseline && isClassicBaseline(family.baseline) ? classicNumber(family.baseline) : undefined;
+  if (!classicRow && isClassicBaseline(family.baseline) && (classic === null || classic === undefined)) return undefined;
   const entries = rows.flatMap((claim, i): ChartEntry[] => {
     if (claim.dateKind === 'snapshot') return [];
     const author = claim.authors[0] as Author | undefined;
@@ -106,7 +109,7 @@ export function otherChart(family: Family, render: (tex: string) => string = tex
       author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), short: shortBound(claim.bound), url: claim.url,
       isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
   });
-  return {entries, higher: family.direction === 'higher', classic: classic ?? undefined,
-    classicBound: classic === undefined ? undefined : family.baseline?.bound, omitted: rows.length - entries.length,
+  return {slug: family.slug, entries, higher: family.direction === 'higher', classic: typeof classic === 'number' ? classic : undefined, ...(classicRow ? {classicRow} : {}),
+    classicBound: classic === undefined && !classicRow ? undefined : family.baseline?.bound, omitted: rows.length - entries.length,
     integer: entries.every(e => /^\d+$/.test(e.score)) && (classic === undefined || classic === null || Number.isInteger(classic))};
 }

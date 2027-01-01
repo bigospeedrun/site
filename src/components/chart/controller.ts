@@ -2,7 +2,7 @@ import {getEvidenceLevels,levelsToShow} from '../../lib/evidence-filters';
 import { breakthroughLabelOf } from '../../lib/evidence';
 import { opensEndpoint } from '../../lib/ranking';
 import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
-import {boundLists} from '../../lib/bound-classes';
+import {boundLists,type BoundRow} from '../../lib/bound-classes';
 import {ACCENT,classAxis,classSizes,tickText,type ClassAxis,type ClassTick} from '../../lib/class-axis';
 import {Overview,type Range} from './overview';
 import {blockPng,saveFile} from './export';
@@ -13,7 +13,7 @@ interface Payload {
  // The list of running time classes (bound-classes.ts): the vertical axis has one band for each class.
  classes?: string;
  // With classes: the row of the classic bound, for its dashed line.
- classicRow?: {score:string;scoreRelation?:string};
+ classicRow?: BoundRow;
  // KaTeX renders at build time; the browser puts the digits of a tick label into its template (chart.ts).
  tickTemplates: Record<string,string>;
  // The name of a value on the axis: 9/4 for 2.25.
@@ -345,11 +345,14 @@ class ProgressChart extends HTMLElement {
   // bound (the record line moves away from it), to the left end for a limit. Without a free place they go under the plot.
   const note=this.querySelector<HTMLElement>('[data-reference-note]')!;note.hidden=true;
   if(dashed){
-   const limitY=lineY(),w=reference.offsetWidth,h=reference.offsetHeight,space=radius+RING;
+   // In a band that is one line, the words stand on the line, and the formula of the band is their formula.
+   const limitY=lineY(),own=regions?.regions.some(region=>region.line===limitY);
+   this.querySelectorAll<HTMLElement>('[data-classic-formula]').forEach(part=>part.hidden=!!own);
+   const w=reference.offsetWidth,h=reference.offsetHeight,space=radius+RING;
    const free=(px:number,py:number)=>!this.marks.some(m=>m.x>px-space&&m.x<px+w+space&&m.y>py-space&&m.y<py+h+space);
    const count=Math.max(0,Math.floor((right-w-left)/8));
-   const columns=Array.from({length:count+1},(_,i)=>classic!==undefined?right-w-i*8:left+i*8);
-   const place=columns.flatMap(px=>[limitY-h-2,limitY+3].filter(py=>py>=(regions?top+(sizes.head?.scale??0):0)&&py+h<=bottom&&(!regions||px>=left)).map(py=>({px,py}))).find(({px,py})=>free(px,py));
+   const columns=Array.from({length:count+1},(_,i)=>classic!==undefined||classicRow?right-w-i*8:left+i*8);
+   const place=columns.flatMap(px=>(own?[limitY-h/2]:[limitY-h-2,limitY+3].filter(py=>py>=(regions?top+(sizes.head?.scale??0):0)&&py+h<=bottom)).filter(()=>!regions||px>=left).map(py=>({px,py}))).find(({px,py})=>free(px,py));
    if(place){reference.style.left=`${place.px}px`;reference.style.top=`${place.py}px`}
    else{reference.hidden=true;note.hidden=false}
   }
