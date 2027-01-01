@@ -1772,6 +1772,42 @@
       }
     },
     {
+      "id": "direct-issue-473",
+      "kind": "improvement",
+      "score": "453659029/250000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-01T09:13:19Z",
+      "spec_version": "1",
+      "title": "RasmusRahbekOestergaard-New direct 3sum submission",
+      "authors": [
+        {
+          "name": "RasmusRahbekOestergaard-New",
+          "url": "https://github.com/RasmusRahbekOestergaard-New"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/473",
+      "source_commit": "4cce313f7d47624c653e3ce3af2b2f9c4ec8476c",
+      "artifact": {
+        "path": "sources/direct-issue-473-submission.json",
+        "sha256": "fc8f99993bac840168b1e562e7e74813a8a12bccd7ace7d042e63d79182e169a"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/473",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2027-01-01T09:13:19Z",
+      "site_observed_at": "2027-01-01T09:23:14Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/RasmusRahbekOestergaard-New/ErdosMath/tree/4cce313f7d47624c653e3ce3af2b2f9c4ec8476c"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -2801,6 +2837,24 @@
       "credit_note": "Philip Youssef's version of the proofs of Ben Coverston (issue 471) and luce442 (issue 468). New: the price of the large tensor keeps its unequal input costs and uses three support planes, and the schedule is set again. The README and the credits file also name Chang Xu, Joseph Bebel, Sam Williams, Tao He, Max Petersen, OpenAI and Anthropic. About \\(8.0\\times 10^{-4}\\) below issue 471. OpenAI Codex contributed the new argument, the optimization and the Lean formalization.",
       "verification": "pending"
     },
+    "direct-issue-473": {
+      "checked_at": "2027-01-01",
+      "source_url": "https://github.com/RasmusRahbekOestergaard-New/ErdosMath/tree/4cce313f7d47624c653e3ce3af2b2f9c4ec8476c",
+      "repo": "RasmusRahbekOestergaard-New/ErdosMath",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2027-01-01T09:13:19Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/473",
+      "direct_submission": true,
+      "route": "issue",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2027-01-01",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -2900,5 +2954,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2027-01-01T06:23:06Z"
+  "updated_at": "2027-01-01T09:23:14Z"
 }
