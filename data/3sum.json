@@ -418,6 +418,53 @@
       ]
     },
     {
+      "id": "virgito-3sum-2027",
+      "kind": "improvement",
+      "score": "45363487/25000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-01T09:45:09Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2027-01-01T09:45:09Z",
+      "site_observed_at": "2027-01-01T11:07:00Z",
+      "source": {
+        "kind": "paper",
+        "url": "https://github.com/virgito/integer-3sum"
+      },
+      "spec_version": "1",
+      "title": "virgito deterministic 3SUM in time O(n^1.81453948)",
+      "authors": [
+        {
+          "name": "virgito",
+          "url": "https://github.com/virgito"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/issues/474",
+        "https://github.com/bigospeedrun/verifier/issues/472",
+        "https://github.com/bigospeedrun/verifier/issues/433",
+        "https://hexagonmath.org/2612.02029v1"
+      ],
+      "submission_url": "https://github.com/virgito/integer-3sum/tree/2362fd2746a82000f27634b9adcf63910d61816e",
+      "artifact": {
+        "path": "sources/virgito-3sum-1-81453948-claim.json",
+        "sha256": "1a9309a09984f18cd94c7a3cbc99f161e5f25b25d6d3133dc5f5131391a097c6"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/Integer-3SUM.pdf",
+        "theorem": "Corollary A.1.2",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "written-proof-running-time",
+          "statement": "The running-time bound rests on the written proof in Appendix A. No Lean proof. We did not run the numerical check scripts of the repository. No site rerun.",
+          "source_url": "https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/Integer-3SUM.pdf",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
       "id": "direct-issue-14",
       "kind": "improvement",
       "score": "1921/1000",
@@ -2215,6 +2262,30 @@
       "license_status": "Paper CC BY 4.0 (README); files are not copied, only their hashes",
       "credits": "Yilin Liu (icekylinx). Builds on Alman and Vassilevska Williams (arXiv:2610.06783), Chan, Itakura, Ma and Yu (arXiv:2610.42012v2) and the author's own Hexagon 2612.01673v1 (sparse modular listing), and cites Guruswami, Umans and Vadhan's expanders, H. Zhou's spectral geometry (arXiv:2611.38525v3) and OpenAI's exact matrix multiplication exponents. The paper says the author used OpenAI's GPT-6.3 Astra to develop and review the proofs.",
       "credit_note": "Agent-assisted: Yilin Liu, with GPT-6.3 Astra, which the paper credits with developing and reviewing the proofs. Deposited 2026-12-14. The exponent falls to 1.8340, from the Lean Verified 1.9197829 (xgbtxy, verifier PR 361): the algorithm reduces 3SUM to sparse modular listing on short integers, with a cost that depends on the total number of solutions."
+    },
+    "virgito-3sum-2027": {
+      "checked_at": "2027-01-01",
+      "source_url": "https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/Integer-3SUM.pdf",
+      "repo": "virgito/integer-3sum",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Mathematical proof in Appendix A of the paper, not peer reviewed. No Lean proof: the README says that the Lean proof of this account (verifier issue 474) covers only the exponent 1.814566046703. The repository has numerical check scripts, which we did not run. No Big O Speedrun proof check. Evidence remains Claimed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "comparison_status": "Corollary A.1.2 (p. 40): given n polynomially bounded integers, a deterministic decision in time O(n^1.81453948) whether three distinct positions sum to zero, on a word RAM with Theta(log n)-bit words. Section A.15 ('One program for every sufficiently large word width'): one program for each fixed magnitude exponent K, correct for every signed word width W >= b(floor(log2 n)+1), which are the quantifiers of the board's model. The paper bounds the total exponent by 1.814539479999240727, below 45363487/25000000, so the stated exponent is attained. Source comparison, not a proof check.",
+      "scope": "Integer 3SUM with inputs of polynomial magnitude, three distinct positions of one list; deterministic worst case.",
+      "exact_statement": "Deterministic O(n^1.81453948) decision whether three distinct positions of a list of n polynomially bounded integers sum to zero.",
+      "score_interpretation": "Attained exponent 1.81453948 = 45363487/25000000.",
+      "publication_date_precision": "date-time",
+      "publication_date": "2027-01-01T09:45:09Z",
+      "publication_source_url": "https://github.com/virgito/integer-3sum/commit/2362fd2746a82000f27634b9adcf63910d61816e",
+      "publication_date_role": "Commit date in the public repository",
+      "listing_status": "research-draft",
+      "open_race": false,
+      "license_status": "No license stated; files are not copied, only their hashes",
+      "credits": "The account virgito; we have not confirmed the author named in the repository. By the paper, the reduction to an array of counts and its compression are Tao He's, the use of counting and sparse listing follows Yilin Liu, the joint encodings are motivated by work of Rasmus Østergaard and Sam Williams, the rectangular tensor rank bound is by Josh Alman and coauthors, and the three-direction estimate of Philip Youssef (issue 472) motivated one step of Appendix A. The paper says that the results were obtained with ChatGPT 6.3 Astra, and that OpenAI Codex assisted with the manuscript and the checks.",
+      "credit_note": "Submitted by the account virgito. We have not confirmed the author named in the repository yet. This is a mathematical proof (Appendix A of the paper), not a Lean proof. New, against issue 474 of the same account: equality tests leave fewer terms to subtract, and a comparison of polynomial lengths lowers the cost of the tensor. One step follows an idea of Philip Youssef (issue 472). About \\(2.7\\times 10^{-5}\\) below issue 474. The paper says that the results were obtained with ChatGPT 6.3 Astra."
     },
     "direct-issue-14": {
       "checked_at": "2027-01-01",

@@ -1,0 +1,32 @@
+{
+  "checked_at": "2027-01-01T11:07:00Z",
+  "paper": "https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/Integer-3SUM.pdf",
+  "publication_date": "2027-01-01T09:45:09Z",
+  "publication_date_basis": "Commit date of 2362fd27, the head of the public repository virgito/integer-3sum when the result was sent to #submit-a-result on Discord. The bound was first in the commit e82b8c48 of the same repository, 2027-01-01T09:36:42Z.",
+  "score": "45363487/25000000",
+  "score_relation": "attained",
+  "theorem": "Corollary A.1.2 (decision, three distinct positions of one list); Theorem A.1.1 (weighted All-Numbers 3SUM)",
+  "model_check": "Corollary A.1.2 (p. 40): given n polynomially bounded integers, a deterministic decision in time O(n^1.81453948) whether three distinct positions sum to zero, on a word RAM with Theta(log n)-bit words. Section A.15 ('One program for every sufficiently large word width'): one program for each fixed magnitude exponent K, correct for every signed word width W >= b(floor(log2 n)+1), which are the quantifiers of the board's model. The paper bounds the total exponent by 1.814539479999240727, below 45363487/25000000, so the stated exponent is attained. Source comparison, not a proof check.",
+  "files_not_copied": "The repository states no license, so its files are not copied here. SHA-256 of the files at that commit:",
+  "files": {
+    "Integer-3SUM.pdf": {
+      "sha256": "c4ce76e5e22e6ef8318086b60eb2637f3a5573620596e849e49ed2dc9a95e5b0",
+      "url": "https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/Integer-3SUM.pdf"
+    },
+    "README.md": {
+      "sha256": "9d19f318157d19976919262960662e65efab3912209d0374478dc0f3f7d88744",
+      "url": "https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/README.md"
+    },
+    "source/appendix.tex": {
+      "sha256": "1961a04c94dc69f012280c8d6f51248a170d93b792a1493488ce157e7e7761fb",
+      "url": "https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/source/appendix.tex"
+    },
+    "source/appendix/crosscheck.py": {
+      "sha256": "2454e2e5ed3440a9a3deb954aabdf5e15e4cb4b5ac9a347be7128eb3f8c887ce",
+      "url": "https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/source/appendix/crosscheck.py"
+    }
+  },
+  "lean": null,
+  "verification": "Mathematical proof in Appendix A of the paper, not peer reviewed. No Lean proof: the README says that the Lean proof of this account (verifier issue 474) covers only the exponent 1.814566046703. The repository has numerical check scripts, which we did not run. No Big O Speedrun proof check. Evidence remains Claimed.",
+  "credits": "The account virgito; we have not confirmed the author named in the repository. By the paper, the reduction to an array of counts and its compression are Tao He's, the use of counting and sparse listing follows Yilin Liu, the joint encodings are motivated by work of Rasmus Østergaard and Sam Williams, the rectangular tensor rank bound is by Josh Alman and coauthors, and the three-direction estimate of Philip Youssef (issue 472) motivated one step of Appendix A. The paper says that the results were obtained with ChatGPT 6.3 Astra, and that OpenAI Codex assisted with the manuscript and the checks."
+}
