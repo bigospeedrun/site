@@ -23,10 +23,16 @@ export const classSizes=(mobile:boolean,height:number,below=mobile?57:40):ClassS
 const space='\\mkern{2mu}',tight=(sign:string)=>`${space}{${sign}}${space}`,MINUS=tight('-'),TIMES=tight('\\cdot');
 const valueTex=(symbol:string,value:string,letters:boolean)=>letters?`${symbol}${tight('=')}${value}`:value;
 const DIGITS='88888',EXPONENT='77777',POWER=/^(?:(\d+)\\cdot )?10\^\{(-?\d+)\}$/;
+const tenTex=(times:boolean,below:boolean)=>`${times?DIGITS+TIMES:''}10^{${below?'-':''}${EXPONENT}}`;
 // A saving of 10^-4 shows as the power 0.9999, a smaller power of ten as 1-10^{-7}.
 function mainLabel(list:BoundList,value:number,tex:string,letters:boolean):Pick<ClassTick,'template'|'digits'|'power'> {
  const power=POWER.exec(tex),{symbol,saving}=list.main!,label=(text:string)=>valueTex(symbol,text,letters);
- if(!saving)return {template:label(DIGITS),digits:value===scoreNumber(list.main!.stuck)?list.main!.stuck:tex};
+ if(!saving){
+  // A power of ten has its own template, because its exponent needs KaTeX. So has a product with one: 9.8\cdot 10^{-41}.
+  const [,times,exponent]=/^([\d.]+)\\cdot 10\^\{(-?\d+)\}$/.exec(tex)??/^(1)e\+?(-?\d+)$/.exec(value.toExponential())??[];
+  if(Math.abs(Number(exponent??0))>4)return {template:label(tenTex(times!=='1',exponent.startsWith('-'))),power:exponent.replace('-',''),...(times==='1'?{}:{digits:times})};
+  return {template:label(DIGITS),digits:value===scoreNumber(list.main!.stuck)?fraction(value)??String(Number(value.toFixed(6))):power?String(value):tex};
+ }
  if(power&&Number(power[2])<-4){
   const times=power[1]===undefined||power[1]==='1'?undefined:power[1];
   return {template:label(`1${MINUS}${times?DIGITS+TIMES:''}10^{-${EXPONENT}}`),digits:times,power:power[2].slice(1)};
@@ -101,7 +107,7 @@ export function classAxis(list:BoundList,rows:BoundRow[],sizes:ClassSizes):Class
   }else{
    // One value alone stands in the middle of its band.
    const max=Math.max(...values),alone=values.every(v=>v===max);
-   y=v=>max===0?(a+b)/2:b-v/max*(b-a)*(alone?.5:1);
+   y=v=>max===0?(a+b)/2:item.higher?a+v/max*(b-a)*(alone?.5:1):b-v/max*(b-a)*(alone?.5:1);
    const tick=(v:number)=>({y:y(v),value:v,template:valueTex(item.symbol!,DIGITS,letters),digits:String(v)}),{own,round}=parameterValues(values,open);
    ticks=own.map(tick);more=round.map(tick);
   }
@@ -130,6 +136,6 @@ export function classTemplates(list:BoundList,rows:BoundRow[]):string[] {
  }
  if(main?.saving){
   for(const mark of ['',DIGITS+TIMES])labels.push([main.symbol,`1${MINUS}${mark}10^{-${EXPONENT}}`]);
- }
+ }else if(main)for(const times of [false,true])for(const below of [false,true])labels.push([main.symbol,tenTex(times,below)]);
  return [...new Set([...formulas,...labels.flatMap(([symbol,value])=>[valueTex(symbol,value,true),valueTex(symbol,value,false)])])];
 }

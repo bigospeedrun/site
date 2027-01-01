@@ -28,7 +28,7 @@ const classicRecord = ['apsp','3sum','matrix-multiplication','integer-factoring'
 const classic = other ? other.classic : classicRecord ? scoreValue(classicRecord.score) : undefined;
 const integer = other?.integer ?? false;
 const dated = records.filter(r=>chartDate(r)!==undefined);
-const entries:ChartEntry[] = other ? other.entries : dated.map(r=>({id:r.id,isBreakthrough:r.isBreakthrough,assisted:r.isAssistedBreakthrough,repoId:r.repoId,score:r.score,scoreRelation:r.scoreRelation,...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),...(r.kExponent!==undefined?{kExponent:r.kExponent,kRelation:r.kRelation}:{}),...(r.overhead!==undefined?{overhead:r.overhead}:{}),...(r.plotAs?{plotAs:r.plotAs}:{}),level:r.evidenceLevel,time:Date.parse(chartDate(r)!),date:chartDate(r)!,author:r.authors.map(a=>a.name).join(', ')||r.title,boundHtml:math(r.bound),short:shortBound(r.bound),url:r.evidence[0]?.url??'#',avatar:r.authors[0]?.avatar,initials:initials(r.authors[0]?.name??r.title)}));
+const entries:ChartEntry[] = other ? other.entries : dated.map(r=>({id:r.id,isBreakthrough:r.isBreakthrough,assisted:r.isAssistedBreakthrough,repoId:r.repoId,score:r.score,scoreRelation:r.scoreRelation,...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),...(r.kExponent!==undefined?{kExponent:r.kExponent,kRelation:r.kRelation}:{}),...(r.overhead!==undefined?{overhead:r.overhead}:{}),...(r.factor!==undefined?{factor:r.factor}:{}),...(r.plotAs?{plotAs:r.plotAs}:{}),level:r.evidenceLevel,time:Date.parse(chartDate(r)!),date:chartDate(r)!,author:r.authors.map(a=>a.name).join(', ')||r.title,boundHtml:math(r.bound),short:shortBound(r.bound),url:r.evidence[0]?.url??'#',avatar:r.authors[0]?.avatar,initials:initials(r.authors[0]?.name??r.title)}));
 // A race with a list of running time classes has one band of the vertical axis for each class (bound-classes.ts).
 const listed = other ? other.slug : Astro.props.slug;
 const classes = listed===undefined ? undefined : plotList(listed,entries);
@@ -57,7 +57,7 @@ const omitted=other ? other.omitted : records.length-dated.length;
  {/* One block for a screenshot: title, best bound, plot, evidence levels and the address. Controls stay outside. */}
  <div class="plot-card" data-plot-card>
   <div class="plot-heading">
-   <h2><span class="plot-race">{label}</span>{classes?<span class="plot-measure">{words.measure}, lower is better</span>:<span class="plot-measure">{other?<span set:html={math(other.quantity)}/>:<><span set:html={math(symbol)}/> in <span set:html={math(form)}/></>}<span class="heading-comma">,</span> <span class="mobile-scale"><span data-scale-name>{scale.log?'log':'linear'}</span> scale, </span>{higher?'higher':'lower'} is better</span>}</h2>
+   <h2><span class="plot-race">{label}</span>{classes?<span class="plot-measure">{words.measure}, {words.larger?'larger':'lower'} is better</span>:<span class="plot-measure">{other?<span set:html={math(other.quantity)}/>:<><span set:html={math(symbol)}/> in <span set:html={math(form)}/></>}<span class="heading-comma">,</span> <span class="mobile-scale"><span data-scale-name>{scale.log?'log':'linear'}</span> scale, </span>{higher?'higher':'lower'} is better</span>}</h2>
    <p class="plot-leader" data-leader hidden={!entries.length}></p>
   </div>
   <div class="plot-area" style={heights} hidden={!entries.length}>

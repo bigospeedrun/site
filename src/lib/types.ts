@@ -6,7 +6,7 @@ export interface Link { name: string; url: string }
 export interface Author { name: string; url?: string; login?: string; twitterUsername?: string; avatar?: string }
 export interface RecordEntry {
  id: string; isBreakthrough?: boolean; isAssistedBreakthrough?: boolean; reproductionOf?: string; score: string; scoreRelation?: ScoreRelation; evidenceLevel: EvidenceLevel; title: string; date: string; dateLabel: string; publicationYear?: number; repo: string; repoId: number;
- authors: Author[]; evidenceUrl?: string; bound: string; shortBound?: string; scoreScale?: 'theta'; lConstant?: string; rateConstant?: string; rateShown?: string; kExponent?: string; kRelation?: 'attained' | 'endpoint'; overhead?: string; evidence: Link[];
+ authors: Author[]; evidenceUrl?: string; bound: string; shortBound?: string; scoreScale?: 'theta'; lConstant?: string; rateConstant?: string; rateShown?: string; kExponent?: string; kRelation?: 'attained' | 'endpoint'; overhead?: string; factor?: string; evidence: Link[];
  // The place in the plot of the row's own finer bound (own-bounds.ts), when it differs from that of its key.
  plotAs?: PlotAs;
  // A row with an own finer bound: the board form that its receipt checked, and the run that checked the finer bound.

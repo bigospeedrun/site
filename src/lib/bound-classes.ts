@@ -9,12 +9,13 @@
 // The plots of the exact DFT, integer multiplication and matrix multiplication pages read the lists (plotList). ranking.ts still ranks
 // the rows, and bound-classes.test.ts shows that the order is the same.
 import {overheadBound,overheadKey,SHAPES,shapeBound,TAPE_BOUNDS,TAPE_EXACT} from './overhead.ts';
-import {compare,rankKey,type ThirdFields} from './ranking.ts';
+import {compare,rankKey,scoreNumber,type ThirdFields} from './ranking.ts';
 
 // The place in the plot of a finer bound than the key (own-bounds.ts): a k of the loglog band, or the C of the band 2^(C log* n).
 export type PlotAs={kExponent:string;kRelation:'endpoint'|'attained'}|{logStar:string};
 // form: the class of `before` that has the row, for a classic bound without a score on the scale of its race.
-export type BoundRow={score:string;scoreRelation?:string;form?:string;plotAs?:PlotAs}&ThirdFields;
+// factor: the text of the factor behind the power of a race on one power (powerRaces), "log^2". Such a race ranks by the power alone.
+export type BoundRow={score:string;scoreRelation?:string;form?:string;factor?:string;plotAs?:PlotAs}&ThirdFields;
 // The fields that the classes read: those of the plot place when the row has one.
 type View=BoundRow&{logStar?:string};
 const view=(row:BoundRow):View=>!row.plotAs?row:'logStar' in row.plotAs?{...row,rateConstant:undefined,kExponent:undefined,kRelation:undefined,logStar:row.plotAs.logStar}:{...row,rateConstant:undefined,...row.plotAs};
@@ -33,7 +34,8 @@ export interface BoundClass {
  // The parameter of a row, or undefined when the row belongs to another class. With a main number, the row has the value `stuck`.
  read(row:View):Parameter|undefined;
 }
-export interface AxisWords {measure:string;axis:string;worse:string;better:string}
+// larger: a lower bound, so a larger value is better. The best bound stays at the bottom of the plot.
+export interface AxisWords {measure:string;axis:string;worse:string;better:string;larger?:true}
 // A value with a small denominator as a fraction: 2/3.
 export function fraction(value:number):string|undefined {
  for(let d=1;d<=12;d++){const n=Math.round(value*d);if(n&&Math.abs(value*d-n)<1e-9)return d===1?String(n):`${n}/${d}`}
@@ -161,6 +163,45 @@ const factoring:BoundList={
    read:row=>{const [n,d='1']=row.score.split('/');return less('100',row.score)?{value:`${101n*BigInt(d)-BigInt(n)}/${d}`,open:false}:undefined}},
  ],
 };
+// A race on one power: 3SUM has n^alpha. While no row states a factor behind its power, the plot has one plain axis. The first row
+// with a factor (a form of overhead.ts) brings the bands, at the best power that has such a row. No importer writes a factor now, and
+// ranking.ts ties the rows of one power: both must learn it for a race when its first such result comes.
+interface PowerRace {symbol:string; tex(power:string):string; size?:string; higher?:true; words?:AxisWords}
+const factorTex=(rank:number,C:string,size:string)=>{
+ const bound=inside(shapeBound(rank,C)),start='n^{9/4}\\,';
+ return (bound.startsWith(start)?bound.slice(start.length):bound.replace('n^{9/4+','n^{')).replace(/\bn\b/g,size);
+};
+// undefined for a text that is no form of overhead.ts: the row has no place.
+const factorKey=(text:string)=>{try{return overheadKey('n^9/4 '+text)}catch{return undefined}};
+// The power as a short text that says no more than the bound.
+const powerText=(score:string,up:boolean)=>{
+ const exact=scoreNumber(score);
+ return fraction(exact)??String((up?Math.ceil:Math.floor)(Number((exact*1e6).toFixed(3)))/1e6);
+};
+function powerList({symbol,tex,size='n',higher,words}:PowerRace,stuck:string):BoundList {
+ const larger=words?.larger,power=tex(powerText(stuck,!higher));
+ const none=(row:BoundRow)=>row.factor===undefined;
+ const factors=[...SHAPES.keys()].map((i):BoundClass=>({id:SHAPES[i].name,symbol:'C',...(larger?{higher:true as const}:{}),
+  tex:(C,open)=>`${power}\\,${factorTex(i+1,open?C==='0'?`${larger?'-':''}\\varepsilon`:`(${C}${larger?'-':'+'}\\varepsilon)`:C,size)}`,
+  read:row=>{
+   const key=row.factor===undefined?undefined:factorKey(row.factor);if(key?.rank!==i+1)return;
+   const {number}=key;
+   return number==='0+'?{value:'0',open:true}:{value:`${Math.round(10*Number(number))}/10`,open:false};
+  }}));
+ const exact:BoundClass={id:'none',tex:()=>power,read:single(row=>none(row)&&!isOpen(row))};
+ const epsilon:BoundClass={id:'epsilon',tex:()=>tex(`${powerText(stuck,!higher)}${higher?'-':'+'}\\varepsilon`),read:single(row=>none(row)&&isOpen(row))};
+ // A factor makes an upper bound worse and a lower bound better.
+ return {...(words?{words}:{}),main:{id:'power',symbol,tex,higher:!!higher,stuck},classes:larger?[epsilon,exact,...factors]:[epsilon,...factors.reverse(),exact]};
+}
+const powerOf=(size:string,symbol='\\alpha'):PowerRace=>({symbol,size,tex:power=>`${size}^{${power}}`});
+const powerRaces:Readonly<Record<string,PowerRace>>={
+ '3sum':powerOf('n'),apsp:powerOf('n'),'subset-sum':{symbol:'\\alpha',tex:alpha=>`2^{${/[+/]/.test(alpha)?`(${alpha})`:alpha}n}`},
+ 'polynomial-factoring':powerOf('N','e'),
+ 'walsh-hadamard-depth-two':{...powerOf('N','a'),words:{measure:'Circuit size',axis:'Circuit size',worse:'larger',better:'smaller'}},
+ 'heilbronn-triangle':{symbol:'\\eta',higher:true,tex:eta=>`n^{-2+${eta}}`,words:{measure:'Lower bound for the area',axis:'Area',worse:'smaller',better:'larger',larger:true}},
+ 'block-sensitivity':{...powerOf('s'),higher:true,words:{measure:'Lower bound for the block sensitivity',axis:'Sensitivity',worse:'smaller',better:'larger',larger:true}},
+ 'primitive-roots':{symbol:'a',size:'x',tex:a=>`x/(\\log x)^{${a}}`,words:{measure:'Lower bound for the number of primes',axis:'Primes',worse:'fewer',better:'more',larger:true}},
+};
 // The boards have their slug as the key, and so have the Other bounds races.
 export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices,
  'binary-polynomial-multiplication':binary,'sparse-squares':squares,'integer-factoring':factoring};
@@ -168,12 +209,13 @@ export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'int
 // epsilon class count as one: both are a power alone. So the matrix multiplication plot has one plain axis for the
 // exponent until the first row with a factor behind n^{9/4} comes, and then it changes to bands by itself.
 export function plotList(slug:string,rows:readonly BoundRow[]):BoundList|undefined {
- const list=boundLists[slug];
+ const race=Object.hasOwn(powerRaces,slug)?powerRaces[slug]:undefined,factors=race?rows.filter(row=>row.factor!==undefined):[];
+ const list=race&&factors.length?powerList(race,factors.map(row=>row.score).reduce((a,b)=>(race.higher?1:-1)*compare(a,b)>=0?a:b)):boundLists[slug];
  if(!list)return;
  const all=[...rows,...(list.classic&&rows.length?[list.classic]:[])];
  const kinds=new Set(all.filter(row=>hasPlace(list,row)).map(row=>classAt(list,place(list,row).index)?.id??'epsilon'));
- // Without a main number there is no plain axis.
- return kinds.size>1||!list.main&&kinds.size?list:undefined;
+ // Without a main number there is no plain axis, and a plain axis does not show a factor.
+ return kinds.size>1||kinds.size&&(!list.main||factors.length)?list:undefined;
 }
 // The ids of the dated rows that the plot of a board leaves out.
 export const rowsWithoutPlace=(slug:string,rows:readonly (BoundRow&{id:string})[]):string[]=>{const list=plotList(slug,rows);return list?rows.filter(row=>!hasPlace(list,row)).map(row=>row.id):[]};

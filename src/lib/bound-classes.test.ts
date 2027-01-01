@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {boundLists,boundOrder,hasPlace,place,plotList,rowsWithoutPlace,type BoundList,type BoundRow} from './bound-classes.ts';
+import {math} from './math.ts';
 import {classAxis,classHeight,classSizes,classTemplates,tickText,type ClassTick} from './class-axis.ts';
 import {ranked} from './ranking.ts';
 import {ownBounds} from './own-bounds.ts';
@@ -194,4 +195,37 @@ test('a class with named values is one line for one value, and every part of the
  }
  assert.deepEqual(classAxis(boundLists['sparse-squares'],[made('123456/1000000')],desktop).regions.map(r=>r.formula),['\\exp(O((\\log n)^{0.1235}))']);
  assert.deepEqual(classAxis(boundLists['sparse-squares'],[made('2/3')],desktop).regions.map(r=>[r.formula,r.ticks.length]),[['\\exp(O((\\log n)^{2/3}))',0]]);
+});
+// Nobody has such a bound yet. The plot must be ready, and no text may stop the build.
+test('a race on one power keeps its plain axis until a row has a factor',()=>{
+ for(const [slug,direction] of [['3sum','lower'],['apsp','lower'],['subset-sum','lower']] as const)assert.equal(plotList(slug,board(slug)),undefined,slug+direction);
+ const formulas=(slug:string,rows:BoundRow[])=>classAxis(plotList(slug,rows)!,rows,desktop).regions.map(r=>wide(r.formula).replace(/\\textcolor\{#\w+\}\{(\\?\w+)\}/,'<$1>'));
+ const row=(score:string,factor?:string,scoreRelation?:string):BoundRow=>({score,factor,scoreRelation});
+ const sum=[row('2'),row('19/10','log^1.5'),row('9/5',undefined,'strict-upper-bound'),row('9/5','log^2'),row('9/5','log^1'),row('9/5','loglog^3'),row('9/5'),row('17/10')];
+ assert.deepEqual(formulas('3sum',sum),['n^{<\\alpha>}','n^{9/5+\\varepsilon}','n^{9/5}\\,(\\log n)^{<C>}','n^{9/5}\\,(\\log\\log n)^{3}','n^{9/5}','n^{<\\alpha>}']);
+ // One value alone stands in the formula, and the value 0 of an open bound is the epsilon alone.
+ assert.equal(formulas('3sum',[row('2'),row('9/5','log^0+')])[1],'n^{9/5}\\,(\\log n)^{\\varepsilon}');
+ // A long power shows as a bound that is not better than the proof.
+ assert.equal(formulas('3sum',[row('1814566046703/1000000000000','log^1'),row('2')])[1],'n^{1.814567}\\,\\log n');
+ // In a lower bound a larger factor is better.
+ const area=[row('1/6549'),row('1/10'),row('1/10','loglog^1'),row('1/10','log^1'),row('1/10','log^2')],list=plotList('heilbronn-triangle',area)!;
+ assert.deepEqual(formulas('heilbronn-triangle',area),['n^{-2+<\\eta>}','n^{-2+1/10}','n^{-2+1/10}\\,\\log\\log n','n^{-2+1/10}\\,(\\log n)^{<C>}']);
+ area.forEach((a,i)=>area.forEach((b,j)=>assert.equal(Math.sign(boundOrder(list,a,b)),Math.sign(i-j))));
+ for(const [slug,rows] of [['3sum',sum],['heilbronn-triangle',area]] as const){
+  const found=plotList(slug,rows)!,templates=new Set(classTemplates(found,rows)),{regions,y}=classAxis(found,rows,classSizes(false,classHeight(found,rows,false)));
+  assert.ok(regions.every(r=>templates.has(r.formula)&&r.ticks.every(t=>templates.has(t.template))));
+  rows.forEach((r,i)=>{if(i)assert.ok(y(r)>y(rows[i-1]),`${slug} ${i}`)});
+ }
+ const unknown={...row('9/5','sqrt(log n)'),id:'new'};
+ assert.deepEqual(rowsWithoutPlace('3sum',[{...row('2'),id:'a'},{...row('9/5','log^2'),id:'b'},unknown]),['new']);
+ assert.deepEqual(rowsWithoutPlace('3sum',[{...row('2'),id:'a'},unknown]),['new']);
+});
+test('every formula and every label of a race on one power renders',()=>{
+ for(const slug of ['3sum','apsp','subset-sum','polynomial-factoring','walsh-hadamard-depth-two','heilbronn-triangle','block-sensitivity','primitive-roots'])for(const score of ['1/2','4877/10000']){
+  const rows:BoundRow[]=[{score:`1/1${'0'.repeat(40)}`},{score:`1${'0'.repeat(12)}`},{score},{score,scoreRelation:'strict-upper-bound'},...['log^2','loglog^0+','2^(3 log/log*)'].map(factor=>({score,factor}))];
+  const list=plotList(slug,rows)!,templates=classTemplates(list,rows);templates.forEach(tex=>math(tex));
+  const {regions}=classAxis(list,rows,classSizes(false,classHeight(list,rows,false)));
+  for(const r of regions){assert.ok(templates.includes(r.formula));for(const t of r.ticks)assert.ok(templates.includes(t.template)&&!/[\\^]/.test(t.digits??''),`${slug} ${t.digits}`)}
+  if(slug==='subset-sum')assert.ok(regions.some(r=>r.formula===`2^{(${score==='1/2'?score:'0.4877'}+\\varepsilon)n}`));
+ }
 });

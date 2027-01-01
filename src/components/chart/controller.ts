@@ -2,7 +2,7 @@ import {getEvidenceLevels,levelsToShow} from '../../lib/evidence-filters';
 import { breakthroughLabelOf } from '../../lib/evidence';
 import { opensEndpoint } from '../../lib/ranking';
 import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry } from '../../lib/chart';
-import {boundLists,RUNNING_TIME,type AxisWords,type BoundRow} from '../../lib/bound-classes';
+import {plotList,RUNNING_TIME,type AxisWords,type BoundRow} from '../../lib/bound-classes';
 import {ACCENT,classAxis,classSizes,tickText,type ClassAxis,type ClassTick} from '../../lib/class-axis';
 import {Overview,type Range} from './overview';
 import {blockPng,saveFile} from './export';
@@ -172,7 +172,7 @@ class ProgressChart extends HTMLElement {
   this.showEntry(mark.entry,mark.x,mark.y,plot.clientWidth||plot.getBoundingClientRect().width,plot.getBoundingClientRect().height);
  }
  private draw(){
-  const {entries,higher,limit,classic,integer,classicRow}=this.data,list=this.data.classes===undefined?undefined:boundLists[this.data.classes];
+  const {entries,higher,limit,classic,integer,classicRow}=this.data,list=this.data.classes===undefined?undefined:plotList(this.data.classes,entries);
   const levels=new Set(this.levels);
   const key=this.levels.join();
   if(this.line.levels!==key){
