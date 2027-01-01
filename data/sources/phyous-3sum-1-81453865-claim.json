@@ -1,0 +1,44 @@
+{
+  "checked_at": "2027-01-01T19:36:00Z",
+  "paper": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/paper.md",
+  "publication_date": "2027-01-01T19:34:34Z",
+  "publication_date_basis": "GitHub push time of 809d1196, the first and only push of the public repository phyous/3sum-inverse-fees (commit time 2027-01-01T19:34:33Z). Submitted in site issue 47 at 2027-01-01T19:35:00Z.",
+  "score": "36290773/20000000",
+  "score_relation": "attained",
+  "theorem": "Theorem 1",
+  "model_check": "Theorem 1: for each fixed k, a deterministic word-RAM algorithm decides in time O(n^1.81453865) whether three distinct positions in a list of n integers of magnitude at most n^k sum to zero. A single program works for every word width W >= b_k(floor(log2 n)+1), for a sufficiently large fixed b_k, which are the quantifiers of the board's model. Section 8 bounds the total exponent by 1.814538649999240727, below 36290773/20000000, so the stated exponent is attained. Source comparison, not a proof check.",
+  "files_not_copied": "The repository states no license for the paper and the scripts, so its files are not copied here. SHA-256 of the files at that commit:",
+  "files": {
+    "paper.md": {
+      "sha256": "073a41db82bbe5ce5c59a38aa59d7d51b8772d528c22301a3a435617f0c3dd98",
+      "url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/paper.md"
+    },
+    "README.md": {
+      "sha256": "0853cd8111f7cb4f70dc5418f339a55ffc4080e77965730fcffbd3b515d3a5be",
+      "url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/README.md"
+    },
+    "check.py": {
+      "sha256": "6c56c838973523e69ad1989388d77328412a4c47ea26a197acc9999a1b5955dd",
+      "url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/check.py"
+    },
+    "challenge.py": {
+      "sha256": "c1f6eb39e509115e1d0563ff7330d5ce8d2233d6b63ec462593bdca07c347749",
+      "url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/challenge.py"
+    },
+    "paths.csv": {
+      "sha256": "1352002ae6ac2863a9afcff18741c282c5fcf44b175044931655c1a3802b2f80",
+      "url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/paths.csv"
+    },
+    "Proof.lean": {
+      "sha256": "f61983434d50f6c7c66eba908700db14ea9e6f181bc1a9895cff3ec29ce76bf4",
+      "url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/Proof.lean"
+    },
+    "InverseFee.lean.txt": {
+      "sha256": "0790b7144bdfa7be7fd18667fd176e6f6e381300ac8d1df48efd0d01344d7892",
+      "url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/InverseFee.lean.txt"
+    }
+  },
+  "lean": null,
+  "verification": "Written proof, not peer reviewed. It depends on Appendix A of the paper in virgito/integer-3sum, which is also Claimed. No Lean proof of the algorithm or its bound: the README says that the two Lean files check only parts of the argument. We did not run the check scripts. No Big O Speedrun proof check. Evidence remains Claimed.",
+  "credits": "Philip Youssef, with OpenAI Codex, which by the README contributed to the mathematics, the writing, the code, the numerical search and the checks. The starting point is Appendix A of the paper in the account virgito (the row at 1.81453948), which credits ChatGPT 6.3 Astra: its pressure inequality, tensor transfer, site estimates, correction lists and word-RAM reduction are used. The paper also names Josh Alman, Austin Conner and Mateusz Michałek (tensor rank), Yilin Liu and Tao He (reduction and flag methods)."
+}

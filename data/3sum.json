@@ -465,6 +465,52 @@
       ]
     },
     {
+      "id": "phyous-3sum-2027",
+      "kind": "improvement",
+      "score": "36290773/20000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-01T19:34:34Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2027-01-01T19:34:34Z",
+      "site_observed_at": "2027-01-01T19:36:00Z",
+      "source": {
+        "kind": "paper",
+        "url": "https://github.com/phyous/3sum-inverse-fees"
+      },
+      "spec_version": "1",
+      "title": "Philip Youssef deterministic 3SUM in time O(n^1.81453865)",
+      "authors": [
+        {
+          "name": "Philip Youssef",
+          "url": "https://github.com/phyous"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/virgito/integer-3sum",
+        "https://github.com/bigospeedrun/verifier/issues/474",
+        "https://github.com/bigospeedrun/verifier/issues/472"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/site/issues/47",
+      "artifact": {
+        "path": "sources/phyous-3sum-1-81453865-claim.json",
+        "sha256": "fa270ecb81a9099eca55f9e4365bbfac7a7fb71fb81a135f8c97f58c584fafce"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/paper.md",
+        "theorem": "Theorem 1",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "written-proof-running-time",
+          "statement": "The running-time bound rests on the written proof and on Appendix A of the paper in virgito/integer-3sum. No Lean proof of the bound. We did not run the check scripts of the repository. No site rerun.",
+          "source_url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/paper.md",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
       "id": "direct-issue-14",
       "kind": "improvement",
       "score": "1921/1000",
@@ -2301,6 +2347,30 @@
       "license_status": "No license stated; files are not copied, only their hashes",
       "credits": "The account virgito; we have not confirmed the author named in the repository. By the paper, the reduction to an array of counts and its compression are Tao He's, the use of counting and sparse listing follows Yilin Liu, the joint encodings are motivated by work of Rasmus Østergaard and Sam Williams, the rectangular tensor rank bound is by Josh Alman and coauthors, and the three-direction estimate of Philip Youssef (issue 472) motivated one step of Appendix A. The paper says that the results were obtained with ChatGPT 6.3 Astra, and that OpenAI Codex assisted with the manuscript and the checks.",
       "credit_note": "Submitted by the account virgito. We have not confirmed the author named in the repository yet. This is a mathematical proof (Appendix A of the paper), not a Lean proof. New, against issue 474 of the same account: equality tests leave fewer terms to subtract, and a comparison of polynomial lengths lowers the cost of the tensor. One step follows an idea of Philip Youssef (issue 472). About \\(2.7\\times 10^{-5}\\) below issue 474. The paper says that the results were obtained with ChatGPT 6.3 Astra."
+    },
+    "phyous-3sum-2027": {
+      "checked_at": "2027-01-01",
+      "source_url": "https://github.com/phyous/3sum-inverse-fees/blob/809d11965d27a54483dfab0165e046b2510ad33b/paper.md",
+      "repo": "phyous/3sum-inverse-fees",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof, not peer reviewed. It depends on Appendix A of the paper in virgito/integer-3sum, which is also Claimed. No Lean proof of the algorithm or its bound: the README says that the two Lean files check only parts of the argument. We did not run the check scripts. No Big O Speedrun proof check. Evidence remains Claimed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "comparison_status": "Theorem 1: for each fixed k, a deterministic word-RAM algorithm decides in time O(n^1.81453865) whether three distinct positions in a list of n integers of magnitude at most n^k sum to zero. A single program works for every word width W >= b_k(floor(log2 n)+1), for a sufficiently large fixed b_k, which are the quantifiers of the board's model. Section 8 bounds the total exponent by 1.814538649999240727, below 36290773/20000000, so the stated exponent is attained. Source comparison, not a proof check.",
+      "scope": "Integer 3SUM with inputs of polynomial magnitude, three distinct positions of one list; deterministic worst case.",
+      "exact_statement": "Deterministic O(n^1.81453865) decision whether three distinct positions of a list of n polynomially bounded integers sum to zero.",
+      "score_interpretation": "Attained exponent 1.81453865 = 36290773/20000000.",
+      "publication_date_precision": "date-time",
+      "publication_date": "2027-01-01T19:34:34Z",
+      "publication_source_url": "https://github.com/phyous/3sum-inverse-fees/commit/809d11965d27a54483dfab0165e046b2510ad33b",
+      "publication_date_role": "First public push",
+      "listing_status": "research-draft",
+      "open_race": false,
+      "license_status": "No license stated for the paper and the scripts (Apache-2.0 only for InverseFee.lean.txt); files are not copied, only their hashes",
+      "credits": "Philip Youssef, with OpenAI Codex, which by the README contributed to the mathematics, the writing, the code, the numerical search and the checks. The starting point is Appendix A of the paper in the account virgito (the row at 1.81453948), which credits ChatGPT 6.3 Astra: its pressure inequality, tensor transfer, site estimates, correction lists and word-RAM reduction are used. The paper also names Josh Alman, Austin Conner and Mateusz Michałek (tensor rank), Yilin Liu and Tao He (reduction and flag methods).",
+      "credit_note": "A written proof by Philip Youssef, made with OpenAI Codex; not a Lean proof of the bound. It starts from Appendix A of the paper by the account virgito (1.81453948) and depends on that proof, which is also Claimed. New: when one input cost of the tensor increases, a linear bound replaces a quadratic loss. One step of the algorithm then gets a larger budget. About \\(8.3\\times 10^{-7}\\) below the earlier row. The repository has two partial Lean files and check scripts, which we did not run."
     },
     "direct-issue-14": {
       "checked_at": "2027-01-01",
