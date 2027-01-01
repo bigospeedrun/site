@@ -2841,6 +2841,28 @@
           ],
           "proofScope": "The supplied Lean code bounds the cardinality of OpenAI's NonDirectPairProfile with the exponent \\(-D+26\\) for \\(D \\ge 26\\), with the center gain included (weighted_bound_26 in Bridge/Result.lean). We read the final statement and its definitions, not the proof. The condition on the 28 pairs follows from zero separation excess, by a lemma in the same code. The README reports only propext, Classical.choice and Quot.sound, with Lean v4.34.1 and Mathlib d13f23b. We did not build it. No site rerun.",
           "bound": "C\\le 26"
+        },
+        {
+          "author": "Philip Youssef",
+          "handle": "phyous",
+          "value": "8",
+          "display": "8",
+          "date": "2027-01-01T14:20:31Z",
+          "dateSource": "https://github.com/phyous/sidorenko-residual-26-lean/commit/0dec8c32e9bd968a9abd656136d9015c56ec9c9c",
+          "dateKind": "first-stated",
+          "url": "https://github.com/phyous/sidorenko-residual-26-lean/blob/0dec8c32e9bd968a9abd656136d9015c56ec9c9c/README.md",
+          "lean": true,
+          "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). The board has no verification route for this count yet. We did not build it.",
+          "evidence": "claimed",
+          "note": "Philip Youssef's Lean proof, made with OpenAI Codex, lowers their own \\(26\\) for the same count of OpenAI's nondirect residual families. The bound counts these families when each pair space has dimension 0 or 2 and only the 28 pairs of separation count one are used, which is the only case that OpenAI's argument needs; it does not give a dimension for the full counterexample. By the author, it uses OpenAI's definitions, the sequential arguments of Rohan Arun, floration and Max Petersen, and Priyam Awasthi's bridge code. New: separate counts for few and for many active pairs, with sharper charges for few pairs and a conditional count of subspaces for many.",
+          "authors": [
+            {
+              "name": "Philip Youssef",
+              "url": "https://github.com/phyous"
+            }
+          ],
+          "proofScope": "The supplied Lean code bounds the cardinality of OpenAI's NonDirectPairProfile with the exponent \\(-D+8\\) for \\(D \\ge 8\\), with the center gain included (weighted_bound_8 in Bridge/Result.lean). We read the final statement and its definitions, not the proof. The condition on the 28 pairs follows from zero separation excess, by a lemma in the same code. The README reports only propext, Classical.choice and Quot.sound, with Lean v4.34.1 and Mathlib d13f23b. We did not build it. No site rerun.",
+          "bound": "C\\le 8"
         }
       ],
       "repos": [
