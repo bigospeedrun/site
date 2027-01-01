@@ -724,6 +724,42 @@
       }
     },
     {
+      "id": "direct-issue-475",
+      "kind": "improvement",
+      "score": "28508883801/10000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-01T11:32:03Z",
+      "spec_version": "1",
+      "title": "phyous direct apsp submission",
+      "authors": [
+        {
+          "name": "Philip Youssef",
+          "url": "https://github.com/phyous"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/475",
+      "source_commit": "9f4eeb0772dae14d3840a7ec983886d1714d89a6",
+      "artifact": {
+        "path": "sources/direct-issue-475-submission.json",
+        "sha256": "a136e2d75a93ed1c4e7ebec629756c56cab059767cec0f26c965ba34f1ac656e"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/475",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2027-01-01T11:32:03Z",
+      "site_observed_at": "2027-01-01T12:22:23Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/phyous/apsp-28508883801-lean/tree/9f4eeb0772dae14d3840a7ec983886d1714d89a6"
+      }
+    },
+    {
       "id": "direct-pr-13",
       "kind": "improvement",
       "score": "59911217/20000000",
@@ -1337,6 +1373,25 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/39551510823",
       "verification": "passed"
     },
+    "direct-issue-475": {
+      "checked_at": "2027-01-01",
+      "source_url": "https://github.com/phyous/apsp-28508883801-lean/tree/9f4eeb0772dae14d3840a7ec983886d1714d89a6",
+      "repo": "phyous/apsp-28508883801-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "apsp/word-ram/v1",
+      "publication_date": "2027-01-01T11:32:03Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/475",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Philip Youssef's version of Joseph Bebel's APSP proof (PR 444), which builds on Yilin Liu's sparse modular listing. New: a stronger price bound for the sparse product replaces seven geometric proofs, and two parameters go down together. The geometry comes from issue 472, with work of OpenAI, Chang Xu and luce442. The files keep the credits of PR 444 and of the earlier 3SUM proofs. About \\(2.3\\times 10^{-3}\\) below PR 444. OpenAI Codex assisted with the research, the text and the Lean proof.",
+      "verification": "pending"
+    },
     "direct-pr-13": {
       "checked_at": "2027-01-01",
       "source_url": "https://github.com/bigospeedrun/verifier/blob/319252b348e254a4257cdc69805fd6eec3f5cd94/submissions/apsp/fringewidth-apsp-299556085/Submission.lean",
@@ -1478,5 +1533,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2027-01-01T00:20:54Z"
+  "updated_at": "2027-01-01T12:22:23Z"
 }
