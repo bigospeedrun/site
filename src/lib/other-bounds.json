@@ -3458,10 +3458,32 @@
           ],
           "proofScope": "The Lean proof is the author's own and covers the bound on the supremum; the author reports local verification only, pending independent review. We have not run it. The construction assumes the estimates of the earlier composite-modulus work it builds on.",
           "bound": "\\eta>1.52695\\cdot10^{-4}"
+        },
+        {
+          "author": "Alswek",
+          "handle": "Alswek123",
+          "value": "1/88",
+          "display": "\\approx1.13636\\cdot10^{-2}",
+          "date": "2026-12-18T17:32:00Z",
+          "dateSource": "https://rstation.ai/problems/general/papers/19/v1",
+          "dateKind": "first-stated",
+          "url": "https://rstation.ai/problems/general/papers/19/v1",
+          "lean": true,
+          "leanNote": "Yes, in the author's own repository: [SplitProof.lean](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/continuous-heilbronn/lean/SplitProof.lean) proves the same bound by a variant of the construction, with the three standard axioms, as its README says. It uses Lean 4.19.0, and it has not run through our verifier.",
+          "evidence": "claimed",
+          "note": "The paper replaces the single label of each point by a pair of labels from a prime field, and it forces a repetition in each of the two. It proves \\(\\Delta(n)\\ge c\\,n^{-2+17/1494}(\\log n)^{-19/1494}\\), so each fixed saving below \\(17/1494\\approx0.011379\\) is possible; this row takes the \\(1/88\\) that the paper states. By its text, it builds on OpenAI, David Niedbala Giraudin and Alex Lipkinz. Alswek directed the project; OpenAI Codex developed the arguments and wrote the manuscript and the Lean proof.",
+          "authors": [
+            {
+              "name": "Alswek",
+              "url": "https://github.com/Alswek123"
+            }
+          ],
+          "proofScope": "A written proof on rStation, and the author's own Lean proof by a variant of the construction, completed on 19 December 2026. The README says that no human peer review is claimed. We did not run the Lean proof or check the paper.",
+          "bound": "\\eta\\ge1/88"
         }
       ],
       "repos": [],
-      "bestHandle": "AndreRoehrig"
+      "bestHandle": "Alswek123"
     },
     {
       "family": "268",
