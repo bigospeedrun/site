@@ -12,7 +12,7 @@ import {boundLists, type BoundRow} from './bound-classes.ts';
 type Author = {name: string; avatar?: string};
 type Claim = {handle: string; display: string; value: string; bound: string; date: string; dateKind?: string; url: string; measures?: Measures;
   evidence?: string; agent?: boolean; attained?: boolean; authors: Author[]};
-type Family = {slug?: string; direction: string; claims: Claim[]; rankBy?: string[]; noChart?: boolean;
+type Family = {slug?: string; direction: string; claims: Claim[]; rankBy?: string[];
   baseline?: {label?: string; value: string; display?: string; exactValue: string; bound: string; url: string; date: string}};
 
 const fraction = (text: string) => /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(text);
@@ -86,9 +86,6 @@ export type OtherChart = {slug?: string; entries: ChartEntry[]; higher: boolean;
 // The chart of a page, or undefined when a row has no number. `render` makes the HTML of a bound.
 // A row dated by a snapshot (the day we read it) stays in the table only, as an Observed date on the Big O boards.
 export function otherChart(family: Family, render: (tex: string) => string = tex => tex): OtherChart | undefined {
-  // A row with `noChart: true` (sparse squares, Lead, 2026-12-18) ranks by a key that has no honest axis: its rank key
-  // (keyLabel) orders the classes of bounds, but the distance between two keys means nothing. It gets no chart.
-  if (family.noChart) return undefined;
   // A row ranked by measures (rankBy) charts its one number only for the claims that share the leader's first
   // measure (Z in Q: the degree-4 results), plus its Agent breakthrough row, so the chart ends at the table's first row at
   // every set of evidence levels, as on every page.

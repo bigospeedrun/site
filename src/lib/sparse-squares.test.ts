@@ -5,6 +5,7 @@ import {boardUrl} from './board.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough} from './other-table.ts';
 import {otherChart} from './other-chart.ts';
+import {boundOrder, hasPlace, place, plotList} from './bound-classes.ts';
 import {otherClaimNumber} from './other-rank.ts';
 
 const race = data.families.find(f => f.slug === 'sparse-squares')!;
@@ -28,8 +29,13 @@ test('sparse squares ranks by the growth key, which the ranking reads from each 
   assert.equal(race.bestHandle, otherBoundLeader(race)?.handle);
 });
 
-test('sparse squares has no chart, labels only the first AI-assisted record, and has only Claimed rows', () => {
-  assert.equal(otherChart(race), undefined);
+test('sparse squares labels only the first AI-assisted record, has only Claimed rows, and its chart has the two forms of bound', () => {
+  const chart = otherChart(race)!, list = plotList(race.slug, chart.entries)!;
+  assert.equal(chart.entries.length, race.claims.length);
+  assert.ok(chart.entries.every(e => hasPlace(list, e)));
+  // The key 1 + e is the power e, and a key below 1 is the power of log n in the exponent. The classic bound is the worst one.
+  assert.deepEqual(['3/2', '3/4', '2/3'].map(score => { const p = place(list, {score}); return [p.index, p.value]; }), [[1, '1/2'], [2, '3/4'], [2, '2/3']]);
+  assert.ok(chart.entries.every(e => boundOrder(list, e, chart.classicRow!) > 0));
   // Lead, 2026-12-18: the label goes to Korsky's 2/3 (the first AI-assisted row that beats the record), not to his tie row.
   assert.deepEqual(race.claims.filter(c => isTableBreakthrough(race, c)).map(c => [c.handle, c.value]), [['samuel-korsky', '2/3']]);
   assert.ok(isAssistedTableBreakthrough(race, race.claims.find(c => c.value === '2/3')!));

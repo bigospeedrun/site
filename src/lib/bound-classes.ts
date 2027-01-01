@@ -24,18 +24,29 @@ export interface BoundClass {
  id:string;
  // The letter of the parameter. A smaller parameter is a better bound. Without one, the class is one bound.
  symbol?:string;
+ // While all rows of the class have one value, the band is one line, and its formula has the value in the place of the letter.
+ named?:true;
  // The bound with the parameter as `letter`. open: the bound holds for every larger value, so its text has an epsilon.
  tex(letter:string,open:boolean):string;
- // The parameter of a row whose main number is `stuck`, or undefined when the row belongs to another class.
+ // The parameter of a row, or undefined when the row belongs to another class. With a main number, the row has the value `stuck`.
  read(row:View):Parameter|undefined;
 }
+export interface AxisWords {measure:string;axis:string;worse:string;better:string}
+// A value with a small denominator as a fraction: 2/3.
+export function fraction(value:number):string|undefined {
+ for(let d=1;d<=12;d++){const n=Math.round(value*d);if(n&&Math.abs(value*d-n)<1e-9)return d===1?String(n):`${n}/${d}`}
+}
+export const RUNNING_TIME:AxisWords={measure:'Running time',axis:'Running time',worse:'slower',better:'faster'};
 export interface BoundList {
+ // What the axis shows, in the heading and beside the axis, and the words at its two ends. The default is RUNNING_TIME.
+ words?:AxisWords;
  // The classic bound of an Other bounds race, for its dashed line.
  classic?:BoundRow;
  // Classes that are worse than every value of the main number, the worst first.
  before?:readonly BoundClass[];
- // The class of the main number itself. The score of a row can be a saving: then a higher score is better.
- main:{id:string;symbol:string;tex(letter:string):string;higher:boolean;stuck:string;
+ // The class of the main number itself. The score of a row can be a saving: then a higher score is better. A list has no main number
+ // when its classes do stand above each other: each score belongs to one class, and every bound of a class beats the classes before it.
+ main?:{id:string;symbol:string;tex(letter:string):string;higher:boolean;stuck:string;
   // The main number of a score, when the score is not that number itself.
   saving?:boolean;
   // True for a row at `stuck` whose bound has the form of the main class: n^{9/4+epsilon} is n^{omega+epsilon} at omega = 9/4.
@@ -57,19 +68,21 @@ export function place(list:BoundList,shown:BoundRow):Place {
   if(i<0)throw new Error(`No class ${row.form}`);
   return {score:row.score,index:i-before.length,value:'0',open:false};
  }
- const side=(list.main.higher?1:-1)*compare(row.score,list.main.stuck);
- if(side||list.main.holds?.(row))return {score:row.score,index:side<=0?0:list.classes.length+1,value:row.score,open:isOpen(row)};
+ if(list.main){
+  const side=(list.main.higher?1:-1)*compare(row.score,list.main.stuck);
+  if(side||list.main.holds?.(row))return {score:row.score,index:side<=0?0:list.classes.length+1,value:row.score,open:isOpen(row)};
+ }
  const found=list.classes.flatMap((item,i)=>{const parameter=item.read(row);return parameter?[{score:row.score,index:i+1,...parameter}]:[]});
  if(found.length!==1)throw new Error(`${found.length} classes take the row ${JSON.stringify(row)}`);
  return found[0];
 }
-export const hasPlace=(list:BoundList,shown:BoundRow):boolean=>{const row=view(shown);return row.form!==undefined||compare(row.score,list.main.stuck)!==0||!!list.main.holds?.(row)||list.classes.filter(item=>item.read(row)).length===1;}
+export const hasPlace=(list:BoundList,shown:BoundRow):boolean=>{const row=view(shown);return row.form!==undefined||!!list.main&&(compare(row.score,list.main.stuck)!==0||!!list.main.holds?.(row))||list.classes.filter(item=>item.read(row)).length===1;}
 // Positive when a is the better bound, 0 when they are equal: the main number, then the class, then the parameter, and at an equal
 // parameter the bound that holds at the value itself.
 export function boundOrder(list:BoundList,a:BoundRow,b:BoundRow):number {
- const x=place(list,a),y=place(list,b);
- if(x.index<0||y.index<0)return x.index-y.index;
- return (list.main.higher?1:-1)*compare(x.score,y.score)||x.index-y.index||(compare(x.score,list.main.stuck)?0:compare(y.value,x.value))||Number(y.open)-Number(x.open);
+ const x=place(list,a),y=place(list,b),{main}=list;
+ if(main&&x.index>=0&&y.index>=0){const sign=(main.higher?1:-1)*compare(x.score,y.score);if(sign)return sign}
+ return x.index-y.index||(x.index?compare(y.value,x.value):0)||Number(y.open)-Number(x.open);
 }
 
 // The exact DFT board. Its score is the saving kappa = 1 - p, and no linear algorithm gets below n sqrt(log n).
@@ -122,17 +135,32 @@ const binary:BoundList={
   {id:'root',tex:()=>root,read:single(row=>!isOpen(row))},
  ],
 };
+// Sparse squares (an Other bounds race). The score is the growth key of the race: 1 + e for a bound O(n^e), and alpha < 1 for
+// exp(O((log n)^alpha)), which is better than every power of n. Constant factors do not count.
+const less=(a:string,b:string)=>compare(a,b)<0;
+const minusOne=(score:string)=>{const [n,d='1']=score.split('/');return `${BigInt(n)-BigInt(d)}/${d}`};
+const squares:BoundList={
+ words:{measure:'Terms in the square',axis:'Terms',worse:'more',better:'fewer'},
+ // log 6 / log 9, rounded up to ten decimals.
+ classic:{score:'18154648768/10000000000'},
+ classes:[
+  {id:'power',symbol:'e',named:true,tex:e=>`O(n^{${e}})`,read:row=>less('1',row.score)?{value:minusOne(row.score),open:false}:undefined},
+  {id:'exponential',symbol:'\\alpha',named:true,tex:alpha=>`\\exp(O((\\log n)^{${alpha}}))`,read:row=>less(row.score,'1')&&!less(row.score,'0')?{value:row.score,open:false}:undefined},
+ ],
+};
 // The boards have their slug as the key, and so have the Other bounds races.
 export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices,
- 'binary-polynomial-multiplication':binary};
+ 'binary-polynomial-multiplication':binary,'sparse-squares':squares};
 // The list for the plot of a board with these dated rows. Bands need rows of two classes (Lead, 2027-01-01). The main number and the
 // epsilon class count as one: both are a power alone. So the matrix multiplication plot has one plain axis for the
 // exponent until the first row with a factor behind n^{9/4} comes, and then it changes to bands by itself.
 export function plotList(slug:string,rows:readonly BoundRow[]):BoundList|undefined {
- const list=boundLists[slug];if(!list)return;
+ const list=boundLists[slug];
+ if(!list)return;
  const all=[...rows,...(list.classic&&rows.length?[list.classic]:[])];
  const kinds=new Set(all.filter(row=>hasPlace(list,row)).map(row=>classAt(list,place(list,row).index)?.id??'epsilon'));
- return kinds.size>1?list:undefined;
+ // Without a main number there is no plain axis.
+ return kinds.size>1||!list.main&&kinds.size?list:undefined;
 }
 // The ids of the dated rows that the plot of a board leaves out.
 export const rowsWithoutPlace=(slug:string,rows:readonly (BoundRow&{id:string})[]):string[]=>{const list=plotList(slug,rows);return list?rows.filter(row=>!hasPlace(list,row)).map(row=>row.id):[]};

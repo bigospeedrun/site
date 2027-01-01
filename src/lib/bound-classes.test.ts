@@ -143,6 +143,7 @@ test('a plot has bands when its rows have two classes',()=>{
  // A plain axis has a place for every row.
  assert.deepEqual(rowsWithoutPlace('integer-multiplication',[made('1/3'),made('1/2',{scoreRelation:'attained'})]),[]);
 });
+
 test('the classic bound of polynomial multiplication over F2 has the first band',()=>{
  const slug='binary-polynomial-multiplication',classic=boundLists[slug].classic!,rows=[made('1/274877906944'),made('1/1302',{scoreRelation:undefined}),made('1/2')],list=plotList(slug,rows)!;
  for(const row of [...rows,made('0',{scoreRelation:undefined}),made('2/3'),made('1/2',{scoreRelation:undefined})]){assert.ok(hasPlace(list,row));assert.ok(boundOrder(list,row,classic)>0);assert.ok(boundOrder(list,classic,row)<0)}
@@ -171,4 +172,18 @@ test('the plot place of an own bound keeps the order of the ranking',()=>{
  const regions=classAxis(list,[made('1/3'),star,made('1/2',{scoreRelation:'attained'})],desktop).regions.map(r=>r.id);
  assert.deepEqual(regions,['power','logstar','root']);
  assert.equal(place(list,made('1/2',{rateConstant:'1/10000',plotAs:{kExponent:'5/2',kRelation:'endpoint'}})).index,list.classes.findIndex(c=>c.id==='loglog')+1);
+});
+test('a class with named values is one line for one value, and every part of the rows has its KaTeX',()=>{
+ for(const [slug,scores] of [['sparse-squares',['3/2','5/4','123456789/100000000','3/4','2/3','271828/1000000','1/7']]] as const){
+  const rows=scores.map(score=>made(score,{scoreRelation:undefined})),list=plotList(slug,rows)!,templates=new Set(classTemplates(list,rows));
+  for(let i=0;i<rows.length;i++)for(let j=i+1;j<=rows.length;j++)for(const mobile of [false,true]){
+   const part=rows.slice(i,j),sizes=classSizes(mobile,classHeight(list,part,mobile)),{regions,y}=classAxis(list,part,sizes);
+   assert.ok(regions.every(r=>templates.has(r.formula)&&r.ticks.every(t=>templates.has(t.template))));
+   part.forEach((row,n)=>{if(n)assert.ok(y(row)>y(part[n-1]),`${row.score} is better`)});
+   for(const r of regions)r.ticks.forEach((tick,n)=>{if(n)assert.ok(tick.y-r.ticks[n-1].y>=sizes.label)});
+   assert.ok(regions.every(r=>r.ticks.every(t=>!/undefined|Infinity|NaN/.test(String(t.digits)))));
+  }
+ }
+ assert.deepEqual(classAxis(boundLists['sparse-squares'],[made('123456/1000000')],desktop).regions.map(r=>r.formula),['\\exp(O((\\log n)^{0.1235}))']);
+ assert.deepEqual(classAxis(boundLists['sparse-squares'],[made('2/3')],desktop).regions.map(r=>[r.formula,r.ticks.length]),[['\\exp(O((\\log n)^{2/3}))',0]]);
 });

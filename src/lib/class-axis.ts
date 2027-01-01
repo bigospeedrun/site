@@ -2,7 +2,7 @@
 // bottom, and lower is better everywhere. Heights in two bands are not comparable, so a gap separates them. Each band has the
 // formula of its class, and the values of the letter in that formula as its scale.
 import {chartScale} from './chart.ts';
-import {classAt,place,type BoundList,type BoundRow,type Place} from './bound-classes.ts';
+import {classAt,fraction,place,type BoundClass,type BoundList,type BoundRow,type Place} from './bound-classes.ts';
 import {scoreNumber} from './ranking.ts';
 
 // digits replace the 88888 of the template, whose KaTeX the build makes, and power replaces its 77777. value: the main number of a score or the parameter.
@@ -25,8 +25,8 @@ const valueTex=(symbol:string,value:string,letters:boolean)=>letters?`${symbol}$
 const DIGITS='88888',EXPONENT='77777',POWER=/^(?:(\d+)\\cdot )?10\^\{(-?\d+)\}$/;
 // A saving of 10^-4 shows as the power 0.9999, a smaller power of ten as 1-10^{-7}.
 function mainLabel(list:BoundList,value:number,tex:string,letters:boolean):Pick<ClassTick,'template'|'digits'|'power'> {
- const power=POWER.exec(tex),{symbol,saving}=list.main,label=(text:string)=>valueTex(symbol,text,letters);
- if(!saving)return {template:label(DIGITS),digits:value===scoreNumber(list.main.stuck)?list.main.stuck:tex};
+ const power=POWER.exec(tex),{symbol,saving}=list.main!,label=(text:string)=>valueTex(symbol,text,letters);
+ if(!saving)return {template:label(DIGITS),digits:value===scoreNumber(list.main!.stuck)?list.main!.stuck:tex};
  if(power&&Number(power[2])<-4){
   const times=power[1]===undefined||power[1]==='1'?undefined:power[1];
   return {template:label(`1${MINUS}${times?DIGITS+TIMES:''}10^{-${EXPONENT}}`),digits:times,power:power[2].slice(1)};
@@ -40,25 +40,29 @@ function parameterValues(values:number[],open:boolean):{own:number[];round:numbe
  const unit=10**Math.floor(Math.log10(max));
  return {own:[...own.slice(-1),...own.slice(0,-1)],round:[...(open?[0]:[]),...[1,2,5,.5,3,4,6,7,8,9].map(n=>Number((n*unit).toPrecision(1)))].filter(v=>v<=max)};
 }
-// The value of a class with a letter when all its rows have one short value (at most four decimals): the band is then one line,
-// with the value in its formula (Lead, 2027-01-01). A second value gives it its scale.
-const aloneValue=(mine:Place[]):string|undefined=>{
- const values=[...new Set(mine.map(p=>scoreNumber(p.value)))];
- return values.length===1&&Math.abs(Number(values[0].toFixed(4))-values[0])<1e-12?String(values[0]):undefined;
+const short=(value:number)=>Math.abs(Number(value.toFixed(4))-value)<1e-12;
+// The value in the formula of a band that is one line (Lead, 2027-01-01): '' for a class without a letter, else the one value of all
+// its rows. A named class takes every value, with at most four decimals and rounded to the weaker side. Another class takes only a
+// value that has at most four decimals. undefined: the band has a scale.
+const lineValue=(item:BoundClass|undefined,mine:readonly Place[]):string|undefined=>{
+ if(!item?.symbol)return item&&'';
+ const [value,...more]=new Set(mine.map(p=>scoreNumber(p.value)));if(more.length)return;
+ if(item.named)return fraction(value)??String(Math.ceil(value*1e4-1e-6)/1e4);
+ return short(value)?String(value):undefined;
 };
 // Each band of a class has its own height, and the band of the main number has 8 px for each power of ten in its range, at least 300.
 export function classHeight(list:BoundList,rows:BoundRow[],mobile:boolean):number {
  const {top,bottom,gap,line,scale,head}=classSizes(mobile,0),places=rows.map(row=>place(list,row)),used=[...new Set(places.map(p=>p.index))];
  const heights=used.map(index=>{
-  const item=classAt(list,index);if(item)return item.symbol&&aloneValue(places.filter(p=>p.index===index))===undefined?scale:line;
-  const values=places.filter(p=>p.index===index).map(p=>scoreNumber(p.value)),range=new Set(values).size>1?chartScale(values):undefined;
+  const item=classAt(list,index),mine=places.filter(p=>p.index===index);if(item)return lineValue(item,mine)===undefined?scale:line;
+  const values=mine.map(p=>scoreNumber(p.value)),range=new Set(values).size>1?chartScale(values):undefined;
   return range?(head?.scale??0)+Math.min(440,Math.max(head?262:298,range.log?8*(range.hi-range.lo):0)):scale;
  });
  return Math.max(330,Math.ceil(top-bottom+gap*(used.length-1)+heights.reduce((a,b)=>a+b,0)));
 }
 export function classAxis(list:BoundList,rows:BoundRow[],sizes:ClassSizes):ClassAxis {
  const places=rows.map(row=>place(list,row)),used=[...new Set(places.map(p=>p.index))].sort((a,b)=>a-b);
- const wanted=used.map(index=>{const item=classAt(list,index);return item&&(!item.symbol||aloneValue(places.filter(p=>p.index===index))!==undefined)?sizes.line:sizes.scale});
+ const wanted=used.map(index=>lineValue(classAt(list,index),places.filter(p=>p.index===index))===undefined?sizes.scale:sizes.line);
  const free=sizes.bottom-sizes.top-sizes.gap*(used.length-1);
  // The band of the main number takes the height that is left. When it has less than two values, all bands grow.
  const all=wanted.reduce((sum,h)=>sum+h,0),fills=new Set(places.filter(p=>p.index===0).map(p=>scoreNumber(p.value))).size>1;
@@ -67,26 +71,33 @@ export function classAxis(list:BoundList,rows:BoundRow[],sizes:ClassSizes):Class
  let top=sizes.top;
  used.forEach((index,i)=>{
   const bottom=top+heights[i],middle=(top+(sizes.head?.line??0)+bottom)/2,item=classAt(list,index),mine=places.filter(p=>p.index===index);
-  const values=mine.map(p=>scoreNumber(p.value)),open=mine.some(p=>p.open),letter=`\\textcolor{${ACCENT}}{${(item??list.main).symbol??''}}`;
-  const formula=item?item.tex(letter,open):list.main.tex(letter),region={id:item?.id??(index?'better':list.main.id),top,bottom,formula};
+  const values=mine.map(p=>scoreNumber(p.value)),open=mine.some(p=>p.open),letter=`\\textcolor{${ACCENT}}{${(item??list.main!).symbol??''}}`,one=lineValue(item,mine);
+  const formula=item?item.tex(one??letter,open):list.main!.tex(letter),region={id:item?.id??(index?'better':list.main!.id),top,bottom,formula};
   top=bottom+sizes.gap;
-  const one=item?.symbol?aloneValue(mine):undefined;
-  if(item&&(!item.symbol||one!==undefined)){at.set(index,()=>middle);regions.push({...region,...(one!==undefined?{formula:item.tex(one,open)}:{}),ticks:[],line:middle});return}
+  if(one!==undefined){at.set(index,()=>middle);regions.push({...region,ticks:[],line:middle});return}
   const a=region.top+(sizes.head?.scale??0)+sizes.inset,b=bottom-sizes.inset;
   let scaleName:'log'|'linear'='linear',ticks:ClassTick[],more:ClassTick[]=[],y:(v:number)=>number;
   if(!item){
    // The band ends at the value where the main number cannot improve any more, also when a round tick is after it.
-   const beyond=index>0,scale=chartScale(values),t=(v:number)=>scale.log?Math.log10(v):v,end=t(scoreNumber(list.main.stuck));
+   const beyond=index>0,main=list.main!,scale=chartScale(values),t=(v:number)=>scale.log?Math.log10(v):v,end=t(scoreNumber(main.stuck));
    // For a main number better than `stuck`, that value is at the other end.
-   const low=list.main.higher===beyond,lo=low?Math.max(scale.lo,end):scale.lo,hi=low?scale.hi:Math.min(scale.hi,end);
+   const low=main.higher===beyond,lo=low?Math.max(scale.lo,end):scale.lo,hi=low?scale.hi:Math.min(scale.hi,end);
    if(scale.log)scaleName='log';
-   y=v=>{const f=(t(v)-lo)/(hi-lo);return list.main.higher?a+f*(b-a):b-f*(b-a)};
+   y=v=>{const f=(t(v)-lo)/(hi-lo);return main.higher?a+f*(b-a):b-f*(b-a)};
    // A wide range has the value at its end when the range reaches it, the powers of ten down to 10^-4, and then at most five
    // that are three or more powers apart.
-   const limit=scoreNumber(list.main.stuck),ends=scale.log&&(low?lo:hi)===end?[{value:limit,tex:String(limit)}]:[];
+   const limit=scoreNumber(main.stuck),ends=scale.log&&(low?lo:hi)===end?[{value:limit,tex:String(limit)}]:[];
    const step=3*Math.max(1,Math.ceil((-4-lo)/15));
    const round=scale.log?Array.from({length:Math.floor(hi)-Math.ceil(lo)+1},(_,n)=>Math.floor(hi)-n).filter(e=>e>=-4||(-4-e)%step===0).map(e=>({value:10**e,tex:`10^{${e}}`})):[...scale.ticks].reverse();
    ticks=[...ends,...round].filter(tick=>t(tick.value)>=lo-1e-9&&t(tick.value)<=hi+1e-9).map(tick=>({y:y(tick.value),value:tick.value,...mainLabel(list,tick.value,tick.tex,letters)}));
+  }else if(item.named){
+   // The ends of the band are the best and the worst value of its rows. The best one gets its label first.
+   const lo=Math.min(...values),hi=Math.max(...values),named=(v:number)=>({y:y(v),value:v,template:valueTex(item.symbol!,DIGITS,letters),digits:own.every(short)?String(v):fraction(v)??String(v)});
+   const own=[...new Set(values)].filter(v=>short(v)||fraction(v)!==undefined),unit=10**Math.floor(Math.log10(hi));
+   y=v=>{const f=(hi-v)/(hi-lo);return a+f*(b-a)};
+   own.sort((v,u)=>v-u);ticks=own.map(named);
+   // Round values for a band that has less than two labels.
+   if(new Set(own).size<2)more=[1,2,3,4,5,6,7,8,9].map(n=>Number((n*unit).toPrecision(1))).filter(v=>v>=lo&&v<=hi).map(named);
   }else{
    // One value alone stands in the middle of its band.
    const max=Math.max(...values),alone=values.every(v=>v===max);
@@ -110,14 +121,14 @@ export const ACCENT='#2459ba';
 export const tickText=(template:string,{digits='',power=''}:Pick<ClassTick,'digits'|'power'>)=>template.replaceAll(DIGITS,digits).replaceAll(EXPONENT,power);
 // The TeX that the build renders: every formula and every tick label that a period or a filter can show.
 export function classTemplates(list:BoundList,rows:BoundRow[]):string[] {
- const {main}=list,letter=(symbol='')=>`\\textcolor{${ACCENT}}{${symbol}}`,places=rows.map(row=>place(list,row)),formulas=[main.tex(letter(main.symbol))],labels=[[main.symbol,DIGITS]];
+ const {main}=list,letter=(symbol='')=>`\\textcolor{${ACCENT}}{${symbol}}`,places=rows.map(row=>place(list,row)),formulas=main?[main.tex(letter(main.symbol))]:[],labels=main?[[main.symbol,DIGITS]]:[];
  for(const index of new Set(places.map(p=>p.index))){
   const item=classAt(list,index),mine=places.filter(p=>p.index===index);if(!item)continue;
   for(const open of new Set(mine.map(p=>p.open))){formulas.push(item.tex(letter(item.symbol),open));if(item.symbol)labels.push([item.symbol,DIGITS])}
   // A period or a filter can leave one value of the class: its band is then one line with that value.
-  if(item.symbol)for(const p of mine){const one=aloneValue([p]);if(one!==undefined)formulas.push(item.tex(one,p.open))}
+  for(const p of mine){const one=lineValue(item,[p]);if(one)formulas.push(item.tex(one,p.open))}
  }
- if(main.saving){
+ if(main?.saving){
   for(const mark of ['',DIGITS+TIMES])labels.push([main.symbol,`1${MINUS}${mark}10^{-${EXPONENT}}`]);
  }
  return [...new Set([...formulas,...labels.flatMap(([symbol,value])=>[valueTex(symbol,value,true),valueTex(symbol,value,false)])])];

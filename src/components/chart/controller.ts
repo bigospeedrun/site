@@ -2,7 +2,7 @@ import {getEvidenceLevels,levelsToShow} from '../../lib/evidence-filters';
 import { breakthroughLabelOf } from '../../lib/evidence';
 import { opensEndpoint } from '../../lib/ranking';
 import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
-import {boundLists,type BoundRow} from '../../lib/bound-classes';
+import {boundLists,RUNNING_TIME,type AxisWords,type BoundRow} from '../../lib/bound-classes';
 import {ACCENT,classAxis,classSizes,tickText,type ClassAxis,type ClassTick} from '../../lib/class-axis';
 import {Overview,type Range} from './overview';
 import {blockPng,saveFile} from './export';
@@ -254,7 +254,7 @@ class ProgressChart extends HTMLElement {
   if(regions){
    for(const label of tickLabels)label.style.left=`${left-space}px`;
    for(const label of formulas)label.style.left=`${side+space}px`;
-   this.drawBands(plot,regions,side,left,right);
+   this.drawBands(plot,regions,side,left,right,list?.words??RUNNING_TIME);
   }
   let previousTickBottom=-Infinity;
   for(let index=yTicks.length-1;index>=0;index--){
@@ -361,14 +361,14 @@ class ProgressChart extends HTMLElement {
   state.textContent=!entries.length?'No publication dates are known for these entries. See the table for their bounds.':!records.length&&!carry?'No dated Lean Verified result in this period.':'';
  }
  // The band of each class, its grid lines, and, where there is space before the bands, the direction of the axis.
- private drawBands(plot:SVGSVGElement,axis:ClassAxis,side:number,left:number,right:number){
+ private drawBands(plot:SVGSVGElement,axis:ClassAxis,side:number,left:number,right:number,words:AxisWords){
   for(const region of axis.regions){
    plot.append(svg('rect',{x:side,y:region.top,width:right-side,height:region.bottom-region.top,class:'class-band'}));
    for(const y of region.line===undefined?region.ticks.map(tick=>tick.y):[region.line])plot.append(svg('line',{x1:left,x2:right,y1:y,y2:y,class:'plot-grid'}));
   }
   if(!side)return;
   const top=axis.regions[0].top,bottom=axis.regions.at(-1)!.bottom;
-  for(const [text,y,anchor] of [['slower →',top,'end'],['Running time',(top+bottom)/2,'middle'],['← faster',bottom,'start']] as const){
+  for(const [text,y,anchor] of [[`${words.worse} →`,top,'end'],[words.axis,(top+bottom)/2,'middle'],[`← ${words.better}`,bottom,'start']] as const){
    const word=svg('text',{transform:`translate(16,${y}) rotate(-90)`,'text-anchor':anchor,class:'plot-date'});word.textContent=text;plot.append(word);
   }
  }
