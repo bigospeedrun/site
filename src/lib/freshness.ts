@@ -1,10 +1,12 @@
 import {acceptedRaceRecord} from './ranking.ts';
 import type {Problem} from './types';
 export function localTimeFallback(value:string,now=new Date()):string {
- // A date from another year shows its year.
- const year=new Date(value).getUTCFullYear()!==now.getUTCFullYear()?{year:'numeric'} as const:{};
- if(/^\d{4}-\d{2}-\d{2}$/.test(value))return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',...year,month:'short',day:'numeric'}).format(new Date(value));
- return new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',...year,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(value))+' PT';
+ const dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(value),date=new Date(value),timeZone=dateOnly?'UTC':'America/Los_Angeles';
+ const yearOf=(d:Date)=>new Intl.DateTimeFormat('en-US',{timeZone,year:'numeric'}).format(d);
+ // A date from another year shows its year, in the time zone of the text.
+ const year=yearOf(date)!==yearOf(now)?{year:'numeric'} as const:{};
+ if(dateOnly)return new Intl.DateTimeFormat('en-US',{timeZone,...year,month:'short',day:'numeric'}).format(date);
+ return new Intl.DateTimeFormat('en-US',{timeZone,...year,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(date)+' PT';
 }
 export function latestRaceRecord(p:Problem):string|undefined {
  if(p.slug!=='integer-multiplication')return;

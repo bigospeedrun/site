@@ -16,6 +16,9 @@ test('freshness uses a minute-resolution PT fallback and preserves date-only pre
  assert.equal(localTimeFallback('2026-10-09',new Date('2027-01-01T00:00:00Z')),'Oct 9, 2026');
  assert.equal(localTimeFallback('2015-10-17T19:13:00+03:00',now),'Oct 17, 2015, 9:13 AM PT');
  assert.equal(localTimeFallback('2016-05-15',now),'May 15, 2016');
+ // At 1 AM UTC on January 1 it is still December 31 in the text, so the text needs the year later in January.
+ assert.equal(localTimeFallback('2027-01-01T01:00:00Z',new Date('2027-01-01T02:00:00Z')),'Dec 31, 5:00 PM PT');
+ assert.equal(localTimeFallback('2027-01-01T01:00:00Z',new Date('2027-01-02T12:00:00Z')),'Dec 31, 2026, 5:00 PM PT');
 });
 
 test('selected main-branch checkpoints can rank without a merged PR',()=>{
