@@ -1,0 +1,14 @@
+{
+  "checked_at": "2027-01-01T19:42:00Z",
+  "submission": "https://github.com/bigospeedrun/verifier/issues/473",
+  "publication_date": "2027-01-01T09:13:19Z",
+  "publication_date_basis": "The time verifier issue 473 was opened.",
+  "score": "453659029/250000000",
+  "score_relation": "attained",
+  "theorem": "Race.bound",
+  "source_commit": "4cce313f7d47624c653e3ce3af2b2f9c4ec8476c",
+  "corrected_commit": "05e28d08684be5e5053423b0aa5fdb6397a6380c",
+  "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53161025528",
+  "model_check": "The submission names the verifier's 3SUM challenge (one program for each magnitude exponent and every sufficiently large word width) with the exponent 453659029/250000000 = 1.814636116. Statement comparison, not a proof check.",
+  "verification": "Lean proof, not verified by Big O Speedrun. The run of verifier issue 473 refused the submitted version because Race.bound wrote the bound as a fraction in another form than the submission. That version built, and the axiom audit passed; the check stopped before the kernel check. The author corrected the form in commit 05e28d08. No run of the corrected version: its bound does not beat the best Lean Verified one. Evidence remains Claimed."
+}
