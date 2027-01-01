@@ -53,9 +53,14 @@ export function overheadStep(a:string,b:string):'large'|'small'|undefined {
 // The bound as KaTeX (tex) or as plain text for posts. All logarithms have base 2. 2^{C log n / s} shows as n^{9/4 + C/s}.
 function render(text:string,tex:boolean):string {
  const fixed=tape(text);if(fixed)return tex?fixed.tex:fixed.plain;
- const {rank,number}=overheadKey(text),size=tex?'n^{9/4}':'n^(9/4)';
+ const {rank,number}=overheadKey(text);
+ return shapeBound(rank,number==='0+'?tex?'\\varepsilon':'epsilon':number,tex);
+}
+// The bound of a shape (rank 0: no factor) with the text c in the place of its number.
+export function shapeBound(rank:number,c:string,tex=true):string {
+ const size=tex?'n^{9/4}':'n^(9/4)';
  if(rank===0)return `O(${size})`;
- const {name,a,b}=SHAPES[rank-1],eps=tex?'\\varepsilon':'epsilon',c=number==='0+'?eps:number;
+ const {name,a,b}=SHAPES[rank-1];
  const log=tex?'\\log n':'log n',loglog=tex?'\\log\\log n':'log log n',logloglog=tex?'\\log\\log\\log n':'log log log n',star=tex?'\\log^{*}n':'log* n';
  const sup=(p:string)=>tex?`^{${p}}`:/^[\d.]+$|^epsilon$/.test(p)?`^${p}`:`^(${p})`;
  const power=(base:string,p:string)=>p==='1'?base:`(${base})${sup(p)}`;

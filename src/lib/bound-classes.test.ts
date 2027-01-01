@@ -1,10 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {boundLists,boundOrder,hasPlace,place,rowsWithoutPlace,type BoundList,type BoundRow} from './bound-classes.ts';
+import {boundLists,boundOrder,hasPlace,place,plotList,rowsWithoutPlace,type BoundList,type BoundRow} from './bound-classes.ts';
 import {classAxis,classHeight,classSizes,classTemplates,tickText,type ClassTick} from './class-axis.ts';
 import {ranked} from './ranking.ts';
-import {overheadKey,SHAPES} from './overhead.ts';
 
 type Row=BoundRow&{id:string;date:string;repoId:number};
 const board=(slug:string):Row[]=>JSON.parse(readFileSync(new URL(`../../data/${slug}.json`,import.meta.url),'utf8')).records.map((r:any)=>(
@@ -35,23 +34,15 @@ test('a row that no class takes has no place, and every other row has one',()=>{
  for(const [slug,row] of [['exact-dft',unknown],['integer-multiplication',unknown],['integer-multiplication',made('1/2',{scoreRelation:'attained'})]] as const){
   assert.equal(hasPlace(boundLists[slug],row),false,slug);assert.throws(()=>place(boundLists[slug],row),/0 classes/);
  }
- assert.deepEqual(rowsWithoutPlace('integer-multiplication',[made('1/3'),unknown]),[unknown.id]);assert.deepEqual(rowsWithoutPlace('3sum',[unknown]),[]);
+ assert.deepEqual(rowsWithoutPlace('integer-multiplication',[made('1/3'),made('1/2',{overhead:'n log^1/2'}),unknown]),[unknown.id]);assert.deepEqual(rowsWithoutPlace('3sum',[unknown]),[]);
  for(const row of [...extra,made('51/100')])assert.equal(hasPlace(boundLists['exact-dft'],row),true,row.id);
 });
-test('the list of integer multiplication orders the rows as the ranking does, and so does one for matrix multiplication',()=>{
+test('the lists of integer and matrix multiplication order the rows as the ranking does',()=>{
  // A sample of the 944 rows, and every row with more than a score.
  const rows=board('integer-multiplication').filter(r=>hasPlace(boundLists['integer-multiplication'],r));
  sameOrder(boundLists['integer-multiplication'],[made('2/3'),made('1/2',{scoreRelation:'attained',overhead:'n log^1/2'}),...rows.filter((r,i)=>i%15===0||r.score==='1/2'||r.overhead!==undefined)],'higher-is-better');
- // Not in use yet: matrix multiplication can move here next.
- const matrix:BoundList={main:{id:'power',symbol:'p',tex:()=>'',higher:false,stuck:'9/4'},classes:[
-  {id:'epsilon',tex:()=>'',read:r=>r.overhead===undefined?{value:'0',open:true}:undefined},
-  ...[...SHAPES.keys(),-1].sort((a,b)=>b-a).map(i=>({id:String(i),tex:()=>'',read:(r:BoundRow)=>{
-   if(r.overhead===undefined)return;
-   const key=overheadKey(r.overhead);
-   return key.rank!==i+1?undefined:key.number==='0+'?{value:'0',open:key.rank>0}:{value:String(Math.round(10*Number(key.number)))+'/10',open:false};
-  }}))]};
  const texts=['n^9/4','n^9/4 log^1.5','n^9/4 log^0+','n^9/4 log^0.1','n^9/4 loglog^3','n^9/4 loglog^0+','n^9/4 2^(0+ log*)','n^9/4 2^(2.5 log^1/2)','n^9/4 2^(2.6 log^1/2)','n^9/4 2^(1 log/log*)'];
- sameOrder(matrix,[...board('matrix-multiplication'),made('5/2'),...texts.map(overhead=>made('9/4',{overhead,scoreRelation:'attained'}))],'lower-is-better');
+ sameOrder(boundLists['matrix-multiplication'],[...board('matrix-multiplication').map(r=>({...r,scoreRelation:undefined})),made('5/2',{scoreRelation:undefined}),made('11/5',{scoreRelation:undefined}),...texts.map(overhead=>made('9/4',{overhead,scoreRelation:'attained'}))],'lower-is-better');
 });
 
 // The sizes of the plot on a desktop page and on a phone (controller.ts).
@@ -94,7 +85,7 @@ test('the plot puts a better bound lower, in bands that do not touch, and the bu
  }
 });
 test('each band has its formula and values that a reader can use',()=>{
- const list=boundLists['exact-dft'],bands=(rows:BoundRow[],sizes=desktop)=>classAxis(list,rows,sizes).regions.map(r=>[wide(r.formula).replace(/\\textcolor\{#\w+\}\{(\w)\}/,'<$1>'),...r.ticks.map(label)]);
+ const list=boundLists['exact-dft'],bands=(rows:BoundRow[],sizes=desktop)=>classAxis(list,rows,sizes).regions.map(r=>[wide(r.formula).replace(/\\textcolor\{#\w+\}\{(\\?\w+)\}/,'<$1>'),...r.ticks.map(label)]);
  const root='n\\sqrt{\\log n}';
  const k=(kExponent:string,kRelation:'attained'|'endpoint')=>made('1/2',{kExponent,kRelation}),C=(rateConstant:string)=>made('1/2',{rateConstant});
  // The values of the rows. A bound that holds at k itself has no epsilon.
@@ -117,15 +108,35 @@ test('each band has its formula and values that a reader can use',()=>{
  assert.deepEqual(narrow[0].ticks.slice(0,1).concat(narrow[1].ticks[0]).map(label),['1-10^{-13}','2']);
  assert.equal(classAxis(list,[made('1/300'),made('1/310')],phone).regions[0].scale,'linear');
 });
-test('the bands of integer multiplication',()=>{
- const bands=(slug:string,rows:BoundRow[])=>classAxis(boundLists[slug],rows,desktop).regions.map(r=>[wide(r.formula).replace(/\\textcolor\{#\w+\}\{(\w)\}/,'<$1>'),...r.ticks.map(label)]);
+test('the bands of integer and matrix multiplication',()=>{
+ const bands=(slug:string,rows:BoundRow[])=>classAxis(boundLists[slug],rows,desktop).regions.map(r=>[wide(r.formula).replace(/\\textcolor\{#\w+\}\{(\\?\w+)\}/,'<$1>'),...r.ticks.map(label)]);
  // At most five labels below 10^-4, for a range of any size.
  const integers=[...board('integer-multiplication').filter(r=>r.score!=='0'&&hasPlace(boundLists['integer-multiplication'],r)),...better],[power,...rest]=bands('integer-multiplication',integers);
  assert.ok(power.filter(text=>text.includes('10^')).length<=5&&power.length>=3,power.join());
  assert.ok(rest.slice(0,-1).every(r=>r.length===1));assert.equal(rest.at(-1)![0],'n(\\log n)^{<p>}');
+ const attained=(overhead:string)=>made('9/4',{overhead,scoreRelation:'attained'});
+ // The exponent 9/4 is in the top band, so it stands there one time. A bound below 9/4 has its own band after the factors.
+ assert.deepEqual(bands('matrix-multiplication',[made('2371177/1000000'),made('9/4'),attained('n^9/4 log^1.5'),attained('n^9/4 log^0.5'),attained('n^9/4 2^(0+ log*)'),attained('n^9/4'),made('11/5'),made('21/10')]),
+  [['n^{<\\omega>+\\varepsilon}','\\omega=2.4','\\omega=2.35','\\omega=2.3','\\omega=9/4'],['n^{9/4}\\,(\\log n)^{<C>}','C=1.5','C=1','C=0.5'],['n^{9/4}\\,2^{(<C>+\\varepsilon)\\,\\log^{*}n}','C=0'],['n^{9/4}'],['n^{<\\omega>+\\varepsilon}','\\omega=2.2','\\omega=2.15','\\omega=2.1']]);
  // Every row and every label has its KaTeX, and the plot has space for the bands.
- const list=boundLists['integer-multiplication'],templates=new Set(classTemplates(list,integers));
- for(const mobile of [false,true])for(const r of classAxis(list,integers,classSizes(mobile,classHeight(list,integers,mobile))).regions){
-  assert.ok(templates.has(r.formula)&&r.ticks.every(t=>templates.has(t.template)),r.formula);assert.ok(r.bottom-r.top>=(mobile?57:42)-1e-6);
+ for(const [slug,rows] of Object.entries({'integer-multiplication':integers,'matrix-multiplication':[...board('matrix-multiplication'),attained('n^9/4 log^1.5')]})){
+  const list=boundLists[slug],templates=new Set(classTemplates(list,rows));
+  for(const mobile of [false,true])for(const r of classAxis(list,rows,classSizes(mobile,classHeight(list,rows,mobile))).regions){
+   assert.ok(templates.has(r.formula)&&r.ticks.every(t=>templates.has(t.template)),r.formula);assert.ok(r.bottom-r.top>=(mobile?57:42)-1e-6);
+  }
  }
+});
+test('a plot has bands when its rows have two classes',()=>{
+ const dated=(slug:string)=>board(slug).filter(r=>r.date);
+ // One row behind the limit is enough. The boards can lose theirs in a refresh, so the test adds it.
+ const behind={'exact-dft':made('1/2',{rateConstant:'2'}),'integer-multiplication':made('1/2',{scoreRelation:'attained',overhead:'n log^1/2'})};
+ for(const [slug,row] of Object.entries(behind))assert.equal(plotList(slug,[...dated(slug),made('1/3'),row]),boundLists[slug],slug);
+ // Exponents alone stay on the plain axis, also below 9/4. The first factor behind n^{9/4} brings the bands.
+ const now=[...dated('matrix-multiplication').filter(r=>r.overhead===undefined),made('9/4')],all=[...now,made('2371177/1000000'),made('11/5')];
+ assert.equal(plotList('matrix-multiplication',now),undefined);assert.equal(plotList('matrix-multiplication',all),undefined);
+ for(const overhead of ['n^9/4 log^1.5','n^9/4 2^(2.5 log^1/2)','n^9/4'])
+  assert.equal(plotList('matrix-multiplication',[...now,made('9/4',{overhead,scoreRelation:'attained'})]),boundLists['matrix-multiplication'],overhead);
+ assert.equal(plotList('3sum',all),undefined);assert.equal(plotList('exact-dft',[]),undefined);
+ // A plain axis has a place for every row.
+ assert.deepEqual(rowsWithoutPlace('integer-multiplication',[made('1/3'),made('1/2',{scoreRelation:'attained'})]),[]);
 });

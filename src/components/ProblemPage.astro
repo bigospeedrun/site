@@ -49,7 +49,7 @@ const sat=p.slug==='3sat';
 const factoring=p.slug==='integer-factoring';
 // Randomized integer factoring scores theta itself: expected time 2^{(log N)^{theta+o(1)}}, lower is better.
 const randomFactoring=p.slug==='integer-factoring-randomized';
-const boundLatex=randomFactoring?'2^{(\\log N)^{\\theta+o(1)}}':factoring?'N^{-s+o(1)},\\ N^{1/(\\log\\log N)^{s-o(1)}}\\text{ or }2^{(\\log N)^{101-s+o(1)}}':sat?'O^*(2^{n/(\\log n)^{\\alpha-o(1)}})':matrix?'O(n^{t+\\varepsilon})':kappa?'O(n \\log^{1-\\kappa} n)':p.slug==='subset-sum'?'O(2^{\\alpha n})':p.slug==='directed-sssp'?'O(n \\log^{\\alpha} n)':'O(n^{\\alpha})';
+const boundLatex=randomFactoring?'2^{(\\log N)^{\\theta+o(1)}}':factoring?'N^{-s+o(1)},\\ N^{1/(\\log\\log N)^{s-o(1)}}\\text{ or }2^{(\\log N)^{101-s+o(1)}}':sat?'O^*(2^{n/(\\log n)^{\\alpha-o(1)}})':matrix?'O(n^{\\omega+\\varepsilon})':kappa?'O(n \\log^{1-\\kappa} n)':p.slug==='subset-sum'?'O(2^{\\alpha n})':p.slug==='directed-sssp'?'O(n \\log^{\\alpha} n)':'O(n^{\\alpha})';
 const limit=randomFactoring?0:factoring?-1/2:sat?0:matrix?2:kappa?1:p.slug==='apsp'?2:p.slug==='3sum'?1:0;
 const statements:Record<string,string>={
  'matrix-multiplication':'Multiply two '+math('n\\times n')+' matrices over '+math('\\mathbb{C}')+' exactly. A division-free arithmetic circuit uses scalar addition, subtraction and multiplication, each at cost one. Inputs and field constants are free. Results proved over every field also qualify because they hold over '+math('\\mathbb{C}')+'.',

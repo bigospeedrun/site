@@ -26,7 +26,7 @@ const DIGITS='88888',EXPONENT='77777',POWER=/^(?:(\d+)\\cdot )?10\^\{(-?\d+)\}$/
 // A saving of 10^-4 shows as the power 0.9999, a smaller power of ten as 1-10^{-7}.
 function mainLabel(list:BoundList,value:number,tex:string,letters:boolean):Pick<ClassTick,'template'|'digits'|'power'> {
  const power=POWER.exec(tex),{symbol,saving}=list.main,label=(text:string)=>valueTex(symbol,text,letters);
- if(!saving)return {template:label(DIGITS),digits:tex};
+ if(!saving)return {template:label(DIGITS),digits:value===scoreNumber(list.main.stuck)?list.main.stuck:tex};
  if(power&&Number(power[2])<-4){
   const times=power[1]===undefined||power[1]==='1'?undefined:power[1];
   return {template:label(`1${MINUS}${times?DIGITS+TIMES:''}10^{-${EXPONENT}}`),digits:times,power:power[2].slice(1)};

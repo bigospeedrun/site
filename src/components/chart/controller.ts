@@ -12,8 +12,12 @@ interface Payload {
  axis?: ChartAxis;
  // The list of running time classes (bound-classes.ts): the vertical axis has one band for each class.
  classes?: string;
+ // With classes: the row of the classic bound, for its dashed line.
+ classicRow?: {score:string;scoreRelation?:string};
  // KaTeX renders at build time; the browser puts the digits of a tick label into its template (chart.ts).
  tickTemplates: Record<string,string>;
+ // The name of a value on the axis: 9/4 for 2.25.
+ tickNames?: Record<string,string>;
  levels: Record<string,string>;
 }
 const NS='http://www.w3.org/2000/svg';
@@ -130,7 +134,7 @@ class ProgressChart extends HTMLElement {
  private get dateOnly(){return this.data.entries.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date))}
  private tickLabel(tex:string){
   const {template,digits}=chartTickTemplate(tex),html=this.data.tickTemplates[template];
-  return html===undefined?tex:digits===undefined?html:html.replaceAll('88888',digits);
+  return html===undefined?tex:digits===undefined?html:html.replaceAll('88888',this.data.tickNames?.[digits]??digits);
  }
  // The best result of the period at the selected levels: the last record, or the one in force when the period has none.
  // `on` names the day, and the time when needed, when a later result is better (chart.ts bestUntil).
@@ -170,7 +174,7 @@ class ProgressChart extends HTMLElement {
   this.showEntry(mark.entry,mark.x,mark.y,plot.clientWidth||plot.getBoundingClientRect().width,plot.getBoundingClientRect().height);
  }
  private draw(){
-  const {entries,higher,limit,classic,integer,axis}=this.data,list=this.data.classes===undefined?undefined:boundLists[this.data.classes];
+  const {entries,higher,limit,classic,integer,axis,classicRow}=this.data,list=this.data.classes===undefined?undefined:boundLists[this.data.classes];
   const levels=new Set(this.levels);
   const key=this.levels.join();
   if(this.line.levels!==key){
@@ -208,7 +212,8 @@ class ProgressChart extends HTMLElement {
   const showTimes=chartTimeTicks(start,end,3).showTimes&&entries.some(e=>e.time>=start&&!/^\d{4}-\d{2}-\d{2}$/.test(e.date));
   const bottom=height-(showTimes?57:40)-(mobile&&showYear?17:0),radius=mobile?10:11,inset=halo(radius);
   const sizes=classSizes(mobile,height,height-bottom);
-  const regions=list&&entries.length?classAxis(list,[...(carry?[carry]:[]),...records],sizes):undefined;
+  // A selected period has the dashed line of the classic bound only when it is the whole race.
+  const regions=list&&entries.length?classAxis(list,[...(carry?[carry]:[]),...records,...(classicRow&&!this.range?[classicRow]:[])],sizes):undefined;
   const classLabel=(name:string,tex:string,top:number,tick?:ClassTick)=>{
    const label=document.createElement('span'),html=(this.data.tickTemplates[tex]??'').replaceAll(ACCENT,'var(--accent)');
    label.className=name;label.innerHTML=tick?tickText(html,tick):html;label.style.top=`${top}px`;labels.append(label);return label;
@@ -263,10 +268,11 @@ class ProgressChart extends HTMLElement {
   }
   // An Other bounds page without a classic bound has no limit and no dashed line.
   // A selected period has the dashed line only when its own results reach it.
-  const line=classic??limit,dashed=!list&&line!==undefined&&(!this.range||(transform(line)>=scale.lo&&transform(line)<=scale.hi));
+  const line=classic??limit,dashed=list?classicRow!==undefined&&!this.range:line!==undefined&&(!this.range||(transform(line)>=scale.lo&&transform(line)<=scale.hi));
+  const lineY=()=>regions?regions.y(classicRow!):y(line!);
   reference.hidden=!dashed;
   if(dashed){
-   const limitY=y(line);
+   const limitY=lineY();
    plot.append(svg('line',{x1:left,x2:right,y1:limitY,y2:limitY,class:'plot-limit'}));
   }
   if(entries.length){
@@ -339,11 +345,11 @@ class ProgressChart extends HTMLElement {
   // bound (the record line moves away from it), to the left end for a limit. Without a free place they go under the plot.
   const note=this.querySelector<HTMLElement>('[data-reference-note]')!;note.hidden=true;
   if(dashed){
-   const limitY=y(line),w=reference.offsetWidth,h=reference.offsetHeight,space=radius+RING;
+   const limitY=lineY(),w=reference.offsetWidth,h=reference.offsetHeight,space=radius+RING;
    const free=(px:number,py:number)=>!this.marks.some(m=>m.x>px-space&&m.x<px+w+space&&m.y>py-space&&m.y<py+h+space);
    const count=Math.max(0,Math.floor((right-w-left)/8));
    const columns=Array.from({length:count+1},(_,i)=>classic!==undefined?right-w-i*8:left+i*8);
-   const place=columns.flatMap(px=>[limitY-h-2,limitY+3].filter(py=>py>=0&&py+h<=bottom).map(py=>({px,py}))).find(({px,py})=>free(px,py));
+   const place=columns.flatMap(px=>[limitY-h-2,limitY+3].filter(py=>py>=(regions?top+(sizes.head?.scale??0):0)&&py+h<=bottom&&(!regions||px>=left)).map(py=>({px,py}))).find(({px,py})=>free(px,py));
    if(place){reference.style.left=`${place.px}px`;reference.style.top=`${place.py}px`}
    else{reference.hidden=true;note.hidden=false}
   }

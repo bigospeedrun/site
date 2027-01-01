@@ -5,10 +5,10 @@
 // a row: find its place, then add the class here.
 // The classes do not stand above each other in general: n^1.81 log n is worse than n^1.81 and better than n^1.82. That is why all
 // classes after the first one belong to the one value `stuck` of the main number.
-// A row with a better main number than `stuck` comes after all classes.
-// The plots of the exact DFT and integer multiplication pages read the lists. ranking.ts still ranks the rows, and
-// bound-classes.test.ts shows that the order is the same. The same test holds the list of matrix multiplication, which can move here next.
-import {overheadBound,TAPE_BOUNDS,TAPE_EXACT} from './overhead.ts';
+// A row with a better main number than `stuck` comes after all classes: a later bound can get below n^{9/4}.
+// The plots of the exact DFT, integer multiplication and matrix multiplication pages read the lists (plotList). ranking.ts still ranks
+// the rows, and bound-classes.test.ts shows that the order is the same.
+import {overheadBound,overheadKey,SHAPES,shapeBound,TAPE_BOUNDS,TAPE_EXACT} from './overhead.ts';
 import {compare,rankKey,type ThirdFields} from './ranking.ts';
 
 export type BoundRow={score:string;scoreRelation?:string}&ThirdFields;
@@ -27,7 +27,9 @@ export interface BoundList {
  // The class of the main number itself. The score of a row can be a saving: then a higher score is better.
  main:{id:string;symbol:string;tex(letter:string):string;higher:boolean;stuck:string;
   // The main number of a score, when the score is not that number itself.
-  saving?:boolean};
+  saving?:boolean;
+  // True for a row at `stuck` whose bound has the form of the main class: n^{9/4+epsilon} is n^{omega+epsilon} at omega = 9/4.
+  holds?(row:BoundRow):boolean};
  classes:readonly BoundClass[];
 }
 // index 0 is the main class; index i is classes[i-1]; after the last one comes the main class again, for a main number better than `stuck`.
@@ -38,12 +40,12 @@ const single=(takes:(row:BoundRow)=>boolean)=>(row:BoundRow):Parameter|undefined
 
 export function place(list:BoundList,row:BoundRow):Place {
  const side=(list.main.higher?1:-1)*compare(row.score,list.main.stuck);
- if(side)return {score:row.score,index:side<0?0:list.classes.length+1,value:row.score,open:isOpen(row)};
+ if(side||list.main.holds?.(row))return {score:row.score,index:side<=0?0:list.classes.length+1,value:row.score,open:isOpen(row)};
  const found=list.classes.flatMap((item,i)=>{const parameter=item.read(row);return parameter?[{score:row.score,index:i+1,...parameter}]:[]});
  if(found.length!==1)throw new Error(`${found.length} classes take the row ${JSON.stringify(row)}`);
  return found[0];
 }
-export const hasPlace=(list:BoundList,row:BoundRow):boolean=>compare(row.score,list.main.stuck)!==0||list.classes.filter(item=>item.read(row)).length===1;
+export const hasPlace=(list:BoundList,row:BoundRow):boolean=>compare(row.score,list.main.stuck)!==0||!!list.main.holds?.(row)||list.classes.filter(item=>item.read(row)).length===1;
 // Positive when a is the better bound, 0 when they are equal: the main number, then the class, then the parameter, and at an equal
 // parameter the bound that holds at the value itself.
 export function boundOrder(list:BoundList,a:BoundRow,b:BoundRow):number {
@@ -73,6 +75,28 @@ const integers:BoundList={
   ...[...TAPE_BOUNDS].reverse().map(text=>({id:text,tex:()=>text===TAPE_EXACT?root:overheadBound(text),read:single(row=>row.overhead===text)})),
  ],
 };
-export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers};
+// The matrix multiplication board: the exponent omega, and behind n^{9/4} the factors of overhead.ts, each with one number C.
+const inside=(bound:string)=>bound.slice(2,-1);
+const matrices:BoundList={
+ main:{id:'power',symbol:'\\omega',tex:omega=>`n^{${omega}+\\varepsilon}`,higher:false,stuck:'9/4',holds:row=>row.overhead===undefined},
+ classes:[
+  ...[...SHAPES.keys()].reverse().map((i):BoundClass=>({id:SHAPES[i].name,symbol:'C',tex:(C,open)=>inside(shapeBound(i+1,open?`(${C}+\\varepsilon)`:C)),
+   read:row=>{
+    if(row.overhead===undefined)return;
+    const {rank,number}=overheadKey(row.overhead);
+    return rank!==i+1?undefined:number==='0+'?{value:'0',open:true}:{value:`${Math.round(10*Number(number))}/10`,open:false};
+   }})),
+  {id:'none',tex:()=>'n^{9/4}',read:single(row=>row.overhead!==undefined&&overheadKey(row.overhead).rank===0)},
+ ],
+};
+export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices};
+// The list for the plot of a board with these dated rows. Bands need rows of two classes (Lead, 2027-01-01). The main number and the
+// epsilon class count as one: both are a power alone. So the matrix multiplication plot has one plain axis for the
+// exponent until the first row with a factor behind n^{9/4} comes, and then it changes to bands by itself.
+export function plotList(slug:string,rows:readonly BoundRow[]):BoundList|undefined {
+ const list=boundLists[slug];if(!list)return;
+ const kinds=new Set(rows.filter(row=>hasPlace(list,row)).map(row=>list.classes[place(list,row).index-1]?.id??'epsilon'));
+ return kinds.size>1?list:undefined;
+}
 // The ids of the dated rows that the plot of a board leaves out.
-export const rowsWithoutPlace=(slug:string,rows:readonly (BoundRow&{id:string})[]):string[]=>boundLists[slug]?rows.filter(row=>!hasPlace(boundLists[slug],row)).map(row=>row.id):[];
+export const rowsWithoutPlace=(slug:string,rows:readonly (BoundRow&{id:string})[]):string[]=>{const list=plotList(slug,rows);return list?rows.filter(row=>!hasPlace(list,row)).map(row=>row.id):[]};

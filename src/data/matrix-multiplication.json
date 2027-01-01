@@ -4,14 +4,14 @@
   "model": {
     "id": "arithmetic-circuit-complex",
     "version": "1",
-    "description": "Multiply two n by n complex matrices exactly with division-free arithmetic circuits. Scalar addition, subtraction and multiplication each cost one; inputs and constants are free. For every epsilon > 0, one positive constant C bounds the cost by C n^(t+epsilon) for every positive size n. Results over every field qualify by specialization to the complex numbers.",
+    "description": "Multiply two n by n complex matrices exactly with division-free arithmetic circuits. Scalar addition, subtraction and multiplication each cost one; inputs and constants are free. For every epsilon > 0, one positive constant C bounds the cost by C n^(omega+epsilon) for every positive size n. Results over every field qualify by specialization to the complex numbers.",
     "definition_url": "https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/ComparatorChallenges/MatrixMultiplication.lean"
   },
   "score": {
     "id": "arithmetic-exponent",
     "version": "1",
-    "symbol": "t",
-    "definition": "An exponent t guarantees O(n^(t+epsilon)) scalar operations for every fixed epsilon > 0.",
+    "symbol": "omega",
+    "definition": "An exponent omega guarantees O(n^(omega+epsilon)) scalar operations for every fixed epsilon > 0.",
     "direction": "lower-is-better",
     "encoding": "rational-string",
     "minimum": "2",

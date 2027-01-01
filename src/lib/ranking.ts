@@ -294,6 +294,8 @@ export function factoringPlainBound(score:string,cap:number=displayDigits.table)
  if(theta!==undefined)return thetaPlainBound(theta,cap);
  return `N^(1/(log log N)^(${factoringAlpha(score,cap)} - o(1)))`;
 }
+// The settled exponent of matrix multiplication shows as the fraction 9/4, as in the page text and on the axis of the plot, not as 2.25.
+const MATRIX_EXPONENT='9/4';
 const factoringForm=/N\^|\\log b|\\log N\)\^/;
 // scoreScale 'theta': the score is theta itself (the randomized integer factoring board), not a point of the deterministic scale.
 export function tableBound(record:{score:string;scoreRelation?:string;bound:string;scoreScale?:'theta';rateShown?:string}&ThirdFields,kappa:boolean,digits:number,cap:number=displayDigits.table):string {
@@ -302,7 +304,7 @@ export function tableBound(record:{score:string;scoreRelation?:string;bound:stri
  if(record.rateConstant!==undefined)return rateBound(record.rateShown??record.rateConstant);
  if(record.scoreScale==='theta')return record.lConstant!==undefined?lBound(record.score,record.lConstant,cap):thetaBound(record.score,cap);
  if(factoringForm.test(record.bound))return factoringBound(record.score,cap);
- const exponent=kappa?kappaExponentFraction(record.score)??'1-'+scientificSaving(record.score,Math.min(digits,cap)).replace(/10\^\{/g,'10^{\\scriptstyle '):exactExponent(record.score,cap);
+ const exponent=kappa?kappaExponentFraction(record.score)??'1-'+scientificSaving(record.score,Math.min(digits,cap)).replace(/10\^\{/g,'10^{\\scriptstyle '):record.score===MATRIX_EXPONENT?MATRIX_EXPONENT:exactExponent(record.score,cap);
  const power=exponent+(record.scoreRelation==='strict-upper-bound'||record.bound.includes('\\varepsilon')?'+\\varepsilon':'');
  // 3-SAT alpha is higher-is-better: round it down.
  if(record.bound.includes('-o(1)'))return `O^*(2^{n/(\\log n)^{${shortFraction(record.score,cap)??exactExponentDown(record.score,cap)}-o(1)}})`;
