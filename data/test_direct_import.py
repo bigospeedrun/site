@@ -470,6 +470,26 @@ class DirectImportTests(unittest.TestCase):
         # The row has no Lean Verified claim yet, so the gate is the end of the range: 0, below every attained score.
         self.assertEqual((gate.range_end('union-closed'),gate.open_rank('union-closed')),(0,-1))
 
+    def test_sidorenko_target_and_reviewed_statement(self):
+        # Verifier #478 (Lead, 2027-01-01): a whole number C, a smaller C is better, 1 to 1640 as the verifier's form (submissions.WHOLE,
+        # PROVED and FLOOR). The maintainer runs at 1641 are test_only; the range refuses them here too.
+        trust=json.loads((FIXTURES.parent/'direct-trust.json').read_text())
+        key='sidorenko';profile=trust['profiles'][key]
+        raw=(FIXTURES/gate.statement_fixture(trust,profile['challenge_file'])).read_bytes()
+        self.assertEqual(gate.sha(raw),profile['challenge_sha256'])
+        self.assertEqual((profile['maximum'],profile['lean_toolchain'],profile['bound_kind']),('1641','leanprover/lean4:v4.34.1','constant'))
+        self.assertEqual(gate.PROBLEMS[key],('other/'+key,1641))
+        self.assertNotIn(key,gate.HIGHER)
+        sub=dict(schema_version=1,problem=key,bound='8',repo_url='https://github.com/u/p',commit='a'*40,authors=[])
+        self.assertEqual(gate.challenge_bytes(gate.normalize(sub),raw),raw+(
+            '\n-- Big O Speedrun exact-bound target; generated from validated integers.\n'
+            'theorem Race.bound : BigOSpeedrun.Sidorenko.Bound 8 := by\n  sorry\n').encode())
+        for bound in ['1','5','1640']:
+            with self.subTest(bound=bound):self.assertEqual(gate.normalize(dict(sub,bound=bound))['bound'],bound)
+        for bound in ['0','1641','2000','11/2','5.5','-1']:
+            with self.subTest(bound=bound),self.assertRaises(gate.Rejected):gate.normalize(dict(sub,bound=bound))
+        self.assertEqual(gate.range_end(key),1641)
+
     def test_walsh_hadamard_target_and_reviewed_statement(self):
         # Nil and Lead, 2026-12-31: the exponent a, a smaller a is better, 1 <= a < 3/2 as the verifier's form (submissions.PROVED
         # and FLOOR). The maintainer runs at 3/2 are test_only; the range refuses them here too.

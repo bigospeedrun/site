@@ -143,3 +143,6 @@ MatrixOverheadStatement.lean: OpenAI's MatrixMultiplication.lean, then our defin
 
 WalshHadamardStatement.lean is a byte copy of the verifier's challenges/other-walsh-hadamard-depth-two/Statement.lean (Nil and Lead,
 2026-12-31). Its route opens after the maintainer runs of smoke.WH_FIXTURE and smoke.WH_MUTATIONS.
+
+SidorenkoStatement.lean is a byte copy of the verifier's challenges/other-sidorenko/Statement.lean (verifier #478, Lead 2027-01-01).
+Its route opens after the maintainer runs of smoke.SI_FIXTURE and smoke.SI_MUTATIONS.

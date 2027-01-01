@@ -72,6 +72,10 @@ PROBLEMS = {'dft': ('exact-dft/uniform-exact-arithmetic', 1),
             # nonzero entries of two matrices with product H_N. A smaller a is better. 1 <= a < 3/2, as the verifier's form: our
             # public check file proves 3/2, and below 1 the claim is false.
             'walsh-hadamard-depth-two': ('other/walsh-hadamard-depth-two', Fraction(3, 2)),
+            # An Other bounds row (verifier profile sidorenko, verifier #478; Lead 2027-01-01): the constant C of -D + C in OpenAI's
+            # count of nondirect residual families, a whole number. A smaller C is better. 1 <= C <= 1640, as the verifier's form:
+            # OpenAI proves 1641 in Lean, and Bound 0 is false.
+            'sidorenko': ('other/sidorenko', 1641),
             # A board (verifier profile matrix-multiplication; Nil, Ask 7fbff652, 2026-12-31): a bound "n^9/4" with at most one
             # factor (data/overhead.py), not one rational, so it has no range maximum. The verifier's test-only key
             # matrix-multiplication-cubic is not here: normalize refuses it, so a smoke run never becomes a row.
@@ -319,6 +323,9 @@ def normalize(value):
     # The verifier's PROVED and FLOOR (Lead, 2026-12-31): 3/2 is proved in Lean in our check file, and below 1 the claim is false.
     require(value['problem'] != 'walsh-hadamard-depth-two' or 1 <= bound < Fraction(3, 2),
             'Walsh-Hadamard exponent must be at least 1 and below 3/2')
+    # The verifier's WHOLE, PROVED and FLOOR (Lead, 2027-01-01): a whole number, 1641 is OpenAI's own Lean count, and Bound 0 is false.
+    require(value['problem'] != 'sidorenko' or (bound.denominator == 1 and 1 <= bound < 1641),
+            'Sidorenko constant must be a whole number from 1 to 1640')
     # The verifier FLOOR (Reviewer and Lead, 2026-12-09, verifier #264): a critical-line bound must beat Anthropic's Lean
     # Verified H (maintainer binding, which the gate cannot read): c > H, checked as c >= 0.672500703679412, H rounded UP.
     require(value['problem'] != 'critical-line-zeros' or bound >= Fraction(672500703679412, 10**15),
@@ -493,6 +500,9 @@ theorem Race.bound : ∃ order solve W, DFTProgram order solve W ∧
         # As the verifier's WHOLE_TARGET: the statement's Bound has a universe parameter, fixed at 0.
         require(d == 1, 'Unit-distance grid bound must be a whole number of edges')
         target = f'theorem Race.bound : GridRefinement.Bound.{{0}} {n} := by\n  sorry\n'
+    elif submission['problem'] == 'sidorenko':
+        require(d == 1, 'Sidorenko constant must be a whole number')
+        target = f'theorem Race.bound : BigOSpeedrun.Sidorenko.Bound {n} := by\n  sorry\n'
     elif submission['problem'] == 'matroid-prophet':
         target = f'theorem Race.bound : OAI.MatroidProphet.Bound (({n} : ℚ) / {d}) := by\n  sorry\n'
     elif submission['problem'] == 'van-der-waerden':

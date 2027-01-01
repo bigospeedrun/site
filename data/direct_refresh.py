@@ -77,7 +77,9 @@ OTHER={'average-sensitivity':dict(bound='\\mathrm{{AS}}(f)\\le {value}d\\sqrt n'
                         scope="Race.bound : formal-conjectures' union_closed.variants.yu with the constant c ({0})"),
     # Nil and Lead, 2026-12-31: the exponent a of N^a; a smaller a is better, so the shown value is rounded up. The hand claims of
     # the row have the same form (O(N^{1.377858}), display 1.377858).
-    'walsh-hadamard-depth-two':dict(bound='O(N^{{{value}}})',statement='BigOSpeedrun.WalshHadamard.Bound')}
+    'walsh-hadamard-depth-two':dict(bound='O(N^{{{value}}})',statement='BigOSpeedrun.WalshHadamard.Bound'),
+    # Verifier #478: the constant C, a whole number; a smaller C is better (the row's form C\le value).
+    'sidorenko':dict(bound='C\\le {value}',statement='BigOSpeedrun.Sidorenko.Bound')}
 # The contingency-tables statement of #321, def Bound (A : Q) with d ^ 17 (verifier #371 made it Bound p A). A result
 # checked on it, or imported before results kept their statement hash, has the proof scope "Bound (A)"; every later
 # bare A was checked as Bound 17 A (Reviewer and Lead, 2026-12-14).

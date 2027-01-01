@@ -1470,6 +1470,11 @@ class RefreshTests(unittest.TestCase):
                                     ('1/3000000000','3.33333\\cdot10^{-10}','\\approx3.33333\\cdot10^{-10}'),
                                     ('1/300000000','0.00000000333333','\\approx0.00000000333333')]:
             with self.subTest(bound=bound):self.assertEqual(r.decimal_down(bound,14),(shown,display))
+        # The Sidorenko constant: a whole number, in the form of the hand claims.
+        si=dict(sub,problem='sidorenko',bound='8')
+        listed=r.other_claims({'direct-issue-490':dict(route='issue',item=self.issue(490),submission=si,verification=proof)},{},{})['other-sidorenko']['claims']
+        self.assertEqual((listed[0]['value'],listed[0]['display'],listed[0]['bound']),('8','8','C\\le 8'))
+        self.assertTrue(listed[0]['proofScope'].startswith('The verifier checked Race.bound : BigOSpeedrun.Sidorenko.Bound '))
         # The depth-two Walsh-Hadamard transform: the exponent a, lower is better, in the form of the hand claims, rounded up.
         for bound,shown in [('688929/500000','1.377858'),('7/5','1.4'),('13778576651/10000000000','1.377858'),('137785/100000','1.37785')]:
             wh=dict(sub,problem='walsh-hadamard-depth-two',bound=bound)

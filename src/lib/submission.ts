@@ -30,6 +30,7 @@ export const verifierOtherRows: Readonly<Record<string, {guide?: string}>> = {
   'contingency-tables': {},
   'union-closed': {},
   'walsh-hadamard-depth-two': {},
+  'sidorenko': {},
 };
 
 export function submissionRoute(problem: Pick<Problem, 'slug' | 'repos'>) {

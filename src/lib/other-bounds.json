@@ -2706,7 +2706,7 @@
       "name": "Sidorenko counterexample",
       "quantity": "C\\text{ in }-D+C",
       "direction": "lower",
-      "statement": "The quantity is the nondirect residual constant \\(C\\) in the exponent \\(-D+C\\). A lower constant is better. This is an internal proof step, conditional on transfer within the source orbit-counting argument. The counterexample still has \\(35\\) vertices and \\(66\\) edges; this constant does not give the full dimension.",
+      "statement": "The quantity is the nondirect residual constant \\(C\\) in the exponent \\(-D+C\\). A lower constant is better. This is an internal proof step, conditional on transfer within the source orbit-counting argument. The counterexample still has \\(35\\) vertices and \\(66\\) edges; this constant does not give the full dimension. A Lean proof of a bound must prove exactly this statement. Take any finite field with \\(q\\) elements, \\(q\\) odd, and any symplectic space of dimension \\(2D\\) over it, with \\(D\\ge C\\). Choose 13 Lagrangian subspaces of it. For each of 33 fixed pairs of them (the pairs of OpenAI's argument), fix the dimension of the intersection: 0 or 2 on the 28 pairs that have separation count one there, and 0 on the other 5 pairs. Let \\(h\\) be the sum of the 33 dimensions. Count the choices that have these dimensions and whose 33 intersections are not in direct sum. This number times \\(q^{h}\\) is at most \\(A(D)\\,q^{-D+C}\\) times the number of all choices of 13 Lagrangian subspaces, where \\(A(D)\\) depends only on \\(D\\). \\(C\\) is a whole number.",
       "baseline": {
         "value": "1641",
         "url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/paper.pdf",
@@ -2769,7 +2769,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/mvp593/math/blob/9e1e196e17b9e961dc25b8816f87eb69d2fcdeea/README.md",
           "lean": true,
-          "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1. Our verifier checks the count of the families, and this proof does not prove that count. We did not rebuild it. No site rerun.",
           "evidence": "claimed",
           "note": "Max Petersen's Lean proof of the sequential residual bound at 31. floration's 33 argument, Rohan Arun's 189 type-sequence count and OpenAI's graph and cuts are the base. New work: a cap on the global rank from the slots before the defective vector, which lowers the score of early pairs, with a branch-and-bound check for at least 48 nondefective slots. The board gave \\(33\\) before. The README says that the Lean formalization and the improvement to 31 were developed with AI assistance.",
           "authors": [
@@ -2778,7 +2778,7 @@
               "url": "https://github.com/mvp593"
             }
           ],
-          "proofScope": "The supplied Lean code proves the residual bound \\(R \\le 31d\\) (placed_residual_constant_31 in Sidorenko/ResidualBridge.lean) and its transfer \\(-Dd+R \\le -D+31\\) for \\(D \\ge 31\\) and \\(d \\ge 1\\) (placed_nondirect_exponent_transfer_31) for the 35-vertex, 66-edge counterexample. The README states that the scope is the sequential rank and remainder calculation: its use as an orbit-counting bound inherits the source argument's reduction to these sequences (nondirectness to positive defect, the Lagrangian and center counts, normalization over basis choices), and the count of complete orbit families and the dimension for the full counterexample remain outside the formalization. The README reports only propext, Classical.choice and Quot.sound. It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "proofScope": "The supplied Lean code proves the residual bound \\(R \\le 31d\\) (placed_residual_constant_31 in Sidorenko/ResidualBridge.lean) and its transfer \\(-Dd+R \\le -D+31\\) for \\(D \\ge 31\\) and \\(d \\ge 1\\) (placed_nondirect_exponent_transfer_31) for the 35-vertex, 66-edge counterexample. The README states that the scope is the sequential rank and remainder calculation: its use as an orbit-counting bound inherits the source argument's reduction to these sequences (nondirectness to positive defect, the Lagrangian and center counts, normalization over basis choices), and the count of complete orbit families and the dimension for the full counterexample remain outside the formalization. The README reports only propext, Classical.choice and Quot.sound. It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1. Our verifier checks the count of the families, and this proof does not prove that count. We did not rebuild it. No site rerun.",
           "bound": "C\\le 31"
         },
         {
@@ -2791,7 +2791,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/mvp593/math/blob/6468792e329fecf0d3cc1378166506bf7c1919de/README.md",
           "lean": true,
-          "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1. Our verifier checks the count of the families, and this proof does not prove that count. We did not rebuild it. No site rerun.",
           "evidence": "claimed",
           "note": "Max Petersen's Lean proof of the sequential residual bound at 29. floration's 33 argument, Rohan Arun's 189 type-sequence count and OpenAI's graph and cuts are the base. New work: a new order of the admissible pairs (largest endpoint degree sums first), checked by Lean to permute the pairs of the cuts, and an exact adjusted score for each pair. The board had \\(31\\) from the same author before. The README says that the Lean formalization and the new bounds were developed with AI assistance.",
           "authors": [
@@ -2800,7 +2800,7 @@
               "url": "https://github.com/mvp593"
             }
           ],
-          "proofScope": "The supplied Lean code proves the ratio bound \\(2R \\le 57d\\) (placed_residual_ratio_57_2) and the transfer \\(-Dd+R \\le -D+22\\) for \\(D \\ge 29\\) and \\(d \\ge 1\\) (placed_nondirect_exponent_transfer_22), which gives the form \\(-Dd+R \\le -D+C\\) for \\(D \\ge C\\) with \\(C = 29\\) for the 35-vertex, 66-edge counterexample. The README states that the scope is the sequential rank and remainder calculation: its use as an orbit-counting bound inherits the source argument's reduction to these sequences (nondirectness to positive defect, the Lagrangian and center counts, normalization over basis choices), and the count of complete orbit families and the dimension for the full counterexample remain outside the formalization. The README reports only propext, Classical.choice and Quot.sound. It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "proofScope": "The supplied Lean code proves the ratio bound \\(2R \\le 57d\\) (placed_residual_ratio_57_2) and the transfer \\(-Dd+R \\le -D+22\\) for \\(D \\ge 29\\) and \\(d \\ge 1\\) (placed_nondirect_exponent_transfer_22), which gives the form \\(-Dd+R \\le -D+C\\) for \\(D \\ge C\\) with \\(C = 29\\) for the 35-vertex, 66-edge counterexample. The README states that the scope is the sequential rank and remainder calculation: its use as an orbit-counting bound inherits the source argument's reduction to these sequences (nondirectness to positive defect, the Lagrangian and center counts, normalization over basis choices), and the count of complete orbit families and the dimension for the full counterexample remain outside the formalization. The README reports only propext, Classical.choice and Quot.sound. It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1. Our verifier checks the count of the families, and this proof does not prove that count. We did not rebuild it. No site rerun.",
           "bound": "C\\le 29"
         },
         {
@@ -2813,7 +2813,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/mvp593/math/blob/fff37d4c8438430a6de13741bdc2e9604f13efe2/README.md",
           "lean": true,
-          "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "leanNote": "Lean proves the sequential residual bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1. Our verifier checks the count of the families, and this proof does not prove that count. We did not rebuild it. No site rerun.",
           "evidence": "claimed",
           "note": "Max Petersen's Lean proof of the sequential residual bound at 28. floration's 33 argument (rank, reverse counting, branch and bound), Rohan Arun's 189 type-sequence count and OpenAI's graph and cuts are the base. New work: a refined pair order, a smaller charge for a single defect (18) and a budget rule for pairs with a double defect. The board had \\(29\\) from the same author before. The README says that Codex helped to prepare the Lean work.",
           "authors": [
@@ -2822,7 +2822,7 @@
               "url": "https://github.com/mvp593"
             }
           ],
-          "proofScope": "The supplied Lean code proves the residual bound \\(R \\le 28d\\) (placed_residual_constant_28) and the transfers \\(-Dd+R \\le -D+27\\) for \\(D \\ge 28\\) (placed_nondirect_exponent_transfer_27) and \\(-Dd+R \\le -D+20\\) for \\(D \\ge 29\\) (placed_nondirect_exponent_transfer_20) for the 35-vertex, 66-edge counterexample. The README states that the scope is the sequential rank and remainder calculation: its use as an orbit-counting bound inherits the source argument's reduction to these sequences (nondirectness to positive defect, the Lagrangian and center counts, normalization over basis choices), and the count of complete orbit families and the dimension for the full counterexample remain outside the formalization. The README reports only propext, Classical.choice and Quot.sound. It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1; the board has no route for it. We did not rebuild it. No site rerun.",
+          "proofScope": "The supplied Lean code proves the residual bound \\(R \\le 28d\\) (placed_residual_constant_28) and the transfers \\(-Dd+R \\le -D+27\\) for \\(D \\ge 28\\) (placed_nondirect_exponent_transfer_27) and \\(-Dd+R \\le -D+20\\) for \\(D \\ge 29\\) (placed_nondirect_exponent_transfer_20) for the 35-vertex, 66-edge counterexample. The README states that the scope is the sequential rank and remainder calculation: its use as an orbit-counting bound inherits the source argument's reduction to these sequences (nondirectness to positive defect, the Lagrangian and center counts, normalization over basis choices), and the count of complete orbit families and the dimension for the full counterexample remain outside the formalization. The README reports only propext, Classical.choice and Quot.sound. It needs Lean v4.37.0-rc1 (Mathlib 31ce06ea) and our verifier uses v4.34.1. Our verifier checks the count of the families, and this proof does not prove that count. We did not rebuild it. No site rerun.",
           "bound": "C\\le 28"
         },
         {
@@ -2835,7 +2835,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/phyous/sidorenko-residual-26-lean/blob/a2dd8fc2ef5a26b6f47f947a98707753a8d28c29/README.md",
           "lean": true,
-          "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). The board has no verification route for this count yet. We did not build it.",
+          "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). Our verifier can check a proof of this count, but this proof has not been submitted to it. We did not build it.",
           "evidence": "claimed",
           "note": "Philip Youssef's Lean proof, made with OpenAI Codex, bounds the count of OpenAI's nondirect residual families itself; the row at \\(28\\) bounds ranks. The bound counts these families when each pair space has dimension 0 or 2 and only the 28 pairs of separation count one are used, which is the only case that OpenAI's argument needs; it does not give a dimension for the full counterexample. By the author, it uses OpenAI's definitions, the sequential arguments of Rohan Arun, floration and Max Petersen, and Priyam Awasthi's bridge code. New: a completed bridge, a changed pair order and a new residual estimate.",
           "authors": [
@@ -2857,7 +2857,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/phyous/sidorenko-residual-26-lean/blob/0dec8c32e9bd968a9abd656136d9015c56ec9c9c/README.md",
           "lean": true,
-          "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). The board has no verification route for this count yet. We did not build it.",
+          "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as the README reports. It does not cover the whole counterexample (see the scope). Our verifier can check a proof of this count, but this proof has not been submitted to it. We did not build it.",
           "evidence": "claimed",
           "note": "Philip Youssef's Lean proof, made with OpenAI Codex, lowers their own \\(26\\) for the same count of OpenAI's nondirect residual families. The bound counts these families when each pair space has dimension 0 or 2 and only the 28 pairs of separation count one are used, which is the only case that OpenAI's argument needs; it does not give a dimension for the full counterexample. By the author, it uses OpenAI's definitions, the sequential arguments of Rohan Arun, floration and Max Petersen, and Priyam Awasthi's bridge code. New: separate counts for few and for many active pairs, with sharper charges for few pairs and a conditional count of subspaces for many.",
           "authors": [
@@ -2879,7 +2879,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/phyous/math/blob/5f7bb3448a70ea35de4fd591f05637c1dde05ae2/studies/lagrangians/paper.md",
           "lean": false,
-          "leanNote": "The source of this row is a written proof. The author's own Lean proof of the upper bound came later on the same day ([Result.lean](https://github.com/phyous/sidorenko-residual-26-lean/blob/d3b3be4066105d44c317f28481d21a0e2ec96287/Bridge/Result.lean)). The board has no verification route for this count yet. We did not build it.",
+          "leanNote": "The source of this row is a written proof. The author's own Lean proof of the upper bound came later on the same day ([Result.lean](https://github.com/phyous/sidorenko-residual-26-lean/blob/d3b3be4066105d44c317f28481d21a0e2ec96287/Bridge/Result.lean)). Our verifier can check a proof of this count, but this proof has not been submitted to it. We did not build it.",
           "evidence": "claimed",
           "note": "A written proof by Philip Youssef, made with OpenAI Codex, lowers their own \\(8\\) for the same count of OpenAI's nondirect residual families, on the 28 pairs of separation count one and over fields of odd prime order, as in OpenAI's argument. The paper also states that \\(5\\) cannot be lowered. New: a spectral estimate that replaces the rank count for large supports. The author's [later Lean proof](https://github.com/phyous/sidorenko-residual-26-lean/blob/d3b3be4066105d44c317f28481d21a0e2ec96287/README.md) gives the upper bound for every finite field of odd order. The Lean proof of skudo492, public after this written proof, covers all 33 pairs from \\(D=5\\) and every finite field of odd order, and includes a proof that \\(5\\) is the least possible value. The bound does not give a dimension for the full counterexample. By the author, the sequential count builds on Rohan Arun, floration and Max Petersen, and the Lean proof also on Priyam Awasthi's bridge code.",
           "authors": [
@@ -2901,7 +2901,7 @@
           "dateKind": "first-stated",
           "url": "https://github.com/skudo492/sidorenko-residual-c5/blob/d3b3faa9e1ede1a0b09d08043ff52a1ba33f20ec/README.md",
           "lean": true,
-          "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as its audit file reports. It does not cover the whole counterexample (see the scope). The board has no verification route for this count yet. We did not build it.",
+          "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as its audit file reports. It does not cover the whole counterexample (see the scope). Our verifier can check a proof of this count, but this proof has not been submitted to it. We did not build it.",
           "evidence": "claimed",
           "note": "A Lean proof by skudo492, made with OpenAI Codex, for the same count of OpenAI's nondirect residual families as the row at \\(8\\), but for all 33 pairs, when each pair space has dimension 0 or 2, with a new argument by its README. The author's Lean code also states that \\(5\\) is the least possible value for this count. We have not verified either part yet. The written proof of Philip Youssef for the same value was public earlier; it covers the 28 pairs of separation count one from \\(D=5\\), and all 33 pairs from \\(D=6\\), over fields of odd prime order. The bound does not give a dimension for the full counterexample. By the author, the definitions and the original example are OpenAI's; Rohan Arun, floration and Max Petersen made the earlier sequential estimates, Priyam Awasthi proposed the Lean bridge to the count, and no proof code of theirs or of Philip Youssef is used.",
           "authors": [
