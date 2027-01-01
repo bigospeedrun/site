@@ -2865,6 +2865,28 @@
           "bound": "C\\le 8"
         },
         {
+          "author": "Philip Youssef",
+          "handle": "phyous",
+          "value": "5",
+          "display": "5",
+          "date": "2027-01-01T15:49:36Z",
+          "dateSource": "https://github.com/phyous/math/commit/5f7bb3448a70ea35de4fd591f05637c1dde05ae2",
+          "dateKind": "first-stated",
+          "url": "https://github.com/phyous/math/blob/5f7bb3448a70ea35de4fd591f05637c1dde05ae2/studies/lagrangians/paper.md",
+          "lean": false,
+          "leanNote": "The source of this row is a written proof. The author's own Lean proof of the upper bound came later on the same day ([Result.lean](https://github.com/phyous/sidorenko-residual-26-lean/blob/d3b3be4066105d44c317f28481d21a0e2ec96287/Bridge/Result.lean)). The board has no verification route for this count yet. We did not build it.",
+          "evidence": "claimed",
+          "note": "A written proof by Philip Youssef, made with OpenAI Codex, lowers their own \\(8\\) for the same count of OpenAI's nondirect residual families, on the 28 pairs of separation count one and over fields of odd prime order, as in OpenAI's argument. The paper also states that \\(5\\) cannot be lowered. New: a spectral estimate that replaces the rank count for large supports. The author's [later Lean proof](https://github.com/phyous/sidorenko-residual-26-lean/blob/d3b3be4066105d44c317f28481d21a0e2ec96287/README.md) gives the upper bound for every finite field of odd order. The Lean proof of skudo492, public after this written proof, covers all 33 pairs from \\(D=5\\) and every finite field of odd order, and includes a proof that \\(5\\) is the least possible value. The bound does not give a dimension for the full counterexample. By the author, the sequential count builds on Rohan Arun, floration and Max Petersen, and the Lean proof also on Priyam Awasthi's bridge code.",
+          "authors": [
+            {
+              "name": "Philip Youssef",
+              "url": "https://github.com/phyous"
+            }
+          ],
+          "proofScope": "Theorem 1 of the paper bounds the weighted probability that 13 random Lagrangians have pair intersections of dimension 2 on a chosen set of the 28 pairs, not in direct sum, by \\(O_D(q^{-D+5})\\) for each fixed \\(D\\ge5\\), as \\(q\\) tends to infinity through odd primes. For all 33 pairs it needs \\(D\\ge6\\). The later Lean theorem weighted_zero_excess bounds the cardinality of OpenAI's NonDirectPairProfile with the exponent \\(-D+5\\) for \\(D\\ge5\\) on the 28 pairs, with the center gain included. We read the statements, not the proofs. We did not build the Lean code. No site rerun.",
+          "bound": "C\\le 5"
+        },
+        {
           "author": "skudo492",
           "handle": "skudo492",
           "value": "5",
@@ -2876,7 +2898,7 @@
           "lean": true,
           "leanNote": "Lean proves the count bound of the README, with only the standard axioms, as its audit file reports. It does not cover the whole counterexample (see the scope). The board has no verification route for this count yet. We did not build it.",
           "evidence": "claimed",
-          "note": "A Lean proof by skudo492, made with OpenAI Codex, for the same count of OpenAI's nondirect residual families as the row at \\(8\\), but for all 33 pairs, when each pair space has dimension 0 or 2, with a new argument by its README. The author's Lean code also states that \\(5\\) is the least possible value for this count. We have not verified either part yet. The bound does not give a dimension for the full counterexample. By the author, the definitions and the original example are OpenAI's; Rohan Arun, floration and Max Petersen made the earlier sequential estimates, Priyam Awasthi proposed the Lean bridge to the count, and no proof code of theirs or of Philip Youssef is used.",
+          "note": "A Lean proof by skudo492, made with OpenAI Codex, for the same count of OpenAI's nondirect residual families as the row at \\(8\\), but for all 33 pairs, when each pair space has dimension 0 or 2, with a new argument by its README. The author's Lean code also states that \\(5\\) is the least possible value for this count. We have not verified either part yet. The written proof of Philip Youssef for the same value was public earlier; it covers the 28 pairs of separation count one from \\(D=5\\), and all 33 pairs from \\(D=6\\), over fields of odd prime order. The bound does not give a dimension for the full counterexample. By the author, the definitions and the original example are OpenAI's; Rohan Arun, floration and Max Petersen made the earlier sequential estimates, Priyam Awasthi proposed the Lean bridge to the count, and no proof code of theirs or of Philip Youssef is used.",
           "authors": [
             {
               "name": "skudo492",
@@ -2898,7 +2920,7 @@
           "note": "A conditional specialization of the concrete host from \\(D=7296\\) to \\(D=600\\), under the analytic inputs of an earlier recovered proof. It is a different quantity from the residual constant, and no smaller graph is built."
         }
       ],
-      "bestHandle": "skudo492"
+      "bestHandle": "phyous"
     },
     {
       "family": "167",
