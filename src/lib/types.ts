@@ -10,7 +10,7 @@ export interface RecordEntry {
  // The place in the plot of the row's own finer bound (own-bounds.ts), when it differs from that of its key.
  plotAs?: PlotAs;
  // A row with an own finer bound: the board form that its receipt checked, and the run that checked the finer bound.
- boardBound?: string; ownCheck?: string; predecessors: string[];
+ boardBound?: string; ownCheck?: string; authorPaper?: string; predecessors: string[];
  dependencies: { id?: string; statement: string; source_url: string; status: string }[];
  status: string; comparisonNote: string; creditNote?: string; refiledBy?: string; methodNote?: string; upstreamStatus: string; upstreamSelected?: boolean; comparison: string; eligible: boolean; raceEventAt?: string; reviewedBy?: {name:string;url:string}; rerunStatus?: {state:string;checked_at?:string;receipt_path?:string|null};
  provenance?: { model?: string; harness?: string; container_digest?: string; logs?: string[] };

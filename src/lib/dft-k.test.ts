@@ -134,15 +134,10 @@ test('only exact-dft rows at an open 1/2 have k_exponent, always with k_relation
   }
 });
 
-test('the exact-dft page states the order at 1/2 in short sentences: k rows before rate rows, the open 1/2 last', () => {
+// The author's wish and the Lead, 2027-01-01: one rule in place of a list of forms. It explains the order of every row at 1/2.
+test('the exact-dft page states the order at 1/2 as one rule, and that the open 1/2 is last', () => {
   const page = readFileSync(new URL('../components/ProblemPage.astro', import.meta.url), 'utf8');
   const start = page.indexOf("{p.slug==='exact-dft'&&<> At ");
-  const sentence = page.slice(start, page.indexOf('.</>}</>', start));
-  const parts = ["rows rank by what multiplies", "First, <span set:html={math('O(n\\\\sqrt{\\\\log n})')}/> itself.", "math('(\\\\log\\\\log n)^k')", 'ranks right after the row that attains',
-    "math('e^{C\\\\sqrt{\\\\log\\\\log n}}')", 'rounded up to {RATE_PLACES} decimals', 'Last, rows that hold for every saving below', "O(n\\\\log^{1/2+\\\\varepsilon} n)"];
-  const at = parts.map(part => sentence.indexOf(part));
-  assert.ok(at.every(i => i >= 0), JSON.stringify(at));
-  assert.deepEqual([...at].sort((a, b) => a - b), at);
-  // k is not rounded for ranking, so the sentence names no rounding before the C rows.
-  assert.ok(sentence.indexOf('rounded') > sentence.indexOf("math('e^{C"));
+  const sentence = page.slice(start, page.indexOf('.</>}</>', start)).replace(/<span set:html=\{math\('(.*?)'\)\}\/>/g, '$1').replaceAll('\\\\', '\\');
+  assert.equal(sentence, "{p.slug==='exact-dft'&&<> At \\kappa=1/2, rows rank by the factor behind n\\sqrt{\\log n}: the slower it grows, the higher the row. Rows shown as O(n\\log^{1/2+\\varepsilon} n) hold for every \\varepsilon>0 and come last");
 });

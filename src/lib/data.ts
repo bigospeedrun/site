@@ -96,6 +96,7 @@ const build=(p:any):Problem=>{
   record.boardBound=record.bound;record.bound=own.tex;record.shortBound=own.short??own.tex;
   if(own.plotAs)record.plotAs=own.plotAs;
   if(own.receipt){record.ownCheck=own.receipt;record.evidence=[...record.evidence,{name:'Check of this bound',url:own.receipt}]}
+  if(own.paper){record.authorPaper=own.paper;record.evidence=[...record.evidence,{name:"Author's paper, not checked by us",url:own.paper}]}
  }
  return {slug:p.slug,primary:registry.problems.find((e:any)=>e.slug===p.slug)===p,title:titles[p.slug],model:data.model.id.replaceAll('-',' '),modelId:data.model.id,scope:data.model.description,direction:data.score.direction,symbol:data.score.symbol==='kappa'?'kappa':'exponent',repos,records,lastDataCheck:data.updated_at,lastProofCheck:records.filter(r=>r.rerunStatus?.checked_at&&['passed','failed'].includes(r.rerunStatus.state)).map(r=>r.rerunStatus!.checked_at!).filter(Boolean).sort().at(-1)??null,sourceFetch:data.checked_at,pending:'Independent checks have not run. No site proof badges.',notes:[],...(densityTime?{chartLines:data.chart.lines.map((l:any)=>({function:l.function,up_to:l.up_to,row:l.row}))}:{})};
 };
