@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checked_at": "2027-01-01T06:37:55.285926Z",
+  "description": "Lean and nanoda passed; permitted-axiom audit passed",
+  "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53062530791",
+  "verifier_commit": "b645b2932d92ff81fe8c76e17c0966c11323bf6f",
+  "upstream_commit": "224c1fe8b061bbec4d823eed8bffd802318bfe35",
+  "source_commit": "224c1fe8b061bbec4d823eed8bffd802318bfe35",
+  "statement_sha256": "fdc1d8ffc1d2454cf6766fe1622b7a84a90d1674c2178d2d35491a2142571e70",
+  "targets": [
+    "Race.bound"
+  ],
+  "score": "1/2",
+  "score_relation": "attained",
+  "scope": "Comparator rebuild of Max Petersen's Lean proof (mvp593/math 224c1fe8) against our statement FactorChallenge.lean: a byte copy of OpenAI's statement file at 92b516ef (sha256 29701b0c), our definitions and the target theorem Race.bound (file sha256 fdc1d8ff). The statement gives one machine with worst-case time at most D n sqrt(log n) 2^(C (log log n)^(5/6) (log log log n)^(1/3)) for every n >= 1 and some constants C and D. Our short file at verifier commit 69bd4110 derives it from the author's theorem adaptiveMultiplier_sharp. The time O(n sqrt(log n)) is not claimed.",
+  "artifact_path": "sources/mvp593-sharp-multitape-224c1fe8-53062530791-1.zip",
+  "artifact_sha256": "cbace7e86e6d5a4668767240dedece48617acc4079ac2b414f0b039b7cd4d16b",
+  "source_receipt_path": "sources/mvp593-sharp-multitape-224c1fe8-53062530791-1-source.json"
+}

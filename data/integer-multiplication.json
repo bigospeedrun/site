@@ -17,7 +17,7 @@
     "minimum": "0",
     "maximum": "1"
   },
-  "checked_at": "2026-12-28",
+  "checked_at": "2027-01-01",
   "sources": [
     {
       "url": "https://github.com/CrocSwap/integer-mult-bounds",
@@ -196,7 +196,7 @@
       "id": "mvp593-sharp-multitape-224c1fe8",
       "kind": "improvement",
       "score": "1/2",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-14T11:28:51Z",
       "upstream_status": "not-applicable",
       "upstream_status_at": "2026-12-14T11:28:51Z",
@@ -223,13 +223,18 @@
       "submission_url": "https://github.com/bigospeedrun/verifier/issues/363",
       "evidence": {
         "paper_url": "https://github.com/mvp593/math/tree/224c1fe8b061bbec4d823eed8bffd802318bfe35",
-        "theorem": "sharp_bound",
+        "theorem": "adaptiveMultiplier_sharp; checked as Race.bound of our statement",
         "certificate_path": null
       },
       "dependencies": [],
       "source_commit": "224c1fe8b061bbec4d823eed8bffd802318bfe35",
       "score_relation": "attained",
-      "overhead": "n log^1/2 2^(C loglog^5/6 logloglog^1/3)"
+      "overhead": "n log^1/2 2^(C loglog^5/6 logloglog^1/3)",
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2027-01-01T06:37:55.285926Z",
+        "receipt_path": "sources/mvp593-sharp-multitape-224c1fe8-53062530791-1.json"
+      }
     },
     {
       "id": "crocswap-frozen-154",
@@ -74266,18 +74271,18 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/49277928392"
     },
     "mvp593-sharp-multitape-224c1fe8": {
-      "checked_at": "2026-12-31",
+      "checked_at": "2027-01-01",
       "source_url": "https://github.com/mvp593/math/tree/224c1fe8b061bbec4d823eed8bffd802318bfe35",
       "site_badge": false,
       "eligible_for_record": true,
-      "record_eligibility_note": "Eligible as a stated bound in the same fixed-multitape model, with a full running time. Its bound is better than every fixed kappa < 1/2, so it ranks before the rows that state only that.",
-      "proof_status": "Claimed: our check of the author's statement against a statement of ours is still to come. In our run of 14 December 2026 (bigospeedrun/verifier run 49277928392) Lean's kernel and nanoda accepted the theorem adaptiveMultiplier_sharp in the author's own definition SharpWorstCaseSpec, because the checked theorem uniform_bound is proved from it. We have not compared this definition with a statement of ours yet.",
+      "record_eligibility_note": "Eligible as a Lean proof of our statement in the same fixed-multitape model, with a full running time. Its bound is better than every fixed kappa < 1/2, so it ranks before the rows that state only that.",
+      "proof_status": "Lean and nanoda passed; permitted-axiom audit passed. We rebuilt Max Petersen's Lean proof with Comparator on GitHub Actions (bigospeedrun/verifier run 53062530791, a test run at verifier commit b645b293): Lean's kernel and nanoda accept the theorem Race.bound of our statement FactorChallenge.lean, toolchain Lean 4.34.1, with only the axioms propext, Classical.choice and Quot.sound. Race.bound states BoundForSome (1/2) (logLogPower (5/6) (1/3)). A short file of ours (Submission.lean at verifier commit 69bd4110) derives it from the author's theorem adaptiveMultiplier_sharp; it only restates the time bound.",
       "comparison_key": "integer-multiplication/v1",
-      "comparison_status": "Same machine model as OpenAI's November 24 statement (UniformWorstCaseSpec, byte copy at 92b516ef). Only the time clause differs: it states the factor behind n sqrt(log n) explicitly.",
-      "scope": "Correct for every positive length n; one machine for all n; for all large n, worst-case time at most C n (1+log n)^(1/2) exp(C (log(1+log n))^(5/6) (log log(1+log n))^(1/3)) for one constant C that the statement does not name; linear space. Unconditional. Natural logarithms in the author's file; base 2 changes only C.",
+      "comparison_status": "Our statement is OpenAI's November 24 statement file (byte copy at 92b516ef) plus our definitions, with the same machine. It states the time with the factor behind n sqrt(log n), and it does not ask for linear space.",
+      "scope": "Correct for every positive length n; one machine for all n. For every n >= 1, worst-case time at most D n sqrt(log n) 2^(C (log log n)^(5/6) (log log log n)^(1/3)) for constants C and D that the statement does not name, with logarithms base 2 of max(n, 16). Unconditional. The author's own statement also gives linear space.",
       "exact_statement": "One deterministic multitape Turing machine multiplies two n-bit integers in worst-case time n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3))). The time O(n sqrt(log n)) is not claimed.",
       "credits": "Max Petersen.",
-      "credit_note": "Max Petersen states the bound \\(n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})}\\) in Lean, as the theorem sharp_bound. Our run of 14 December accepted this theorem in the author's own definition of the bound. We have not compared that definition with a statement of ours yet, so the row is Claimed. The proof builds on OpenAI's NearSquareRoot development and its dependencies.",
+      "credit_note": "Max Petersen states the bound \\(n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})}\\) in Lean, as the theorem sharp_bound. We checked the proof against our own statement. The proof builds on OpenAI's NearSquareRoot development and its dependencies.",
       "publication_date_precision": "date-time",
       "publication_date_role": "Commit 224c1fe8b061bbec4d823eed8bffd802318bfe35 of github.com/mvp593/math, the first version that we could build; not scientific priority. The author first stated this rate in bigospeedrun/verifier issue 363 on 13 December 2026.",
       "publication_date": "2026-12-14T11:28:51Z",
@@ -74285,11 +74290,12 @@
       "listing_status": "published-repository",
       "open_race": false,
       "observed_pr_count": 0,
-      "submission_rules": "Filed in bigospeedrun/verifier issue 363 (no public route for this board).",
+      "submission_rules": "Filed in bigospeedrun/verifier issue 363; maintainer rerun on a measure branch (no public route for this board).",
       "notes_url": "https://github.com/bigospeedrun/verifier/issues/363",
       "upstream_tier": "claimed",
-      "site_tier": "claimed"
+      "site_tier": "verified",
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53062530791"
     }
   },
-  "updated_at": "2026-12-28T12:17:32Z"
+  "updated_at": "2027-01-01T06:37:55Z"
 }
