@@ -4,6 +4,7 @@ import {readFileSync, existsSync} from 'node:fs';
 import {closedBoards, boardNotices, closedBoardLead, closedBoardLinks, closedBoardText, isClosedBoard} from './closed-boards.ts';
 import {closedBoardHtml} from './closed-boards-html.ts';
 import {createKnowledge} from './chat-knowledge.ts';
+import {shownOwnBound} from './own-bounds.ts';
 import type {Problem, RecordEntry} from './types.ts';
 import {landingRecords, closedLandingRecords} from './landing-records.ts';
 
@@ -112,6 +113,10 @@ test('the exact-dft closed line names both results, links OpenAI at the pinned c
   // The closed line's second place: verifier#453, k = 0 endpoint, Lean Verified.
   const second = dft.records.find((r: DftRow) => r.id === 'direct-pr-453');
   assert.deepEqual([second?.score, second?.score_relation, second?.k_exponent, second?.rerun_status?.state], ['1/2', 'strict-upper-bound', '0', 'passed']);
+  // The line and the table show one form of second place: the row's own bound (own-bounds.ts), not the form of the board's key.
+  const tex = (t: string) => t.replace(/\\left|\\right/g, '');
+  assert.ok(text.includes(`\\(${tex(shownOwnBound('exact-dft', 'direct-pr-453')!.tex)}\\)`));
+  assert.doesNotMatch(text, /varepsilon/);
 });
 
 test('the check of the row that closed the exact-dft race passes with other new rows and fails without that Lean Verified row', () => {
