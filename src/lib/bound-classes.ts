@@ -80,16 +80,17 @@ const dft:BoundList={
   {id:'root',tex:()=>root,read:single(row=>!isOpen(row)&&rankKey(row)===undefined)},
  ],
 };
+// A band has the bound without its O( ), as the powers do.
+const inside=(bound:string)=>bound.slice(2,-1);
 // The integer multiplication board. Its score is the saving kappa = 1 - p too. Behind n sqrt(log n) a row states one of two fixed bounds.
 const integers:BoundList={
  main:{id:'power',symbol:'p',tex:p=>`n(\\log n)^{${p}}`,higher:true,stuck:'1/2',saving:true},
  classes:[
   {id:'epsilon',tex:()=>'n(\\log n)^{1/2+\\varepsilon}',read:single(row=>isOpen(row)&&row.overhead===undefined)},
-  ...[...TAPE_BOUNDS].reverse().map(text=>({id:text,tex:()=>text===TAPE_EXACT?root:overheadBound(text),read:single(row=>row.overhead===text)})),
+  ...[...TAPE_BOUNDS].reverse().map(text=>({id:text,tex:()=>text===TAPE_EXACT?root:inside(overheadBound(text)),read:single(row=>row.overhead===text)})),
  ],
 };
 // The matrix multiplication board: the exponent omega, and behind n^{9/4} the factors of overhead.ts, each with one number C.
-const inside=(bound:string)=>bound.slice(2,-1);
 const matrices:BoundList={
  main:{id:'power',symbol:'\\omega',tex:omega=>`n^{${omega}+\\varepsilon}`,higher:false,stuck:'9/4',holds:row=>row.overhead===undefined},
  classes:[

@@ -6,6 +6,7 @@ import {ranked, opensEndpoint, tableBound, thirdKeyText} from './ranking.ts';
 import {baseline, feedBoard, plan, xPostLength} from './records-feed.ts';
 import type {FeedBoard, FeedState} from './records-feed.ts';
 import {math} from './math.ts';
+import {boundLists} from './bound-classes.ts';
 
 // Integer multiplication, the full running time behind n sqrt(log n) (Nil, 2026-12-31; Lead, 2026-12-31).
 const SLUG = 'integer-multiplication', MAX = 'mvp593-sharp-multitape-224c1fe8', FACTOR = TAPE_BOUNDS[1];
@@ -29,9 +30,11 @@ test('the order: a higher kappa, the exact bound, the factor, then the rows for 
 
 test('the text of the bounds; data/validate.py has the same list', () => {
   assert.equal(overheadBound(TAPE_EXACT), 'O(n\\sqrt{\\log n})');
-  assert.equal(overheadBound(FACTOR), 'n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})}');
-  assert.equal(overheadPlainBound(FACTOR), 'n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3)))');
+  assert.equal(overheadBound(FACTOR), 'O(n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})})');
+  assert.equal(overheadPlainBound(FACTOR), 'O(n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3))))');
   assert.equal(tableBound({...claimed, bound: 'x'}, true, 3), overheadBound(FACTOR));
+  // The plot axis names its bands without the O( ), as it does for the powers.
+  assert.deepEqual(boundLists[SLUG].classes.slice(1).map(band => `O(${band.tex('', false)})`), [FACTOR, TAPE_EXACT].map(overheadBound));
   for (const text of TAPE_BOUNDS) {
     assert.doesNotMatch(math(overheadBound(text)), /katex-error/);
     assert.equal(opensEndpoint({scoreRelation: 'attained', overhead: text}), false);
@@ -54,7 +57,7 @@ test('posts: the Claimed row stays silent, also after the hold limit; the same r
   for (const after of [[OPENAI, OLD, lean], [OPENAI, lean]]) {
     const result = step(state, after, 24 * 31);
     assert.deepEqual(result.messages.map(m => m.key), [JSON.stringify([SLUG, MAX, '1/2', 'attained', FACTOR]) + ':lean']);
-    assert.equal(result.messages[0].content, '**New record** | **Integer Multiplication** | `n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3)))` | by Max Petersen | Lean Verified | [bigospeedrun.com/integer-multiplication](https://bigospeedrun.com/integer-multiplication)');
+    assert.equal(result.messages[0].content, '**New record** | **Integer Multiplication** | `O(n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3))))` | by Max Petersen | Lean Verified | [bigospeedrun.com/integer-multiplication](https://bigospeedrun.com/integer-multiplication)');
     assert.ok(xPostLength(result.messages[0].x_text!) < 250);
     const posts = [{key: result.messages[0].key, text: result.messages[0].content, x_text: result.messages[0].x_text, posted_at: '2027-02-01T00:00:00Z', authors: ['Max Petersen']}];
     assert.deepEqual(step(result.state, after, 24 * 32, posts).messages, []);

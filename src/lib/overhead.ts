@@ -21,8 +21,8 @@ export interface OverheadKey {rank:number; number:string}
 export const TAPE_EXACT='n log^1/2';
 const TAPE=[
  {text:TAPE_EXACT,tex:'O(n\\sqrt{\\log n})',plain:'O(n sqrt(log n))'},
- {text:'n log^1/2 2^(C loglog^5/6 logloglog^1/3)',tex:'n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})}',
-  plain:'n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3)))'},
+ {text:'n log^1/2 2^(C loglog^5/6 logloglog^1/3)',tex:'O(n\\sqrt{\\log n}\\cdot 2^{O((\\log\\log n)^{5/6}(\\log\\log\\log n)^{1/3})})',
+  plain:'O(n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3))))'},
 ];
 export const TAPE_BOUNDS:readonly string[]=TAPE.map(bound=>bound.text);
 const tape=(text:string)=>TAPE.find(bound=>bound.text===text);
