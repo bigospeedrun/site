@@ -595,6 +595,59 @@
       ]
     },
     {
+      "id": "phyous-apsp-signed-flags-2027",
+      "kind": "improvement",
+      "score": "5698131/2000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-01T20:27:06Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2027-01-01T20:27:06Z",
+      "site_observed_at": "2027-01-01T20:29:00Z",
+      "source": {
+        "kind": "paper",
+        "url": "https://github.com/phyous/apsp-signed-flags"
+      },
+      "spec_version": "1",
+      "title": "Philip Youssef deterministic APSP in time O(n^2.8490655)",
+      "authors": [
+        {
+          "name": "Philip Youssef",
+          "url": "https://github.com/phyous"
+        }
+      ],
+      "predecessors": [
+        "https://github.com/bigospeedrun/verifier/issues/475",
+        "https://github.com/bigospeedrun/verifier/pull/444",
+        "https://hexagonmath.org/2612.01673v1",
+        "https://github.com/virgito/integer-3sum"
+      ],
+      "submission_url": "https://github.com/bigospeedrun/site/issues/48",
+      "artifact": {
+        "path": "sources/phyous-apsp-2-8490655-claim.json",
+        "sha256": "4732ca5ebd5da3d1b8b8b52b2c80243bdba6388261b9befac10aa7aad6751e59"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/paper.md",
+        "theorem": "Theorem 1",
+        "certificate_path": null
+      },
+      "dependencies": [
+        {
+          "id": "written-proof-running-time",
+          "statement": "The running-time bound rests on the written proof. No Lean proof of the bound. We did not run the check scripts of the repository. No site rerun.",
+          "source_url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/paper.md",
+          "status": "unverified"
+        },
+        {
+          "id": "child-solvers-issue-475",
+          "statement": "The solvers of the lower levels come from the Lean files of verifier issue 475, which our verifier has not checked yet.",
+          "source_url": "https://github.com/bigospeedrun/verifier/issues/475",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
       "id": "direct-issue-211",
       "kind": "improvement",
       "score": "149778035661233/50000000000000",
@@ -1316,6 +1369,30 @@
       "license_status": "Paper CC BY 4.0 and repository Apache-2.0 (README and repository metadata); files are not copied, only their hashes",
       "credits": "Yilin Liu (icekylinx). Builds on Alman and Vassilevska Williams (arXiv:2610.06783), Chan, Itakura, Ma and Yu (arXiv:2610.42012v2), Essayag and Zabokritskiy (arXiv:2611.17215v3) and the author's own Hexagon 2611.01425v1, and cites Guruswami, Umans and Vadhan's expanders, H. Zhou's spectral duality (arXiv:2611.38525v3) and OpenAI's exact matrix multiplication exponents. The paper says the author used OpenAI's GPT-6.3 Astra to develop and review the proofs.",
       "credit_note": "Agent-assisted: Yilin Liu, with GPT-6.3 Astra, which the paper credits with developing and reviewing the proofs. Deposited 2026-12-13. The exponent falls to 2.8543, from the Lean Verified 2.9913519478949 (xgbtxy, verifier PR 356) and the author's own claimed 2.991627: the algorithm counts modular matches with ordinary matrix products and lists the few spurious ones."
+    },
+    "phyous-apsp-signed-flags-2027": {
+      "checked_at": "2027-01-01",
+      "source_url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/paper.md",
+      "repo": "phyous/apsp-signed-flags",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof, not peer reviewed. It uses a theorem about the lower-level solvers from the Lean files of verifier issue 475, which has no result from our verifier yet. No Lean proof of the algorithm or its bound: the Lean file checks two finite parts. We did not run the check scripts. No Big O Speedrun proof check. Evidence remains Claimed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "apsp/word-ram/v1",
+      "comparison_status": "Theorem 1: for each fixed nonnegative integer k, all reachabilities and shortest-path distances of a directed graph on n vertices with integer weights of absolute value at most n^k and no negative-weight closed walk, deterministic, in time O(n^2.8490655). The paper names the signed RAM problem of our challenge (EndStatement.lean): one program and one time bound for every signed word width W >= b(floor(log2 n)+1), for a sufficiently large fixed b. Section 8 bounds the largest rate by 2.849065461, below 5698131/2000000 = 2.8490655, so the stated exponent is attained. Deterministic, so it also counts on the randomized APSP board. Source comparison, not a proof check.",
+      "scope": "Directed integer weights of polynomial magnitude, no negative cycles, all-pairs distances; deterministic worst case.",
+      "exact_statement": "Deterministic O(n^2.8490655) all-pairs reachability and shortest-path distances in directed graphs with integer weights of magnitude at most n^k and no negative-weight closed walk.",
+      "score_interpretation": "Attained exponent 2.8490655 = 5698131/2000000.",
+      "publication_date_precision": "date-time",
+      "publication_date": "2027-01-01T20:27:06Z",
+      "publication_source_url": "https://github.com/phyous/apsp-signed-flags/commit/bd7e493763f6a72864758dceb221b8c962022c5d",
+      "publication_date_role": "First public push",
+      "listing_status": "research-draft",
+      "open_race": false,
+      "license_status": "No license stated; files are not copied, only their hashes",
+      "credits": "Philip Youssef, with OpenAI Codex, which by the README carried out the mathematical discovery, the drafting, the check scripts and an internal review under Philip Youssef's direction. By the paper, the argument uses Yilin Liu's sparse modular listing (Hexagon 2612.01673v1), Joseph Bebel's shared rows and six child solver families (PR 444), the price bound of the author's own issue 475, and the signed cancellation for 3SUM from the paper in the account virgito, which credits ChatGPT 6.3 Astra. It also names Josh Alman, Austin Conner, Mateusz Michałek, Huanyi Zhou, OpenAI, luce442, A. Amanov, M. van den Berg and J. Zuiddam.",
+      "credit_note": "A written proof by Philip Youssef, made with OpenAI Codex; not a Lean proof of the bound. It uses Yilin Liu's sparse listing, Joseph Bebel's shared rows (PR 444), a theorem from issue 475, which is not verified yet, and the signed cancellation for 3SUM of the account virgito. New: extra labels on one side of the shared product let a signed sum cancel many wrong matches at the same price. About \\(1.8\\times 10^{-3}\\) below issue 475. We did not run its check scripts."
     },
     "direct-issue-211": {
       "checked_at": "2027-01-01",

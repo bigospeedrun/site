@@ -1,0 +1,40 @@
+{
+  "checked_at": "2027-01-01T20:29:00Z",
+  "paper": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/paper.md",
+  "publication_date": "2027-01-01T20:27:06Z",
+  "publication_date_basis": "GitHub push time of bd7e4937, the first push of a commit to the public repository phyous/apsp-signed-flags. Submitted in site issue 48 at 2027-01-01T20:27:51Z.",
+  "score": "5698131/2000000",
+  "score_relation": "attained",
+  "theorem": "Theorem 1",
+  "model_check": "Theorem 1: for each fixed nonnegative integer k, all reachabilities and shortest-path distances of a directed graph on n vertices with integer weights of absolute value at most n^k and no negative-weight closed walk, deterministic, in time O(n^2.8490655). The paper names the signed RAM problem of our challenge (EndStatement.lean): one program and one time bound for every signed word width W >= b(floor(log2 n)+1), for a sufficiently large fixed b. Section 8 bounds the largest rate by 2.849065461, below 5698131/2000000 = 2.8490655, so the stated exponent is attained. Deterministic, so it also counts on the randomized APSP board. Source comparison, not a proof check.",
+  "files_not_copied": "The repository states no license, so its files are not copied here. SHA-256 of the files at that commit:",
+  "files": {
+    "paper.md": {
+      "sha256": "5a7ead7da06b0a1a0bd7cb97a9ea678d90adb268e2824aa702315b1552f270f7",
+      "url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/paper.md"
+    },
+    "README.md": {
+      "sha256": "50b7a0526565419dbef13228c5ec913cd8cbfaffbe8b7f1abec511e6f5a246fe",
+      "url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/README.md"
+    },
+    "check.py": {
+      "sha256": "8b79044e4c271323c1973edf8e963921f82f19923eb54fdee81f800f375de495",
+      "url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/check.py"
+    },
+    "example.py": {
+      "sha256": "a9b051357f28410d9d75fedb5477bcea3f2222bd9ddbcb6ac4bee28b57e29ecb",
+      "url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/example.py"
+    },
+    "challenge.py": {
+      "sha256": "520a56621ef6711cf07a149afcece469d63e855e0799b98854fed69fd60cb392",
+      "url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/challenge.py"
+    },
+    "Proof.lean": {
+      "sha256": "d5998c93c6e0a06e1762fdb9e2a56a6e99afe870b3f79c48c8d55f5a421608bd",
+      "url": "https://github.com/phyous/apsp-signed-flags/blob/bd7e493763f6a72864758dceb221b8c962022c5d/Proof.lean"
+    }
+  },
+  "lean": null,
+  "verification": "Written proof, not peer reviewed. It uses a theorem about the lower-level solvers from the Lean files of verifier issue 475, which has no result from our verifier yet. No Lean proof of the algorithm or its bound: the Lean file checks two finite parts. We did not run the check scripts. No Big O Speedrun proof check. Evidence remains Claimed.",
+  "credits": "Philip Youssef, with OpenAI Codex, which by the README carried out the mathematical discovery, the drafting, the check scripts and an internal review under Philip Youssef's direction. By the paper, the argument uses Yilin Liu's sparse modular listing (Hexagon 2612.01673v1), Joseph Bebel's shared rows and six child solver families (PR 444), the price bound of the author's own issue 475, and the signed cancellation for 3SUM from the paper in the account virgito, which credits ChatGPT 6.3 Astra. It also names Josh Alman, Austin Conner, Mateusz Michałek, Huanyi Zhou, OpenAI, luce442, A. Amanov, M. van den Berg and J. Zuiddam."
+}
