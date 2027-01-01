@@ -96,6 +96,15 @@ export function classAxis(list:BoundList,rows:BoundRow[],sizes:ClassSizes):Class
    const step=3*Math.max(1,Math.ceil((-4-lo)/15));
    const round=scale.log?Array.from({length:Math.floor(hi)-Math.ceil(lo)+1},(_,n)=>Math.floor(hi)-n).filter(e=>e>=-4||(-4-e)%step===0).map(e=>({value:10**e,tex:`10^{${e}}`})):[...scale.ticks].reverse();
    ticks=[...ends,...round].filter(tick=>t(tick.value)>=lo-1e-9&&t(tick.value)<=hi+1e-9).map(tick=>({y:y(tick.value),value:tick.value,...mainLabel(list,tick.value,tick.tex,letters)}));
+  }else if(item.log&&Math.min(...values)>0&&new Set(values).size>1){
+   const lo=Math.min(...values),hi=Math.max(...values),round:number[]=[];
+   for(let e=Math.floor(Math.log10(lo));e<=Math.log10(hi);e++)round.push(...[1,2,5].map(n=>Number((n*10**e).toPrecision(1))).filter(v=>v>=lo&&v<=hi));
+   scaleName='log';y=v=>b-Math.log(v/lo)/Math.log(hi/lo)*(b-a);
+   // The two ends, then the powers of ten. A narrow range has the values of its rows.
+   const shown=round.length>1?[round[0],round.at(-1)!,...round.filter(v=>Number.isInteger(Math.log10(v)))]:[...new Set([lo,hi,...values])].filter(short);
+   // Less than two labels: round values between the two ends, 1.91 and 1.92.
+   if(shown.length<2)shown.push(...chartScale([lo,hi]).ticks.map(tick=>tick.value).filter(v=>v>=lo&&v<=hi));
+   ticks=shown.map(v=>({y:y(v),value:v,template:valueTex(item.symbol!,DIGITS,letters),digits:String(v)}));
   }else if(item.named){
    // The ends of the band are the best and the worst value of its rows. The best one gets its label first.
    const lo=Math.min(...values),hi=Math.max(...values),named=(v:number)=>({y:y(v),value:v,template:valueTex(item.symbol!,DIGITS,letters),digits:own.every(short)?String(v):fraction(v)??String(v)});

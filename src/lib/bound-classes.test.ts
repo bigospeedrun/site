@@ -9,7 +9,7 @@ import {ownBounds} from './own-bounds.ts';
 
 type Row=BoundRow&{id:string;date:string;repoId:number};
 const board=(slug:string):Row[]=>JSON.parse(readFileSync(new URL(`../../data/${slug}.json`,import.meta.url),'utf8')).records.map((r:any)=>(
- {id:r.id,date:r.submitted_at??'',repoId:0,score:r.score,scoreRelation:r.score_relation,rateConstant:r.rate_constant,kExponent:r.k_exponent,kRelation:r.k_relation,overhead:r.overhead}));
+ {id:r.id,date:r.submitted_at??'',repoId:0,score:r.score,scoreRelation:r.score_relation,rateConstant:r.rate_constant,lConstant:r.l_constant,kExponent:r.k_exponent,kRelation:r.k_relation,overhead:r.overhead}));
 // The sign of two rows in the order that ranks the boards now.
 const today=(a:Row,b:Row,direction:string)=>{const [first,second]=ranked([a,b],direction);return second.tie?0:first.record===a?1:-1};
 function sameOrder(list:BoundList,rows:Row[],direction:string){
@@ -228,4 +228,23 @@ test('every formula and every label of a race on one power renders',()=>{
   for(const r of regions){assert.ok(templates.includes(r.formula));for(const t of r.ticks)assert.ok(templates.includes(t.template)&&!/[\\^]/.test(t.digits??''),`${slug} ${t.digits}`)}
   if(slug==='subset-sum')assert.ok(regions.some(r=>r.formula===`2^{(${score==='1/2'?score:'0.4877'}+\\varepsilon)n}`));
  }
+});
+test('randomized integer factoring has a band for theta and one for the constant at theta = 1/3',()=>{
+ const slug='integer-factoring-randomized',list=boundLists[slug],row=(score:string,lConstant?:string):Row=>({...made(score,{scoreRelation:'attained',lConstant}),date:'2026-12-31'});
+ const rows=[row('1/2','1'),row('2/5'),row('1/3'),row('1/3','105'),row('1/3','297/100'),row('1/3','19431417/10000000'),row('1/3','19018836119/10000000000'),row('1/4')];
+ sameOrder(list,rows,'lower-is-better');
+ const {regions,y}=classAxis(list,rows,classSizes(false,classHeight(list,rows,false)));
+ assert.deepEqual(regions.map(r=>[r.id,r.scale]),[['theta','linear'],['no-constant',undefined],['constant','log'],['better',undefined]]);
+ assert.deepEqual(regions[2].ticks.map(label),['c=100','c=10','c=2']);
+ rows.forEach((r,i)=>{if(i)assert.ok(y(r)>y(rows[i-1]))});
+ const templates=new Set(classTemplates(list,rows));
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<=rows.length;j++)for(const mobile of [false,true]){
+  const part=rows.slice(i,j),axis=classAxis(list,part,classSizes(mobile,classHeight(list,part,mobile)));
+  assert.ok(axis.regions.every(r=>templates.has(r.formula)&&r.ticks.every(tick=>templates.has(tick.template)&&!/NaN|Infinity/.test(String(tick.digits)))));
+  for(const r of part)assert.ok(Number.isFinite(axis.y(r)));
+ }
+ // The constants of one period can be near each other, with more than four decimals each.
+ const near=[row('1/3','19431417/10000000'),row('1/3','19229994271/10000000000'),row('1/3','19018836119/10000000000')];
+ for(const part of [near,near.slice(1),[rows[4],...near]])for(const mobile of [false,true])assert.ok(classAxis(list,part,classSizes(mobile,classHeight(list,part,mobile))).regions[0].ticks.length>1);
+ assert.ok(board(slug).filter(r=>r.score!=='1/2').every(r=>hasPlace(list,r)));
 });

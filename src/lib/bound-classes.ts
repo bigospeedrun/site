@@ -29,6 +29,8 @@ export interface BoundClass {
  higher?:true;
  // While all rows of the class have one value, the band is one line, and its formula has the value in the place of the letter.
  named?:true;
+ // The band has a log scale.
+ log?:true;
  // The bound with the parameter as `letter`. open: the bound holds for every larger value, so its text has an epsilon.
  tex(letter:string,open:boolean):string;
  // The parameter of a row, or undefined when the row belongs to another class. With a main number, the row has the value `stuck`.
@@ -163,6 +165,19 @@ const factoring:BoundList={
    read:row=>{const [n,d='1']=row.score.split('/');return less('100',row.score)?{value:`${101n*BigInt(d)-BigInt(n)}/${d}`,open:false}:undefined}},
  ],
 };
+// Integer factoring, randomized: theta, and at theta = 1/3 the constant c of L_N[1/3, c]. A row that states no c is worse than every c.
+// A later row with another theta comes before or after the constants.
+const thetas=(id:string,takes:(score:string)=>boolean):BoundClass=>({id,symbol:'\\theta',named:true,tex:theta=>`2^{(\\log N)^{${theta}+o(1)}}`,
+ read:row=>takes(row.score)?{value:row.score,open:false}:undefined});
+const third=(row:BoundRow)=>compare(row.score,'1/3')===0;
+const randomized:BoundList={
+ classes:[
+  thetas('theta',score=>less('1/3',score)),
+  {id:'no-constant',tex:()=>'2^{(\\log N)^{1/3+o(1)}}',read:single(row=>third(row)&&row.lConstant===undefined)},
+  {id:'constant',symbol:'c',log:true,tex:c=>`L_N[1/3,\\,${c}]`,read:row=>third(row)&&row.lConstant!==undefined?{value:row.lConstant,open:false}:undefined},
+  thetas('better',score=>less(score,'1/3')),
+ ],
+};
 // A race on one power: 3SUM has n^alpha. While no row states a factor behind its power, the plot has one plain axis. The first row
 // with a factor (a form of overhead.ts) brings the bands, at the best power that has such a row. No importer writes a factor now, and
 // ranking.ts ties the rows of one power: both must learn it for a race when its first such result comes.
@@ -204,7 +219,7 @@ const powerRaces:Readonly<Record<string,PowerRace>>={
 };
 // The boards have their slug as the key, and so have the Other bounds races.
 export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices,
- 'binary-polynomial-multiplication':binary,'sparse-squares':squares,'integer-factoring':factoring};
+ 'binary-polynomial-multiplication':binary,'sparse-squares':squares,'integer-factoring':factoring,'integer-factoring-randomized':randomized};
 // The list for the plot of a board with these dated rows. Bands need rows of two classes (Lead, 2027-01-01). The main number and the
 // epsilon class count as one: both are a power alone. So the matrix multiplication plot has one plain axis for the
 // exponent until the first row with a factor behind n^{9/4} comes, and then it changes to bands by itself.
