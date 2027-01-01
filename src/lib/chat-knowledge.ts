@@ -23,6 +23,7 @@ export interface OtherBoundsData {
     baseline?: {bound: string; url: string; date: string; label?: string; by?: string};
     rankBy?: string[];
     keyLabel?: string; keyRule?: string;
+    openStatement?: string;
     reviewRepository?: OtherReviewRepository;
     claims: {handle: string; bound: string; value: string; display: string; note: string; url: string; date: string;
       evidence: string; review?: OtherClaimReview; proofScope: string; authors: {name: string}[]; refiledBy?: string}[];
@@ -81,6 +82,8 @@ function otherBoundRows(data: OtherBoundsData) {
       claimCount: f.claims.length,
       ...(prove2meCampaignForOther(f.slug) ? {prove2meCampaign: prove2meCampaignForOther(f.slug)} : {}),
       // A row with an open verifier route says so in state form, so the chat names the route (Lead, 2026-12-19: union-closed).
+      // A reviewed Lean statement whose verifier route is not open yet.
+      ...(f.openStatement && !verifierOtherRows[f.slug] ? {leanStatement: {text: 'This is our Lean statement of the race. An author can write a proof against it. Our verifier does not accept proofs for this race yet.', url: f.openStatement}} : {}),
       ...(verifierOtherRows[f.slug] ? {leanSubmission: {text: 'This row accepts Lean submissions through our verifier: open a submission issue on bigospeedrun/verifier. A proof that our verifier checks shows as Lean Verified.',
         url: verifierIssueUrl, ...(verifierOtherRows[f.slug].guide ? {conversionGuide: verifierOtherRows[f.slug].guide} : {})}} : {}),
       relevantRepos: f.repos.map(r => ({name: r.name, url: r.url, ...(r.note ? {note: r.note} : {})})),

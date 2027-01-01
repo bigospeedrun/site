@@ -9,6 +9,8 @@ import {otherBoundLeader} from './other-leader.ts';
 import {otherClaimNumber} from './other-rank.ts';
 import {isHumanTableBreakthrough, isTableBreakthrough, otherTableRows} from './other-table.ts';
 import {otherBreakthroughBar} from './x-skip.ts';
+import {verifierOtherRows} from './submission.ts';
+import {createKnowledge} from './chat-knowledge.ts';
 
 const race = data.families.find(f => f.slug === 'metric-tsp')! as any;
 const saving = (c: any) => { const [n, d] = c.value.split('/').map(Number); return n / d; };
@@ -62,4 +64,13 @@ test('the plot has a band for the classic ratio above a log band of the saving, 
   // The band ends at the latest at the ratio 111/110 of the page's lower bound.
   assert.equal(list.main!.stuck, '27/55');
   assert.ok(Math.abs(1.5 - 27 / 55 - 111 / 110) < 1e-12 && race.note.text.includes('111/110'));
+});
+
+test('the page links our Lean statement, and the field goes away when the verifier route opens', () => {
+  assert.equal(race.openStatement, 'https://github.com/bigospeedrun/verifier/blob/statement/metric-tsp/challenges/other-metric-tsp/README.md');
+  assert.equal(verifierOtherRows['metric-tsp'], undefined, 'the route is open: remove openStatement');
+  assert.ok(!race.statement.includes('verifier'), 'one place says that the route is not open');
+  const row = createKnowledge([], '2027-01-01', undefined, data as any).otherBounds.rows.find((r: any) => r.path === '/other/metric-tsp') as any;
+  assert.equal(row.leanStatement.url, race.openStatement);
+  assert.match(row.leanStatement.text, /does not accept proofs for this race yet/);
 });
