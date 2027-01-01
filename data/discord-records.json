@@ -12549,6 +12549,90 @@
             "display": "1.377018"
           }
         ]
+      },
+      {
+        "slug": "other-metric-tsp",
+        "name": "Metric TSP approximation ratio",
+        "url": "https://bigospeedrun.com/other/metric-tsp",
+        "leader": "gupta-sohrabi-tuncel-reservations:25109327/250000000000",
+        "table": "other-bounds",
+        "direction": "higher",
+        "records": [
+          {
+            "id": "karlin-klein-oveis-gharan:1/1000000000000000000000000000000000000",
+            "score": "1/1000000000000000000000000000000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Anna R. Karlin",
+              "Nathan Klein",
+              "Shayan Oveis Gharan"
+            ],
+            "bound": "3/2-10^(-36)",
+            "display": "3/2-10^{-36}"
+          },
+          {
+            "id": "gurvits-klein-leake:109/500000000000000000000000000000000000",
+            "score": "109/500000000000000000000000000000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Leonid Gurvits",
+              "Nathan Klein",
+              "Jonathan Leake"
+            ],
+            "bound": "3/2-2.18·10^(-34)",
+            "display": "3/2-2.18\\cdot10^{-34}"
+          },
+          {
+            "id": "zhao-song-30:102761/50000000000000000000000000000000000",
+            "score": "102761/50000000000000000000000000000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Zhao Song"
+            ],
+            "bound": "3/2-2.05522·10^(-30)",
+            "display": "3/2-2.05522\\cdot10^{-30}"
+          },
+          {
+            "id": "zhao-song-18:278621/100000000000000000000000",
+            "score": "278621/100000000000000000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Zhao Song"
+            ],
+            "bound": "3/2-2.78621·10^(-18)",
+            "display": "3/2-2.78621\\cdot10^{-18}"
+          },
+          {
+            "id": "gupta-sohrabi-tuncel-original:1/10000000",
+            "score": "1/10000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Swati Gupta",
+              "Mehrdad Sohrabi",
+              "Levent Tunçel"
+            ],
+            "bound": "3/2-10^(-7)",
+            "display": "3/2-10^{-7}"
+          },
+          {
+            "id": "gupta-sohrabi-tuncel-reservations:25109327/250000000000",
+            "score": "25109327/250000000000",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Swati Gupta",
+              "Mehrdad Sohrabi",
+              "Levent Tunçel"
+            ],
+            "bound": "3/2-1.00437308·10^(-4)",
+            "display": "3/2-1.00437308\\cdot10^{-4}"
+          }
+        ]
       }
     ]
   },
@@ -13257,7 +13341,9 @@
     "[\"apsp\",\"phyous-apsp-signed-flags-2027\",\"5698131/2000000\",\"attained\"]:record",
     "[\"other-contingency-tables\",\"direct-issue-477:38630371/250000*d^11\",\"38630371/250000*d^11\",\"attained\"]:lean",
     "[\"other-heilbronn-triangle\",\"direct-issue-481:1000000000000/68000000000001\",\"1000000000000/68000000000001\",\"attained\"]:lean",
-    "[\"other-haldane-gap\",\"phyous:0.392\",\"0.392\",\"attained\"]:record"
+    "[\"other-haldane-gap\",\"phyous:0.392\",\"0.392\",\"attained\"]:record",
+    "[\"other-matroid-prophet\",\"direct-issue-482:1/2445\",\"1/2445\",\"attained\"]:lean",
+    "[\"other-metric-tsp\",\"gupta-sohrabi-tuncel-reservations:25109327/250000000000\",\"25109327/250000000000\",\"attained\"]:record"
   ],
   "deferred": [
     {
@@ -13377,13 +13463,6 @@
         "Ben Coverston"
       ],
       "hold": true
-    },
-    {
-      "key": "[\"other-matroid-prophet\",\"direct-issue-482:1/2445\",\"1/2445\",\"attained\"]:lean",
-      "slug": "other-matroid-prophet",
-      "authors": [
-        "Philip Youssef"
-      ]
     }
   ],
   "silent": [
