@@ -19,7 +19,7 @@ export interface ChartEntry {
  noPlace?: true;
  // The long decimal of the bound and its short form for the line above the plot (shortBound), when it has more than 6 decimals.
  short?: [string,string];
- date: string; author: string; boundHtml: string; url: string; isBreakthrough?: boolean; assisted?: boolean;
+ date: string; author: string; boundHtml: string; url: string; isBreakthrough?: boolean; assisted?: boolean; human?: boolean;
  // The first author's avatar path, or initials when the author has no personal GitHub avatar.
  avatar?: string; initials?: string;
  // The row's position in the table, set only on a board ranked by measures (rankBy, other-chart.ts). The chart plots

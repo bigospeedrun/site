@@ -5,7 +5,7 @@
 // by the rules of the Big O boards (ranking.ts), which give the order of the table for the same numbers.
 import {initials} from './avatars.ts';
 import {otherClaimNumber, compareMeasures, parseExact, exactNumber, type Measures} from './other-rank.ts';
-import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough, isClassicBaseline, shownLevel} from './other-table.ts';
+import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough, isHumanTableBreakthrough, isClassicBaseline, shownLevel} from './other-table.ts';
 import {shortBound, type ChartEntry} from './chart.ts';
 import {boundLists, type BoundRow} from './bound-classes.ts';
 
@@ -104,7 +104,7 @@ export function otherChart(family: Family, render: (tex: string) => string = tex
     const date = /^\d{4}-\d{2}-\d{2}$/.test(claim.date) ? claim.date : new Date(claim.date).toISOString();
     return [{id: ids[i], repoId: i, score: scores[i]!, ...(claim.attained === false ? {scoreRelation: 'strict-upper-bound'} : {}), ...('factor' in claim && typeof claim.factor === 'string' ? {factor: claim.factor} : {}), ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim), time: Date.parse(date), date,
       author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), short: shortBound(claim.bound), url: claim.url,
-      isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
+      isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), ...(isHumanTableBreakthrough(claim) ? {human: true} : {}), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
   });
   return {slug: family.slug, entries, higher: family.direction === 'higher', classic: typeof classic === 'number' ? classic : undefined, ...(classicRow ? {classicRow} : {}),
     classicBound: classic === undefined && !classicRow ? undefined : family.baseline?.bound, omitted: rows.length - entries.length,

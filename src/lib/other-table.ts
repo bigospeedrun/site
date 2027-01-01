@@ -13,7 +13,7 @@ import type {EvidenceLevel} from './evidence.ts';
 import avatars from './author-avatars.json' with {type: 'json'};
 
 type Baseline = {label?: string; value: string; display?: string; exactValue: string; bound: string; url: string; date: string};
-type Claim = {handle: string; display: string; value: string; date: string; evidence?: string; agent?: boolean; assisted?: boolean; baseline?: boolean; attained?: boolean};
+type Claim = {handle: string; display: string; value: string; date: string; evidence?: string; agent?: boolean; assisted?: boolean; human?: boolean; baseline?: boolean; attained?: boolean};
 export type BaselineClaim = {handle: string; display: string; value: string; bound: string; date: string; dateSource: string; dateKind: string;
   url: string; evidence: 'claimed'; note: string; proofScope: string; authors: {name: string; url: string; avatar?: string}[]; attained?: boolean; breakthrough: true};
 
@@ -48,12 +48,16 @@ export function otherTableRows<C extends Claim>(family: {baseline?: Baseline; cl
   return [...rankOtherClaims(family.claims, family.direction), {claim: base, rank: family.claims.length + 1, tie: false}];
 }
 
+// The claim that the table labels Human breakthrough: its data says `human: true` (Nil, 2027-01-01, metric TSP). It is then the one
+// breakthrough of its race (Lead, 2027-01-01): no other row has a label, and the landing page and the X rule (x-skip.ts) read it.
+export const isHumanTableBreakthrough = (claim: object): boolean => 'human' in claim && claim.human === true;
+
 // The claim that the table labels Agent breakthrough: the OpenAI baseline row (or the claim that stands for it), or on a row with a Classic baseline its
 // first claim marked agent.
 export function isTableBreakthrough(family: {baseline?: {label?: string; value: string}; claims: Claim[]}, claim: object): boolean {
   if ('breakthrough' in claim && claim.breakthrough === true) return true;
   if ('baseline' in claim && claim.baseline === true && isOpenAIBaseline(family.baseline)) return true;
-  if (isOpenAIBaseline(family.baseline)) return false;
+  if (isOpenAIBaseline(family.baseline) || family.claims.some(isHumanTableBreakthrough)) return false;
   const first = family.claims.filter(c => c.agent).sort((a, b) => Date.parse(a.date) - Date.parse(b.date))[0];
   return first !== undefined && first === claim;
 }

@@ -8150,6 +8150,220 @@
         }
       ],
       "bestHandle": "phyous"
+    },
+    {
+      "slug": "metric-tsp",
+      "name": "Metric TSP approximation ratio",
+      "quantity": "\\varepsilon\\text{ in the ratio }3/2-\\varepsilon",
+      "direction": "higher",
+      "keyLabel": "Saving below 3/2",
+      "keyRule": "Results rank by the saving \\(\\varepsilon\\) in the approximation ratio \\(3/2-\\varepsilon\\). A larger saving is a lower ratio, and a lower ratio is better.",
+      "note": {
+        "label": "Lower bound",
+        "text": "It is NP-hard to approximate this problem within any ratio below \\(111/110\\approx1.0091\\), by a {link} that used AlphaEvolve. A claim by The-Anh Vu-Le of December 2026 raises this limit to \\(96552/95131\\approx1.0149\\). We have not checked these proofs.",
+        "link": {
+          "text": "paper of Ansh Nagda, Prabhakar Raghavan and Abhradeep Thakurta",
+          "href": "https://arxiv.org/abs/2509.18057"
+        }
+      },
+      "statement": "In the metric traveling salesman problem (TSP), the input is \\(n\\ge3\\) cities and a cost for each pair of cities. The costs are nonnegative rational numbers in binary. They are symmetric and satisfy the triangle inequality. A tour visits each city exactly once and returns to its start. An algorithm has the approximation ratio \\(r\\) when it runs in polynomial time and, on every input, its tour costs at most \\(r\\) times the cheapest tour. For a randomized algorithm, the expected cost counts. A lower ratio is better. The table shows each ratio as \\(3/2-\\varepsilon\\), because some savings \\(\\varepsilon\\) are very small. When a source proves the ratio for some \\(\\varepsilon\\) above a stated number, we use that number. Anatoliy Serdyukov found the classic algorithm independently in 1978. Results for only some metrics (for example graphic or Euclidean TSP), for path TSP or for asymmetric costs do not count. A bound on only the integrality gap of a linear program does not count, because it states no polynomial-time algorithm. Our verifier does not accept Lean proofs for this race yet.",
+      "baseline": {
+        "label": "Classic baseline",
+        "by": "Nicos Christofides",
+        "value": "3/2",
+        "bound": "3/2",
+        "url": "https://doi.org/10.1007/s43069-021-00101-z",
+        "date": "1976",
+        "exactValue": "0"
+      },
+      "claims": [
+        {
+          "author": "Anna R. Karlin, Nathan Klein and Shayan Oveis Gharan",
+          "handle": "karlin-klein-oveis-gharan",
+          "human": true,
+          "value": "1/1000000000000000000000000000000000000",
+          "display": "3/2-10^{-36}",
+          "date": "2020-07-02T22:07:03Z",
+          "dateSource": "https://arxiv.org/abs/2007.01409v1",
+          "url": "https://arxiv.org/abs/2007.01409",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No.",
+          "note": "Preprint arXiv:2007.01409. Theorem 1.1 gives a randomized algorithm with the ratio \\(3/2-\\varepsilon\\) for some constant \\(\\varepsilon\\gt10^{-36}\\). It was the first ratio below \\(3/2\\) for every metric. In 2022 the same authors gave a deterministic algorithm with the same constant (arXiv:2212.06296). Mahdi JafariRaviz has a public Lean proof of the 2020 theorem, which we have not checked.",
+          "authors": [
+            {
+              "name": "Anna R. Karlin"
+            },
+            {
+              "name": "Nathan Klein"
+            },
+            {
+              "name": "Shayan Oveis Gharan"
+            }
+          ],
+          "proofScope": "A written proof. It compares the expected cost with the cost of the cheapest tour. It does not bound the integrality gap of the linear program that the algorithm uses.",
+          "bound": "3/2-10^{-36}"
+        },
+        {
+          "author": "Leonid Gurvits, Nathan Klein and Jonathan Leake",
+          "handle": "gurvits-klein-leake",
+          "value": "109/500000000000000000000000000000000000",
+          "display": "3/2-2.18\\cdot10^{-34}",
+          "date": "2023-11-15T16:13:34Z",
+          "dateSource": "https://arxiv.org/abs/2311.09072v1",
+          "url": "https://arxiv.org/abs/2311.09072",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No.",
+          "note": "Preprint arXiv:2311.09072, Corollary 4.6. It proves better probability bounds for the randomized algorithm of Karlin, Klein and Oveis Gharan. The paper says that the algorithm can be made deterministic with the same ratio.",
+          "authors": [
+            {
+              "name": "Leonid Gurvits"
+            },
+            {
+              "name": "Nathan Klein"
+            },
+            {
+              "name": "Jonathan Leake"
+            }
+          ],
+          "proofScope": "A written proof. No Lean proof is supplied.",
+          "bound": "3/2-2.18\\cdot10^{-34}"
+        },
+        {
+          "author": "Zhao Song",
+          "handle": "zhao-song-30",
+          "value": "102761/50000000000000000000000000000000000",
+          "display": "3/2-2.05522\\cdot10^{-30}",
+          "date": "2026-09-01T22:50:58Z",
+          "dateSource": "https://doi.org/10.5281/zenodo.22239302",
+          "url": "https://doi.org/10.5281/zenodo.22239302",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No.",
+          "note": "Preprint on Zenodo, in a version of 29 August 2026. It sharpens the analysis of the algorithm of Karlin, Klein and Oveis Gharan, which is randomized. The author says that AI tools helped only with language editing in this version. The time shown is when the record got its DOI.",
+          "authors": [
+            {
+              "name": "Zhao Song"
+            }
+          ],
+          "proofScope": "A written proof in a preprint. No Lean proof is supplied.",
+          "bound": "3/2-2.05522\\cdot10^{-30}"
+        },
+        {
+          "author": "Zhao Song",
+          "handle": "zhao-song-18",
+          "value": "278621/100000000000000000000000",
+          "display": "3/2-2.78621\\cdot10^{-18}",
+          "date": "2026-09-28T08:32:58Z",
+          "dateSource": "https://arxiv.org/abs/2609.34600v1",
+          "url": "https://arxiv.org/abs/2609.34600",
+          "lean": false,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "No.",
+          "note": "Preprint arXiv:2609.34600, Theorem 1.1, for the randomized algorithm of Karlin, Klein and Oveis Gharan. The author used Codex 6, ChatGPT Pro 6 and Fable 5.1, and says: “The main ideas for improving the paper came from AI tools. All of the proofs have been completely rewritten by the author.”",
+          "authors": [
+            {
+              "name": "Zhao Song"
+            }
+          ],
+          "proofScope": "A written proof in a preprint. No Lean proof is supplied.",
+          "bound": "3/2-2.78621\\cdot10^{-18}"
+        },
+        {
+          "author": "Swati Gupta, Mehrdad Sohrabi and Levent Tunçel",
+          "handle": "gupta-sohrabi-tuncel-original",
+          "value": "1/10000000",
+          "display": "3/2-10^{-7}",
+          "date": "2026-12-15T06:22:21Z",
+          "dateSource": "https://github.com/Mehrdad-Sohrabi/Metric-TSP/commit/9c4faef935d7ecb621af45476eb8110acbbd56be",
+          "url": "https://github.com/Mehrdad-Sohrabi/Metric-TSP/tree/9c4faef935d7ecb621af45476eb8110acbbd56be",
+          "lean": true,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "Only the existence of the tour.",
+          "note": "A new randomized algorithm, in a working draft in the repository. It deletes doubled edges from the tour and takes the better of its tour and that of Karlin, Klein and Oveis Gharan. The authors say that ChatGPT contributed substantially to two of the procedures, to one case of the proof and to the constants.",
+          "authors": [
+            {
+              "name": "Swati Gupta"
+            },
+            {
+              "name": "Mehrdad Sohrabi",
+              "url": "https://github.com/Mehrdad-Sohrabi"
+            },
+            {
+              "name": "Levent Tunçel"
+            }
+          ],
+          "proofScope": "A written proof in a working draft. The Lean proof covers only that a tour with this cost exists. The draft proves the expected cost and the running time of the algorithm. We have not checked either.",
+          "bound": "3/2-10^{-7}"
+        },
+        {
+          "author": "Swati Gupta, Mehrdad Sohrabi and Levent Tunçel",
+          "handle": "gupta-sohrabi-tuncel-reservations",
+          "value": "25109327/250000000000",
+          "display": "3/2-1.00437308\\cdot10^{-4}",
+          "date": "2026-12-25T18:07:47Z",
+          "dateSource": "https://github.com/Mehrdad-Sohrabi/Metric-TSP/commit/8976df4e4659e26137fb260d321c0e027009d25b",
+          "url": "https://github.com/Mehrdad-Sohrabi/Metric-TSP/tree/8976df4e4659e26137fb260d321c0e027009d25b",
+          "lean": true,
+          "evidence": "claimed",
+          "dateKind": "first-stated",
+          "leanNote": "Yes, in the repository. We have not run it.",
+          "note": "The ratio is \\(1.499899562692\\), and the algorithm is deterministic. The three human authors worked with AI assistance: they developed the approach of their \\(3/2-10^{-7}\\) result, and they say that GPT-6.3 Astra improved the saving to this value on the same framework. ChatGPT and Codex agents wrote the Lean proofs.",
+          "authors": [
+            {
+              "name": "Swati Gupta"
+            },
+            {
+              "name": "Mehrdad Sohrabi",
+              "url": "https://github.com/Mehrdad-Sohrabi"
+            },
+            {
+              "name": "Levent Tunçel"
+            }
+          ],
+          "proofScope": "The authors have their own Lean proof in the repository, and they report that their checks pass. We have not run it. Its theorem states a deterministic polynomial-time Turing machine with this ratio, for rational costs. The repository has no paper for this bound yet.",
+          "bound": "3/2-1.00437308\\cdot10^{-4}"
+        }
+      ],
+      "repos": [
+        {
+          "name": "Mehrdad-Sohrabi/Metric-TSP",
+          "url": "https://github.com/Mehrdad-Sohrabi/Metric-TSP",
+          "note": "The leader, with its Lean proof."
+        },
+        {
+          "name": "mahdi-jfri/MetricTSPBelow3Over2",
+          "url": "https://github.com/mahdi-jfri/MetricTSPBelow3Over2",
+          "note": "A Lean proof by Mahdi JafariRaviz of the 2020 theorem of Karlin, Klein and Oveis Gharan."
+        },
+        {
+          "name": "vltanh/lean4-tsp-parity",
+          "url": "https://github.com/vltanh/lean4-tsp-parity",
+          "note": "The claim of The-Anh Vu-Le for the lower bound. Lean proves the cost gap; the NP-hardness uses a theorem outside Lean."
+        },
+        {
+          "name": "latentspacetime/tsp-inapproximability",
+          "url": "https://github.com/latentspacetime/tsp-inapproximability",
+          "note": "An earlier claim for the lower bound, \\(105/104\\), by Adrian Lavergne."
+        },
+        {
+          "name": "noi2077/metric-tsp-subtour-lp",
+          "url": "https://github.com/noi2077/metric-tsp-subtour-lp",
+          "note": "A bound of \\(1.499963\\) by Ziheng Xie on only the integrality gap of the linear program."
+        },
+        {
+          "name": "Terence Tao's optimization constants tracker, entry 75a",
+          "url": "https://teorth.github.io/optimizationproblems/constants/75a.html",
+          "note": "Lists the bounds on the integrality gap of the linear program."
+        }
+      ],
+      "bestHandle": "gupta-sohrabi-tuncel-reservations"
     }
   ],
   "followups": [

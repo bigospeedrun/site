@@ -1,6 +1,6 @@
 import {compare,decimal} from './ranking.ts';
 import {isBreakthroughRecord} from './evidence.ts';
-import {baselineClaim,isTableBreakthrough} from './other-table.ts';
+import {baselineClaim,isHumanTableBreakthrough,isTableBreakthrough} from './other-table.ts';
 import {compareDegree,parseDegreeClaim} from './other-rank.ts';
 import otherBounds from './other-bounds.json' with {type:'json'};
 import {isModelBoardSlug,type FeedSnapshot} from './records-feed.ts';
@@ -20,7 +20,8 @@ const BREAKTHROUGH_AUTHORS=['OpenAI','Anthropic'];
 export const DISCORD_ONLY:readonly string[]=['other-matroid-prophet'];
 // An Other bounds row (Lead, 2026-11-07, prime gaps: a Lean Verified 246 is worse than OpenAI's 186): the bar is the
 // row's Agent breakthrough as its table labels it (isTableBreakthrough): OpenAI's baseline, or on a row with a Classic
-// baseline its first claim by agents. It counts only when OpenAI or Anthropic made it.
+// baseline its first claim by agents. It counts only when OpenAI or Anthropic made it. A race with a Human breakthrough has that
+// row as its bar, whoever made it (Lead, 2027-01-01, metric TSP).
 // Fail closed (Lead, 2026-11-08, Heilbronn: X posted a Lean Verified 7.21e-237 below OpenAI's 3.18e-236, because that
 // value is an expression and gave no bar): the bar is the family's reviewed xBar when it has one, else the value when it
 // is an exact rational or an A d^p claim. A row with no such bar gives null, and its Lean Verified posts are held back.
@@ -36,8 +37,8 @@ export function otherBreakthroughBar(slug:string,families:readonly OtherFamily[]
  const family=families.find(f=>'other-'+f.slug===slug);
  if(!family||(family.direction!=='lower'&&family.direction!=='higher'))return undefined;
  const base=baselineClaim(family.baseline);
- const row=[...(base?[base]:[]),...family.claims].find(c=>isTableBreakthrough(family,c));
- if(!row||!row.authors?.some(a=>BREAKTHROUGH_AUTHORS.some(name=>a.name===name||a.name.startsWith(name+' '))))return undefined;
+ const row=[...(base?[base]:[]),...family.claims].find(c=>isHumanTableBreakthrough(c)||isTableBreakthrough(family,c));
+ if(!row||!isHumanTableBreakthrough(row)&&!row.authors?.some(a=>BREAKTHROUGH_AUTHORS.some(name=>a.name===name||a.name.startsWith(name+' '))))return undefined;
  if(family.direction==='lower'&&row.value==='+\\infty')return undefined;
  if(family.xBar)return RATIONAL.test(family.xBar.value)?{score:family.xBar.value,direction:family.direction,same:row.value}:null;
  return RATIONAL.test(row.value)||parseDegreeClaim(row.value)?{score:row.value,direction:family.direction,same:row.value}:null;

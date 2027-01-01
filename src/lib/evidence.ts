@@ -5,10 +5,14 @@ export const breakthroughDefinition = 'The first result by AI agents that broke 
 // `assisted: true` (on the claim that the table labels, checked by a test); a board marks its record here.
 export const assistedBreakthroughLabel = 'Agent-assisted breakthrough';
 export const assistedBreakthroughDefinition = 'The first result by AI agents working with named human authors that broke the classic bound. It starts the race.';
-export const breakthroughLabelOf = (assisted?: boolean) => assisted ? assistedBreakthroughLabel : breakthroughLabel;
+// Nil, 2027-01-01 (metric TSP): on a race that humans started before the agents, the human result that broke the classic bound has
+// its own label, and no later row of that race has one. A claim of src/lib/other-bounds.json marks it with `human: true`.
+export const humanBreakthroughLabel = 'Human breakthrough';
+export const humanBreakthroughDefinition = 'A result by human authors that broke the classic bound before any AI agents did. For now, only the metric TSP race has this label, and it takes the place of the agent label there.';
+export const breakthroughLabelOf = (assisted?: boolean, human?: boolean) => human ? humanBreakthroughLabel : assisted ? assistedBreakthroughLabel : breakthroughLabel;
 // A race with no baseline (Z in Q, Busy Beaver ZFC) has no classic bound to break, and its first rows can be older than the first
 // result by agents, so its label says only what is true there.
-export const breakthroughDefinitionOf = (assisted?: boolean, baseline = true) => !baseline
+export const breakthroughDefinitionOf = (assisted?: boolean, baseline = true, human = false) => human ? humanBreakthroughDefinition : !baseline
   ? `The first result in this race by AI agents${assisted ? ' working with named human authors' : ''}.`
   : assisted ? assistedBreakthroughDefinition : breakthroughDefinition;
 const assistedBoardBreakthroughs = new Set(['integer-factoring/rudich-rousseau-2026']);

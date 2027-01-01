@@ -382,7 +382,7 @@ class ProgressChart extends HTMLElement {
   }
   point.append(svg('circle',{r:r+RING/2,class:`avatar-outline ${entry.level}`}));
  }
- private entryLevel(entry:ChartEntry){return entry.isBreakthrough?breakthroughLabelOf(entry.assisted)+(entry.level==='lean-verified'?' · Lean Verified':''):this.data.levels[entry.level]}
+ private entryLevel(entry:ChartEntry){return entry.isBreakthrough||entry.human?breakthroughLabelOf(entry.assisted,entry.human)+(entry.level==='lean-verified'?' · Lean Verified':''):this.data.levels[entry.level]}
  private showEntry(entry:ChartEntry,x:number,y:number,width:number,height:number){
   const tooltip=this.querySelector<HTMLElement>('.plot-tooltip')!;
   tooltip.replaceChildren();tooltip.hidden=false;

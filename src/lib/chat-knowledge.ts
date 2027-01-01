@@ -4,7 +4,7 @@ import {rowsWithoutPlace} from './bound-classes.ts';
 import {shownOwnBound} from './own-bounds.ts';
 import {chartDate} from './chart.ts';
 import {boardLeaders} from './sssp-board.ts';
-import {evidenceLevels, evidenceName, isBoardEntry, breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, creditLines, otherReviewPrUrl, reviewerName, type EvidenceLevel, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
+import {evidenceLevels, evidenceName, isBoardEntry, breakthroughLabel, breakthroughDefinition, assistedBreakthroughLabel, assistedBreakthroughDefinition, humanBreakthroughLabel, humanBreakthroughDefinition, creditLines, otherReviewPrUrl, reviewerName, type EvidenceLevel, type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
 import {verifierUrl, verifierProblems, pullRequestProblems, verifierIssueUrl, verifierOtherRows, discordUrl, submitChannel, prove2meCampaigns, prove2meCampaignForOther} from './submission.ts';
 import {otherBoundLeader} from './other-leader.ts';
 import {problemLinks, modelPath, modelDisplayName, isPrimaryModel} from './navigation.ts';
@@ -39,6 +39,7 @@ export interface ChatKnowledge {
   evidence: typeof evidenceLevels;
   breakthrough: {name:string; definition:string};
   assistedBreakthrough: {name:string; definition:string};
+  humanBreakthrough: {name:string; definition:string};
   creditLines: typeof creditLines;
 }
 
@@ -138,6 +139,7 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
     contribute: contributeRoutes(boards.filter(isPrimaryModel)),
     breakthrough: {name:breakthroughLabel, definition:breakthroughDefinition},
     assistedBreakthrough: {name:assistedBreakthroughLabel, definition:assistedBreakthroughDefinition},
+    humanBreakthrough: {name:humanBreakthroughLabel, definition:humanBreakthroughDefinition},
     creditLines,
     problems: boards.map(p => {
       const records = boardRecords(p);

@@ -154,6 +154,16 @@ const squares:BoundList={
   {id:'exponential',symbol:'\\alpha',named:true,tex:alpha=>`\\exp(O((\\log n)^{${alpha}}))`,read:row=>less(row.score,'1')&&!less(row.score,'0')?{value:row.score,open:false}:undefined},
  ],
 };
+// Metric TSP (an Other bounds race). The value is the saving e in the ratio 3/2 - e. The savings go from 10^-36 to 10^-4, so the
+// band of the ratio has a log scale of e. The classic ratio has no saving and its own band. The log band
+// ends at the latest at the ratio 111/110, the saving 27/55: below it the problem is NP-hard (arXiv 2509.18057).
+const tsp:BoundList={
+ words:{measure:'Approximation ratio',axis:'Ratio',worse:'larger',better:'smaller'},
+ classic:{score:'0',form:'classic'},
+ before:[{id:'classic',tex:()=>'3/2',read:()=>undefined}],
+ main:{id:'saving',symbol:'\\varepsilon',tex:e=>`3/2-${e}`,higher:true,stuck:'27/55'},
+ classes:[],
+};
 // Integer factoring, deterministic. Its score has one range for each class (data/integer-factoring.json): -c, 0, alpha, 101 - theta.
 // Two rows with one theta tie, also when one states a smaller factor: they count time on different machines.
 const factoring:BoundList={
@@ -219,7 +229,7 @@ const powerRaces:Readonly<Record<string,PowerRace>>={
 };
 // The boards have their slug as the key, and so have the Other bounds races.
 export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices,
- 'binary-polynomial-multiplication':binary,'sparse-squares':squares,'integer-factoring':factoring,'integer-factoring-randomized':randomized};
+ 'binary-polynomial-multiplication':binary,'sparse-squares':squares,'metric-tsp':tsp,'integer-factoring':factoring,'integer-factoring-randomized':randomized};
 // The list for the plot of a board with these dated rows. Bands need rows of two classes (Lead, 2027-01-01). The main number and the
 // epsilon class count as one: both are a power alone. So the matrix multiplication plot has one plain axis for the
 // exponent until the first row with a factor behind n^{9/4} comes, and then it changes to bands by itself.
