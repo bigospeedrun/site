@@ -25,32 +25,7 @@ export interface ChartEntry {
  tableRank?: number;
 }
 
-// The chart's y value of a score. Most boards plot the score itself. 'bands' is the integer factoring scale (Lead and
-// Nil, 2026-11-26), whose scores lie in three bands that a linear axis would squash: N^{c+o(1)} (s = -c <= 0) plots at
-// s; alpha (0 < s <= 100) at alpha/(1+alpha), in (0, 1); theta (100 < s <= 101, s = 101 - theta) at 2 - theta, in
-// (1, 2]. The map keeps the order, so the record line stays right; the ticks name the band values, not y.
-export type ChartAxis = 'bands';
-export const bandY = (s: number): number => s <= 0 ? s : s <= 100 ? s/(1+s) : s-99;
-export const scoreValue = (score: string, axis?: ChartAxis): number => axis==='bands' ? bandY(scoreNumber(score)) : scoreNumber(score);
-// A band value as a short label: a fraction with a denominator up to 12, otherwise 3 significant digits.
-function bandNumber(x: number): string {
- for(let d=1;d<=12;d++){const n=Math.round(x*d);if(Math.abs(x*d-n)<1e-9)return d===1?String(n):`${n}/${d}`;}
- return String(Number(x.toPrecision(3)));
-}
-export function bandLabel(y: number): string {
- if(y<0)return `N^{${bandNumber(-y)}}`;
- if(y===0)return 'N^{o(1)}';
- if(y<1)return `\\alpha=${bandNumber(y/(1-y))}`;
- return `\\theta=${bandNumber(2-y)}`;
-}
-// Ticks at the plotted values themselves (and at N^{o(1)} when the range crosses it), each named by its band value.
-export function bandScale(values: number[]) {
- const all=[...new Set(values.length?values:[0])].sort((a,b)=>a-b);
- const min=all[0],max=all[all.length-1];
- if(min<0&&max>0&&!all.includes(0))all.push(0);
- const span=max-min||1;
- return {log:false,lo:min-span*.06,hi:max+span*.1,ticks:all.sort((a,b)=>a-b).map(value=>({value,tex:bandLabel(value)}))};
-}
+export const scoreValue = (score: string): number => scoreNumber(score);
 
 // A source or commit date is usable even when scientific priority is unknown.
 // Observation timestamps and publication years do not establish a dated result.
@@ -121,9 +96,9 @@ export function chartTimeTicks(start:number,end:number,maxTicks:number) {
 }
 
 // A zoomed view fits its own records and the record in force at its left edge, so a late small improvement is visible.
-export function chartZoomScale(view: Pick<ReturnType<typeof chartWindow>,'carry'|'records'>, integer = false, axis?: ChartAxis) {
- const values=[...(view.carry?[view.carry]:[]),...view.records].map(r=>scoreValue(r.score,axis));
- return axis==='bands'?bandScale(values):chartScale(values,undefined,integer);
+export function chartZoomScale(view: Pick<ReturnType<typeof chartWindow>,'carry'|'records'>, integer = false) {
+ const values=[...(view.carry?[view.carry]:[]),...view.records].map(r=>scoreValue(r.score));
+ return chartScale(values,undefined,integer);
 }
 
 // What the line "Best bound" must name for a period that ends at `end`: nothing when its best result is the best of the whole
@@ -135,8 +110,7 @@ export function bestUntil(best: ChartEntry|undefined, line: ChartEntry[], end: n
 
 // The TeX whose KaTeX the build makes for the tick labels of every possible period. A number has one template for each form
 // (plain, negative, and one for each power of ten), with 88888 in the place of its digits.
-export function chartTickTemplates(values: number[], axis?: ChartAxis): string[] {
- if(axis==='bands')return [...new Set([0,...values].map(bandLabel))];
+export function chartTickTemplates(values: number[]): string[] {
  const sizes=values.filter(v=>v!==0).map(v=>Math.floor(Math.log10(Math.abs(v))));
  const result=['88888','-88888'];
  if(!sizes.length)return result;
@@ -166,12 +140,8 @@ export function shortBound(tex: string): [string,string]|undefined {
 }
 
 // `integer`: every value is a whole number (a count, such as Snaky's moves), so the linear ticks are whole numbers too.
-export function chartWindowScale(view: ReturnType<typeof chartWindow>, limit: number | undefined, zoomed: boolean, classic?: number, integer = false, axis?: ChartAxis) {
- if(axis==='bands'){
-  const records=[...(view.carry?[view.carry]:[]),...view.records];
-  // As below: with a classic bound, the distant trivial limit (trial division) stays outside the axis.
-  return bandScale([...records.map(r=>scoreValue(r.score,axis)),...(classic!==undefined?[classic]:!zoomed&&limit!==undefined?[limit]:[])]);
- }
+export function chartWindowScale(view: ReturnType<typeof chartWindow>, limit: number | undefined, zoomed: boolean, classic?: number, integer = false) {
+
  // Polynomial races have tiny improvements near the classic exponent. Keep
  // their distant trivial limit outside the axis, and retain the entering record
  // so zoom never clips the horizontal line or hides its next improvement.

@@ -173,8 +173,16 @@ test('the plot place of an own bound keeps the order of the ranking',()=>{
  assert.deepEqual(regions,['power','logstar','root']);
  assert.equal(place(list,made('1/2',{rateConstant:'1/10000',plotAs:{kExponent:'5/2',kRelation:'endpoint'}})).index,list.classes.findIndex(c=>c.id==='loglog')+1);
 });
+// The lists state these two classic bounds by hand, next to the baseline that the page shows.
+test('the classic bound of a list is the baseline of its race',()=>{
+ const {families}=JSON.parse(readFileSync(new URL('./other-bounds.json',import.meta.url),'utf8')) as {families:{slug:string;baseline:{value:string}}[]};
+ const baseline=(slug:string)=>families.find(f=>f.slug===slug)!.baseline.value;
+ assert.equal(`O(${boundLists['binary-polynomial-multiplication'].before![0].tex('',false)})`.replace('^{*}','^*'),baseline('binary-polynomial-multiplication'));
+ const [,a,b]=/^O\(n\^\{\\log (\d+)\/\\log (\d+)\}\)$/.exec(baseline('sparse-squares'))!;
+ assert.equal(boundLists['sparse-squares'].classic!.score,`${Math.ceil(1e10*(1+Math.log(+a)/Math.log(+b)))}/10000000000`);
+});
 test('a class with named values is one line for one value, and every part of the rows has its KaTeX',()=>{
- for(const [slug,scores] of [['sparse-squares',['3/2','5/4','123456789/100000000','3/4','2/3','271828/1000000','1/7']]] as const){
+ for(const [slug,scores] of [['sparse-squares',['3/2','5/4','123456789/100000000','3/4','2/3','271828/1000000','1/7']],['integer-factoring',['-1/5','-1/7','0','1/2','2/3','401/4','301/3']]] as const){
   const rows=scores.map(score=>made(score,{scoreRelation:undefined})),list=plotList(slug,rows)!,templates=new Set(classTemplates(list,rows));
   for(let i=0;i<rows.length;i++)for(let j=i+1;j<=rows.length;j++)for(const mobile of [false,true]){
    const part=rows.slice(i,j),sizes=classSizes(mobile,classHeight(list,part,mobile)),{regions,y}=classAxis(list,part,sizes);

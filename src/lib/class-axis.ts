@@ -47,7 +47,7 @@ const short=(value:number)=>Math.abs(Number(value.toFixed(4))-value)<1e-12;
 const lineValue=(item:BoundClass|undefined,mine:readonly Place[]):string|undefined=>{
  if(!item?.symbol)return item&&'';
  const [value,...more]=new Set(mine.map(p=>scoreNumber(p.value)));if(more.length)return;
- if(item.named)return fraction(value)??String(Math.ceil(value*1e4-1e-6)/1e4);
+ if(item.named)return fraction(value)??String((item.higher?Math.floor(value*1e4+1e-6):Math.ceil(value*1e4-1e-6))/1e4);
  return short(value)?String(value):undefined;
 };
 // Each band of a class has its own height, and the band of the main number has 8 px for each power of ten in its range, at least 300.
@@ -94,8 +94,8 @@ export function classAxis(list:BoundList,rows:BoundRow[],sizes:ClassSizes):Class
    // The ends of the band are the best and the worst value of its rows. The best one gets its label first.
    const lo=Math.min(...values),hi=Math.max(...values),named=(v:number)=>({y:y(v),value:v,template:valueTex(item.symbol!,DIGITS,letters),digits:own.every(short)?String(v):fraction(v)??String(v)});
    const own=[...new Set(values)].filter(v=>short(v)||fraction(v)!==undefined),unit=10**Math.floor(Math.log10(hi));
-   y=v=>{const f=(hi-v)/(hi-lo);return a+f*(b-a)};
-   own.sort((v,u)=>v-u);ticks=own.map(named);
+   y=v=>{const f=(hi-v)/(hi-lo);return a+(item.higher?1-f:f)*(b-a)};
+   own.sort((v,u)=>item.higher?u-v:v-u);ticks=own.map(named);
    // Round values for a band that has less than two labels.
    if(new Set(own).size<2)more=[1,2,3,4,5,6,7,8,9].map(n=>Number((n*unit).toPrecision(1))).filter(v=>v>=lo&&v<=hi).map(named);
   }else{

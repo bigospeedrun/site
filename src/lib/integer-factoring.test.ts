@@ -2,7 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {factoringBound,factoringPlainBound,factoringTheta,factoringBand,tableBound,ranked,progression} from './ranking.ts';
-import {chartWindowScale,chartWindow,chartRecords,scoreValue,bandLabel,type ChartEntry} from './chart.ts';
+import {chartWindowScale,chartWindow,chartRecords,type ChartEntry} from './chart.ts';
+import {boundLists,boundOrder,place} from './bound-classes.ts';
+import {classAxis,classSizes} from './class-axis.ts';
 import {plainBound,postBound,feedBoard,message,xMessage,plan,baseline} from './records-feed.ts';
 import {landingRecords} from './landing-records.ts';
 import type {RecordEntry} from './types.ts';
@@ -125,21 +127,13 @@ test('every theta row ranks above every alpha row; a lower theta ranks higher; t
  assert.deepEqual(progression(rows,'higher-is-better').map(r=>r.id),['classic','zero','alpha','alpha-max','theta34','theta23']);
 });
 
-test('the chart puts the three bands on one ordered axis, with ticks named by band values',()=>{
- assert.deepEqual(['-1/2','-1/5','0','1/2','1','401/4','301/3','101'].map(s=>Number(scoreValue(s,'bands').toFixed(6))),[-0.5,-0.2,0,0.333333,0.5,1.25,1.333333,2]);
- // Without the axis, every other board keeps the plain score.
- assert.equal(scoreValue('401/4'),100.25);
- assert.deepEqual([-0.5,0,1/3,1.25,2].map(bandLabel),['N^{1/2}','N^{o(1)}','\\alpha=1/2','\\theta=3/4','\\theta=0']);
- const entry=(id:string,score:string,time:number):ChartEntry=>({id,score,repoId:0,level:'claimed',time,date:new Date(time).toISOString(),author:'A',boundHtml:'',url:'#'});
- const entries=[entry('alpha','1/2',Date.parse('2026-11-01T00:00:00Z')),entry('theta','401/4',Date.parse('2026-11-20T00:00:00Z')),entry('theta2','301/3',Date.parse('2026-11-25T00:00:00Z'))];
- const levels=new Set(['claimed','lean-verified']);
- const scale=chartWindowScale(chartWindow(entries,levels,true),-1/2,false,-1/5,false,'bands');
- assert.equal(scale.log,false);
- // The classic bound is on the board, so the trial-division limit N^{1/2} stays outside the axis (as on the other boards).
- assert.deepEqual(scale.ticks.map(t=>t.tex),['N^{1/5}','N^{o(1)}','\\alpha=1/2','\\theta=3/4','\\theta=2/3']);
- assert.ok(scale.lo<-0.2&&scale.lo>-0.5&&scale.hi>4/3);
- // Without a classic bound, the limit is on the axis.
- assert.ok(chartWindowScale(chartWindow(entries,levels,true),-1/2,false,undefined,false,'bands').ticks.some(t=>t.tex==='N^{1/2}'));
+test('the plot has one band for each range of the score, and equal theta stays a tie',()=>{
+ const list=boundLists['integer-factoring'],row=(score:string)=>({score}),scores=['-1/2','-1/5','0','1/2','1','401/4','301/3','101'];
+ assert.deepEqual(scores.map(score=>{const p=place(list,row(score));return [p.index,p.value]}),[[1,'1/2'],[1,'1/5'],[2,'0'],[3,'1/2'],[3,'1'],[4,'3/4'],[4,'2/3'],[4,'0/1']]);
+ for(const [i,a] of scores.entries())for(const [j,b] of scores.entries())assert.equal(Math.sign(boundOrder(list,row(a),row(b))),Math.sign(i-j),a+' '+b);
+ const {regions}=classAxis(list,['-1/5','0','1/2','401/4','301/3','301/3'].map(row),classSizes(false,500));
+ assert.deepEqual(regions.map(r=>r.formula.replace(/\\textcolor\{#\w+\}/,'')),['N^{1/5+o(1)}','N^{o(1)}','N^{1/(\\log\\log N)^{1/2-o(1)}}','2^{(\\log N)^{{\\theta}+o(1)}}']);
+ assert.deepEqual(regions.map(r=>r.ticks.map(t=>t.digits)),[[],[],[],['3/4','2/3']]);
 });
 
 test('a first theta row posts as a record over alpha 1/2, with its bound in N',()=>{

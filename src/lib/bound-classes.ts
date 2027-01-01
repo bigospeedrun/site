@@ -22,8 +22,10 @@ const view=(row:BoundRow):View=>!row.plotAs?row:'logStar' in row.plotAs?{...row,
 export interface Parameter {value:string; open:boolean}
 export interface BoundClass {
  id:string;
- // The letter of the parameter. A smaller parameter is a better bound. Without one, the class is one bound.
+ // The letter of the parameter. A smaller parameter is a better bound, but with `higher` a larger one is. Without a letter, the
+ // class is one bound.
  symbol?:string;
+ higher?:true;
  // While all rows of the class have one value, the band is one line, and its formula has the value in the place of the letter.
  named?:true;
  // The bound with the parameter as `letter`. open: the bound holds for every larger value, so its text has an epsilon.
@@ -80,9 +82,9 @@ export const hasPlace=(list:BoundList,shown:BoundRow):boolean=>{const row=view(s
 // Positive when a is the better bound, 0 when they are equal: the main number, then the class, then the parameter, and at an equal
 // parameter the bound that holds at the value itself.
 export function boundOrder(list:BoundList,a:BoundRow,b:BoundRow):number {
- const x=place(list,a),y=place(list,b),{main}=list;
+ const x=place(list,a),y=place(list,b),{main}=list,item=classAt(list,x.index);
  if(main&&x.index>=0&&y.index>=0){const sign=(main.higher?1:-1)*compare(x.score,y.score);if(sign)return sign}
- return x.index-y.index||(x.index?compare(y.value,x.value):0)||Number(y.open)-Number(x.open);
+ return x.index-y.index||(item?(item.higher?-1:1)*compare(y.value,x.value):0)||Number(y.open)-Number(x.open);
 }
 
 // The exact DFT board. Its score is the saving kappa = 1 - p, and no linear algorithm gets below n sqrt(log n).
@@ -148,9 +150,20 @@ const squares:BoundList={
   {id:'exponential',symbol:'\\alpha',named:true,tex:alpha=>`\\exp(O((\\log n)^{${alpha}}))`,read:row=>less(row.score,'1')&&!less(row.score,'0')?{value:row.score,open:false}:undefined},
  ],
 };
+// Integer factoring, deterministic. Its score has one range for each class (data/integer-factoring.json): -c, 0, alpha, 101 - theta.
+// Two rows with one theta tie, also when one states a smaller factor: they count time on different machines.
+const factoring:BoundList={
+ classes:[
+  {id:'power',symbol:'c',named:true,tex:c=>`N^{${c}+o(1)}`,read:row=>less(row.score,'0')?{value:row.score.slice(1),open:false}:undefined},
+  {id:'subpower',tex:()=>'N^{o(1)}',read:single(row=>compare(row.score,'0')===0)},
+  {id:'rate',symbol:'\\alpha',named:true,higher:true,tex:alpha=>`N^{1/(\\log\\log N)^{${alpha}-o(1)}}`,read:row=>less('0',row.score)&&!less('100',row.score)?{value:row.score,open:false}:undefined},
+  {id:'theta',symbol:'\\theta',named:true,tex:theta=>`2^{(\\log N)^{${theta}+o(1)}}`,
+   read:row=>{const [n,d='1']=row.score.split('/');return less('100',row.score)?{value:`${101n*BigInt(d)-BigInt(n)}/${d}`,open:false}:undefined}},
+ ],
+};
 // The boards have their slug as the key, and so have the Other bounds races.
 export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices,
- 'binary-polynomial-multiplication':binary,'sparse-squares':squares};
+ 'binary-polynomial-multiplication':binary,'sparse-squares':squares,'integer-factoring':factoring};
 // The list for the plot of a board with these dated rows. Bands need rows of two classes (Lead, 2027-01-01). The main number and the
 // epsilon class count as one: both are a power alone. So the matrix multiplication plot has one plain axis for the
 // exponent until the first row with a factor behind n^{9/4} comes, and then it changes to bands by itself.

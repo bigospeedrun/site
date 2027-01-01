@@ -1,15 +1,13 @@
 import {getEvidenceLevels,levelsToShow} from '../../lib/evidence-filters';
 import { breakthroughLabelOf } from '../../lib/evidence';
 import { opensEndpoint } from '../../lib/ranking';
-import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
+import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry } from '../../lib/chart';
 import {boundLists,RUNNING_TIME,type AxisWords,type BoundRow} from '../../lib/bound-classes';
 import {ACCENT,classAxis,classSizes,tickText,type ClassAxis,type ClassTick} from '../../lib/class-axis';
 import {Overview,type Range} from './overview';
 import {blockPng,saveFile} from './export';
 interface Payload {
  entries: ChartEntry[]; higher: boolean; limit?: number; classic?: number; integer?: boolean;
- // 'bands': integer factoring's three score bands (chart.ts bandY); limit and classic are already band y values.
- axis?: ChartAxis;
  // The list of running time classes (bound-classes.ts): the vertical axis has one band for each class.
  classes?: string;
  // With classes: the row of the classic bound, for its dashed line.
@@ -174,7 +172,7 @@ class ProgressChart extends HTMLElement {
   this.showEntry(mark.entry,mark.x,mark.y,plot.clientWidth||plot.getBoundingClientRect().width,plot.getBoundingClientRect().height);
  }
  private draw(){
-  const {entries,higher,limit,classic,integer,axis,classicRow}=this.data,list=this.data.classes===undefined?undefined:boundLists[this.data.classes];
+  const {entries,higher,limit,classic,integer,classicRow}=this.data,list=this.data.classes===undefined?undefined:boundLists[this.data.classes];
   const levels=new Set(this.levels);
   const key=this.levels.join();
   if(this.line.levels!==key){
@@ -183,8 +181,8 @@ class ProgressChart extends HTMLElement {
   }
   const whole=chartWindow(entries,levels,higher,0,this.line.records),view=this.range?chartWindow(entries,levels,higher,this.range,this.line.records):whole;
   const {start,end,carry,records}=view;
-  const wholeScale=chartWindowScale(whole,limit,false,classic,integer,axis);
-  const scale=this.range?chartZoomScale(view,integer,axis):wholeScale;
+  const wholeScale=chartWindowScale(whole,limit,false,classic,integer);
+  const scale=this.range?chartZoomScale(view,integer):wholeScale;
   this.querySelectorAll('[data-scale-name]').forEach(label=>label.textContent=scale.log?'log':'linear');
   const plot=this.querySelector<SVGSVGElement>('svg.progress-svg')!;
   const labels=this.querySelector<HTMLElement>('.plot-labels')!;
@@ -250,7 +248,7 @@ class ProgressChart extends HTMLElement {
   // their labels, or the top of the plot.
   const y=(v:number)=>bottom-inset-(transform(v)-scale.lo)/(scale.hi-scale.lo)*(bottom-top-2*inset);
   const x=(time:number)=>start===end?(left+right)/2:left+inset+(time-start)/(end-start)*(right-left-2*inset);
-  const place=(e:ChartEntry)=>regions?regions.y(e):y(scoreValue(e.score,axis));
+  const place=(e:ChartEntry)=>regions?regions.y(e):y(scoreValue(e.score));
   if(regions){
    for(const label of tickLabels)label.style.left=`${left-space}px`;
    for(const label of formulas)label.style.left=`${side+space}px`;
@@ -318,7 +316,7 @@ class ProgressChart extends HTMLElement {
   this.querySelectorAll<HTMLElement>('.plot-levels [data-level]').forEach(mark=>mark.hidden=!shown.has(mark.dataset.level!));
   this.querySelector<HTMLElement>('[data-range-text]')!.textContent=day(start)===day(end)?day(start):`${day(start)} to ${day(end)}`;
   const wholeRegions=list&&whole.records.length?classAxis(list,whole.records,sizes):undefined;
-  const height01=(e:ChartEntry)=>wholeRegions?1-(wholeRegions.y(e)-top)/(bottom-top):(transformWhole(scoreValue(e.score,axis))-wholeScale.lo)/(wholeScale.hi-wholeScale.lo);
+  const height01=(e:ChartEntry)=>wholeRegions?1-(wholeRegions.y(e)-top)/(bottom-top):(transformWhole(scoreValue(e.score))-wholeScale.lo)/(wholeScale.hi-wholeScale.lo);
   const transformWhole=(v:number)=>wholeScale.log?Math.log10(v):v;
   this.overview!.draw(left+inset,right-inset,whole.start,whole.end,whole.records.map(e=>({time:e.time,y:height01(e)})));
   // Every record is an avatar at its true position, drawn in date order: newer on top.
