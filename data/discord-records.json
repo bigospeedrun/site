@@ -7,7 +7,7 @@
         "slug": "integer-multiplication",
         "name": "Integer Multiplication",
         "url": "https://bigospeedrun.com/integer-multiplication",
-        "leader": "openai-multitape-nov24-2026",
+        "leader": "mvp593-sharp-multitape-224c1fe8",
         "direction": "higher",
         "records": [
           {
@@ -39,6 +39,17 @@
               "Max Petersen"
             ],
             "bound": "O(n log^(1/2 + epsilon) n), for every fixed epsilon > 0"
+          },
+          {
+            "id": "mvp593-sharp-multitape-224c1fe8",
+            "score": "1/2",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "Max Petersen"
+            ],
+            "bound": "n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3)))",
+            "overhead": "n log^1/2 2^(C loglog^5/6 logloglog^1/3)"
           },
           {
             "id": "crocswap-frozen-154",
@@ -13013,6 +13024,14 @@
       "slug": "3sum",
       "authors": [
         "luce442"
+      ],
+      "hold": true
+    },
+    {
+      "key": "[\"integer-multiplication\",\"mvp593-sharp-multitape-224c1fe8\",\"1/2\",\"attained\",\"n log^1/2 2^(C loglog^5/6 logloglog^1/3)\"]:record",
+      "slug": "integer-multiplication",
+      "authors": [
+        "Max Petersen"
       ],
       "hold": true
     }
