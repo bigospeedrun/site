@@ -57,7 +57,8 @@ export function chartDate(record: {date:string;dateLabel:string;publicationYear?
 export function chartRecords(entries: ChartEntry[], levels: Set<string>, higher: boolean): ChartEntry[] {
  const ordered = entries.filter(e => e.isBreakthrough || levels.has(e.level)).sort((a,b) => a.time-b.time);
  const result: ChartEntry[] = [];
- const seen:ChartEntry[]=[];
+ // Only the entries that can still be first: the rest lost to one of them, so they cannot win against a later entry.
+ let seen:ChartEntry[]=[];
  for (let i=0;i<ordered.length;i++) {
   seen.push(ordered[i]);
   if(ordered[i+1]?.time===ordered[i].time)continue;
@@ -65,7 +66,7 @@ export function chartRecords(entries: ChartEntry[], levels: Set<string>, higher:
   // On a board ranked by measures the plotted number is the first measure only, so entries the generic ranking cannot
   // separate (an equal score at one evidence level) must follow the table, which reads the later measures. Without
   // this the line would end at the earlier of two equal scores and name the wrong leader (Lead, 2026-12-18, Z in Q).
-  const tied=order.filter(e=>e.rank===order[0].rank).map(e=>e.record);
+  const tied=seen=order.filter(e=>e.rank===order[0].rank).map(e=>e.record);
   const best=tied.reduce((a,b)=>b.tableRank!==undefined&&a.tableRank!==undefined&&b.tableRank<a.tableRank?b:a,order[0].record);
   if(best.id!==result.at(-1)?.id)result.push(best);
  }

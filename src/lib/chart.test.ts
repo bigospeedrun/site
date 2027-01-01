@@ -238,3 +238,11 @@ test('the chart shows the year only when the plotted range is not all in the cur
   assert.equal(chartShowsYear(Date.parse('2025-12-31T00:00:00Z'), now, now), true);
   assert.equal(chartShowsYear(Date.parse('2026-02-01T00:00:00Z'), Date.parse('2027-01-02T00:00:00Z'), now), true);
 });
+test('an entry that lost to a later one never comes back, and equal scores follow the table', () => {
+ const row=(id:string,day:number,score:string,level='claimed',tableRank?:number)=>({...e(id,score,day*86400000,level),...(tableRank===undefined?{}:{tableRank})});
+ const all=new Set(['claimed','lean-verified']);
+ // c ties b at a higher level, d is worse, f ties c later at the same level, g wins.
+ const entries=[row('a',1,'2'),row('b',2,'3/2'),row('c',3,'3/2','lean-verified'),row('d',4,'7/4','lean-verified'),row('f',5,'3/2','lean-verified'),row('g',6,'5/4')];
+ assert.deepEqual(chartRecords(entries,all,false).map(r=>r.id),['a','b','c','g']);
+ assert.deepEqual(chartRecords([row('a',1,'2','claimed',3),row('b',2,'2','claimed',1),row('c',3,'2','claimed',2)],all,false).map(r=>r.id),['a','b']);
+});
