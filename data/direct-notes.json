@@ -1552,7 +1552,7 @@
       "text": "Halit Ziya KARTAL's v11, which the author calls a corrected version of v10 (PR 398). The table shows the author's form. In the table, \\(\\log^{\\circ m}n\\) is the logarithm with base 2, taken \\(m\\) times, and the sum runs while these logarithms are positive. Our verifier has not run this version, because its race bound ties with PR 398, which is Lean Verified."
     },
     "direct-pr-450": {
-      "text": "Halit Ziya KARTAL states that this result uses ideas of Joseph Bebel and Max Petersen to a degree, and thanks both for their ideas and for their coordination. In the table, \\(\\lceil\\log_2\\rceil^{\\circ m}n\\) applies \\(\\lceil\\log_2\\rceil\\) to \\(n\\) \\(m\\) times, the product runs while this value is above 1, and \\(\\log^{*}n\\) is the number of these steps. Our own check of this bound passed."
+      "text": "Halit Ziya KARTAL states that this result uses ideas of Joseph Bebel and Max Petersen to a degree, and thanks both for their ideas and for their coordination. In the table, \\(\\log^{\\circ m}n\\) is the logarithm with base 2, taken \\(m\\) times, the product runs while these logarithms are at least 1, and \\(\\log^{*}n\\) is the number of its factors. Our own check passed for the form with \\(\\lceil\\log_2\\rceil^{\\circ m}n-1\\) as factors, which is the same up to a constant factor."
     },
     "direct-pr-454": {
       "text": "The PR names as source credits Josh Alman, OpenAI's RAM model and Halit Ziya KARTAL's Logception3 (PR 450). It says that the formalization was prepared with OpenAI Codex.",
