@@ -8,11 +8,14 @@ test('live race expires at 24 hours and excludes unknown or future times',()=>{
  for(const value of ['2026-10-08T12:00:00Z','2026-10-09T12:00:01Z','invalid',undefined])assert(!isLiveRace(value,now));
 });
 test('freshness uses a minute-resolution PT fallback and preserves date-only precision',()=>{
- assert.equal(localTimeFallback('2026-10-09'),'Oct 9');
- assert.equal(localTimeFallback('2026-10-09T12:30:45+02:00'),'Oct 9, 3:30 AM PT');
+ // A fixed clock: with the real one, this test failed from 2027-01-01 00:00 UTC and would have stopped the hourly refresh.
+ const now=new Date('2026-12-31T12:00:00Z');
+ assert.equal(localTimeFallback('2026-10-09',now),'Oct 9');
+ assert.equal(localTimeFallback('2026-10-09T12:30:45+02:00',now),'Oct 9, 3:30 AM PT');
  // A date from another year shows its year.
- assert.equal(localTimeFallback('2015-10-17T19:13:00+03:00'),'Oct 17, 2015, 9:13 AM PT');
- assert.equal(localTimeFallback('2016-05-15'),'May 15, 2016');
+ assert.equal(localTimeFallback('2026-10-09',new Date('2027-01-01T00:00:00Z')),'Oct 9, 2026');
+ assert.equal(localTimeFallback('2015-10-17T19:13:00+03:00',now),'Oct 17, 2015, 9:13 AM PT');
+ assert.equal(localTimeFallback('2016-05-15',now),'May 15, 2016');
 });
 
 test('selected main-branch checkpoints can rank without a merged PR',()=>{
