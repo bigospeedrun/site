@@ -973,7 +973,7 @@
       "kind": "improvement",
       "score": "9999999999999999999999999999999868709765/3504826380749659791760460201648457484821",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2026-12-28T02:27:13Z",
       "spec_version": "1",
       "title": "josephbebel direct apsp submission",
@@ -1001,7 +1001,12 @@
       "site_observed_at": "2026-12-28T03:21:53Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/bigospeedrun/verifier/tree/39b3e04ab534491b3eee0b3f69ad699f553306d1/submissions/apsp/josephbebel-apsp-shared-rows"
+        "url": "https://github.com/bigospeedrun/verifier/blob/39b3e04ab534491b3eee0b3f69ad699f553306d1/submissions/apsp/josephbebel-apsp-shared-rows/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2027-01-01T15:35:56.966333Z",
+        "receipt_path": "sources/direct-issue-470-53068807625-1.json"
       }
     },
     {
@@ -1495,13 +1500,13 @@
     },
     "direct-pr-444": {
       "checked_at": "2027-01-01",
-      "source_url": "https://github.com/bigospeedrun/verifier/tree/39b3e04ab534491b3eee0b3f69ad699f553306d1/submissions/apsp/josephbebel-apsp-shared-rows",
+      "source_url": "https://github.com/bigospeedrun/verifier/blob/39b3e04ab534491b3eee0b3f69ad699f553306d1/submissions/apsp/josephbebel-apsp-shared-rows/Submission.lean",
       "repo": "bigospeedrun/verifier",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "apsp/word-ram/v1",
       "publication_date": "2026-12-28T02:27:13Z",
       "publication_date_precision": "date-time",
@@ -1510,7 +1515,8 @@
       "direct_submission": true,
       "route": "pull_request",
       "credit_note": "Joseph Bebel's Lean proof of APSP with exponent about \\(2.85320838\\), below Yilin Liu's claimed \\(2.8543\\). The PR says that it extends Liu's sparse modular listing with shared rows, with product prices from Zhou's asymptotic spectral geometry. Its Lean files credit Anthropic (after Josh Alman and Virginia Vassilevska Williams), ldct, Joshua Wharton, fringewidth, usbTypeF, emre9690, Jeroen Zuiddam, OpenAI's SpectralBooks and harfe. Claude and GPT assisted.",
-      "verification": "held"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53068807625",
+      "verification": "passed"
     },
     "direct-pr-6": {
       "checked_at": "2027-01-01",
@@ -1533,5 +1539,5 @@
       "verification": "passed"
     }
   },
-  "updated_at": "2027-01-01T12:22:23Z"
+  "updated_at": "2027-01-01T16:21:37Z"
 }
