@@ -10,6 +10,8 @@ export interface ChartEntry {
  kExponent?: string; kRelation?: 'attained' | 'endpoint';
  // The bound text of a full running time on the matrix or integer multiplication board (ranking.ts thirdKey). It plots at 9/4 or 1/2.
  overhead?: string;
+ // The long decimal of the bound and its short form for the line above the plot (shortBound), when it has more than 6 decimals.
+ short?: [string,string];
  date: string; author: string; boundHtml: string; url: string; isBreakthrough?: boolean; assisted?: boolean;
  // The first author's avatar path, or initials when the author has no personal GitHub avatar.
  avatar?: string; initials?: string;
@@ -83,13 +85,15 @@ export function chartMaxDays(entries: {time:number}[]): number {
 
 // Zoom preserves the record that was in force at the left edge, without moving
 // its mark to a made-up date. Ranges end at the latest known result, not today.
-export function chartWindow(entries: ChartEntry[], levels: Set<string>, higher: boolean, hours=0, progression=chartRecords(entries,levels,higher)) {
+// A range with a start and an end of its own can also end earlier (the overview strip).
+export function chartWindow(entries: ChartEntry[], levels: Set<string>, higher: boolean, hours: number|{start:number;end:number}=0, progression=chartRecords(entries,levels,higher)) {
  const times=entries.map(e=>e.time);
- const end=times.length?Math.max(...times):0;
+ const last=times.length?Math.max(...times):0;
  const first=times.length?Math.min(...times):0;
- const start=hours?Math.max(first,end-hours*3600000):first;
+ const end=typeof hours==='object'?hours.end:last;
+ const start=typeof hours==='object'?hours.start:hours?Math.max(first,end-hours*3600000):first;
  const carry=progression.filter(e=>e.time<start).at(-1);
- const records=progression.filter(e=>e.time>=start);
+ const records=progression.filter(e=>e.time>=start&&e.time<=end);
  return {start,end,carry,records};
 }
 
@@ -112,6 +116,51 @@ export function chartTimeTicks(start:number,end:number,maxTicks:number) {
 }
 
 // `integer`: every value is a whole number (a count, such as Snaky's moves), so the linear ticks are whole numbers too.
+// A zoomed view fits its own records and the record in force at its left edge, so a late small improvement is visible.
+export function chartZoomScale(view: Pick<ReturnType<typeof chartWindow>,'carry'|'records'>, integer = false, axis?: ChartAxis) {
+ const values=[...(view.carry?[view.carry]:[]),...view.records].map(r=>scoreValue(r.score,axis));
+ return axis==='bands'?bandScale(values):chartScale(values,undefined,integer);
+}
+
+// What the line "Best bound" must name for a period that ends at `end`: nothing when its best result is the best of the whole
+// record line, the day when a later day has a better one, and also the time when the better one came later on the same day.
+export function bestUntil(best: ChartEntry|undefined, line: ChartEntry[], end: number, day: (time:number)=>string): 'day'|'time'|undefined {
+ if(!best||best===line.at(-1))return;
+ return line.some(e=>e.time>end&&day(e.time)===day(end))?'time':'day';
+}
+
+// The TeX whose KaTeX the build makes for the tick labels of every possible period. A number has one template for each form
+// (plain, negative, and one for each power of ten), with 88888 in the place of its digits.
+export function chartTickTemplates(values: number[], axis?: ChartAxis): string[] {
+ if(axis==='bands')return [...new Set([0,...values].map(bandLabel))];
+ const sizes=values.filter(v=>v!==0).map(v=>Math.floor(Math.log10(Math.abs(v))));
+ const result=['88888','-88888'];
+ if(!sizes.length)return result;
+ const powers=new Set(sizes.flatMap(e=>[e-1,e,e+1]));
+ for(let e=Math.min(...sizes)-1;e<=Math.max(...sizes)+1;e++)if(Math.max(...sizes)-Math.min(...sizes)>=2)result.push(e===0?'1':`10^{${e}}`);
+ for(const e of powers)if(e<-6)result.push(`88888\\cdot 10^{${e}}`,`-88888\\cdot 10^{${e}}`);
+ return result;
+}
+// The template of a tick label, and the digits that replace its 88888.
+export function chartTickTemplate(tex: string): {template:string;digits?:string} {
+ const number=/^(-?)(\d+(?:\.\d+)?)(\\cdot 10\^\{-?\d+\})?$/.exec(tex);
+ return number&&tex!=='1'?{template:`${number[1]}88888${number[3]??''}`,digits:number[2]}:number?{template:'88888',digits:tex}:{template:tex};
+}
+
+// The long decimal of a bound and its form with at most 6 decimals, rounded so that the short bound never says more than the
+// proof: down in a lower bound or after a minus sign (log^{1-kappa}), up in an upper bound. Undefined when the bound has no
+// long decimal, or when the short form is a whole number (2.99999999 is not 3).
+export function shortBound(tex: string): [string,string]|undefined {
+ const long=[...tex.matchAll(/\d+\.\d{7,}/g)];
+ if(long.length!==1)return;
+ const [text]=long[0],down=/>|\\(?:geq?|gt|gg|Omega)(?![a-zA-Z])/.test(tex)!==(tex[long[0].index-1]==='-');
+ const point=text.indexOf('.'),cut=BigInt(text.slice(0,point)+text.slice(point+1,point+7));
+ const exact=/^0*$/.test(text.slice(point+7));
+ const digits=String(cut+(down||exact?0n:1n)).padStart(7,'0');
+ const fraction=digits.slice(-6).replace(/0+$/,'');
+ return fraction?[text,`${digits.slice(0,-6)}.${fraction}`]:undefined;
+}
+
 export function chartWindowScale(view: ReturnType<typeof chartWindow>, limit: number | undefined, zoomed: boolean, classic?: number, integer = false, axis?: ChartAxis) {
  if(axis==='bands'){
   const records=[...(view.carry?[view.carry]:[]),...view.records];

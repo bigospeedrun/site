@@ -1,16 +1,20 @@
 import {getEvidenceLevels} from '../../lib/evidence-filters';
 import { breakthroughLabelOf } from '../../lib/evidence';
 import { opensEndpoint } from '../../lib/ranking';
-import { chartWindow, chartWindowScale, chartTimeTicks, chartMaxDays, chartShowsYear, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
+import { chartRecords, chartWindow, chartWindowScale, chartZoomScale, chartTimeTicks, chartShowsYear, chartTickTemplate, bestUntil, scoreValue, type ChartEntry, type ChartAxis } from '../../lib/chart';
+import {Overview,type Range} from './overview';
+import {blockPng,saveFile} from './export';
 interface Payload {
  entries: ChartEntry[]; higher: boolean; limit?: number; classic?: number; integer?: boolean;
  // 'bands': integer factoring's three score bands (chart.ts bandY); limit and classic are already band y values.
  axis?: ChartAxis;
- // KaTeX renders at build time; the browser looks up each tick label by its TeX.
- tickHtml: Record<string,string>;
+ // KaTeX renders at build time; the browser puts the digits of a tick label into its template (chart.ts).
+ tickTemplates: Record<string,string>;
  levels: Record<string,string>;
 }
 const NS='http://www.w3.org/2000/svg';
+// The width of the downloaded image in CSS pixels: the width of the plot on a desktop page.
+const PICTURE_WIDTH=1176;
 // Avatar geometry: photo radius, a level ring outside it, and a surface halo between neighbors.
 const RING=3,halo=(r:number)=>r+RING+1.5;
 function svg<K extends keyof SVGElementTagNameMap>(tag:K,attrs:Record<string,string|number>={}) {
@@ -21,8 +25,10 @@ function svg<K extends keyof SVGElementTagNameMap>(tag:K,attrs:Record<string,str
 class ProgressChart extends HTMLElement {
  private data!:Payload;
  private observer?:ResizeObserver;
- // 0 shows all results; N shows the last N days before the latest result.
- private days=0;
+ // Undefined shows all dates.
+ private range?:Range;
+ private overview?:Overview;
+ private frame=0;
  private showYear=false;
  private pinnedId?:string;
  private hoverId?:string;
@@ -38,6 +44,8 @@ class ProgressChart extends HTMLElement {
  private onDocumentKeydown=(event:KeyboardEvent)=>{if(event.key==='Escape')this.unpin()};
  private onPointerLeave=()=>{this.setHover(undefined);if(!this.pinnedId)this.closeTooltip()};
  private levels:string[]=[];
+ // The record line of the selected levels (chartRecords), kept while the period changes.
+ private line:{levels?:string;records:ChartEntry[]}={records:[]};
  private onEvidenceChange=(event:Event)=>{
   const levels=(event as CustomEvent<{levels:string[]}>).detail?.levels;
   if(!Array.isArray(levels))return;
@@ -48,7 +56,7 @@ class ProgressChart extends HTMLElement {
   this.data=JSON.parse(this.dataset.chart!);
   this.levels=getEvidenceLevels();
   window.addEventListener('evidence-filter-change',this.onEvidenceChange);
-  this.setupRange();
+  this.setupTools();
   const plot=this.querySelector<SVGSVGElement>('svg.progress-svg')!;
   // One pointer handler for the whole plot: the record nearest to the pointer wins,
   // so a record partly under newer avatars is reachable on its visible part.
@@ -80,35 +88,54 @@ class ProgressChart extends HTMLElement {
   this.closeTooltip();
  }
  private closeTooltip(){this.querySelector<HTMLElement>('.plot-tooltip')!.hidden=true}
- private setupRange(){
-  const form=this.querySelector<HTMLFormElement>('[data-range-form]')!;
-  const all=form.querySelector<HTMLButtonElement>('[data-range-all]')!;
-  const label=form.querySelector<HTMLElement>('[data-range-days]')!;
-  const input=form.querySelector<HTMLInputElement>('input')!;
-  const unit=form.querySelector<HTMLElement>('[data-days-unit]')!;
-  const max=chartMaxDays(this.data.entries);
-  const render=()=>{all.setAttribute('aria-pressed',String(this.days===0));label.toggleAttribute('data-active',this.days>0)};
-  const apply=(clamp:boolean)=>{
-   const value=Number(input.value);
-   if(!Number.isInteger(value)||value<1||value>max){
-    if(!clamp)return;
-    input.value=String(Math.min(max,Math.max(1,Math.round(value)||1)));
-   }
-   const days=Number(input.value);
-   unit.textContent=days===1?'day':'days';
-   this.days=days;render();this.draw();
-  };
-  all.addEventListener('click',()=>{this.days=0;render();this.draw()});
-  input.addEventListener('input',()=>apply(false));
-  input.addEventListener('change',()=>apply(true));
-  // Enter also applies the value shown, including the initial one.
-  form.addEventListener('submit',event=>{event.preventDefault();apply(true)});
-  // Nil, 2026-11-05: choosing "Last N days" must not need a new number. A click or tap anywhere on the control
-  // (the words, the box) and keyboard focus in the box apply the value shown; a click on the words also moves focus
-  // into the box (it is the label's control), so a typed number then replaces it.
-  label.addEventListener('click',()=>{if(this.days===0)apply(true)});
-  input.addEventListener('focus',()=>{if(this.days===0)apply(true)});
-  render();
+ private setupTools(){
+  const all=this.querySelector<HTMLButtonElement>('[data-range-all]')!;
+  this.overview=new Overview(this.querySelector<HTMLElement>('[data-overview]')!,range=>{
+   this.range=range;all.hidden=!range;
+   // A drag gives many moves; draw at most once for each frame.
+   cancelAnimationFrame(this.frame);this.frame=requestAnimationFrame(()=>this.draw());
+  });
+  all.addEventListener('click',()=>{this.overview!.set(undefined);this.querySelector<HTMLElement>('[data-handle=start]')!.focus({preventScroll:true})});
+  const download=this.querySelector<HTMLButtonElement>('[data-download]')!,error=this.querySelector<HTMLElement>('[data-download-error]')!;
+  download.addEventListener('click',async()=>{
+   download.disabled=true;error.hidden=true;
+   try{
+    const day=new Date(this.range?.end??Math.max(...this.data.entries.map(e=>e.time)));
+    const date=[day.getFullYear(),day.getMonth()+1,day.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+    saveFile(await this.picture(),`${this.dataset.file}-${date}.png`);
+   }catch(reason){console.error(reason);error.hidden=false}
+   finally{download.disabled=false}
+  });
+ }
+ // The image has one shape on every screen. A copy of the element draws itself at that width, and it leaves the page before
+ // the browser paints it.
+ private picture():Promise<Blob>{
+  const copy=this.cloneNode(true) as ProgressChart;
+  copy.querySelector('info-tooltip')?.remove();
+  copy.dataset.picture='';copy.range=this.range;
+  copy.style.cssText=`position:fixed;left:0;top:0;width:${PICTURE_WIDTH}px;margin:0`;
+  this.after(copy);
+  try{return blockPng(copy.querySelector<HTMLElement>('[data-plot-card]')!)}
+  finally{copy.remove()}
+ }
+ private tickLabel(tex:string){
+  const {template,digits}=chartTickTemplate(tex),html=this.data.tickTemplates[template];
+  return html===undefined?tex:digits===undefined?html:html.replaceAll('88888',digits);
+ }
+ // The best result of the period at the selected levels: the last record, or the one in force when the period has none.
+ // `on` names the day, and the time when needed, when a later result is better (chart.ts bestUntil).
+ private drawLeader(entry:ChartEntry|undefined,on:string|undefined){
+  const line=this.querySelector<HTMLElement>('[data-leader]')!;
+  line.hidden=!entry;line.replaceChildren();
+  if(!entry)return;
+  const bound=document.createElement('span');bound.innerHTML=entry.short?entry.boundHtml.replaceAll(...entry.short):entry.boundHtml;
+  const name=document.createElement('span');name.className='leader-name';
+  if(entry.avatar){const image=document.createElement('img');image.src=entry.avatar;image.alt='';image.width=image.height=22;name.append(image)}
+  else{const text=document.createElement('span');text.className='leader-initials';text.textContent=entry.initials??'?';text.setAttribute('aria-hidden','true');name.append(text)}
+  name.append(entry.author);
+  const label=document.createElement('span');label.textContent=on?`Best bound on ${on}:`:'Best bound:';
+  line.append(label,bound,name);
+  const level=document.createElement('span');level.className=`leader-level ${entry.level}`;level.textContent=this.data.levels[entry.level];line.append(level);
  }
  private markAt(event:MouseEvent){
   const box=this.querySelector<SVGSVGElement>('svg.progress-svg')!.getBoundingClientRect();
@@ -130,28 +157,36 @@ class ProgressChart extends HTMLElement {
  }
  private showMark(mark:(typeof this.marks)[number]){
   const plot=this.querySelector<SVGSVGElement>('svg.progress-svg')!;
-  this.showEntry(mark.entry,mark.x,mark.y,this.clientWidth,plot.getBoundingClientRect().height);
+  this.showEntry(mark.entry,mark.x,mark.y,plot.clientWidth||plot.getBoundingClientRect().width,plot.getBoundingClientRect().height);
  }
  private draw(){
   const {entries,higher,limit,classic,integer,axis}=this.data;
   const levels=new Set(this.levels);
-  const view=chartWindow(entries,levels,higher,this.days*24);
+  const key=this.levels.join();
+  if(this.line.levels!==key)this.line={levels:key,records:chartRecords(entries,levels,higher)};
+  const whole=chartWindow(entries,levels,higher,0,this.line.records),view=this.range?chartWindow(entries,levels,higher,this.range,this.line.records):whole;
   const {start,end,carry,records}=view;
-  const scale=chartWindowScale(view,limit,this.days>0,classic,integer,axis);
+  const wholeScale=chartWindowScale(whole,limit,false,classic,integer,axis);
+  const scale=this.range?chartZoomScale(view,integer,axis):wholeScale;
   this.querySelectorAll('[data-scale-name]').forEach(label=>label.textContent=scale.log?'log':'linear');
   const plot=this.querySelector<SVGSVGElement>('svg.progress-svg')!;
   const labels=this.querySelector<HTMLElement>('.plot-labels')!;
   const state=this.querySelector<HTMLElement>('.plot-state')!;
   const reference=this.querySelector<HTMLElement>('.plot-reference')!;
   plot.replaceChildren();labels.replaceChildren();this.closeTooltip();
-  const width=this.clientWidth;
+  const width=this.querySelector<HTMLElement>('.plot-area')!.clientWidth;
   if(!width)return;
+  const dateOnlyAxis=entries.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date));
+  const day=(time:number)=>new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',...(dateOnlyAxis?{timeZone:'UTC'}:{})}).format(new Date(time));
+  const shown=new Set(records.map(e=>e.level));
+  const best=records.at(-1)??carry,until=bestUntil(best,whole.records,end,day);
+  this.drawLeader(best,until&&day(end)+(until==='time'?', '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date(end)):''));
   const showYear=chartShowsYear(start,end);this.showYear=showYear;
   const mobile=width<600,height=mobile?380:330,right=width-(mobile?12:20),top=26;
   const tickStep=mobile?Math.max(1,Math.ceil((scale.ticks.length-1)/3)):1;
   const yTicks=scale.ticks.filter((_,i)=>i%tickStep===0||i===scale.ticks.length-1);
   const tickLabels=yTicks.map(tick=>{
-   const label=document.createElement('span');label.className='axis-tick';label.innerHTML=this.data.tickHtml[tick.tex]??tick.tex;labels.append(label);
+   const label=document.createElement('span');label.className='axis-tick';label.innerHTML=this.tickLabel(tick.tex);labels.append(label);
    return label;
   });
   // Reserve space for the rendered KaTeX labels, their padding, and the rotated title.
@@ -160,12 +195,11 @@ class ProgressChart extends HTMLElement {
   const widestTick=Math.max(0,...tickLabels.map(label=>label.getBoundingClientRect().width));
   const left=Math.ceil(Math.max(mobile?60:108,widestTick+(titleRight?titleRight+12:4)));
   const ticks=chartTimeTicks(start,end,mobile?3:Math.min(6,Math.max(3,Math.floor((right-left)/155))));
-  const dateOnlyAxis=entries.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date));
   // On narrow plots, reserve both endpoints before trying a middle label.
   const middle=ticks.times.filter(t=>t>start&&t<end).sort((a,b)=>Math.abs(a-(start+end)/2)-Math.abs(b-(start+end)/2))[0];
   const times=mobile?[...new Set([start,end,...(middle===undefined?[]:[middle])])]:dateOnlyAxis&&end-start<=86400000?[...new Set([start,end])]:ticks.times;
   const showTimes=ticks.showTimes&&entries.some(e=>e.time>=start&&!/^\d{4}-\d{2}-\d{2}$/.test(e.date));
-  const bottom=height-(showTimes?53:36)-(mobile&&showYear?17:0);
+  const bottom=height-(showTimes?57:40)-(mobile&&showYear?17:0);
   plot.setAttribute('viewBox',`0 0 ${width} ${height}`);
   const transform=(v:number)=>scale.log?Math.log10(v):v;
   // Values map inside an inset of one avatar halo, so no avatar crosses the axes,
@@ -184,12 +218,12 @@ class ProgressChart extends HTMLElement {
    label.style.left=`${left}px`;label.style.top=`${py}px`;
   }
   // An Other bounds page without a classic bound has no limit and no dashed line.
-  reference.hidden=classic!==undefined||this.days>0||limit===undefined;
-  if(classic!==undefined||(this.days===0&&limit!==undefined)){
-   const limitY=y((classic??limit)!);
+  // A selected period has the dashed line only when its own results reach it.
+  const line=classic??limit,dashed=line!==undefined&&(!this.range||(transform(line)>=scale.lo&&transform(line)<=scale.hi));
+  reference.hidden=!dashed;
+  if(dashed){
+   const limitY=y(line);
    plot.append(svg('line',{x1:left,x2:right,y1:limitY,y2:limitY,class:'plot-limit'}));
-   reference.style.left=`${left}px`;
-   reference.style.top=`${Math.max(0,limitY-28)}px`;
   }
   if(entries.length){
    const count=times.length;
@@ -224,6 +258,12 @@ class ProgressChart extends HTMLElement {
    const clip=svg('clipPath',{id:clipId});clip.append(svg('rect',{x:left,y:top,width:right-left,height:bottom-top}));plot.append(clip);
    plot.append(svg('path',{d:path,class:'plot-record','clip-path':`url(#${clipId})`}));
   }
+  // The marks of the evidence levels that the plot shows.
+  this.querySelectorAll<HTMLElement>('.plot-levels [data-level]').forEach(mark=>mark.hidden=!shown.has(mark.dataset.level!));
+  this.querySelector<HTMLElement>('[data-range-text]')!.textContent=day(start)===day(end)?day(start):`${day(start)} to ${day(end)}`;
+  const height01=(e:ChartEntry)=>(transformWhole(scoreValue(e.score,axis))-wholeScale.lo)/(wholeScale.hi-wholeScale.lo);
+  const transformWhole=(v:number)=>wholeScale.log?Math.log10(v):v;
+  this.overview!.draw(left+inset,right-inset,whole.start,whole.end,whole.records.map(e=>({time:e.time,y:height01(e)})));
   // Every record is an avatar at its true position, drawn in date order: newer on top.
   this.hitRadius=radius+RING;
   const avatarClip=`avatar-clip-${crypto.randomUUID()}`;
@@ -244,6 +284,18 @@ class ProgressChart extends HTMLElement {
    plot.append(point);
    if(this.pinnedId===entry.id)this.showMark(mark);
   });
+  // The words of the dashed line go above or below it where no mark is: as near as possible to the right end for a classic
+  // bound (the record line moves away from it), to the left end for a limit. Without a free place they go under the plot.
+  const note=this.querySelector<HTMLElement>('[data-reference-note]')!;note.hidden=true;
+  if(dashed){
+   const limitY=y(line),w=reference.offsetWidth,h=reference.offsetHeight,space=radius+RING;
+   const free=(px:number,py:number)=>!this.marks.some(m=>m.x>px-space&&m.x<px+w+space&&m.y>py-space&&m.y<py+h+space);
+   const count=Math.max(0,Math.floor((right-w-left)/8));
+   const columns=Array.from({length:count+1},(_,i)=>classic!==undefined?right-w-i*8:left+i*8);
+   const place=columns.flatMap(px=>[limitY-h-2,limitY+3].filter(py=>py>=0&&py+h<=bottom).map(py=>({px,py}))).find(({px,py})=>free(px,py));
+   if(place){reference.style.left=`${place.px}px`;reference.style.top=`${place.py}px`}
+   else{reference.hidden=true;note.hidden=false}
+  }
   this.hoverId=undefined;
   if(this.pinnedId&&!records.some(entry=>entry.id===this.pinnedId))this.unpin();
   state.textContent=!entries.length?'No publication dates are known for these entries. See the table for their bounds.':!records.length&&!carry?'No dated results match the selected evidence levels.':'';

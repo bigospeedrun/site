@@ -11,13 +11,15 @@ const browser = await chromium.launch({executablePath: process.argv[4] ?? '/usr/
 await mkdir('screenshots', {recursive: true});
 let checked = 0;
 try {
-  for (const width of [390, 1280]) {
+  await Promise.all([390, 1280].map(async width => {
     const page = await browser.newPage({viewport: {width, height: 900}, colorScheme: 'dark', timezoneId: 'America/Los_Angeles'});
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const slug of pages) {
       await page.goto(`${origin}/${slug}`, {waitUntil: 'networkidle'});
       await page.evaluate(() => document.fonts.ready);
+      // A race that is already at its limit has no plot (directed-sssp).
+      if (!await page.locator('progress-chart').count()) { console.log(`${slug}: no plot`); continue; }
       await page.locator('progress-chart').waitFor();
       const levels = await page.locator('evidence-filters input[type=checkbox]').evaluateAll(inputs => inputs.map(input => input.value));
       for (const range of ['all', 3, 1]) {
@@ -26,10 +28,13 @@ try {
           for (const candidate of levels) {
             await page.locator(`evidence-filters input[value="${candidate}"]`).setChecked(candidate === level);
           }
-          // Empty charts still have a title; their range controls are hidden.
-          if (await page.locator('[data-range-all]').isVisible()) {
-            if (range === 'all') await page.locator('[data-range-all]').click();
-            else { await page.locator('[data-range-days] input').fill(String(range)); await page.locator('[data-range-days] input').press('Enter'); }
+          // Empty charts still have a title; their date strip is hidden. The first date goes to the end, then back by days.
+          const all = page.locator('[data-range-all]');
+          if (await all.isVisible()) await all.click();
+          const start = page.locator('[data-handle=start]');
+          if (range !== 'all' && await start.isVisible()) {
+            await start.press('End');
+            for (let day = 0; day < range; day++) await start.press('ArrowLeft');
           }
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
           const geometry = await page.locator('progress-chart').evaluate(chart => {
@@ -53,7 +58,9 @@ try {
             return {
               chart: box(chart), title: box(title), ink,
               axis: box(chart.querySelector('.plot-axis-title')),
-              legend: box(chart.querySelector('.plot-legend')),
+              legend: box(chart.querySelector('.plot-footer')),
+              leader: box(chart.querySelector('.plot-leader')),
+              card: box(chart.querySelector('.plot-card')),
               ticks: [...chart.querySelectorAll('.axis-tick')].map(box).filter(Boolean),
               plot: box(chart.querySelector('.progress-svg')),
               overflow: document.documentElement.scrollWidth > innerWidth,
@@ -62,11 +69,15 @@ try {
           const overlaps = (a, b) => !!a && !!b && a.left < b.right - .5 && b.left < a.right - .5 && a.top < b.bottom - .5 && b.top < a.bottom - .5;
           assert.equal(geometry.overflow, false, `${context}: page overflow`);
           assert.ok(geometry.ink.length, `${context}: title has no visible text`);
+          const inside = part => !part || part.left >= geometry.card.left - .5 && part.right <= geometry.card.right + .5 && part.bottom <= geometry.card.bottom + .5;
+          assert.ok(inside(geometry.leader) && inside(geometry.legend) && inside(geometry.plot), `${context}: a part is outside the image`);
+          assert.equal(overlaps(geometry.legend, geometry.plot), false, `${context}: evidence levels overlap the plot`);
           for (const ink of geometry.ink) {
             assert.ok(ink.top >= geometry.chart.top - .5, `${context}: title superscript clipped above chart`);
             assert.ok(ink.left >= geometry.chart.left - .5 && ink.right <= geometry.chart.right + .5, `${context}: title clipped horizontally`);
             assert.equal(overlaps(ink, geometry.legend), false, `${context}: title overlaps legend`);
             assert.equal(overlaps(ink, geometry.axis), false, `${context}: title overlaps axis title`);
+            assert.equal(overlaps(ink, geometry.leader), false, `${context}: title overlaps the best bound`);
             for (const tick of geometry.ticks) assert.equal(overlaps(ink, tick), false, `${context}: title overlaps tick`);
           }
           for (const [i, tick] of geometry.ticks.entries()) {
@@ -85,8 +96,8 @@ try {
     }
     assert.deepEqual(errors, [], `Browser errors at ${width}px`);
     await page.close();
-  }
-  console.log(`PASS: ${checked} chart layouts; all registered problems, All and the last 3 days and 1 day, each single evidence filter, 390/1280px dark.`);
+  }));
+  console.log(`PASS: ${checked} chart layouts; all registered problems, all dates and about the last 3 days and 1 day, each single evidence filter, 390/1280px dark.`);
 } finally {
   await browser.close();
 }

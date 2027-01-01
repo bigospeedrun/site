@@ -1,5 +1,5 @@
 // Use an installed playwright-core package, or pass its module URL as argument 1.
-// Start: ANTHROPIC_API_KEY= DISCORD_WEBHOOK_URL= DISCORD_CHAT_LOG_WEBHOOK_URL= npx astro dev --ignore-lock --port 4335
+// Start: ANTHROPIC_API_KEY= DISCORD_WEBHOOK_URL= DISCORD_CHAT_LOG_WEBHOOK_URL= npx astro dev --ignore-lock --host 127.0.0.1 --port 4335
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 const {chromium, devices} = await import(process.argv[2] ?? 'playwright-core');
@@ -49,10 +49,10 @@ try {
     await page.goto(origin + '/integer-multiplication');
     const launcher = page.getByRole('button', {name: 'Ask about Big O Speedrun', exact: true});
     await launcher.waitFor();
-    await page.locator('progress-chart .plot-ranges').scrollIntoViewIfNeeded();
+    await page.locator('progress-chart .plot-tools').scrollIntoViewIfNeeded();
     if (page.viewportSize().width <= 600) {
       await launcher.waitFor({state: 'hidden'});
-      assert.equal(await page.locator('progress-chart .plot-ranges button').evaluateAll(buttons => buttons.every(button => {
+      assert.equal(await page.locator('progress-chart .plot-tools button').evaluateAll(buttons => buttons.filter(button => button.getClientRects().length).every(button => {
         const r = button.getBoundingClientRect();
         return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('button') === button;
       })), true);

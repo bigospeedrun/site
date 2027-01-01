@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { chartDate, chartRecords, chartScale, chartWindowScale, chartWindow, chartTimeTicks, chartMaxDays, chartShowsYear, type ChartEntry } from './chart.ts';
+import { chartDate, chartRecords, chartScale, chartWindowScale, chartWindow, chartTimeTicks, chartMaxDays, chartShowsYear, chartTickTemplate, chartTickTemplates, chartZoomScale, bestUntil, shortBound, type ChartEntry } from './chart.ts';
 import { ranked } from './ranking.ts';
 import { classifyEvidence, evidenceLevels, isBoardEntry, isBreakthroughRecord } from './evidence.ts';
 const e=(id:string,score:string,time:number,level='claimed',scoreRelation='attained'):ChartEntry=>({id,repoId:0,score,time,level,scoreRelation,date:new Date(time).toISOString(),author:'',boundHtml:'',url:''});
@@ -237,6 +237,48 @@ test('the chart shows the year only when the plotted range is not all in the cur
   assert.equal(chartShowsYear(Date.parse('2016-05-14T00:00:00Z'), now, now), true);
   assert.equal(chartShowsYear(Date.parse('2025-12-31T00:00:00Z'), now, now), true);
   assert.equal(chartShowsYear(Date.parse('2026-02-01T00:00:00Z'), Date.parse('2027-01-02T00:00:00Z'), now), true);
+});
+test('every tick label of every period has a template from the build', () => {
+ const templates=(values:number[])=>new Set(chartTickTemplates(values));
+ for(const scores of [[2,1.9992,1.8186,1.815405],[1e-55,3e-55,2e-30,.0004,.4],[1.63e-9,1.64e-9,1.7e-9],[590,18,15],[0,.5,1],[-.5,-.2,.3]]){
+  const known=templates(scores);
+  for(let i=0;i<scores.length;i++)for(let j=i+1;j<=scores.length;j++)
+   for(const tick of chartScale(scores.slice(i,j)).ticks)assert.ok(known.has(chartTickTemplate(tick.tex).template),`${scores.slice(i,j)}: ${tick.tex}`);
+ }
+ assert.deepEqual(chartTickTemplate('1.81'),{template:'88888',digits:'1.81'});
+ assert.deepEqual(chartTickTemplate('-2.5\\cdot 10^{-7}'),{template:'-88888\\cdot 10^{-7}',digits:'2.5'});
+ assert.deepEqual(chartTickTemplate('10^{3}'),{template:'10^{3}'});
+});
+test('a selected period has its own records, the record in force at its left edge, and a scale without the classic bound', () => {
+ const at=(id:string,day:number,score:string)=>({id,repoId:0,score,level:'claimed',time:day*86400000,date:'2026-10-06',author:id,boundHtml:'',url:'#'}) as ChartEntry;
+ const entries=[at('a',1,'19/10'),at('b',5,'18/10'),at('c',9,'17/10')];
+ const view=chartWindow(entries,new Set(['claimed']),false,{start:3*86400000,end:7*86400000});
+ assert.deepEqual([view.carry?.id,view.records.map(e=>e.id)],['a',['b']]);
+ const scale=chartZoomScale(view);
+ assert.ok(scale.lo<1.8&&scale.hi>1.9&&scale.hi<2);
+});
+
+test('a period that ends before a better result names its end, with the time when the better result has the same day', () => {
+ const H=3600000,line=[e('a','3/2',24*H),e('b','7/5',50*H),e('c','4/3',60*H)],day=(t:number)=>new Date(t).toISOString().slice(0,10);
+ assert.equal(bestUntil(line[2],line,60*H,day),undefined);
+ assert.equal(bestUntil(line[1],line,55*H,day),'time');
+ assert.equal(bestUntil(line[0],line,40*H,day),'day');
+ assert.equal(bestUntil(line[0],line,49*H,day),'time');
+ assert.equal(bestUntil(undefined,line,H,day),undefined);
+ // The best result of all stays the best one when the period ends on a later day.
+ assert.equal(bestUntil(line[2],line,90*H,day),undefined);
+});
+test('the short bound has at most 6 decimals and never says more than the proof', () => {
+ assert.deepEqual(shortBound('O(n^{1.815378547000142534})'),['1.815378547000142534','1.815379']);
+ assert.deepEqual(shortBound('O(n \\log^{1-3.9171599\\cdot 10^{\\scriptstyle -3}} n)'),['3.9171599','3.917159']);
+ assert.deepEqual(shortBound('\\mathrm{bs}(f)\\ge s(f)^{2.131121719190}'),['2.131121719190','2.131121']);
+ assert.deepEqual(shortBound('W_r(k)>k^{(1.24999876\\cdot 10^{-1})k}'),['1.24999876','1.249998']);
+ assert.deepEqual(shortBound('\\theta\\le 0.8746075'),['0.8746075','0.874608']);
+ assert.deepEqual(shortBound('L_N[1/3,\\,1.9018836119]'),['1.9018836119','1.901884']);
+ assert.deepEqual(shortBound('O(n^{1.8153790000})'),['1.8153790000','1.815379']);
+ assert.deepEqual(shortBound('O(n^{1.9999990001})'),undefined);
+ assert.deepEqual(shortBound('c\\ge 0.0000001234'),undefined);
+ assert.equal(shortBound('O(n^{1.815379})'),undefined);
 });
 test('an entry that lost to a later one never comes back, and equal scores follow the table', () => {
  const row=(id:string,day:number,score:string,level='claimed',tableRank?:number)=>({...e(id,score,day*86400000,level),...(tableRank===undefined?{}:{tableRank})});

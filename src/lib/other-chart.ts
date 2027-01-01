@@ -6,7 +6,7 @@
 import {initials} from './avatars.ts';
 import {otherClaimNumber, compareMeasures, parseExact, exactNumber, type Measures} from './other-rank.ts';
 import {otherTableRows, isTableBreakthrough, isAssistedTableBreakthrough, isClassicBaseline, shownLevel} from './other-table.ts';
-import type {ChartEntry} from './chart.ts';
+import {shortBound, type ChartEntry} from './chart.ts';
 
 type Author = {name: string; avatar?: string};
 type Claim = {handle: string; display: string; value: string; bound: string; date: string; dateKind?: string; url: string; measures?: Measures;
@@ -104,7 +104,7 @@ export function otherChart(family: Family, reviewed: (claim: object) => boolean,
     // Preserve day-only publications so the tooltip cannot invent a midnight time.
     const date = /^\d{4}-\d{2}-\d{2}$/.test(claim.date) ? claim.date : new Date(claim.date).toISOString();
     return [{id: ids[i], repoId: i, score: scores[i]!, ...(claim.attained === false ? {scoreRelation: 'strict-upper-bound'} : {}), ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim, reviewed(claim)), time: Date.parse(date), date,
-      author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), url: claim.url,
+      author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), short: shortBound(claim.bound), url: claim.url,
       isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
   });
   return {entries, higher: family.direction === 'higher', classic: classic ?? undefined,
