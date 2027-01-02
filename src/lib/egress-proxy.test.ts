@@ -72,9 +72,16 @@ test('the number of tunnels is limited; a closed tunnel frees its place', async 
   assert.equal(second.status, 'HTTP/1.1 200 Connection Established');
   assert.equal((await r.tunnel('api.anthropic.com:443')).status, 'HTTP/1.1 503 Service Unavailable');
   first.socket.destroy();
-  await new Promise(done => setTimeout(done, 50));
-  assert.equal((await r.tunnel('api.anthropic.com:443')).status, 'HTTP/1.1 200 Connection Established');
-  second.socket.destroy();
+  // The proxy frees the place when it sees the close, which took longer than 50 ms on a busy machine (2026-11-06). So try again until
+  // it does; a refused CONNECT takes no place.
+  let third = await r.tunnel('api.anthropic.com:443');
+  for (const end = Date.now() + 10_000; third.status.includes('503') && Date.now() < end;) {
+   await new Promise(done => setTimeout(done, 20));
+   third = await r.tunnel('api.anthropic.com:443');
+  }
+  assert.equal(third.status, 'HTTP/1.1 200 Connection Established');
+  assert.equal((await r.tunnel('api.anthropic.com:443')).status, 'HTTP/1.1 503 Service Unavailable', 'one close frees one place');
+  second.socket.destroy(); third.socket.destroy();
  } finally { r.close(); }
 });
 

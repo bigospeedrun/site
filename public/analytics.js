@@ -1,9 +1,6 @@
-// GA4 for Big O Speedrun. Production hosts only; advertising features are disabled.
+// GA4 for Big O Speedrun. Production host only; advertising features are disabled.
 (function () {
-  if (
-    location.hostname !== "bigospeedrun.com" &&
-    location.hostname !== "www.bigospeedrun.com"
-  ) {
+  if (location.hostname !== "bigospeedrun.com") {
     return;
   }
 

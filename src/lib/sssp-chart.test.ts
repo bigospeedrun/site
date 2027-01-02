@@ -1,6 +1,7 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 import { chartModel } from './sssp-chart.ts';
 import { ssspRecordRows } from './sssp-board.ts';
+import { parse, latex } from './sssp.ts';
 // The board data must give Nil's approved chart (~/nil/bigospeedrun-notes/sssp-chart-source, 2026-11-03): the same
 // ticks, the same ordered time classes, and each result drawn at the same ticks with the same class.
 const board = JSON.parse(readFileSync(new URL('../../data/directed-sssp.json', import.meta.url), 'utf8'));
@@ -24,9 +25,12 @@ test('the board data gives the approved chart', () => {
   'chd-lean-cost': `2:${L('3/4')} 3:${L('7/9')} 4:${L('5/6')} 5:${L('11/12')}`,
   'lower-bound': `0:O(n) 1:O(n) 2:${L('1/4')} 3:${L('1/3')} 4:${L('1/2')} 5:${L('3/4')} 6:${L('1')} 7:O(n^{2})`,
  });
- // Every marker is a record row at its own density; the Vals AI row stays on the chart while no row beats it there.
+ // Each record row whose density is a tick and whose time is on the axis has one marker there, and nothing else has one: a chart
+ // that drops its markers fails here. The Vals AI row stays on the chart while no row beats it there.
  const ids = recordIds(board);
- assert.ok(m.markers.every(k => ids.has(k.id)));
+ const expected = board.records.filter((r: any) => ids.has(r.id) && r.score.includes(' ; ')).map((r: any) => [r.id,
+  board.chart.ticks.indexOf(r.score.split(' ; ')[0]), `O(${latex(parse(r.score).slice(2))})`]).filter(([, x, y]: any) => x >= 0 && m.ys.includes(y));
+ assert.deepEqual(m.markers.map(k => [k.id, k.x - board.chart.below_n_ticks.length, m.ys[k.y]]), expected);
  const vals = m.markers.find(k => k.id === 'directed-sssp-2026');
  if (ids.has('directed-sssp-2026')) assert.deepEqual(vals && [vals.x, m.ys[vals.y]], [5, L('11/12')]);
 });

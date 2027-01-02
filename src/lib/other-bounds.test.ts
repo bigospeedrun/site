@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -141,8 +142,14 @@ test('the contingency-tables note names the one chain the Lean statement fixes, 
   const row = data.families.find(f => f.slug === 'contingency-tables')!;
   assert.equal(row.note?.label, 'What a Lean Verified row covers');
   assert.equal(row.note?.text.split('{link}').length, 2, 'one {link} in the text');
-  assert.match(row.note?.text ?? '', /\\\(U=5d\^3\\\)/, 'the cutoff, in KaTeX');
-  assert.match(row.note?.text ?? '', /\\\(L=3d\\\)/, 'the padding, in KaTeX');
+  // The two constants come from our copy of the verifier statement. The copy has the hash of the live profile, so a new statement
+  // needs a new copy, and this test fails while the note still has the old chain.
+  const trust = JSON.parse(readFileSync(new URL('../../data/direct-trust.json', import.meta.url), 'utf8')), {challenge_file, challenge_sha256} = trust.profiles['contingency-tables'];
+  const lean = readFileSync(new URL('../../data/direct-fixtures/' + trust.statement_fixtures[challenge_file], import.meta.url));
+  assert.equal(createHash('sha256').update(lean).digest('hex'), challenge_sha256);
+  const chain = (name: string) => String(lean).match(new RegExp(`^def ${name} \\(d : ℕ\\) : ℕ := (.+)$`, 'm'))![1].replace(/ \* | (?=\^)|(?<=\^) /g, '');
+  assert.ok(row.note?.text.includes(`\\(U=${chain('idealU')}\\)`), 'the cutoff, in KaTeX');
+  assert.ok(row.note?.text.includes(`\\(L=${chain('idealL')}\\)`), 'the padding, in KaTeX');
   assert.match(row.note?.text ?? '', /proves a different statement/, 'another chain is a different statement, not a worse one');
   assert.match(row.note?.text ?? '', /listed as a repository below/, 'the reader is sent to Relevant repos');
   assert.match(row.note?.link.href ?? '', /^https:\/\/github\.com\/bigospeedrun\/verifier\/blob\/main\/challenges\/other-contingency-tables\/Statement\.lean$/);

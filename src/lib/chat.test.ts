@@ -390,6 +390,12 @@ test('a QRH question reaches the quasi-Riemann Other bounds row with its leader,
   const reviewPr = (row.current as {reviewPullRequest?: string}).reviewPullRequest;
   if ((leader as {review?: object}).review) assert.match(reviewPr ?? '', /^https:\/\/github\.com\/GTimG\/QuasiRiemannTracker\/pull\/\d+$/);
   else assert.equal(reviewPr, undefined);
+  // The same row with its newest tracker pull request as leader: the link and the status show.
+  const qrh = otherBounds.families.find(f => f.slug === 'quasi-riemann')!;
+  const merged = (qrh.claims as {handle: string; review?: {pr: number; status: string}}[]).findLast(c => c.review?.status === 'merged')!;
+  const tracked = {...otherBounds, families: [{...qrh, bestHandle: merged.handle, claims: qrh.claims.filter(c => c === merged)}]} as unknown as typeof otherBounds;
+  const shown = createKnowledge([], '2026-10-10', undefined, tracked).otherBounds.rows[0].current as {reviewPullRequest?: string; reviewStatus?: string};
+  assert.deepEqual([shown.reviewPullRequest, shown.reviewStatus], [`https://github.com/GTimG/QuasiRiemannTracker/pull/${merged.review!.pr}`, 'merged']);
   assert.equal(rows.filter(r => 'reviewRepository' in r).length, 1);
   assert.match(knowledge.otherBounds.about, /Where a row names a review repository/);
   assert.ok(row.relevantRepos.some(repo => repo.name === 'AxiomMath/DedekindZetaZeroFree' && repo.note));
