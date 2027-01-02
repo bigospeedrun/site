@@ -113,6 +113,14 @@ test('a decimal score and an A d^p score compare with the bar; a score that cann
  // Contingency tables: by the exponent first, then the constant (98,560 d^126).
  assert.equal(worseThanBreakthrough(lean('other-contingency-tables','a','80{,}000d^{17}'),snapshot),undefined);
  assert.ok(worseThanBreakthrough(lean('other-contingency-tables','a','99{,}000d^{126}'),snapshot));
+ // The verifier's own wording in the keys of #370, #381, #438 and #477: each better than the bar. A larger exponent is worse
+ // with any constant, and at p = 126 the constant decides. A bare constant has no exponent on another row.
+ for(const score of ['20400','10000*d^17','1013211837/1000000*d^17','38630371/250000*d^11','98560*d^126'])
+  assert.equal(worseThanBreakthrough(lean('other-contingency-tables','direct-issue-1:'+score,score),snapshot),undefined,score);
+ for(const score of ['1*d^127','197121/2*d^126'])
+  assert.match(worseThanBreakthrough(lean('other-contingency-tables','direct-issue-1:'+score,score),snapshot)!,/is worse than the breakthrough bound/,score);
+ for(const score of ['0*d^17','10000*d^0','10000 d^17','1/0'])
+  assert.match(worseThanBreakthrough(lean('other-contingency-tables','a',score),snapshot)!,/cannot be compared/,score);
  assert.match(worseThanBreakthrough(lean('other-haldane-gap','a','\\approx0.2'),snapshot)!,/cannot be compared with the breakthrough bound/);
  // The Lean Verified row of the breakthrough itself (its own value text) is the same bound and posts.
  assert.equal(worseThanBreakthrough(lean('other-critical-line-zeros','anthropic','\\tfrac32-\\tfrac{1}{\\sqrt2}\\cot\\tfrac{1}{\\sqrt2}'),snapshot),undefined);

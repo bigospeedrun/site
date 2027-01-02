@@ -60,11 +60,20 @@ export function productValue(score:string):string|undefined {
  if(!m||!RATIONAL.test(m[2]))return undefined;
  return m[1].split('\\cdot').reduce((p,f)=>p*BigInt(f.trim()),1n)===BigInt(m[2])?m[2]:undefined;
 }
+// A contingency-tables score A d^p: the table's wording ("80{,}000d^{17}"), or the verifier's in a record key ("1288*d^17",
+// "1013211837/1000000*d^17"). Its bare "20400" (verifier #370) means p = 17 on this row only (direct_import.py ct_bound).
+const CT='other-contingency-tables',CT_DEGREE=17n;
+const VERIFIER_DEGREE=/^([1-9][0-9]*)(?:\/([1-9][0-9]*))?(?:\*d\^([1-9][0-9]*))?$/;
+function degreeScore(slug:string,score:string):ReturnType<typeof parseDegreeClaim> {
+ const shownForm=parseDegreeClaim(score),m=VERIFIER_DEGREE.exec(score);
+ if(shownForm||!m||!m[3]&&slug!==CT)return shownForm;
+ return {a:[BigInt(m[1]),BigInt(m[2]??1)],p:m[3]?BigInt(m[3]):CT_DEGREE};
+}
 // The order of a score against a bar (negative: smaller), or undefined when they cannot be compared.
-function compareToBar(score:string,bar:string):number|undefined {
+function compareToBar(slug:string,score:string,bar:string):number|undefined {
  const a=exact(score)??productValue(score),b=exact(bar);
  if(a!==undefined&&b!==undefined)return compare(a,b);
- const da=parseDegreeClaim(score),db=parseDegreeClaim(bar);
+ const da=degreeScore(slug,score),db=parseDegreeClaim(bar);
  return da&&db?compareDegree(da,db):undefined;
 }
 export function breakthroughBar(snapshot:FeedSnapshot|undefined,slug:string):Bar|null|undefined {
@@ -102,7 +111,7 @@ export function worseThanBreakthrough(post:XEntry,snapshot:FeedSnapshot|undefine
  if(!bar)return undefined;
  let order:number|undefined;
  if(slug.startsWith('other-')){
-  order=score===bar.same?0:compareToBar(score,bar.score);
+  order=score===bar.same?0:compareToBar(slug,score,bar.score);
   if(order===undefined)return `Lean Verified ${shown(score)} cannot be compared with the breakthrough bound ${shown(bar.score)} (Lead, 2026-11-08, fail closed): no X post`;
  }else{
   try{order=compare(score,bar.score);}catch{console.warn(`X skip rule: cannot compare the score of ${post.key.slice(0,80)}; the post is left unchanged`);return undefined;}
