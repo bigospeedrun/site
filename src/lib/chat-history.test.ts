@@ -64,4 +64,5 @@ test('the facts of each race get its history, a second model its own, and the pr
   assert.deepEqual(facts.problems.map(p => [p.path, p.recordHistory?.length ?? 0, 'chart' in p]), [['/apsp', 1, false], ['/apsp/randomized-word-ram', 0, false]]);
   const prompt = buildSystemPrompt(facts, '/', false);
   assert.match(prompt, /2026-10-01 \| O\(n\^1\.9\) \| old \| C/); assert.match(prompt, /L- was the best only among the Lean Verified results of its date/);
+  assert.match(prompt, /Never copy a history line or its code into an answer/); assert.match(prompt, /Call a person by name or "they"/);
 });
