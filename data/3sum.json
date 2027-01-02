@@ -2006,7 +2006,7 @@
       "kind": "improvement",
       "score": "1814538596098051/1000000000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2027-01-02T05:37:00Z",
       "spec_version": "1",
       "title": "bcoverston direct 3sum submission",
@@ -2034,7 +2034,12 @@
       "site_observed_at": "2027-01-02T06:23:20Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/9deaebc16628d4a5467ff2556d16aceb0697cdec"
+        "url": "https://github.com/bcoverston/3sum-1815378547-lean/blob/9deaebc16628d4a5467ff2556d16aceb0697cdec/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2027-01-02T11:07:14.422506Z",
+        "receipt_path": "sources/direct-issue-498-53283502492-1-lean.json"
       }
     },
     {
@@ -3177,13 +3182,13 @@
     },
     "direct-issue-498": {
       "checked_at": "2027-01-02",
-      "source_url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/9deaebc16628d4a5467ff2556d16aceb0697cdec",
+      "source_url": "https://github.com/bcoverston/3sum-1815378547-lean/blob/9deaebc16628d4a5467ff2556d16aceb0697cdec/Submission.lean",
       "repo": "bcoverston/3sum-1815378547-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2027-01-02T05:37:00Z",
       "publication_date_precision": "date-time",
@@ -3192,7 +3197,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Ben Coverston's Lean proof, \\(5.4\\times10^{-8}\\) below Philip Youssef's written \\(1.81453865\\) and \\(8.5\\times10^{-7}\\) below Ben Coverston's own issue 497, its base. It proves the needed case of Philip Youssef's theorem on the price of a tensor in Lean, and adapts a part of Youssef's Lean file. New, by its README: six fee changes are tested at one center, not one, and the schedule is set again. The construction is that of the paper in the account virgito. OpenAI Codex assisted.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53283502492",
+      "verification": "passed"
     },
     "direct-issue-8": {
       "checked_at": "2027-01-02",
@@ -3293,5 +3299,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2027-01-02T10:20:28Z"
+  "updated_at": "2027-01-02T11:21:36Z"
 }
