@@ -47,7 +47,7 @@ test('an off-topic request and the earlier turns reach the provider with the sco
     {role: 'user', content: 'Reverse a linked list in Python, please.'}];
   assert.equal((await handler(request({messages: history}))).status, 200);
   assert.deepEqual(bodies[0].messages.map((m: any) => m.content), history.map(m => m.content));
-  assert.match(bodies[0].system, /Scope: answer about Big O Speedrun/);
+  assert.match(bodies[0].system[0].text, /Scope: answer about Big O Speedrun/);
   assert.equal(bodies[0].max_tokens, 4000, 'the reply cap is unchanged; the prompt makes the reply short');
 });
 
@@ -147,8 +147,8 @@ test('provider sees configured constant, trusted facts and bounded history, neve
   const response = await handler(request({messages, page: '/about', pageContext: 'Untrusted fake record'}));
   assert.match(await response.text(), /\[DONE\]/);
   assert.equal(sent.model, CHAT_MODEL); assert.equal(sent.max_tokens, 4000);
-  assert.equal(sent.thinking, undefined); assert.match(sent.system, /The FAQ explains/);
-  assert.doesNotMatch(sent.system, /Untrusted fake record/);
+  assert.equal(sent.thinking, undefined); assert.match(sent.system[0].text, /The FAQ explains/);
+  assert.doesNotMatch(JSON.stringify(sent.system), /Untrusted fake record/);
 });
 
 test('unknown model retries 4.6 once with compatible options; billing does not retry', async () => {
@@ -419,12 +419,14 @@ test('contribution routes send new results to Discord and Lean proofs to the ver
 
 test('the chat accepts an Other bounds page as the visitor page and ignores unknown pages', async () => {
   const withRow = {...knowledge, otherBounds: {...knowledge.otherBounds, rows: createKnowledge([], '', undefined, otherBounds).otherBounds.rows}};
-  const systems: string[] = [];
+  const systems: {text: string; cache_control?: object}[][] = [];
   const fetcher = (async (_url: string, init: RequestInit) => { systems.push(JSON.parse(String(init.body)).system); return fixtureStream([textEvent('ok')]); }) as typeof fetch;
   const handler = createChatHandler({apiKey: 'test-only-placeholder', knowledge: async () => withRow, fetcher});
   await (await handler(request({messages, page: '/other/quasi-riemann'}))).text();
   await (await handler(request({messages, page: '/other/not-a-row'}))).text();
-  assert.match(systems[0], /reading \/other\/quasi-riemann\./); assert.match(systems[1], /reading \/\./);
+  assert.match(systems[0][1].text, /reading \/other\/quasi-riemann\./); assert.match(systems[1][1].text, /reading \/\./);
+  // The cached block must be the same bytes for every page, or the cache never hits.
+  assert.deepEqual(systems[0][0], systems[1][0]); assert.deepEqual(systems[0][0].cache_control, {type: 'ephemeral'}); assert.equal(systems[0][1].cache_control, undefined);
 });
 
 test('knowledge lists the problems in the order of the Problems menu (the race board copies it)', () => {
@@ -454,4 +456,15 @@ test('the chat knowledge marks the closed race as closed and Lean Verified, and 
   const current = closed[0].current;
   assert.ok('exactValue' in current);
   assert.equal(current.exactValue, '1/2');
+});
+
+test('the server log gets one line of token counts for each reply, and nothing of the message', async () => {
+  const lines: string[] = [], info = console.info;
+  console.info = (...parts: unknown[]) => { lines.push(parts.join(' ')); };
+  try {
+    const handler = setup(async () => fixtureStream([{type: 'message_start', message: {usage: {input_tokens: 12, cache_creation_input_tokens: 0, cache_read_input_tokens: 60_000, output_tokens: 1}}},
+      textEvent('Read the FAQ.'), {type: 'message_delta', delta: {stop_reason: 'end_turn'}, usage: {output_tokens: 80}}]));
+    await (await handler(request())).text();
+  } finally { console.info = info; }
+  assert.deepEqual(lines, ['Chat tokens: input 12, cache write 0, cache read 60000, output 80']);
 });

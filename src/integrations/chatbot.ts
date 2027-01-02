@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {Readable} from 'node:stream';
 import type {IncomingMessage, ServerResponse} from 'node:http';
 import {createChatHandler} from '../lib/chat-handler.ts';
+import {chatFacts, FACTS_CAP_BYTES, FACTS_WARN_BYTES} from '../lib/chat-facts.ts';
 import {pageText, type ChatKnowledge} from '../lib/chat-knowledge.ts';
 
 async function addPages(knowledge: ChatKnowledge, load: (path: string) => Promise<string>) {
@@ -56,10 +57,14 @@ export default function chatbot(): AstroIntegration {
         cacheDir: fileURLToPath(new URL(`node_modules/.vite-${config.server.port}`, config.root)),
       }});
     },
-    'astro:build:done': async ({dir}) => {
+    'astro:build:done': async ({dir, logger}) => {
       const path = fileURLToPath(new URL('chat-knowledge.json', dir));
       const knowledge = JSON.parse(await readFile(path, 'utf8')) as ChatKnowledge;
       await addPages(knowledge, path => readFile(new URL(`.${path}/index.html`, dir), 'utf8'));
+      // A warning only, never a failed build: the data grows by itself, and a red build would stop the hourly refresh.
+      const size = knowledge.factsSize = chatFacts(knowledge).size;
+      if (size.bytes > FACTS_WARN_BYTES || size.cut.length)
+        logger.warn(`Chat facts: ${size.bytes} bytes (warning at ${FACTS_WARN_BYTES}, cap ${FACTS_CAP_BYTES}). Left out: ${size.cut.join('; ') || 'nothing'}.`);
       await writeFile(path, JSON.stringify(knowledge));
     },
     'astro:server:setup': ({server}) => {

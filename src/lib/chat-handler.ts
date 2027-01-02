@@ -1,4 +1,4 @@
-import {buildSystemPrompt, isKnownPage, type ChatKnowledge} from './chat-knowledge.ts';
+import {systemBlocks, isKnownPage, type ChatKnowledge} from './chat-knowledge.ts';
 
 export const CHAT_MODEL = 'claude-sonnet-5-5';
 export const FALLBACK_MODEL = 'claude-haiku-5-5';
@@ -164,7 +164,7 @@ export function createChatHandler(options: Options) {
       // models think adaptively by default, and thinking tokens count against max_tokens, so the
       // cap is high enough for thinking plus a normal reply; the prompt keeps replies short.
       body: JSON.stringify({model, max_tokens: 4000, stream: true, messages, output_config: {effort: 'medium'},
-        system: buildSystemPrompt(knowledge, page, logging)}),
+        system: systemBlocks(knowledge, page, logging)}),
       signal: controller.signal,
     });
     let upstream: Response;
@@ -199,10 +199,13 @@ export function createChatHandler(options: Options) {
     return new Response(new ReadableStream<Uint8Array>({
       async start(output) {
         let fullText = '', completed = false, refused = false;
+        let usage: Record<string, unknown> = {};
         const send = (value: unknown) => { if (!cancelled) output.enqueue(encoder.encode(`data: ${typeof value === 'string' ? value : JSON.stringify(value)}\n\n`)); };
         try {
           for await (const data of sseData(upstream.body!)) {
             const event = JSON.parse(data);
+            if (event.type === 'message_start') usage = {...event.message?.usage};
+            if (event.type === 'message_delta') usage = {...usage, ...event.usage};
             if (event.type === 'error') throw new Error('Provider error');
             if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta' && typeof event.delta.text === 'string') {
               fullText += event.delta.text;
@@ -226,6 +229,7 @@ export function createChatHandler(options: Options) {
           controller.abort();
           send({error: 'The reply was interrupted. Please try again.'});
         } finally {
+          logTokens(usage);
           cleanup();
           if (!cancelled) output.close();
         }
@@ -233,6 +237,13 @@ export function createChatHandler(options: Options) {
       cancel() { cancelled = true; controller.abort(); cleanup(); },
     }), {headers: streamHeaders});
   };
+}
+
+// One line of numbers for each reply, so that the server log shows the size of the prompt and whether the cache works.
+function logTokens(usage: Record<string, unknown>) {
+  if (usage.input_tokens === undefined) return;
+  const count = (key: string) => Number(usage[key]) || 0;
+  console.info('Chat tokens:', `input ${count('input_tokens')}, cache write ${count('cache_creation_input_tokens')}, cache read ${count('cache_read_input_tokens')}, output ${count('output_tokens')}`);
 }
 
 // Six lowercase hex characters, for example 3fa9c1.
