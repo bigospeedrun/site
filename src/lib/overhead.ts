@@ -12,8 +12,9 @@ const powers:Shape[]=LOG_POWERS.flatMap(a=>LOGLOG_POWERS.filter(b=>a==='0'?ratio
 export const SHAPES:readonly Shape[]=[{name:'log*'},{name:'logloglog'},...powers,{name:'log/logloglog'},{name:'log/log*'}];
 const RANK=new Map(SHAPES.map((shape,i)=>[shape.name,i+1]));
 const NUMBER='0\\+|0\\.[1-9]|[1-9](?:\\.[1-9])?|[1-9][0-9]0{0,2}';
-const FORM=new RegExp(`^n\\^9/4(?: (?:(loglog|log)\\^(${NUMBER})|2\\^\\((${NUMBER}) ([^()]+)\\)))?$`);
-// rank 0: no factor. number: the text of C, "0+" for every C > 0.
+// A factor alone: "log^1.5" or "2^(3 log^1/2)". A minus sign makes it a division: "log^-1", "2^(-0.5 log^1/2)".
+const FACTOR=new RegExp(`^(?:(loglog|log)\\^(-?)(${NUMBER})|2\\^\\((-?)(${NUMBER}) ([^()]+)\\))$`);
+// rank 0: no factor. rank below 0: a division by the shape -rank. number: the text of C without its sign, "0+" for every C > 0.
 export interface OverheadKey {rank:number; number:string}
 // The integer multiplication board (Nil, 2026-12-31): the full running time behind n sqrt(log n), the best first. Only these two texts
 // for now; the full form follows when an author has a finished proof. C is a constant that the statement does not name ("for some C"),
@@ -28,13 +29,39 @@ export const TAPE_BOUNDS:readonly string[]=TAPE.map(bound=>bound.text);
 const tape=(text:string)=>TAPE.find(bound=>bound.text===text);
 // The key of a bound text. Any other text is an error: a row that the site cannot rank must stop the build, not rank last.
 export function overheadKey(text:string):OverheadKey {
- const match=text.length<=60?FORM.exec(text):null;
- if(!match||match[0]!==text)throw new Error('Invalid overhead '+JSON.stringify(text));
- const [,base,power,c,name]=match;
- if(base===undefined&&name===undefined)return {rank:0,number:'0+'};
+ if(text==='n^9/4')return {rank:0,number:'0+'};
+ const key=text.startsWith('n^9/4 ')&&text.length<=60?readFactor(text.slice(6)):undefined;
+ if(!key||key.rank<0)throw new Error('Invalid overhead '+JSON.stringify(text));
+ return key;
+}
+// A division by "every C > 0" is no bound of this list: it is better than every fixed division of its shape.
+function readFactor(text:string):OverheadKey|undefined {
+ const match=FACTOR.exec(text);
+ if(!match)return;
+ const [,base,minus,power,under,c,name]=match,number=(power??c)!,down=!!(minus||under);
  const rank=RANK.get(name??(base==='log'?'loglog':'logloglog'));
- if(rank===undefined||name==='loglog'||name==='logloglog')throw new Error('Invalid overhead '+JSON.stringify(text));
- return {rank,number:(power??c)!};
+ if(rank===undefined||name==='loglog'||name==='logloglog'||down&&number==='0+')return;
+ return {rank:down?-rank:rank,number};
+}
+// The factor behind the power of a race on one power (3SUM: n^alpha), as the field `factor` of a row has it. A row without the field
+// has no factor. data/factor.py reads the same texts; factor.test.ts compares the two.
+export function factorKey(text:string):OverheadKey {
+ const key=text.length<=60?readFactor(text):undefined;
+ if(!key)throw new Error('Invalid factor '+JSON.stringify(text));
+ return key;
+}
+const NO_FACTOR:OverheadKey={rank:0,number:'0+'};
+// Positive when a running time with the factor a beats one with the factor b at the same power, 0 when they are equal. The best first:
+// the largest division, the smaller ones, no factor (undefined), the small factors, the large ones.
+export function factorOrder(a:string|undefined,b:string|undefined):number {
+ const [x,y]=[a,b].map(text=>text===undefined?NO_FACTOR:factorKey(text)),signed=(key:OverheadKey)=>Math.sign(key.rank)*value(key);
+ return y.rank-x.rank||signed(y)-signed(x);
+}
+export const factorOpen=(text:string):boolean=>factorKey(text).number==='0+';
+// Two rows of one shape at one power: a posts only when its number is 10% better than that of b, as overheadStep.
+export function factorStep(a:string,b:string):'large'|'small'|undefined {
+ const x=factorKey(a),y=factorKey(b),[low,high]=x.rank<0?[y,x]:[x,y];
+ return x.rank!==y.rank?undefined:10*value(low)<=9*value(high)&&value(low)<value(high)?'large':'small';
 }
 // C as a number; "0+" is 0. Every value has two significant digits, so ten times it is a small whole number.
 const value=(key:OverheadKey):number=>Math.round(10*Number(key.number.replace('+','')));
@@ -60,13 +87,29 @@ function render(text:string,tex:boolean):string {
 export function shapeBound(rank:number,c:string,tex=true):string {
  const size=tex?'n^{9/4}':'n^(9/4)';
  if(rank===0)return `O(${size})`;
+ const {over,times}=shapeText(rank,c,tex);
+ return over===undefined?`O(${size}${tex?'\\,':' '}${times})`:`O(n${tex?`^{9/4+${over}}`:`^(9/4 + ${over})`})`;
+}
+// The factor of a shape with the text c in the place of its number, as it stands behind a power of `size`: with a space, or with a slash
+// for a division (rank below 0).
+export function shapeFactor(rank:number,c:string,tex=true,size='n'):string {
+ const {over,times}=shapeText(Math.abs(rank),c,tex,size);
+ return (rank<0?'/':tex?'\\,':' ')+(over===undefined?times:`${size}${tex?`^{${over}}`:`^(${over})`}`);
+}
+// The factor of a row for its bound: "\,(\log n)^{1.5}" or "/\log n".
+export function factorText(text:string,tex=true,size='n'):string {
+ const {rank,number}=factorKey(text);
+ return shapeFactor(rank,number==='0+'?tex?'\\varepsilon':'epsilon':number,tex,size);
+}
+// A factor is n^over or `times`.
+function shapeText(rank:number,c:string,tex:boolean,size='n'):{over?:string;times?:string} {
  const {name,a,b}=SHAPES[rank-1];
- const log=tex?'\\log n':'log n',loglog=tex?'\\log\\log n':'log log n',logloglog=tex?'\\log\\log\\log n':'log log log n',star=tex?'\\log^{*}n':'log* n';
+ const log=tex?`\\log ${size}`:`log ${size}`,loglog=tex?`\\log\\log ${size}`:`log log ${size}`,logloglog=tex?`\\log\\log\\log ${size}`:`log log log ${size}`,star=tex?`\\log^{*}${size}`:`log* ${size}`;
  const sup=(p:string)=>tex?`^{${p}}`:/^[\d.]+$|^epsilon$/.test(p)?`^${p}`:`^(${p})`;
  const power=(base:string,p:string)=>p==='1'?base:`(${base})${sup(p)}`;
  const times=(first:string,rest:string)=>first==='1'?rest:`${first}${tex?'\\,':' '}${rest}`;
- const all=(body:string)=>`O(${size}${tex?'\\,':' '}${body})`;
- const over=(rest:string)=>`O(n${sup(`9/4${tex?'+':' + '}${c}/${/^\(.*\)\^/.test(rest)||tex&&rest===star?rest:`(${rest})`}`)})`;
+ const all=(times:string)=>({times});
+ const over=(rest:string)=>({over:`${c}/${/^\(.*\)\^/.test(rest)||tex&&rest===star?rest:`(${rest})`}`});
  if(name==='logloglog')return all(power(loglog,c));
  if(name==='loglog')return all(power(log,c));
  if(name==='log/logloglog')return over(logloglog);

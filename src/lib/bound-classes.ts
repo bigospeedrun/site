@@ -8,14 +8,14 @@
 // A row with a better main number than `stuck` comes after all classes: a later bound can get below n^{9/4}.
 // The plots of the exact DFT, integer multiplication and matrix multiplication pages read the lists (plotList). ranking.ts still ranks
 // the rows, and bound-classes.test.ts shows that the order is the same.
-import {overheadBound,overheadKey,SHAPES,shapeBound,TAPE_BOUNDS,TAPE_EXACT} from './overhead.ts';
+import {factorKey,overheadBound,overheadKey,SHAPES,shapeBound,shapeFactor,TAPE_BOUNDS,TAPE_EXACT,type OverheadKey} from './overhead.ts';
 import {compare,rankKey,scoreNumber,type ThirdFields} from './ranking.ts';
 
 // The place in the plot of a finer bound than the key (own-bounds.ts): a k of the loglog band, or the C of the band 2^(C log* n).
 export type PlotAs={kExponent:string;kRelation:'endpoint'|'attained'}|{logStar:string};
 // form: the class of `before` that has the row, for a classic bound without a score on the scale of its race.
-// factor: the text of the factor behind the power of a race on one power (powerRaces), "log^2". Such a race ranks by the power alone.
-export type BoundRow={score:string;scoreRelation?:string;form?:string;factor?:string;plotAs?:PlotAs}&ThirdFields;
+// factor (ThirdFields): the text of the factor behind the power of a race on one power (powerRaces), "log^2" or the division "log^-1".
+export type BoundRow={score:string;scoreRelation?:string;form?:string;plotAs?:PlotAs}&ThirdFields;
 // The fields that the classes read: those of the plot place when the row has one.
 type View=BoundRow&{logStar?:string};
 const view=(row:BoundRow):View=>!row.plotAs?row:'logStar' in row.plotAs?{...row,rateConstant:undefined,kExponent:undefined,kRelation:undefined,logStar:row.plotAs.logStar}:{...row,rateConstant:undefined,...row.plotAs};
@@ -189,15 +189,10 @@ const randomized:BoundList={
  ],
 };
 // A race on one power: 3SUM has n^alpha. While no row states a factor behind its power, the plot has one plain axis. The first row
-// with a factor (a form of overhead.ts) brings the bands, at the best power that has such a row. No importer writes a factor now, and
-// ranking.ts ties the rows of one power: both must learn it for a race when its first such result comes.
+// with a factor (overhead.ts factorKey) brings the bands, at the best power that has such a row.
 interface PowerRace {symbol:string; tex(power:string):string; size?:string; higher?:true; words?:AxisWords}
-const factorTex=(rank:number,C:string,size:string)=>{
- const bound=inside(shapeBound(rank,C)),start='n^{9/4}\\,';
- return (bound.startsWith(start)?bound.slice(start.length):bound.replace('n^{9/4+','n^{')).replace(/\bn\b/g,size);
-};
-// undefined for a text that is no form of overhead.ts: the row has no place.
-const factorKey=(text:string)=>{try{return overheadKey('n^9/4 '+text)}catch{return undefined}};
+// undefined for a text that is no factor: the row has no place.
+const readFactor=(text:string|undefined):OverheadKey|undefined=>{try{return text===undefined?undefined:factorKey(text)}catch{return undefined}};
 // The power as a short text that says no more than the bound.
 const powerText=(score:string,up:boolean)=>{
  const exact=scoreNumber(score);
@@ -206,17 +201,19 @@ const powerText=(score:string,up:boolean)=>{
 function powerList({symbol,tex,size='n',higher,words}:PowerRace,stuck:string):BoundList {
  const larger=words?.larger,power=tex(powerText(stuck,!higher));
  const none=(row:BoundRow)=>row.factor===undefined;
- const factors=[...SHAPES.keys()].map((i):BoundClass=>({id:SHAPES[i].name,symbol:'C',...(larger?{higher:true as const}:{}),
-  tex:(C,open)=>`${power}\\,${factorTex(i+1,open?C==='0'?`${larger?'-':''}\\varepsilon`:`(${C}${larger?'-':'+'}\\varepsilon)`:C,size)}`,
+ // sign -1: the divisions. A larger division is better in an upper bound and worse in a lower bound, and a factor the other way round.
+ const bands=(sign:1|-1)=>[...SHAPES.keys()].map((i):BoundClass=>({id:(sign<0?'/':'')+SHAPES[i].name,symbol:'C',...(!!larger===sign>0?{higher:true as const}:{}),
+  tex:(C,open)=>power+shapeFactor(sign*(i+1),open?C==='0'?`${larger?'-':''}\\varepsilon`:`(${C}${larger?'-':'+'}\\varepsilon)`:C,true,size),
   read:row=>{
-   const key=row.factor===undefined?undefined:factorKey(row.factor);if(key?.rank!==i+1)return;
+   const key=readFactor(row.factor);if(key?.rank!==sign*(i+1))return;
    const {number}=key;
    return number==='0+'?{value:'0',open:true}:{value:`${Math.round(10*Number(number))}/10`,open:false};
   }}));
  const exact:BoundClass={id:'none',tex:()=>power,read:single(row=>none(row)&&!isOpen(row))};
  const epsilon:BoundClass={id:'epsilon',tex:()=>tex(`${powerText(stuck,!higher)}${higher?'-':'+'}\\varepsilon`),read:single(row=>none(row)&&isOpen(row))};
- // A factor makes an upper bound worse and a lower bound better.
- return {...(words?{words}:{}),main:{id:'power',symbol,tex,higher:!!higher,stuck},classes:larger?[epsilon,exact,...factors]:[epsilon,...factors.reverse(),exact]};
+ // The worst first. A factor makes an upper bound worse and a lower bound better, a division the other way round.
+ const [factors,divisions]=[bands(1),bands(-1)];
+ return {...(words?{words}:{}),main:{id:'power',symbol,tex,higher:!!higher,stuck},classes:larger?[epsilon,...divisions.reverse(),exact,...factors]:[epsilon,...factors.reverse(),exact,...divisions]};
 }
 const powerOf=(size:string,symbol='\\alpha'):PowerRace=>({symbol,size,tex:power=>`${size}^{${power}}`});
 const powerRaces:Readonly<Record<string,PowerRace>>={

@@ -1,5 +1,5 @@
 import {evidenceOrder} from './evidence.ts';
-import {overheadBound,overheadOpen,overheadOrder} from './overhead.ts';
+import {factorOpen,factorOrder,factorText,overheadBound,overheadOpen,overheadOrder} from './overhead.ts';
 // Scores remain exact until display or chart coordinate calculation.
 export function compare(a: string, b: string): number {
  const [an,ad='1']=a.split('/').map(String),[bn,bd='1']=b.split('/').map(String);
@@ -21,9 +21,9 @@ export function decimal(score: string): string {
 // Positive when a beats b. An open endpoint is weaker than an attained value at the same score in both directions: a
 // kappa endpoint gives every saving below it, an exponent endpoint every exponent above it (n^(a+o(1)) is weaker than
 // O(n^a)). At an equal score and relation, the third key decides (constantOrder).
-// The fields of the third key, as a row stores them (data: overhead, k_exponent, k_relation, rate_constant, l_constant).
+// The fields of the third key, as a row stores them (data: overhead, k_exponent, k_relation, rate_constant, l_constant, factor).
 export type KRelation='attained'|'endpoint';
-export type ThirdFields={lConstant?:string;rateConstant?:string;kExponent?:string;kRelation?:KRelation;overhead?:string};
+export type ThirdFields={lConstant?:string;rateConstant?:string;kExponent?:string;kRelation?:KRelation;overhead?:string;factor?:string};
 type Keys={score:string;scoreRelation?:string}&ThirdFields;
 function better(a:Keys,b:Keys,direction:string):number {
  const open=(r:{scoreRelation?:string})=>r.scoreRelation==='strict-upper-bound'?1:0;
@@ -41,25 +41,29 @@ function better(a:Keys,b:Keys,direction:string):number {
 //   running time behind n^(9/4), an attained value (overhead.ts overheadOrder). It is the only kind of that board, and a row
 //   with none proves n^(9/4+e) for every e > 0 only. Integer multiplication (Nil, 2026-12-31) uses it too, for the factor behind
 //   n sqrt(log n) at the attained saving 1/2.
+// - kind 'factor' (3SUM and APSP; Lead, 2027-01-02): the factor behind n^score, "log^1.5", or a division, "log^-1" (overhead.ts factorOrder),
+//   on an attained row. It is the only kind of those boards. Here a row with no third key stands in the middle: a division is better and a
+//   factor is worse. The open endpoint n^(score+e) stays last.
 // Kind order, best first: overhead, k, then C, then no third key. Every k row beats every rate row: (log log n)^k grows slower than
 // e^{C sqrt(log log n)} for every k and C > 0. A row with no third key ranks after both at the same score and relation.
-export type ThirdKey={kind:'k';value:string;relation:KRelation}|{kind:'C'|'overhead';value:string};
-const KIND_ORDER={overhead:0,k:1,C:2,none:3} as const;
-// The exact third key of a row, or undefined when it states none (every board but these three).
+export type ThirdKey={kind:'k';value:string;relation:KRelation}|{kind:'C'|'overhead'|'factor';value:string};
+const KIND_ORDER={overhead:0,factor:0,k:1,C:2,none:3} as const;
+// The exact third key of a row, or undefined when it states none (every row of most boards).
 export function thirdKey(r:ThirdFields):ThirdKey|undefined {
  if(r.overhead!==undefined)return {kind:'overhead',value:r.overhead};
+ if(r.factor!==undefined)return {kind:'factor',value:r.factor};
  if(r.kExponent!==undefined)return {kind:'k',value:r.kExponent,relation:r.kRelation??'endpoint'};
  const c=r.lConstant??r.rateConstant;
  return c===undefined?undefined:{kind:'C',value:c};
 }
 // The row's bound is an open endpoint that its own text shows with epsilon, so the landing card and the chart tooltip say
 // the endpoint is not attained (landing-records.ts): a strict upper bound with no third key, or a DFT k row with relation
-// endpoint, or an overhead with "0+". A rate row, an attained k row and any other overhead state their bound exactly.
+// endpoint, or an overhead or a factor with "0+". A rate row, an attained k row and any other overhead or factor state their bound exactly.
 export const opensEndpoint=(record:{scoreRelation?:string}&ThirdFields):boolean=>
- record.overhead!==undefined?overheadOpen(record.overhead):record.kExponent!==undefined?record.kRelation!=='attained':record.scoreRelation==='strict-upper-bound'&&record.rateConstant===undefined;
+ record.overhead!==undefined?overheadOpen(record.overhead):record.factor!==undefined?factorOpen(record.factor):record.kExponent!==undefined?record.kRelation!=='attained':record.scoreRelation==='strict-upper-bound'&&record.rateConstant===undefined;
 // The third key as one text, for the identity of a feed row (records-feed.ts). A constant keeps its plain text, as the
 // saved post keys before the k key have it; a k row is "k attained 5/2" or "k endpoint 5/2"; an overhead is its
-// bound text, "n^9/4 log^1.5".
+// bound text, "n^9/4 log^1.5"; a factor is its text, "log^1.5".
 export function thirdKeyText(r:ThirdFields):string|undefined {
  const key=thirdKey(r);
  return key===undefined?undefined:key.kind==='k'?`k ${key.relation} ${key.value}`:key.value;
@@ -86,6 +90,7 @@ export function sameRankKey(a:ThirdFields,b:ThirdFields):boolean {
 // Positive when a beats b: the smaller kind (overhead, k, C, none), then the smaller value, then at an equal k attained before
 // endpoint (exact equality). 0 when neither row states a third key (every other board).
 export function constantOrder(a:ThirdFields,b:ThirdFields):number {
+ if(a.factor!==undefined||b.factor!==undefined)return factorOrder(a.factor,b.factor);
  const x=rankKey(a),y=rankKey(b);
  const kind=KIND_ORDER[y?.kind??'none']-KIND_ORDER[x?.kind??'none'];
  if(kind!==0||x===undefined||y===undefined)return kind;
@@ -306,6 +311,8 @@ export function tableBound(record:{score:string;scoreRelation?:string;bound:stri
  if(factoringForm.test(record.bound))return factoringBound(record.score,cap);
  const exponent=kappa?kappaExponentFraction(record.score)??'1-'+scientificSaving(record.score,Math.min(digits,cap)).replace(/10\^\{/g,'10^{\\scriptstyle '):record.score===MATRIX_EXPONENT?MATRIX_EXPONENT:exactExponent(record.score,cap);
  const power=exponent+(record.scoreRelation==='strict-upper-bound'||record.bound.includes('\\varepsilon')?'+\\varepsilon':'');
+ // A row with a factor is attained. This stands before the tests of record.bound: here that can be the bound of this function, with a log.
+ if(record.factor!==undefined)return `O(n^{${exponent}}${factorText(record.factor)})`;
  // 3-SAT alpha is higher-is-better: round it down.
  if(record.bound.includes('-o(1)'))return `O^*(2^{n/(\\log n)^{${shortFraction(record.score,cap)??exactExponentDown(record.score,cap)}-o(1)}})`;
  // An attained saving 1/2 shows as a square root, as in the DFT k rows below it (Lead, 2026-12-30, verifier #454).

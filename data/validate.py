@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator,FormatChecker
 sys.dont_write_bytecode=True  # a staged copy of the data folder must stay free of stray files
 from author_links import bad_author_links
 from direct_note_rules import credit_ok,predecessor_ok,upgrades_ok
-import overhead
+import factor,overhead
 ROOT=Path(__file__).resolve().parent
 TIERS=('verified','certified-conditional','claimed')
 def load(p):return json.loads((ROOT/p).read_text())
@@ -73,6 +73,16 @@ def check_overhead(slug,r):
  assert not {'k_exponent','k_relation','rate_constant','l_constant'}&set(r),'A row has overhead and another third key: '+r['id']
  if slug=='matrix-multiplication':overhead.parse(slug,r['overhead'])
  else:assert r['overhead'] in TAPE_BOUNDS,'overhead is not a bound of the integer multiplication board: '+r['id']
+def check_factor(slug,r,meta):
+ """The factor behind the power on 3SUM and APSP (Lead, 2027-01-02): "log^1.5", or a division, "log^-1" (factor.py), on an attained row.
+ The third ranking key of these boards: a division ranks before the rows of its score with no factor, a factor after them. Not yet on a
+ Lean Verified row: the verifier compares the scores alone, so it would take such a row as equal to one with no factor."""
+ if 'factor' not in r:return
+ assert slug in factor.BOARDS,'factor is only for the boards '+', '.join(factor.BOARDS)+': '+r['id']
+ assert r['kind']!='baseline' and r.get('score_relation')=='attained','factor needs relation attained, on a row that is not the baseline: '+r['id']
+ assert not {'overhead','k_exponent','k_relation','rate_constant','l_constant'}&set(r),'A row has factor and another third key: '+r['id']
+ assert meta.get('site_tier')!='verified','The verifier does not read a factor yet, so a Lean Verified row can not have one: '+r['id']
+ factor.parse(r['factor'])
 def safe_path(rel):
  p=ROOT/rel
  assert not p.is_symlink(),rel
@@ -187,6 +197,7 @@ for entry in registry['problems']:
   check_rate_constant(entry['slug'],r)
   check_k_exponent(entry['slug'],r)
   check_overhead(entry['slug'],r)
+  check_factor(entry['slug'],r,p['record_metadata'][r['id']])
   # The exact-dft race is closed (src/lib/closed-boards.ts; Nil, 2026-12-30): a lower bound says that no saving is above 1/2. A
   # row above 1/2 must not stop the refresh, but it contradicts the closed line: warn, so the run log and the reviewer see it.
   if entry['slug']=='exact-dft' and Fraction(r['score'])>Fraction(1,2):
@@ -211,7 +222,8 @@ for entry in registry['problems']:
    # A row worse than the classical baseline needs Lean Verified evidence (Nil ruling 2026-11-02: a stepping stone;
    # the lead, 2026-11-02: Lean Verified rows only). A tie is not worse.
    classic=Fraction(next(x for x in carried+records if x['id']=='classical-baseline')['score'])
-   if q<classic if p['score']['direction']=='higher-is-better' else q>classic:
+   # At the classic score, a factor that is not a division makes the bound worse than the classic one.
+   if (q<classic if p['score']['direction']=='higher-is-better' else q>classic) or q==classic and 'factor' in r and factor.parse(r['factor'])>factor.NONE:
     assert p['record_metadata'][r['id']].get('site_tier')=='verified' and r.get('rerun_status',{}).get('state')=='passed','A row worse than the classical baseline without Lean Verified evidence: '+r['id']
   if 'source_commit' in r:assert r['source_commit']!='0'*40
   a=r['artifact'];assert a['sha256']!='0'*64;assert hashlib.sha256(safe_path(a['path']).read_bytes()).hexdigest()==a['sha256'],r['id']

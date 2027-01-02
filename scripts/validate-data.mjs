@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import Ajv from 'ajv/dist/2020.js';
-import {overheadKey,TAPE_BOUNDS} from '../src/lib/overhead.ts';
+import {factorKey,overheadKey,TAPE_BOUNDS} from '../src/lib/overhead.ts';
 
 export function validateData(directory,{artifacts=true}={}) {
  const root=realpathSync(directory);
@@ -79,6 +79,14 @@ export function validateData(directory,{artifacts=true}={}) {
     assert.ok(['k_exponent','k_relation','rate_constant','l_constant'].every(field=>record[field]===undefined),'a row has overhead and another third key');
     if(entry.slug==='integer-multiplication')assert.ok(TAPE_BOUNDS.includes(record.overhead),'overhead is not a bound of the integer multiplication board');
     else overheadKey(record.overhead);
+   }
+   // factor, the factor behind the power on 3SUM and APSP (data/validate.py check_factor).
+   if(record.factor!==undefined){
+    assert.ok(['3sum','apsp'].includes(entry.slug),'factor is only for the 3SUM and APSP boards');
+    assert.ok(record.score_relation==='attained'&&record.kind!=='baseline','factor needs relation attained, on a row that is not the baseline');
+    assert.ok(['overhead','k_exponent','k_relation','rate_constant','l_constant'].every(field=>record[field]===undefined),'a row has factor and another third key');
+    assert.notEqual(data.record_metadata[record.id].site_tier,'verified','the verifier does not read a factor yet');
+    factorKey(record.factor);
    }
    if(record.l_constant!==undefined){
     assert.equal(entry.slug,'integer-factoring-randomized','l_constant is only for the randomized integer factoring board');
