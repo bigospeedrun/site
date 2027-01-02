@@ -408,7 +408,9 @@ class DirectImportTests(unittest.TestCase):
                          ('challenges/other-critical-line-zeros/Statement.lean','1','leanprover/lean4:v4.33.0-rc2','coefficient'))
         self.assertEqual(gate.statement_fixture(trust,profile['challenge_file']),'CriticalLineZerosStatement.lean')
         self.assertEqual(profile['source_lean_options'],{'autoImplicit':True,'maxSynthPendingDepth':3})
-        self.assertNotIn('runner',profile)
+        # Since verifier #495 (Lead, 2027-01-01) the whole board runs on the check chain, so no split receipt is admitted any more.
+        self.assertEqual((profile['runner'],profile['tools_file'],profile['nanoda']),('github-chain','profiles/tools-chain-v4.33.0-rc2.json',False))
+        self.assertEqual(gate.reviewed_profile(trust,dict(problem='critical-line-zeros',repo_url='https://github.com/u/p',commit='a'*40)),profile)
         self.assertEqual(gate.PROBLEMS['critical-line-zeros'],('other/critical-line-zeros',1))
         self.assertIn('critical-line-zeros',gate.HIGHER)
         # The statement carries Anthropic's definition layer and adds only Bound.

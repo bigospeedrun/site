@@ -7,6 +7,7 @@ import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 import direct_refresh as r
 import direct_import as d
 
@@ -80,6 +81,67 @@ class RefreshTests(unittest.TestCase):
         # Control: without the old controller in the approved set, the row loses its verification.
         claims,_=run(False)
         self.assertNotIn('verification',claims['direct-issue-370'])
+
+    def test_the_checked_critical_line_rows_survive_the_move_of_their_board_to_the_check_chain(self):
+        # Verifier #495 (Lead and Reviewer, 2027-01-01): critical-line-zeros gets a check chain profile, and the importer then
+        # refuses a receipt of a split run (same_profile). The real results of #330, #331, #348 and #360 (data/sources), read
+        # under the profile of their runs and then again under the chain profile: the same states, dates and rows. #360 also
+        # has an older time stop and a setup failure, whose artifacts are read again at each refresh.
+        rows={330:('49832176e074330be9d9339073703871e7d887d9','19/27','2026-12-10T16:36:57Z'),
+              331:('9af7b8abfb567f561f7168d46f3492719f37b994','276640/392159','2026-12-10T21:56:36Z'),
+              348:('5dc3114e38a97735dd11f41f25ff7be99323d1c7','143002679/200000000','2026-12-12T19:02:49Z'),
+              360:('0fe909c8388e379dcc07603111b69d4c2cd1aa5a','178753653264253/250000000000000','2026-12-13T12:13:49Z')}
+        finals={330:['48614344362'],331:['48680174803'],348:['49024319793'],360:['49225767824','49546539366','49554798198']}
+        issues=[dict(number=n,state='closed',title='[Lean submission] critical-line-zeros '+bound,labels=[],user={'login':'mvp593'},
+                     body=f'### Problem\n\ncritical-line-zeros\n\n### Repository URL\n\nhttps://github.com/mvp593/math\n\n### Commit SHA\n\n{commit}\n\n### Bound\n\n{bound}\n',
+                     html_url=f'https://github.com/bigospeedrun/verifier/issues/{n}',created_at=at,updated_at=at) for n,(commit,bound,at) in rows.items()]
+        artifacts,zips,runs=[],{},{}
+        for n,ids in finals.items():
+            for run in ids:
+                stem=ROOT/f'sources/direct-issue-{n}-{run}-1';witness=json.loads(Path(f'{stem}-source.json').read_text())
+                runs[int(run)]=witness['verification_run']
+                with zipfile.ZipFile(f'{stem}.zip') as zipped:
+                    for kind in ('result','proof'):
+                        meta=dict(witness[kind+'_artifact'],expired=False);artifacts.append(meta);zips[meta['id']]=zipped.read(kind+'-artifact.zip')
+        chain=json.loads((ROOT/'direct-trust.json').read_text());split=copy.deepcopy(chain)
+        caps=dict(max_build_jobs=4,max_check_jobs=6,max_hours=30,segment_parts=5,segment_margin_seconds=3600)
+        chain['profiles']['critical-line-zeros'].update(runner='github-chain',chain=caps,tools_file='profiles/tools-chain-v4.33.0-rc2.json')
+        for key in ('runner','chain','lake_workers_start'):split['profiles']['critical-line-zeros'].pop(key,None)
+        split['profiles']['critical-line-zeros']['tools_file']='profiles/tools-v4.33.0-rc2.json'
+        class API(DiscoveryAPI):
+            listed=artifacts
+            def pages(self,path,params=None,key=None):
+                return self.listed if path.endswith('/actions/artifacts') else super().pages(path,params,key)
+            def json(self,path,params=None):
+                if '/git/trees/' in path:
+                    blobs=chain['previous_controller_blobs'][path.rsplit('/',1)[1]]
+                    return dict(truncated=False,tree=[dict(path=name,type='blob',**blob) for name,blob in blobs.items()])
+                if '/actions/runs/' in path:return runs[int(path.rsplit('/',1)[1])]
+                return super().json(path,params)
+            def get(self,path):return zips[int(path.split('/')[-2])]
+        temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);root=Path(temp.name)
+        shutil.copytree(ROOT/'direct-fixtures',root/'direct-fixtures')
+        (root/'direct-notes.json').write_text(json.dumps(dict(notes={f'direct-issue-{n}':{} for n in rows})))  # Reviewed: no port hold.
+        def refresh(config,previous,listed=artifacts):
+            (root/'direct-trust.json').write_text(json.dumps(config))
+            api=API(issues);api.listed=listed;importer=r.Importer(api,root)
+            claims=importer.verify(importer.discover(),previous)
+            for path,raw in importer.files.items():
+                (root/path).parent.mkdir(exist_ok=True);(root/path).write_bytes(raw)
+            entries={k:{f:v for f,v in c.items() if f in ('route','submission','verification')} for k,c in claims.items()}
+            return dict(entries=entries,final_states=importer.final_states),r.other_claims(claims,{},{}),importer.notes
+        before,board,_=refresh(split,{})
+        listed=board['other-critical-line-zeros']['claims']
+        self.assertEqual({c['handle']:(c['value'],c['date'],c['evidence']) for c in listed},
+                         {f'direct-issue-{n}':(bound,at,'lean-verified') for n,(_,bound,at) in rows.items()})
+        for artifacts_now in (artifacts,[]):  # While the artifacts are listed, and after they expire.
+            state,after,notes=refresh(chain,before,artifacts_now)
+            self.assertEqual((state,after),(before,board))
+            # Only the two older results of #360 are read again, and the chain profile refuses both.
+            self.assertEqual([x for x in notes if 'receipt not admitted' in x],['direct-issue-360: receipt not admitted (Rejected)']*(2 if artifacts_now else 0))
+        # Control: the chain profile does not admit these split receipts as new results.
+        state,after,_=refresh(chain,{})
+        self.assertEqual((after,state['final_states']),({},{}))
 
     def test_controller_trust_ignores_submissions_and_auto_research_only(self):
         blobs=json.loads((ROOT/'direct-trust.json').read_text())['controller_blobs']

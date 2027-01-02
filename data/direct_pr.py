@@ -85,7 +85,7 @@ def inspect_pr(api, pr, base_sha=None):
         require(type(e.get('size')) is int and 0<=e['size']<=20_000_000,'Source file too large')
         require(next(f['sha'] for f in files if f['filename']==path)==e['sha'],'Diff blob mismatch')
         changed.append(dict(path=path,mode=e['mode'],sha=e['sha'],size=e['size']))
-    require(sum(e['size'] for e in changed)<=150_000_000,'Source folder too large')
+    require(sum(e['size'] for e in changed)<=160_000_000,'Source folder too large')
     entry=entries[folder+'/manifest.json'];require(entry['size']<=1024,'Manifest too large')
     obj=api.json(PREFIX+'git/blobs/'+entry['sha'])
     require(obj.get('encoding')=='base64','Unsupported manifest encoding')
