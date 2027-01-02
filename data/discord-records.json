@@ -7326,9 +7326,20 @@
         "slug": "3sat",
         "name": "3-SAT",
         "url": "https://bigospeedrun.com/3sat",
-        "leader": "openai-eth-2026",
+        "leader": "anthropic-eth-2026",
         "direction": "higher",
         "records": [
+          {
+            "id": "openai-eth-paper-2026",
+            "score": "1/2",
+            "relation": "attained",
+            "evidence": "Claimed",
+            "authors": [
+              "OpenAI"
+            ],
+            "bound": "O*(2^(O(n log log n / sqrt(log n))))",
+            "overhead": "2^(C n loglog log^-1/2)"
+          },
           {
             "id": "openai-eth-2026",
             "score": "1/2",
@@ -7344,11 +7355,12 @@
             "id": "anthropic-eth-2026",
             "score": "1/2",
             "relation": "attained",
-            "evidence": "Claimed",
+            "evidence": "Lean Verified",
             "authors": [
               "Anthropic"
             ],
-            "bound": "O*(2^(n/(log n)^(1/2 - o(1))))"
+            "bound": "O*(2^(O(n log log n / sqrt(log n))))",
+            "overhead": "2^(C n loglog log^-1/2)"
           }
         ],
         "table": "big-o"
@@ -13396,7 +13408,10 @@
     "[\"3sum\",\"direct-issue-498\",\"1814538596098051/1000000000000000\",\"attained\"]:record",
     "[\"3sum\",\"direct-issue-498\",\"1814538596098051/1000000000000000\",\"attained\"]:lean",
     "[\"other-union-closed\",\"direct-issue-496:4003/10000\",\"4003/10000\",\"attained\"]:lean",
-    "[\"other-sidorenko\",\"skudo492:5\",\"5\",\"attained\"]:lean"
+    "[\"other-sidorenko\",\"skudo492:5\",\"5\",\"attained\"]:lean",
+    "[\"3sat\",\"openai-eth-paper-2026\",\"1/2\",\"attained\",\"2^(C n loglog log^-1/2)\"]:record",
+    "[\"3sat\",\"anthropic-eth-2026\",\"1/2\",\"attained\",\"2^(C n loglog log^-1/2)\"]:lean",
+    "[\"3sat\",\"anthropic-eth-2026\",\"1/2\",\"attained\",\"2^(C n loglog log^-1/2)\"]:record"
   ],
   "deferred": [
     {
