@@ -1965,7 +1965,7 @@
       "kind": "improvement",
       "score": "1814539448199051/1000000000000000",
       "score_relation": "attained",
-      "tier": "claimed",
+      "tier": "verified",
       "submitted_at": "2027-01-02T02:39:59Z",
       "spec_version": "1",
       "title": "bcoverston direct 3sum submission",
@@ -1993,7 +1993,12 @@
       "site_observed_at": "2027-01-02T03:21:56Z",
       "source": {
         "kind": "repo-artifact",
-        "url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/f5f45d2c50def51b1398aab144e1e51c9b637396"
+        "url": "https://github.com/bcoverston/3sum-1815378547-lean/blob/f5f45d2c50def51b1398aab144e1e51c9b637396/Submission.lean"
+      },
+      "rerun_status": {
+        "state": "passed",
+        "checked_at": "2027-01-02T08:44:30.022771Z",
+        "receipt_path": "sources/direct-issue-497-53268117491-1-lean.json"
       }
     },
     {
@@ -3152,13 +3157,13 @@
     },
     "direct-issue-497": {
       "checked_at": "2027-01-02",
-      "source_url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/f5f45d2c50def51b1398aab144e1e51c9b637396",
+      "source_url": "https://github.com/bcoverston/3sum-1815378547-lean/blob/f5f45d2c50def51b1398aab144e1e51c9b637396/Submission.lean",
       "repo": "bcoverston/3sum-1815378547-lean",
       "site_badge": false,
       "eligible_for_record": false,
-      "proof_status": "Submitted bound; independent verification has not passed.",
-      "upstream_tier": "claimed",
-      "site_tier": "claimed",
+      "proof_status": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+      "upstream_tier": "verified",
+      "site_tier": "verified",
       "comparison_key": "3sum/word-ram/v1",
       "publication_date": "2027-01-02T02:39:59Z",
       "publication_date_precision": "date-time",
@@ -3167,7 +3172,8 @@
       "direct_submission": true,
       "route": "issue",
       "credit_note": "Ben Coverston's Lean proof. The construction and the retuned numbers are from Appendix A of the paper in the account virgito, which states \\(1.81453948\\) (a Claimed row here); the fraction here is about \\(3.2\\times10^{-8}\\) lower. Its base is that account's Lean proof (issue 474), about \\(2.7\\times10^{-5}\\) above. New, by its README: one choice of row probabilities and one layout prove all the bounds together in Lean. It also credits Tao He, Yilin Liu and Sam Williams. OpenAI Codex assisted.",
-      "verification": "pending"
+      "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53268117491",
+      "verification": "passed"
     },
     "direct-issue-498": {
       "checked_at": "2027-01-02",
@@ -3287,5 +3293,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2027-01-02T06:23:20Z"
+  "updated_at": "2027-01-02T09:21:47Z"
 }
