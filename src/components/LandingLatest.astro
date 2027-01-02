@@ -16,7 +16,7 @@ const githubLink=(url:string)=>new URL(url,Astro.url).hostname==='github.com'?{t
  <a href={record.url} {...githubLink(record.url)} title={evidenceName(record.evidenceLevel)} set:html={math(record.bound)}/><span class="latest-metadata"> <a class:list={['latest-level',record.evidenceLevel]} href={record.evidenceUrl??'/about#evidence-levels'} {...(record.evidenceUrl?githubLink(record.evidenceUrl):{})}>{evidenceName(record.evidenceLevel)}</a><span class="latest-date"><time datetime={record.date} data-local-datetime={record.date.includes('T')?true:undefined}>{localTimeFallback(record.date)}</time>{record.authors?.length?' ':null}<LandingHolder authors={record.authors??[]} refiledBy={record.refiledBy} separator/></span></span>
  {record.endpoint&&<span class="mobile-bound-info"><InfoTooltip label="About this strict endpoint">The bound holds for every fixed <span set:html={math("\\varepsilon>0")}/>. The exact endpoint is excluded.</InfoTooltip></span>}
 </span>)}
-<span data-no-result aria-label="No later result" hidden={records.length>0}>-</span>
+<span data-no-result aria-label={records.length>0?'No later Lean Verified result':'No later result'} hidden={records.length>0}>-</span>
 </landing-latest>
 <script>
 import {getEvidenceLevels,subscribeEvidenceLevels} from '../lib/evidence-filters';
