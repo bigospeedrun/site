@@ -11,7 +11,7 @@ import {boundLists, type BoundRow} from './bound-classes.ts';
 
 type Author = {name: string; avatar?: string};
 type Claim = {handle: string; display: string; value: string; bound: string; date: string; dateKind?: string; url: string; measures?: Measures;
-  evidence?: string; agent?: boolean; attained?: boolean; authors: Author[]};
+  evidence?: string; agent?: boolean; attained?: boolean; factor?: string; authors: Author[]};
 type Family = {slug?: string; direction: string; claims: Claim[]; rankBy?: string[];
   baseline?: {label?: string; value: string; display?: string; exactValue: string; bound: string; url: string; date: string}};
 
@@ -102,7 +102,7 @@ export function otherChart(family: Family, render: (tex: string) => string = tex
     const author = claim.authors[0] as Author | undefined;
     // Preserve day-only publications so the tooltip cannot invent a midnight time.
     const date = /^\d{4}-\d{2}-\d{2}$/.test(claim.date) ? claim.date : new Date(claim.date).toISOString();
-    return [{id: ids[i], repoId: i, score: scores[i]!, ...(claim.attained === false ? {scoreRelation: 'strict-upper-bound'} : {}), ...('factor' in claim && typeof claim.factor === 'string' ? {factor: claim.factor} : {}), ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim), time: Date.parse(date), date,
+    return [{id: ids[i], repoId: i, score: scores[i]!, ...(claim.attained === false ? {scoreRelation: 'strict-upper-bound'} : {}), ...((claim as Claim).factor !== undefined ? {factor: (claim as Claim).factor} : {}), ...(family.rankBy?.length ? {tableRank: i} : {}), level: shownLevel(claim), time: Date.parse(date), date,
       author: claim.authors.map(a => a.name).join(', '), boundHtml: render(claim.bound), short: shortBound(claim.bound), url: claim.url,
       isBreakthrough: isTableBreakthrough(family as never, claim), assisted: isAssistedTableBreakthrough(family as never, claim), ...(isHumanTableBreakthrough(claim) ? {human: true} : {}), avatar: author?.avatar, initials: initials(author?.name ?? '')}];
   });

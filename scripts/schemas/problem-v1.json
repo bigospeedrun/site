@@ -483,7 +483,7 @@
           "factor": {
             "type": "string",
             "pattern": "^((log|loglog)\\^-?[0-9.+]+|2\\^\\(-?[0-9.+]+ [a-z0-9*/^ -]+\\))$",
-            "description": "3SUM and APSP boards only (Lead, 2027-01-02), on a Claimed row with relation attained and no other third key: the factor behind the power. The bound is O(n^score * factor), such as \"log^1.5\" or \"2^(3 log^1/2)\"; a minus sign makes it a division, \"log^-1\" is 1/log n. data/factor.py holds the forms and their order. At one score, a division ranks before the rows with no factor, a factor after them, and a row with relation strict-upper-bound after all."
+            "description": "3SUM, APSP and Subset Sum boards only (Lead, 2027-01-02), on a Claimed row with relation attained and no other third key: the factor behind the power. The bound is O(N^score * factor), where N is n, and 2^n on Subset Sum (there \"log^2\" is n^2). A factor is such as \"log^1.5\" or \"2^(3 log^1/2)\"; a minus sign makes it a division, \"log^-1\" is 1/log N. data/factor.py holds the forms and their order. At one score, a division ranks before the rows with no factor, a factor after them, and a row with relation strict-upper-bound after all."
           },
           "rate_constant": {
             "type": "string",

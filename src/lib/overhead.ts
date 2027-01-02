@@ -34,33 +34,39 @@ export function overheadKey(text:string):OverheadKey {
  if(!key||key.rank<0)throw new Error('Invalid overhead '+JSON.stringify(text));
  return key;
 }
-// A division by "every C > 0" is no bound of this list: it is better than every fixed division of its shape.
 function readFactor(text:string):OverheadKey|undefined {
  const match=FACTOR.exec(text);
  if(!match)return;
  const [,base,minus,power,under,c,name]=match,number=(power??c)!,down=!!(minus||under);
  const rank=RANK.get(name??(base==='log'?'loglog':'logloglog'));
- if(rank===undefined||name==='loglog'||name==='logloglog'||down&&number==='0+')return;
+ if(rank===undefined||name==='loglog'||name==='logloglog')return;
  return {rank:down?-rank:rank,number};
 }
 // The factor behind the power of a race on one power (3SUM: n^alpha), as the field `factor` of a row has it. A row without the field
-// has no factor. data/factor.py reads the same texts; factor.test.ts compares the two.
-export function factorKey(text:string):OverheadKey {
+// has no factor. data/factor.py reads the same texts; factor.test.ts compares the two. In a lower bound (`higher`: a higher score is better,
+// Heilbronn triangle) a larger factor is better. "0+" makes a bound weaker by every C > 0: a factor in an upper bound, a division in a lower one.
+// A number is rounded so that the bound stays true (data/factor.py): in a lower bound a factor down and a division up.
+export function factorKey(text:string,higher=false):OverheadKey {
+ const key=anyFactor(text);
+ if(key.number==='0+'&&key.rank<0!==higher)throw new Error('Invalid factor '+JSON.stringify(text));
+ return key;
+}
+function anyFactor(text:string):OverheadKey {
  const key=text.length<=60?readFactor(text):undefined;
  if(!key)throw new Error('Invalid factor '+JSON.stringify(text));
  return key;
 }
 const NO_FACTOR:OverheadKey={rank:0,number:'0+'};
 // Positive when a running time with the factor a beats one with the factor b at the same power, 0 when they are equal. The best first:
-// the largest division, the smaller ones, no factor (undefined), the small factors, the large ones.
-export function factorOrder(a:string|undefined,b:string|undefined):number {
- const [x,y]=[a,b].map(text=>text===undefined?NO_FACTOR:factorKey(text)),signed=(key:OverheadKey)=>Math.sign(key.rank)*value(key);
+// the largest division, the smaller ones, no factor (undefined), the small factors, the large ones. In a lower bound (`higher`) the other way round.
+export function factorOrder(a:string|undefined,b:string|undefined,higher=false):number {
+ const [x,y]=(higher?[b,a]:[a,b]).map(text=>text===undefined?NO_FACTOR:anyFactor(text)),signed=(key:OverheadKey)=>Math.sign(key.rank)*value(key);
  return y.rank-x.rank||signed(y)-signed(x);
 }
-export const factorOpen=(text:string):boolean=>factorKey(text).number==='0+';
+export const factorOpen=(text:string):boolean=>anyFactor(text).number==='0+';
 // Two rows of one shape at one power: a posts only when its number is 10% better than that of b, as overheadStep.
-export function factorStep(a:string,b:string):'large'|'small'|undefined {
- const x=factorKey(a),y=factorKey(b),[low,high]=x.rank<0?[y,x]:[x,y];
+export function factorStep(a:string,b:string,higher=false):'large'|'small'|undefined {
+ const x=anyFactor(a),y=anyFactor(b),[low,high]=x.rank<0!==higher?[y,x]:[x,y];
  return x.rank!==y.rank?undefined:10*value(low)<=9*value(high)&&value(low)<value(high)?'large':'small';
 }
 // C as a number; "0+" is 0. Every value has two significant digits, so ten times it is a small whole number.
@@ -91,25 +97,26 @@ export function shapeBound(rank:number,c:string,tex=true):string {
  return over===undefined?`O(${size}${tex?'\\,':' '}${times})`:`O(n${tex?`^{9/4+${over}}`:`^(9/4 + ${over})`})`;
 }
 // The factor of a shape with the text c in the place of its number, as it stands behind a power of `size`: with a space, or with a slash
-// for a division (rank below 0).
+// for a division (rank below 0). On Subset Sum the size is 2^n, so its log is n: the factor log^2 of the data is n^2 on the page.
 export function shapeFactor(rank:number,c:string,tex=true,size='n'):string {
  const {over,times}=shapeText(Math.abs(rank),c,tex,size);
  return (rank<0?'/':tex?'\\,':' ')+(over===undefined?times:`${size}${tex?`^{${over}}`:`^(${over})`}`);
 }
 // The factor of a row for its bound: "\,(\log n)^{1.5}" or "/\log n".
 export function factorText(text:string,tex=true,size='n'):string {
- const {rank,number}=factorKey(text);
+ const {rank,number}=anyFactor(text);
  return shapeFactor(rank,number==='0+'?tex?'\\varepsilon':'epsilon':number,tex,size);
 }
 // A factor is n^over or `times`.
 function shapeText(rank:number,c:string,tex:boolean,size='n'):{over?:string;times?:string} {
  const {name,a,b}=SHAPES[rank-1];
- const log=tex?`\\log ${size}`:`log ${size}`,loglog=tex?`\\log\\log ${size}`:`log log ${size}`,logloglog=tex?`\\log\\log\\log ${size}`:`log log log ${size}`,star=tex?`\\log^{*}${size}`:`log* ${size}`;
+ const shifted=size==='2^n',n=shifted?'n':size,ln=tex?'\\log':'log ',logs=(count:number)=>ln.repeat(count)+(tex&&count?' ':'')+n;
+ const log=logs(shifted?0:1),loglog=logs(shifted?1:2),logloglog=logs(shifted?2:3),star=tex?`\\log^{*}${n}`:`log* ${n}`;
  const sup=(p:string)=>tex?`^{${p}}`:/^[\d.]+$|^epsilon$/.test(p)?`^${p}`:`^(${p})`;
- const power=(base:string,p:string)=>p==='1'?base:`(${base})${sup(p)}`;
+ const power=(base:string,p:string)=>p==='1'?base:`${base==='n'?base:`(${base})`}${sup(p)}`;
  const times=(first:string,rest:string)=>first==='1'?rest:`${first}${tex?'\\,':' '}${rest}`;
  const all=(times:string)=>({times});
- const over=(rest:string)=>({over:`${c}/${/^\(.*\)\^/.test(rest)||tex&&rest===star?rest:`(${rest})`}`});
+ const over=(rest:string)=>{const under='/'+(/^\(.*\)\^/.test(rest)||tex&&rest===star?rest:`(${rest})`);return shifted?all(`2${sup(times(c,n)+under)}`):{over:c+under}};
  if(name==='logloglog')return all(power(loglog,c));
  if(name==='loglog')return all(power(log,c));
  if(name==='log/logloglog')return over(logloglog);

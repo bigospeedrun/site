@@ -1,6 +1,6 @@
 """The factor behind the power of a race on one power (Lead, 2027-01-02): the field `factor` of a row.
 
-A row of 3SUM or APSP states time O(n^score). With the field it states O(n^score * factor). The factor is one of the 203 shapes of
+A row of 3SUM, APSP or Subset Sum states time O(N^score). With the field it states O(N^score * factor). The factor is one of the 203 shapes of
 overhead.py with one number, and a minus sign makes it a division:
 
     log^1.5               (log n)^1.5
@@ -9,10 +9,13 @@ overhead.py with one number, and a minus sign makes it a division:
     2^(-0.5 log^1/2)      1 / 2^(0.5 (log n)^(1/2))
     log^0+                (log n)^C for every C > 0
 
+Here n is the size N of the power. On Subset Sum N is 2^n, so "log^2" is n^2 and "loglog^2" is (log n)^2; the page shows these.
+
 At one score the order is, the best first: the largest division, the smaller ones, no factor, the small factors, the large ones. An open
 endpoint (every exponent above the score) comes after all of them. Each factor has one spelling. A division has no "0+": a bound for every
 C > 0 is then better than every division of its shape. Round the number so that the bound stays true: up for
-a factor, down for a division (a proof of n^2/(log n)^1.58 is "log^-1.5"). src/lib/overhead.ts (factorKey, factorOrder) is the port of this file.
+a factor, down for a division (a proof of n^2/(log n)^1.58 is "log^-1.5"). src/lib/overhead.ts (factorKey, factorOrder) is the port of this file. The claims of
+src/lib/other-bounds.json have the same field; factor.test.ts checks them.
 """
 import re
 from fractions import Fraction
@@ -20,7 +23,7 @@ from fractions import Fraction
 import overhead
 
 # The boards whose rows can have a factor.
-BOARDS = ('3sum', 'apsp')
+BOARDS = ('3sum', 'apsp', 'subset-sum')
 FORM = re.compile(rf'(?P<base>loglog|log)\^(?P<minus>-?)(?P<power>{overhead.NUMBER})|2\^\((?P<under>-?)(?P<c>{overhead.NUMBER}) (?P<shape>[^()]+)\)')
 NONE = (0, Fraction(0))
 

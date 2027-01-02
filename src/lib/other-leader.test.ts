@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import data from './other-bounds.json' with {type: 'json'};
 import {otherBoundLeader} from './other-leader.ts';
 import {createKnowledge} from './chat-knowledge.ts';
-import {compareExactValues, parseExact} from './other-rank.ts';
+import {compareExactValues, finerOrder, parseExact} from './other-rank.ts';
 
 type Rational = {n: bigint; d: bigint};
+type Finer = {attained?: boolean; factor?: string};
 const gcd = (a: bigint, b: bigint): bigint => b ? gcd(b, a % b) : (a < 0n ? -a : a);
 const make = (n: bigint, d: bigint): Rational => { if (!d) throw new Error('zero'); const g = gcd(n, d) * (d < 0n ? -1n : 1n); return {n: n / g, d: d / g}; };
 const compare = (a: Rational, b: Rational) => Math.sign(Number(a.n * b.d - b.n * a.d));
@@ -88,6 +89,7 @@ test('every Other bounds row shows its best claim by the row direction', () => {
       assert.ok(best, `${row.slug}: leader ${leader.value} does not parse, so it cannot be compared with ${claim.value}`);
       const order = (surd ? compareExactValues({a: value.n, b: 0n, c: 0n, d: value.d}, surd) : compare(value, best!)) * (row.direction === 'higher' ? 1 : -1);
       assert.ok(order <= 0, `${row.slug}: ${claim.handle} ${claim.value} beats the shown leader ${leader.value}`);
+      if (order === 0) assert.ok(finerOrder(leader as Finer, claim as Finer, row.direction) <= 0, `${row.slug}: ${claim.handle} has a better factor at the value of the leader`);
     }
     assert.equal(chatRows.find(r => r.path === '/other/' + row.slug)?.current.bound, leader.bound, `${row.slug}: chat leader`);
   }

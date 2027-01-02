@@ -80,9 +80,9 @@ export function validateData(directory,{artifacts=true}={}) {
     if(entry.slug==='integer-multiplication')assert.ok(TAPE_BOUNDS.includes(record.overhead),'overhead is not a bound of the integer multiplication board');
     else overheadKey(record.overhead);
    }
-   // factor, the factor behind the power on 3SUM and APSP (data/validate.py check_factor).
+   // factor, the factor behind the power on 3SUM, APSP and Subset Sum (data/validate.py check_factor).
    if(record.factor!==undefined){
-    assert.ok(['3sum','apsp'].includes(entry.slug),'factor is only for the 3SUM and APSP boards');
+    assert.ok(['3sum','apsp','subset-sum'].includes(entry.slug),'factor is only for the 3SUM, APSP and Subset Sum boards');
     assert.ok(record.score_relation==='attained'&&record.kind!=='baseline','factor needs relation attained, on a row that is not the baseline');
     assert.ok(['overhead','k_exponent','k_relation','rate_constant','l_constant'].every(field=>record[field]===undefined),'a row has factor and another third key');
     assert.notEqual(data.record_metadata[record.id].site_tier,'verified','the verifier does not read a factor yet');

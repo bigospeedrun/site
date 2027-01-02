@@ -21,7 +21,7 @@ export interface FeedVerification {state:'pending'|'failed'|'held'; since:string
 // third key (ranking.ts thirdKey). kExponent and kRelation: the k of an exact DFT k row O(n sqrt(log n) (log log n)^k), attained
 // or an endpoint (Nil, Ask 3a41d3fe), the third key of the kind k. overhead: the bound text of a full running time on the matrix
 // multiplication board, "n^9/4 log^1.5" (Nil, Ask 7fbff652), or on integer multiplication, the third key of the kind overhead.
-// factor: the factor behind the power on 3SUM and APSP, "log^1.5" or the division "log^-1" (Lead, 2027-01-02), the third key of the kind factor.
+// factor: the factor behind the power on 3SUM, APSP, Subset Sum and some Other bounds races, "log^1.5" or the division "log^-1" (Lead, 2027-01-02), the third key of the kind factor.
 export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string; kExponent?:string; kRelation?:KRelation; overhead?:string; factor?:string}
 // table: the landing-page table of the board. 'big-o' (also when absent, in older
 // snapshots) posts to the Big O records channel; 'other-bounds' to the Other bounds one.
@@ -86,12 +86,12 @@ export function plainBound(slug:string,score:string,relation='attained',digits?:
 }
 // The bound of a power with the factor behind it: O(n^1.999 (log n)^1.5), O(n^2/log n). A row with a factor is attained, so its bound ends after
 // the power.
-const withFactor=(bound:string,factor?:string):string=>factor===undefined?bound:`${bound.slice(0,-1)}${factorText(factor,false)})${factorOpen(factor)?', for every fixed epsilon > 0':''}`;
+const withFactor=(slug:string,bound:string,factor?:string):string=>factor===undefined?bound:`${bound.slice(0,-1)}${factorText(factor,false,slug==='subset-sum'?'2^n':'n')})${factorOpen(factor)?', for every fixed epsilon > 0':''}`;
 export function feedBoard(problem:Pick<Problem,'slug'|'direction'>&Partial<Pick<Problem,'chartLines'>>,records:(Pick<RecordEntry,'id'|'score'|'scoreRelation'|'date'|'repoId'|'evidenceLevel'|'authors'>&Partial<Pick<RecordEntry,'verification'|'refiledBy'|'lConstant'|'rateConstant'|'kExponent'|'kRelation'|'overhead'|'factor'>>)[],name:string):FeedBoard {
  if(problem.slug==='directed-sssp')return ssspFeedBoard(problem,records,name,problem.chartLines??[]);
  const digits=boundPrecision(records.map(r=>r.score),problem.slug==='integer-multiplication'||problem.slug==='exact-dft');
  return {slug:problem.slug,name,url:`https://bigospeedrun.com/${problem.slug}`,leader:ranked(records,problem.direction)[0]?.record.id??null,direction:problem.direction==='higher-is-better'?'higher':'lower',
- records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.overhead!==undefined?overheadPlainBound(r.overhead):r.kExponent!==undefined?kPlainBound(r.kExponent,r.kRelation??'endpoint'):r.rateConstant!==undefined?ratePlainBound(rateShown(r.rateConstant)):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):withFactor(plainBound(problem.slug,r.score,r.scoreRelation,digits),r.factor),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),...(r.kExponent!==undefined?{kExponent:r.kExponent,kRelation:r.kRelation??'endpoint'}:{}),...(r.overhead!==undefined?{overhead:r.overhead}:{}),...(r.factor!==undefined?{factor:r.factor}:{}),
+ records:records.map(r=>({id:r.id,score:r.score,relation:r.scoreRelation??'attained',evidence:evidenceName(r.evidenceLevel),authors:r.authors.map(a=>a.name),...(r.refiledBy?{refiledBy:r.refiledBy}:{}),bound:r.overhead!==undefined?overheadPlainBound(r.overhead):r.kExponent!==undefined?kPlainBound(r.kExponent,r.kRelation??'endpoint'):r.rateConstant!==undefined?ratePlainBound(rateShown(r.rateConstant)):r.lConstant!==undefined?lPlainBound(r.score,r.lConstant):withFactor(problem.slug,plainBound(problem.slug,r.score,r.scoreRelation,digits),r.factor),...(r.lConstant!==undefined?{lConstant:r.lConstant}:{}),...(r.rateConstant!==undefined?{rateConstant:r.rateConstant}:{}),...(r.kExponent!==undefined?{kExponent:r.kExponent,kRelation:r.kRelation??'endpoint'}:{}),...(r.overhead!==undefined?{overhead:r.overhead}:{}),...(r.factor!==undefined?{factor:r.factor}:{}),
   ...(r.verification&&evidenceName(r.evidenceLevel)==='Claimed'?{verification:r.verification}:{})}))};
 }
 // The board of a later model of a race (Lead, 2026-11-20: the randomized APSP leaderboard). Its slug is <race>/<modelId>, so its
@@ -158,7 +158,7 @@ export function postBound(board:FeedBoard,record:FeedRecord,minDigits=3):string 
  // the post keeps the rule below, so it does not show 20 digits.
  if(kappa){const site=boundPrecision(board.records.map(r=>r.score),true);if(site<displayDigits.table)digits=Math.max(digits,site);}
  while(digits<displayDigits.table&&others.some(r=>shown(r.score,digits)===shown(record.score,digits)))digits++;
- return withFactor(plainBound(board.slug,record.score,record.relation,digits,shown(record.score,digits)),record.factor);
+ return withFactor(board.slug,plainBound(board.slug,record.score,record.relation,digits,shown(record.score,digits)),record.factor);
 }
 // The bound text of a post on an Other bounds board (Lead, 2026-12-02, replaces the rounding rule of 2026-10-24): every
 // post (New claim, New record, Record verified) shows the bound as the row displays it on the board. The Catalan #235
@@ -198,17 +198,18 @@ export function plainTex(tex:string):string {
  return s.replace(/\s*(≤|≥|≈|<|>|=)\s*/g,' $1 ').replace(/\(\s+/g,'(').replace(/\s+\)/g,')').replace(/\s+/g,' ').trim();
 }
 // An Other bounds row (src/lib/other-bounds.json) as a feed board. Its slug is 'other-<slug>',
-// so it never meets a Big O slug. A claim's id is its author handle and exact value: a later
+// so it never meets a Big O slug. A claim's id is its author handle and exact value (and factor): a later
 // date edit keeps the id. The leader is the row's newest claim by its best author, or an equal claim with a higher evidence level (other-leader.ts).
-export interface OtherClaim {handle:string; value:string; display:string; bound:string; evidence:string; date:string; authors:{name:string}[]; refiledBy?:string; attained?:boolean}
+export interface OtherClaim {handle:string; value:string; display:string; bound:string; evidence:string; date:string; authors:{name:string}[]; refiledBy?:string; attained?:boolean; factor?:string}
 export interface OtherRow {slug:string; name:string; bestHandle:string; claims:OtherClaim[]; direction?:string}
 export function otherFeedBoard(row:OtherRow):FeedBoard {
- const id=(c:OtherClaim)=>c.handle+':'+c.value;
+ // The factor is a part of the id: one author can have two bounds at one value, and only one of them leads.
+ const id=(c:OtherClaim)=>c.handle+':'+c.value+(c.factor!==undefined?' '+c.factor:'');
  const level=(e:string)=>evidenceLevels.some(l=>l.id===e)?evidenceName(e as typeof evidenceLevels[number]['id']):'Claimed';
  const leader=otherBoundLeader(row);
  return {slug:'other-'+row.slug,name:row.name,url:`https://bigospeedrun.com/other/${row.slug}`,leader:leader?id(leader):null,table:'other-bounds',...(row.direction==='lower'||row.direction==='higher'?{direction:row.direction}:{}),
   records:row.claims.map(c=>({id:id(c),score:c.value,relation:c.attained===false||c.display.startsWith('<')?'strict-upper-bound':'attained',evidence:level(c.evidence),
-   authors:c.authors.map(a=>a.name),...(c.refiledBy?{refiledBy:c.refiledBy}:{}),bound:plainTex(c.bound),...(c.display?{display:c.display}:{})}))};
+   authors:c.authors.map(a=>a.name),...(c.refiledBy?{refiledBy:c.refiledBy}:{}),bound:plainTex(c.bound),...(c.display?{display:c.display}:{}),...(c.factor!==undefined?{factor:c.factor}:{})}))};
 }
 const isOther=(slug:string)=>slug.startsWith('other-');
 export const HOLD_LIMIT=24*60*60*1000;
@@ -314,7 +315,7 @@ function betterRow(board:FeedBoard,a:FeedRecord,b:FeedRecord):boolean {
  const [an,ad]=ratio(a.score)!,[bn,bd]=ratio(b.score)!,x=an*bd,y=bn*ad;
  if(x!==y)return board.direction==='higher'?x>y:x<y;
  if(a.relation!==b.relation)return a.relation==='attained';
- return constantOrder(a,b)>0;
+ return constantOrder(a,b,board.direction==='higher')>0;
 }
 // The Lean Verified row of the board that is ahead of this one, whoever its authors are, or undefined when this row is the best Lean
 // Verified row (Lead, 2027-01-01, after verifier #476 and #479: one refresh gave two posts of one race, the second for a row that was
@@ -371,14 +372,14 @@ function superseded(board:FeedBoard,old:FeedBoard|undefined,reserved:Set<string>
 // scores cannot apply. The reference is the best posted bound of the shape that a row of the board still has (a withdrawn result
 // is no reference). With no such post it is the first Lean Verified row of the shape, which has the largest number, because the
 // verifier runs only a better bound. The same proof sent again in a new shape stays silent by hand (FeedState.silent).
-// A factor behind a power (3SUM, APSP) has the same rule among the rows of its own power.
+// A factor behind a power (3SUM) has the same rule among the rows of its own power.
 function smallOverheadStep(board:FeedBoard,record:FeedRecord,live:Pick<RecordPost,'key'>[]):boolean {
- const field=record.factor===undefined?'overhead':'factor',own=record[field],step=field==='factor'?factorStep:overheadStep;
+ const field=record.factor===undefined?'overhead':'factor',own=record[field],higher=board.direction==='higher',step=(a:string,b:string)=>field==='factor'?factorStep(a,b,higher):overheadStep(a,b);
  if(own===undefined)return false;
  const sameShape=(text:string|undefined):string[]=>text!==undefined&&step(own,text)!==undefined?[text]:[];
  const atPower=board.records.filter(r=>r.score===record.score),onBoard=new Set(atPower.map(r=>r[field]));
  const posted=live.map(post=>JSON.parse(post.key.slice(0,post.key.lastIndexOf(':'))) as (string|undefined)[]).filter(([slug,,score,,third])=>slug===board.slug&&score===record.score&&onBoard.has(third)).flatMap(([,,,,third])=>sameShape(third));
- const verified=atPower.filter(r=>r.id!==record.id&&r.evidence==='Lean Verified').flatMap(r=>sameShape(r[field])).sort((a,b)=>constantOrder({[field]:a},{[field]:b}));
+ const verified=atPower.filter(r=>r.id!==record.id&&r.evidence==='Lean Verified').flatMap(r=>sameShape(r[field])).sort((a,b)=>constantOrder({[field]:a},{[field]:b},higher));
  // The largest number of the shape among the Lean Verified rows is the first in this order.
  const references=posted.length?posted:verified.slice(0,1);
  return references.some(text=>step(own,text)==='small');

@@ -22,12 +22,19 @@
 // every fixed kappa < 1/2). At an equal value it ranks after a claim that attains the value, whatever the evidence
 // levels, and does not tie with it, as an open endpoint on a Big O board (Lead, 2026-12-31). A claim without the field
 // attains its value.
-type Claim = {display: string; value: string; date: string; evidence?: string; attained?: boolean};
+// A claim of a race on one power (Heilbronn triangle) can have a `factor` behind the power (overhead.ts factorKey). It then ranks by the factor
+// at an equal value, and the table shows its whole bound.
+type Claim = {display: string; value: string; date: string; evidence?: string; attained?: boolean; factor?: string};
 
 import {evidenceOrder} from './evidence.ts';
+import {factorOrder} from './overhead.ts';
 
 // The order of two claims at an equal value: negative when only a attains it.
 export const attainedOrder = (a: {attained?: boolean}, b: {attained?: boolean}) => Number(a.attained === false) - Number(b.attained === false);
+
+// The order of two claims at an equal value: one that attains it first, then the better factor. Negative when a is better.
+export const finerOrder = (a: {attained?: boolean; factor?: string}, b: {attained?: boolean; factor?: string}, direction: string) =>
+  attainedOrder(a, b) || factorOrder(b.factor, a.factor, direction === 'higher');
 
 const DEGREE_CLAIM = /^(\d+(?:\{,\}\d{3})*(?:\.\d+)?)d\^\{(-?\d+)\}$/;
 
@@ -130,7 +137,8 @@ export function exactValueText(claim: Pick<Claim, 'display' | 'value'>): string 
 // The value a row cell shows (Lead, 2026-11-11, quasi-Riemann #129): a \frac{a\pm b\sqrt{c}}{d} value with a plain decimal
 // display shows both, the exact value first ("\frac{777-\sqrt{1081}}{852}\approx0.8733..."), so that it does not look
 // equal to a fraction with the same decimals. Every other claim shows its display.
-export function shownBound(claim: Pick<Claim, 'display' | 'value'>): string {
+export function shownBound(claim: Pick<Claim, 'display' | 'value' | 'factor'> & {bound?: string}): string {
+  if (claim.factor !== undefined && claim.bound) return claim.bound;
   const x = parseExact(claim.value);
   return x && x.b !== 0n && x.c !== 0n && /^\d+\.\d+$/.test(claim.display) ? `${claim.value.trim()}\\approx${claim.display}` : claim.display;
 }
@@ -160,7 +168,7 @@ export function rankOtherClaims<C extends Claim>(claims: C[], direction: string,
   });
   const sign = direction === 'higher' ? -1 : 1;
   const known = entries.every(e => e.number !== null);
-  const order = (a: typeof entries[number], b: typeof entries[number]) => sign * compareKeys(a.key!, b.key!) || attainedOrder(a.claim, b.claim);
+  const order = (a: typeof entries[number], b: typeof entries[number]) => sign * compareKeys(a.key!, b.key!) || finerOrder(a.claim, b.claim, direction);
   const sorted = [...entries].sort((a, b) => known ? order(a, b) || evidenceOrder(b.claim.evidence) - evidenceOrder(a.claim.evidence) || a.index - b.index : b.index - a.index);
   let rank = 0;
   return sorted.map((entry, i) => {

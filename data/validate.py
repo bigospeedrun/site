@@ -74,7 +74,7 @@ def check_overhead(slug,r):
  if slug=='matrix-multiplication':overhead.parse(slug,r['overhead'])
  else:assert r['overhead'] in TAPE_BOUNDS,'overhead is not a bound of the integer multiplication board: '+r['id']
 def check_factor(slug,r,meta):
- """The factor behind the power on 3SUM and APSP (Lead, 2027-01-02): "log^1.5", or a division, "log^-1" (factor.py), on an attained row.
+ """The factor behind the power on 3SUM, APSP and Subset Sum (Lead, 2027-01-02): "log^1.5", or a division, "log^-1" (factor.py), on an attained row.
  The third ranking key of these boards: a division ranks before the rows of its score with no factor, a factor after them. Not yet on a
  Lean Verified row: the verifier compares the scores alone, so it would take such a row as equal to one with no factor."""
  if 'factor' not in r:return

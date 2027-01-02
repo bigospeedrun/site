@@ -1,4 +1,4 @@
-"""The factor behind the power on 3SUM and APSP (factor.py), the check of its field (validate.py), and the fixture that ties the TypeScript
+"""The factor behind the power on 3SUM, APSP and Subset Sum (factor.py), the check of its field (validate.py), and the fixture that ties the TypeScript
 port (src/lib/overhead.ts factorKey, factorOrder) to factor.py."""
 import ast
 from fractions import Fraction
@@ -47,8 +47,9 @@ class FactorTests(unittest.TestCase):
         check, row, claimed = check_factor(), {'id': 'a', 'kind': 'improvement', 'score_relation': 'attained', 'factor': 'log^-1'}, {'site_tier': 'claimed'}
         check('3sum', row, claimed)
         check('apsp', row, claimed)
-        check('subset-sum', {'id': 'a'}, claimed)
-        for slug, change, meta in [('subset-sum', {}, claimed), ('matrix-multiplication', {}, claimed), ('3sum', {}, {'site_tier': 'verified'}), ('3sum', {'kind': 'baseline'}, claimed),
+        check('subset-sum', row, claimed)
+        check('exact-dft', {'id': 'a'}, claimed)
+        for slug, change, meta in [('exact-dft', {}, claimed), ('matrix-multiplication', {}, claimed), ('3sum', {}, {'site_tier': 'verified'}), ('3sum', {'kind': 'baseline'}, claimed),
                                    ('3sum', {'score_relation': 'strict-upper-bound'}, claimed), ('3sum', {'overhead': 'n^9/4'}, claimed)]:
             with self.assertRaises(AssertionError, msg=(slug, change)):
                 check(slug, {**row, **change}, meta)

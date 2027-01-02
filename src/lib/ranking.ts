@@ -27,7 +27,7 @@ export type ThirdFields={lConstant?:string;rateConstant?:string;kExponent?:strin
 type Keys={score:string;scoreRelation?:string}&ThirdFields;
 function better(a:Keys,b:Keys,direction:string):number {
  const open=(r:{scoreRelation?:string})=>r.scoreRelation==='strict-upper-bound'?1:0;
- return (direction==='higher-is-better'?1:-1)*compare(a.score,b.score)||open(b)-open(a)||constantOrder(a,b);
+ return (direction==='higher-is-better'?1:-1)*compare(a.score,b.score)||open(b)-open(a)||constantOrder(a,b,direction==='higher-is-better');
 }
 // The third ranking key is a pair (kind, value). A row states at most one of these (data/validate.py):
 // - kind 'k' (exact DFT board, Nil, Ask 3a41d3fe, 2026-12-16): the k of a row at the open endpoint 1/2 with work
@@ -41,9 +41,9 @@ function better(a:Keys,b:Keys,direction:string):number {
 //   running time behind n^(9/4), an attained value (overhead.ts overheadOrder). It is the only kind of that board, and a row
 //   with none proves n^(9/4+e) for every e > 0 only. Integer multiplication (Nil, 2026-12-31) uses it too, for the factor behind
 //   n sqrt(log n) at the attained saving 1/2.
-// - kind 'factor' (3SUM and APSP; Lead, 2027-01-02): the factor behind n^score, "log^1.5", or a division, "log^-1" (overhead.ts factorOrder),
+// - kind 'factor' (3SUM, APSP and Subset Sum, and two Other bounds races in their chart; Lead, 2027-01-02): the factor behind n^score, "log^1.5", or a division, "log^-1" (overhead.ts factorOrder),
 //   on an attained row. It is the only kind of those boards. Here a row with no third key stands in the middle: a division is better and a
-//   factor is worse. The open endpoint n^(score+e) stays last.
+//   factor is worse (in a lower bound the other way round). The open endpoint n^(score+e) stays last.
 // Kind order, best first: overhead, k, then C, then no third key. Every k row beats every rate row: (log log n)^k grows slower than
 // e^{C sqrt(log log n)} for every k and C > 0. A row with no third key ranks after both at the same score and relation.
 export type ThirdKey={kind:'k';value:string;relation:KRelation}|{kind:'C'|'overhead'|'factor';value:string};
@@ -88,9 +88,9 @@ export function sameRankKey(a:ThirdFields,b:ThirdFields):boolean {
  return constantOrder(a,b)===0;
 }
 // Positive when a beats b: the smaller kind (overhead, k, C, none), then the smaller value, then at an equal k attained before
-// endpoint (exact equality). 0 when neither row states a third key (every other board).
-export function constantOrder(a:ThirdFields,b:ThirdFields):number {
- if(a.factor!==undefined||b.factor!==undefined)return factorOrder(a.factor,b.factor);
+// endpoint (exact equality). higher: a higher score is better on the board; only a factor reads it. 0 when neither row states a third key (every other board).
+export function constantOrder(a:ThirdFields,b:ThirdFields,higher=false):number {
+ if(a.factor!==undefined||b.factor!==undefined)return factorOrder(a.factor,b.factor,higher);
  const x=rankKey(a),y=rankKey(b);
  const kind=KIND_ORDER[y?.kind??'none']-KIND_ORDER[x?.kind??'none'];
  if(kind!==0||x===undefined||y===undefined)return kind;
@@ -312,7 +312,7 @@ export function tableBound(record:{score:string;scoreRelation?:string;bound:stri
  const exponent=kappa?kappaExponentFraction(record.score)??'1-'+scientificSaving(record.score,Math.min(digits,cap)).replace(/10\^\{/g,'10^{\\scriptstyle '):record.score===MATRIX_EXPONENT?MATRIX_EXPONENT:exactExponent(record.score,cap);
  const power=exponent+(record.scoreRelation==='strict-upper-bound'||record.bound.includes('\\varepsilon')?'+\\varepsilon':'');
  // A row with a factor is attained. This stands before the tests of record.bound: here that can be the bound of this function, with a log.
- if(record.factor!==undefined)return `O(n^{${exponent}}${factorText(record.factor)})`;
+ if(record.factor!==undefined)return /^O\(2\^|^O\^/.test(record.bound)?`O(2^{${exponent}n}${factorText(record.factor,true,'2^n')})`:`O(n^{${exponent}}${factorText(record.factor)})`;
  // 3-SAT alpha is higher-is-better: round it down.
  if(record.bound.includes('-o(1)'))return `O^*(2^{n/(\\log n)^{${shortFraction(record.score,cap)??exactExponentDown(record.score,cap)}-o(1)}})`;
  // An attained saving 1/2 shows as a square root, as in the DFT k rows below it (Lead, 2026-12-30, verifier #454).

@@ -192,7 +192,7 @@ const randomized:BoundList={
 // with a factor (overhead.ts factorKey) brings the bands, at the best power that has such a row.
 interface PowerRace {symbol:string; tex(power:string):string; size?:string; higher?:true; words?:AxisWords}
 // undefined for a text that is no factor: the row has no place.
-const readFactor=(text:string|undefined):OverheadKey|undefined=>{try{return text===undefined?undefined:factorKey(text)}catch{return undefined}};
+const readFactor=(text:string|undefined,higher:boolean):OverheadKey|undefined=>{try{return text===undefined?undefined:factorKey(text,higher)}catch{return undefined}};
 // The power as a short text that says no more than the bound.
 const powerText=(score:string,up:boolean)=>{
  const exact=scoreNumber(score);
@@ -203,9 +203,9 @@ function powerList({symbol,tex,size='n',higher,words}:PowerRace,stuck:string):Bo
  const none=(row:BoundRow)=>row.factor===undefined;
  // sign -1: the divisions. A larger division is better in an upper bound and worse in a lower bound, and a factor the other way round.
  const bands=(sign:1|-1)=>[...SHAPES.keys()].map((i):BoundClass=>({id:(sign<0?'/':'')+SHAPES[i].name,symbol:'C',...(!!larger===sign>0?{higher:true as const}:{}),
-  tex:(C,open)=>power+shapeFactor(sign*(i+1),open?C==='0'?`${larger?'-':''}\\varepsilon`:`(${C}${larger?'-':'+'}\\varepsilon)`:C,true,size),
+  tex:(C,open)=>power+shapeFactor(sign*(i+1),open?C==='0'?'\\varepsilon':`(${C}+\\varepsilon)`:C,true,size),
   read:row=>{
-   const key=readFactor(row.factor);if(key?.rank!==sign*(i+1))return;
+   const key=readFactor(row.factor,!!higher);if(key?.rank!==sign*(i+1))return;
    const {number}=key;
    return number==='0+'?{value:'0',open:true}:{value:`${Math.round(10*Number(number))}/10`,open:false};
   }}));
@@ -216,14 +216,16 @@ function powerList({symbol,tex,size='n',higher,words}:PowerRace,stuck:string):Bo
  return {...(words?{words}:{}),main:{id:'power',symbol,tex,higher:!!higher,stuck},classes:larger?[epsilon,...divisions.reverse(),exact,...factors]:[epsilon,...factors.reverse(),exact,...divisions]};
 }
 const powerOf=(size:string,symbol='\\alpha'):PowerRace=>({symbol,size,tex:power=>`${size}^{${power}}`});
+// Not here, so their rows can have no factor: block sensitivity, whose statement s^(alpha-o(1)) hides every factor, and primitive roots, where
+// the record a = 1 is the best possible (there are about x/log x primes).
 const powerRaces:Readonly<Record<string,PowerRace>>={
- '3sum':powerOf('n'),apsp:powerOf('n'),'subset-sum':{symbol:'\\alpha',tex:alpha=>`2^{${/[+/]/.test(alpha)?`(${alpha})`:alpha}n}`},
+ '3sum':powerOf('n'),apsp:powerOf('n'),'subset-sum':{symbol:'\\alpha',size:'2^n',tex:alpha=>`2^{${/[+/]/.test(alpha)?`(${alpha})`:alpha}n}`},
  'polynomial-factoring':powerOf('N','e'),
  'walsh-hadamard-depth-two':{...powerOf('N','a'),words:{measure:'Circuit size',axis:'Circuit size',worse:'larger',better:'smaller'}},
  'heilbronn-triangle':{symbol:'\\eta',higher:true,tex:eta=>`n^{-2+${eta}}`,words:{measure:'Lower bound for the area',axis:'Area',worse:'smaller',better:'larger',larger:true}},
- 'block-sensitivity':{...powerOf('s'),higher:true,words:{measure:'Lower bound for the block sensitivity',axis:'Sensitivity',worse:'smaller',better:'larger',larger:true}},
- 'primitive-roots':{symbol:'a',size:'x',tex:a=>`x/(\\log x)^{${a}}`,words:{measure:'Lower bound for the number of primes',axis:'Primes',worse:'fewer',better:'more',larger:true}},
 };
+// The races whose rows can have a factor; true: a lower bound.
+export const factorRaces:ReadonlyMap<string,boolean>=new Map(Object.entries(powerRaces).map(([slug,race])=>[slug,!!race.higher]));
 // The boards have their slug as the key, and so have the Other bounds races.
 export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices,
  'binary-polynomial-multiplication':binary,'sparse-squares':squares,'metric-tsp':tsp,'integer-factoring':factoring,'integer-factoring-randomized':randomized};

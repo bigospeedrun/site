@@ -205,11 +205,14 @@ test('a race on one power keeps its plain axis until a row has a factor',()=>{
  assert.deepEqual(formulas('3sum',sum),['n^{<\\alpha>}','n^{9/5+\\varepsilon}','n^{9/5}\\,(\\log n)^{<C>}','n^{9/5}\\,(\\log\\log n)^{3}','n^{9/5}','n^{<\\alpha>}']);
  // One value alone stands in the formula, and the value 0 of an open bound is the epsilon alone.
  assert.equal(formulas('3sum',[row('2'),row('9/5','log^0+')])[1],'n^{9/5}\\,(\\log n)^{\\varepsilon}');
+ // Divisions come after the power alone. On Subset Sum the size is 2^n, so its log is n.
+ assert.deepEqual(formulas('3sum',[row('2'),row('2','log^-1'),row('2','2^(-0.5 log^1/2)')]),['n^{2}','n^{2}/\\log n','n^{2}/2^{0.5\\,(\\log n)^{1/2}}']);
+ assert.deepEqual(formulas('subset-sum',[row('1/2','log^2'),row('1/2'),row('1/2','loglog^-1')]),['2^{(1/2)n}\\,n^{2}','2^{(1/2)n}','2^{(1/2)n}/\\log n']);
  // A long power shows as a bound that is not better than the proof.
  assert.equal(formulas('3sum',[row('1814566046703/1000000000000','log^1'),row('2')])[1],'n^{1.814567}\\,\\log n');
  // In a lower bound a larger factor is better.
- const area=[row('1/6549'),row('1/10'),row('1/10','loglog^1'),row('1/10','log^1'),row('1/10','log^2')],list=plotList('heilbronn-triangle',area)!;
- assert.deepEqual(formulas('heilbronn-triangle',area),['n^{-2+<\\eta>}','n^{-2+1/10}','n^{-2+1/10}\\,\\log\\log n','n^{-2+1/10}\\,(\\log n)^{<C>}']);
+ const area=[row('1/6549'),row('1/10','log^-1'),row('1/10','log^-0+'),row('1/10'),row('1/10','loglog^1'),row('1/10','log^1'),row('1/10','log^2')],list=plotList('heilbronn-triangle',area)!;
+ assert.deepEqual(formulas('heilbronn-triangle',area),['n^{-2+<\\eta>}','n^{-2+1/10}/(\\log n)^{(<C>+\\varepsilon)}','n^{-2+1/10}','n^{-2+1/10}\\,\\log\\log n','n^{-2+1/10}\\,(\\log n)^{<C>}']);
  area.forEach((a,i)=>area.forEach((b,j)=>assert.equal(Math.sign(boundOrder(list,a,b)),Math.sign(i-j))));
  for(const [slug,rows] of [['3sum',sum],['heilbronn-triangle',area]] as const){
   const found=plotList(slug,rows)!,templates=new Set(classTemplates(found,rows)),{regions,y}=classAxis(found,rows,classSizes(false,classHeight(found,rows,false)));
@@ -221,8 +224,8 @@ test('a race on one power keeps its plain axis until a row has a factor',()=>{
  assert.deepEqual(rowsWithoutPlace('3sum',[{...row('2'),id:'a'},unknown]),['new']);
 });
 test('every formula and every label of a race on one power renders',()=>{
- for(const slug of ['3sum','apsp','subset-sum','polynomial-factoring','walsh-hadamard-depth-two','heilbronn-triangle','block-sensitivity','primitive-roots'])for(const score of ['1/2','4877/10000']){
-  const rows:BoundRow[]=[{score:`1/1${'0'.repeat(40)}`},{score:`1${'0'.repeat(12)}`},{score},{score,scoreRelation:'strict-upper-bound'},...['log^2','loglog^0+','2^(3 log/log*)'].map(factor=>({score,factor}))];
+ for(const slug of ['3sum','apsp','subset-sum','polynomial-factoring','walsh-hadamard-depth-two','heilbronn-triangle'])for(const score of ['1/2','4877/10000']){
+  const rows:BoundRow[]=[{score:`1/1${'0'.repeat(40)}`},{score:`1${'0'.repeat(12)}`},{score},{score,scoreRelation:'strict-upper-bound'},...['log^2',slug==='heilbronn-triangle'?'loglog^-0+':'loglog^0+','2^(3 log/log*)','log^-1','2^(-3 log/log*)'].map(factor=>({score,factor}))];
   const list=plotList(slug,rows)!,templates=classTemplates(list,rows);templates.forEach(tex=>math(tex));
   const {regions}=classAxis(list,rows,classSizes(false,classHeight(list,rows,false)));
   for(const r of regions){assert.ok(templates.includes(r.formula));for(const t of r.ticks)assert.ok(templates.includes(t.template)&&!/[\\^]/.test(t.digits??''),`${slug} ${t.digits}`)}

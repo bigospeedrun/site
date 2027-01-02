@@ -5,11 +5,11 @@
 // of a row is the newest claim of its best handle, so a prove2.me claim that beats the
 // current leader by more than the display precision becomes the best handle.
 import {type OtherClaimReview, type OtherReviewRepository} from './evidence.ts';
-import {attainedOrder, compareDegree, compareExactValues, exactNumber, otherClaimNumber, parseDegreeClaim, parseExact, type Exact} from './other-rank.ts';
+import {attainedOrder, compareDegree, compareExactValues, exactNumber, finerOrder, otherClaimNumber, parseDegreeClaim, parseExact, type Exact} from './other-rank.ts';
 import {receiptPageUrl} from './receipt.ts';
 export const OTHER_EPSILON = 0.00001;
 
-type Claim = {handle: string; display: string; value: string; date: string; evidence: string; url: string; attained?: boolean};
+type Claim = {handle: string; display: string; value: string; date: string; evidence: string; url: string; attained?: boolean; factor?: string};
 type Family = {slug: string; direction: string; bestHandle: string; claims: Claim[]};
 
 // The number of a claim as the row order reads it (other-rank.ts): a power of ten ("\approx1.98\cdot10^{-8}",
@@ -136,9 +136,9 @@ function mergeImported<D extends {families: Family[]}>(data: D, state: {boards?:
       const leaderNumber = leader ? claimNumber(leader) : null;
       const exact = exactValue(claim), leaderExact = leader ? exactValue(leader) : null;
       // Two exact values compare exactly: a strict improvement leads, a tie keeps the leader; at an equal value a claim
-      // that attains it leads one that does not (attainedOrder). Otherwise the number
+      // that attains it leads one that does not, and then the factor behind the power decides (finerOrder). Otherwise the number
       // must beat the leader's display by more than its precision.
-      const better = leaderNumber === null ? true : exact && leaderExact ? (sign * compareExactValues(exact, leaderExact) || attainedOrder(leader!, claim)) > 0
+      const better = leaderNumber === null ? true : exact && leaderExact ? (sign * compareExactValues(exact, leaderExact) || finerOrder(leader!, claim, family.direction)) > 0
         : sign * (number - leaderNumber) > margin(leader!.display);
       if (better) { best = claim.handle; leader = claim; }
     }
