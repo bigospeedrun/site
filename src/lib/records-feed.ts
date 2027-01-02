@@ -176,7 +176,7 @@ export function plainTex(tex:string):string {
  // Delimiter size commands only scale the next delimiter: \exp\bigl(O(n)\bigr) is 'exp(O(n))' (sparse squares).
  s=s.replace(/\\(?:[bB]igg?[lr]?|left|right)(?![A-Za-z])\s*/g,'');
  for(let i=0;i<3;i++){
-  s=s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(all,a,b)=>`${/^[\w.]+$/.test(a)?a:'('+a+')'}/${/^[\w.]+$/.test(b)?b:'('+b+')'}`);
+  s=s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,(all,a,b)=>`${/^[\w.]+$/.test(a)?a:'('+a+')'}/${/^[\w.]+$/.test(b)?b:'('+b+')'}`);
   s=s.replace(/\\mathbb\{([^{}]*)\}/g,' $1').replace(/\\(?:text|mathrm|operatorname|mathbf|mathit)\{([^{}]*)\}/g,'$1');
   // A space only after a letter or digit: 8d\sqrt{n} is '8d sqrt(n)', 777-\sqrt{1081} is '777-sqrt(1081)'.
   s=s.replace(/\\sqrt\{([^{}]*)\}/g,(all,x,at,text)=>(/[A-Za-z0-9]/.test(text[at-1]??'')?' ':'')+`sqrt(${x})`);

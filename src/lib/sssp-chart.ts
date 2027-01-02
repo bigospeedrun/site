@@ -3,6 +3,8 @@
 // Y = the distinct time classes, sorted by the lexicographic order of their exponents (src/lib/sssp.ts).
 // Each result is drawn only at the ticks where it is at least as fast as every earlier result.
 import { density, timeAt, parseFunction, parse, lexCmp, latex, text, D_NAMES, q, type Q } from './sssp.ts';
+import { ssspRecordRows } from './sssp-board.ts';
+import type { RecordEntry } from './types';
 
 export type SeriesKind = 'classic' | 'paper' | 'lean' | 'lower';
 export interface Series { id: string; label: string; kind: SeriesKind; dashed: boolean; points: { x: number; y: number }[] }
@@ -62,4 +64,13 @@ export function chartModel(board: any, labels: Record<string, string>, dates: Re
   if (x >= 0 && y >= 0) markers.push({ id: r.id, x: below.length + x, y, label: labels[r.id] ?? r.id });
  }
  return { xs, ys, series, markers };
+}
+
+/** The chart labels of the rows with a short name. */
+export const SERIES_LABELS: Record<string, string> = { 'classical-baseline': 'Dijkstra + Fibonacci heap', 'duan-et-al-stoc-2025': "STOC'25", 'duan-et-al-icalp-2026': "ICALP'26" };
+
+/** The chart as the page draws it. records: the listed rows of the board, with the classic row. */
+export function boardChart(board: any, records: RecordEntry[]): ChartModel {
+ const dates: Record<string, string> = {}; for (const r of records) dates[r.id] = r.date ?? '9999';
+ return chartModel(board, SERIES_LABELS, dates, new Set(ssspRecordRows(records, board.chart.lines).map(r => r.id)));
 }
