@@ -739,7 +739,8 @@ def row_for(key,claim,now,old=None,note=None,config=None):
     # Credited logins are for Other bounds rows only (other_claims). A reviewed display credit also names a Big O row's
     # authors (Lead, 2026-11-07, verifier #183: a refile of Halit Ziya KARTAL's proof with only the constant changed):
     # the names, in credit order, each linking its account when the credit names one, else none (author_links.py). The table,
-    # the record posts and the chat read them.
+    # the record posts and the chat read them. For a name with a GitHub account the site shows one name on every row of the
+    # account (src/lib/profile-name.ts): our pinned name, then the name of a reviewed note, then the GitHub profile name.
     require(not (note and note.get('authors')),'Credited authors on a Big O board row: '+key)
     require(not (note and note.get('upgrades')),'An upgrade of a hand claim on a Big O board row: '+key)
     if note and note.get('credit'):

@@ -16,12 +16,12 @@ export function withGithubAvatar<T extends {name: string; url?: string; avatar?:
  const avatar = login ? avatars[login.toLowerCase()] : undefined;
  return avatar ? {...author, avatar} : author;
 }
-export function authorFromProfile(author: {name: string; url?: string}, profiles: Record<string, Profile>, avatars: Record<string, string> = {}): Author {
+export function authorFromProfile(author: {name: string; url?: string}, profiles: Record<string, Profile>, avatars: Record<string, string> = {}, reviewed: Record<string, string> = {}): Author {
  const login = author.url?.match(/^https:\/\/github\.com\/([^/?#]+)/)?.[1];
  if (!login) return author;
  const profile = profiles[login.toLowerCase()];
  const avatar = githubProfileLogin(author.url) ? avatars[login.toLowerCase()] : undefined;
- return {name: creditNames[login.toLowerCase()] ?? profileName(profile?.name, login), login: profile?.login || login,
+ return {name: creditNames[login.toLowerCase()] ?? reviewed[login.toLowerCase()] ?? profileName(profile?.name, login), login: profile?.login || login,
   url: `https://github.com/${profile?.login || login}`,
   twitterUsername: profile?.twitter_username || undefined, ...(avatar ? {avatar} : {})};
 }

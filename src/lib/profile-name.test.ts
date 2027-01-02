@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {profileName} from './profile-name.ts';
+import {readFileSync} from 'node:fs';
+import {profileName, creditNames, reviewedNames} from './profile-name.ts';
 test('a profile name with no letter or digit falls back to the login', () => {
  for (const name of ['-', ' - ', '...', '', '   ', null, undefined, 7, '🙂']) assert.equal(profileName(name, 'Wang-jiong-han'), 'Wang-jiong-han');
 });
@@ -38,4 +39,24 @@ test('the credit of slitsey follows his README, also through the merge of an upg
     authors: [{name: 'S. Litsey', url: 'https://github.com/slitsey'}, {name: 'MultiAgency swarm', url: 'https://github.com/darkhipo'}]}]}}};
   const claim = (mergeDirect(data as any, state as any, person) as any).families[0].claims[0];
   assert.deepEqual(claim.authors.map((a: {name: string}) => a.name), ['S. Litsey', 'MultiAgency swarm']);
+});
+
+test('the name of a reviewed note shows on every row of its account, after our pinned names and before the GitHub profile name', async () => {
+  const {authorFromProfile} = await import('./record-links.ts');
+  const reviewed = reviewedNames({a: {credit: {accounts: {'Ada Lovelace': 'https://github.com/Ada-L', 'Dan Doe': 'https://orcid.org/0000-0001-2345-6789', 'Not Pinned': 'https://github.com/skudo492'}}}, b: {credit: {accounts: {bob: 'https://github.com/Bob'}}}, c: {}});
+  assert.deepEqual(reviewed, {'ada-l': 'Ada Lovelace', skudo492: 'Not Pinned'});
+  const shown = (login: string, name: string | null) => authorFromProfile({name: 'x', url: 'https://github.com/' + login}, {[login.toLowerCase()]: {login, name: name as string, twitter_username: null}}, {}, reviewed).name;
+  // verifier #408: a profile without a name showed the login.
+  assert.equal(shown('Ada-L', null), 'Ada Lovelace'); assert.equal(shown('Ada-L', 'ada'), 'Ada Lovelace');
+  // A note that repeats the login knows no name, and a pinned name stays.
+  assert.equal(shown('Bob', 'Robert'), 'Robert'); assert.equal(shown('skudo492', 'Another Name'), 'skudo492');
+});
+
+test('each credit note names a person as the site shows them', () => {
+  const notes = JSON.parse(readFileSync(new URL('../../data/direct-notes.json', import.meta.url), 'utf8')).notes as Record<string, {credit?: {accounts?: Record<string, string>}}>;
+  const shown = {...reviewedNames(notes), ...creditNames};
+  for (const [id, note] of Object.entries(notes)) for (const [name, url] of Object.entries(note.credit?.accounts ?? {})) {
+    const login = url.match(/^https:\/\/github\.com\/([A-Za-z0-9-]+)\/?$/)?.[1].toLowerCase();
+    if (login && name.toLowerCase() !== login) assert.equal(name, shown[login], `${id}: one account has two names. Change the note, or pin the name in creditNames (src/lib/profile-name.ts).`);
+  }
 });
