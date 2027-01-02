@@ -963,7 +963,8 @@ class DirectImportTests(unittest.TestCase):
         for raw in [started,cloned,staged]:
             with self.subTest(raw=sorted(raw)):self.assertEqual(self.check(env=failed(raw),raw_receipt=raw)['decision'],'setup')
         # Not our failure: a setup error that is the submission's own fault (#89), or a check that started.
-        for raw in [dict(bare,error='solution module is missing'),dict(staged,kernels={'lean':{'status':'rejected'}}),
+        for raw in [dict(bare,error='solution module is missing'),dict(bare,error='the theorem writes the bound in another form than the submission'),
+                    dict(staged,kernels={'lean':{'status':'rejected'}}),
                     dict(staged,kernels={'lean':{'status':'not_completed_or_rejected','reason':'lean_compile_error'}}),
                     dict(staged,axiom_audit={'status':'not_completed_or_rejected','systemd_result':'timeout'}),
                     dict(staged,kernels={'lean':{'status':'not_started'},'nanoda':{'status':'rejected'}})]:

@@ -749,7 +749,8 @@ DETERMINISTIC_SETUP_ERRORS = frozenset({
     'solution module is missing', 'unclosed block comment in source', 'cyclic submission imports',
     'unsupported import header', 'submission imports a reserved verifier module', 'build order has an unmet local dependency',
     'only regular Lean source files with ordinary module names are admitted', 'individual Lean source exceeds 20 MB',
-    'Lean source input exceeds 150 MB'})
+    'Lean source input exceeds 150 MB',
+    'the theorem writes the bound in another form than the submission'})  # scripts/statement_form.py UNREDUCED (#473)
 
 def setup_failed(receipt):
     """The verifier failed before any proof check (Lead, 2026-11-02, verifier #99 rerun 41494392206: a verifier bug failed
