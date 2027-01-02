@@ -2042,6 +2042,37 @@
           "receiptPath": "sources/direct-issue-496-53268117491-1.json"
         }
       ]
+    },
+    "other-sidorenko": {
+      "claims": [
+        {
+          "author": "skudo492",
+          "handle": "direct-issue-500",
+          "value": "5",
+          "display": "5",
+          "date": "2027-01-02T10:57:06Z",
+          "dateSource": "https://github.com/bigospeedrun/verifier/issues/500",
+          "dateKind": "first-stated",
+          "url": "https://github.com/bigospeedrun/verifier/issues/500",
+          "lean": true,
+          "evidence": "lean-verified",
+          "note": "A Lean proof by skudo492, made with OpenAI Codex, for the 28 pairs of separation count one. Our patch fits it to our statement. The original version covers all 33 pairs and has a Lean proof that \\(5\\) is the least value; this run did not check those parts. Philip Youssef's written proof of \\(5\\) came first. By the author, the definitions and example are OpenAI's, Rohan Arun, floration, Max Petersen and Priyam Awasthi made earlier approaches, and no proof code of these four or Youssef is used.",
+          "authors": [
+            {
+              "name": "skudo492",
+              "url": "https://github.com/skudo492"
+            }
+          ],
+          "leanNote": "Yes: the Big O Speedrun verifier checked this Lean proof (Lean kernel and the permitted-axiom audit).",
+          "proofScope": "The verifier checked Race.bound : BigOSpeedrun.Sidorenko.Bound (5) at commit fb21196d70f607e787752d252a0e1d3b5ce4fe76 of https://github.com/skudo492/sidorenko-residual-c5.",
+          "bound": "C\\le 5",
+          "receiptPath": "sources/direct-issue-500-53296153072-1.json",
+          "upgrades": {
+            "handle": "skudo492",
+            "value": "5"
+          }
+        }
+      ]
     }
   }
 }
