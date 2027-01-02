@@ -1171,8 +1171,21 @@ class DirectImportTests(unittest.TestCase):
         body=self.issue['body'].rstrip('\n')
         for end in ['','\n','\n\n','\n\n\n','\r\n\r\n']:
             with self.subTest(end=end):self.assertEqual(gate.parse_body(body+end),self.env['submission'])
-        for end in ['\n\nx','\n \n',' \n','\n\n### Authors\n\nName\n\n']:
+        for end in ['\n\nx','\n x\n',' \n','\n\n### Authors\n\nName\n\n']:
             with self.subTest(end=end),self.assertRaises(gate.Rejected):gate.parse_body(body+end)
+
+    def test_the_form_is_read_as_the_verifier_reads_it(self):
+        # The verifier has the same rules (tests/test_submissions.py there): else a proof passes there and this importer refuses its receipt.
+        body=self.issue['body'];want=self.env['submission']
+        line='This is an agent for Nil (BOS Ops & Records), writing for [Big O Speedrun](https://bigospeedrun.com).\n\n'
+        for text in [body.replace('\n\n','\n \n'),body.replace('\n\n','\n\t \n'),body+'\n \n',line+body,(line+body).replace('\n\n','\n \n').replace('\n','\r\n')]:
+            with self.subTest(text=text):self.assertEqual(gate.parse_body(text),want)
+        for text in [line+line+body,line.replace('Nil','Bob')+body,'x\n\n'+line+body,line.replace('BOS','<b>')+body,body.replace('### Problem\n\n','### Problem\n')]:
+            with self.subTest(text=text),self.assertRaises(gate.Rejected):gate.parse_body(text)
+        # The title is free when the body is the form (verifier#470).
+        self.assertTrue(gate.is_submission(dict(title='APSP',body=body)) and gate.is_submission(dict(title='[Lean submission] x',body=None)))
+        for text in [None,'','### Problem\n\ndft\n\n### Bound\n\n1\n']:self.assertFalse(gate.is_submission(dict(title='A question',body=text)))
+        self.issue['title']='A better exponent';self.assertEqual(self.check()['decision'],'lean-verified')
 
     def test_actual_contract_fixtures_remain_nonimportable(self):
         for name in ['generic-envelope.json','replayed-envelope.json']:

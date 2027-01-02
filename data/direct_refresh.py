@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from direct_github import GitHub, GitHubError
 from direct_import import (REPOSITORY, PROBLEMS, Rejected, require, read_json, sha,
-    canonical, parse_body, is_test_submission, validate_result, statement_fixture, board_score, board_third, ct_bound)
+    canonical, parse_body, is_submission, is_test_submission, validate_result, statement_fixture, board_score, board_third, ct_bound)
 from pr_record_binding import apply_bindings, pair_results, paired_issue, pinned_folder, SLUGS
 from refresh import claim_date, is_silent_draft
 from direct_pr import PREFIX, archive_members, inspect_pr, validate_pr_result
@@ -334,7 +334,7 @@ class Importer:
         # The source commit of each issue and the full object of each PR, in parallel (prefetch); the loops below read them in order.
         commits=[]
         for item in issues:
-            if 'pull_request' in item or item['number'] in SMOKE_NUMBERS or not item.get('title','').startswith('[Lean submission]'):continue
+            if 'pull_request' in item or item['number'] in SMOKE_NUMBERS or is_test_submission(item) or not is_submission(item):continue
             try:sub=parse_body(item['body']);commits.append(('json',f'repos/{current_repo(sub["repo_url"])}/commits/{sub["commit"]}'))
             except Exception:continue
         self.prefetch(commits+[('json',PREFIX+f'pulls/{p["number"]}') for p in prs if p['number'] not in SMOKE_NUMBERS])
@@ -342,7 +342,7 @@ class Importer:
             if 'pull_request' in item:continue
             if item['number'] in SMOKE_NUMBERS or is_test_submission(item):
                 self.notes.append(f'Excluded test issue #{item["number"]}');continue
-            if not item.get('title','').startswith('[Lean submission]'):continue
+            if not is_submission(item):continue
             try:
                 sub=parse_body(item['body'])
                 owner_repo=current_repo(sub['repo_url'])

@@ -343,12 +343,27 @@ def normalize(value):
         result.pop('entrypoint', None)
     return result
 
+FORM_FIELDS = ('Problem', 'Repository URL', 'Commit SHA', 'Bound')
+# The line at the top of each public text of an agent of Nil. It is no part of the form.
+AGENT_LINE = re.compile(r'\AThis is an agent for Nil \([A-Za-z0-9 &.-]{1,60}\), writing for '
+                        r'\[Big O Speedrun\]\(https://bigospeedrun\.com\)\.\n\n')
+
+def form_text(body):
+    """The form in an issue body, as the verifier reads it (its scripts/submissions.py form_text; change both together, this one first): a
+    line with only spaces or tabs is blank, and the agent line at the top is removed. The receipt binds the whole body by its hash."""
+    return AGENT_LINE.sub('', re.sub(r'(?m)^[ \t]+$', '', body.replace('\r\n', '\n')), count=1)
+
+def is_submission(issue):
+    """The title of the issue form, or a body with its four headings: a person can change the title (verifier#470). As the verifier's rule."""
+    headings = re.findall(r'(?m)^### (.*)$', (issue.get('body') or '').replace('\r\n', '\n'))
+    return (issue.get('title') or '').startswith('[Lean submission]') or set(FORM_FIELDS) <= set(headings)
+
 def parse_body(body):
     require(isinstance(body, str) and len(body.encode()) <= 4096, 'Invalid issue form size')
     # Blank lines after the last field are allowed, as in the verifier (issue #94, 2026-11-01: an edited form
     # ended with '\n\n').
     pattern = r'\A### Problem\n\n([^\n]+)\n\n### Repository URL\n\n([^\n]+)\n\n### Commit SHA\n\n([^\n]+)\n\n### Bound\n\n([^\n]+)\n*\Z'
-    match = re.fullmatch(pattern, body.replace('\r\n', '\n'))
+    match = re.fullmatch(pattern, form_text(body))
     require(match is not None, 'Invalid four-field issue form')
     problem, repo, commit, bound = match.groups()
     # An unreduced bound ('295/1', verifier #187) is accepted and stored reduced, as the verifier's validate_submission
@@ -619,7 +634,7 @@ def validate_result(archive, issue, run, artifact, trusted_revisions, *, receipt
     require(env.get('run_id') == run_id and env.get('run_attempt') == attempt and env.get('run_url') == run_url and env.get('verifier_commit') == revision, 'Envelope run mismatch')
     # A closed issue keeps its result: the verifier closes an issue after its final
     # comment (Nil rule 2026-10-17). The body hash and identity below bind the input.
-    require('pull_request' not in issue and issue.get('state') in ('open', 'closed') and issue.get('title', '').startswith('[Lean submission]'), 'Issue is not a submission')
+    require('pull_request' not in issue and issue.get('state') in ('open', 'closed') and is_submission(issue), 'Issue is not a submission')
     require(env.get('issue_number') == issue.get('number') and env.get('issue_url') == issue.get('html_url') == f'https://github.com/{REPOSITORY}/issues/{issue["number"]}', 'Issue identity mismatch')
     body = issue.get('body')
     require(isinstance(body, str) and len(body.encode()) <= 16000, 'Invalid issue body')
