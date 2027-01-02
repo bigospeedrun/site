@@ -6,6 +6,8 @@ import ProgressChart from '../../components/ProgressChart.astro';
 import Layout from '../../layouts/Layout.astro';
 import data from '../../lib/other-bounds-data';
 import {math, inlineMath} from '../../lib/math';
+import {closedBoardHtml} from '../../lib/closed-boards-html';
+import {isClosedRace} from '../../lib/other-route';
 import {sourceLinks} from '../../lib/source-links';
 import {otherChart} from '../../lib/other-chart';
 import {localTimeFallback} from '../../lib/freshness';
@@ -40,8 +42,8 @@ const keyLabel='keyLabel' in f&&typeof f.keyLabel==='string'?f.keyLabel:undefine
 ---
 <Layout title={f.name}>
   {'nameMath' in f&&f.nameMath?<h1 set:html={inlineMath(f.nameMath)}/>:<h1>{f.name}</h1>}
-  {/* A closed race says so under its title (Nil, 2026-11-20); the field exists on one board only. */}
-  {'closedStatus' in f&&f.closedStatus&&<p class="race-closed"><strong>{f.closedStatus.label}:</strong> <span set:html={inlineMath(f.closedStatus.text)}/></p>}
+  {/* A closed race says so under its title (Nil, 2026-11-20); its text can have links. */}
+  {'closedStatus' in f&&f.closedStatus&&<p class="race-closed"><strong>{f.closedStatus.label}:</strong> <span set:html={closedBoardHtml(f.closedStatus.text)}/></p>}
   {/* A note under the title, in a neutral style (Lead, 2026-11-20): {link} in its text marks where the link goes. */}
   {'note' in f&&f.note&&<p class="race-note"><strong>{f.note.label}:</strong> {f.note.text.split('{link}').map((part,i)=><>{i>0&&<a href={f.note.link.href}>{f.note.link.text}</a>}<span set:html={inlineMath(part)}/></>)}</p>}
   <p set:html={inlineMath(f.statement)}/>
@@ -51,7 +53,8 @@ const keyLabel='keyLabel' in f&&typeof f.keyLabel==='string'?f.keyLabel:undefine
     <li><strong>What counts as <a href="/about#evidence-levels" class="claimed">Claimed</a>:</strong> A published result without a Lean proof that we checked. The note “reviewed by {reviewerName(repo)}” marks a result whose pull request <a href={repo.url} target="_blank" rel="noopener">{repo.name}</a>, an independently owned repository, merged. The note links the pull request.</li>
     {hasLean&&<li><strong>What counts as <a href="/about#evidence-levels" class="lean-verified">Lean Verified</a>:</strong> A result proved on <a href="https://prove2.me" target="_blank" rel="noopener">prove2.me</a>, where Lean checks each proof, once we review that its Lean statement is this statement.{rebuildRoute&&<> A result also counts when at least two people other than its authors each publish their own build of its Lean proof and a kernel check that accepts it, and its Lean statement is this statement. The note of such a result names them.</>}</li>}
   </ul>:<p>{verifierRow||ownLean?<>A result is <a href="/about#evidence-levels" class="lean-verified">Lean Verified</a> when <a href={verifierUrl} target="_blank" rel="noopener">our verifier</a> checks its Lean proof against our Lean statement of this bound. The other results are </>:hasLean?<>A result proved on <a href="https://prove2.me" target="_blank" rel="noopener">prove2.me</a>, where Lean checks each proof, is <a href="/about#evidence-levels" class="lean-verified">Lean Verified</a> once we review that its Lean statement is this statement. The other results are </>:<>These results are </>}<a href="/about#evidence-levels" class="claimed">Claimed</a>: their authors published them, and we have not checked them.</p>}
-  {verifierRow&&<p>Submit a Lean proof through a <a href={verifierIssueUrl} target="_blank" rel="noopener">submission issue</a> on our verifier.{verifierRow.guide&&<> The <a href={verifierRow.guide} target="_blank" rel="noopener">conversion guide</a> shows how to move an existing proof repository into the layout that the verifier reads.</>}</p>}
+  {/* A closed race asks for no more proofs. Its verifier route stays. */}
+  {verifierRow&&!isClosedRace(f)&&<p>Submit a Lean proof through a <a href={verifierIssueUrl} target="_blank" rel="noopener">submission issue</a> on our verifier.{verifierRow.guide&&<> The <a href={verifierRow.guide} target="_blank" rel="noopener">conversion guide</a> shows how to move an existing proof repository into the layout that the verifier reads.</>}</p>}
   {/* A reviewed Lean statement whose verifier route is not open yet (Lead, 2027-01-01). Remove the field when the route opens. */}
   {'openStatement' in f&&f.openStatement&&!verifierRow&&<p>You can already write a Lean proof against <a href={f.openStatement} target="_blank" rel="noopener">our Lean statement</a>. Our verifier does not accept proofs for this race yet.</p>}
   {campaign&&<p><strong>prove2.me:</strong> Results proved in <a href={campaign} target="_blank" rel="noopener">its campaign for this race</a> show here after we review the statement.</p>}

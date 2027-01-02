@@ -10,6 +10,7 @@ import {otherBoundLeader} from './other-leader.ts';
 import {problemLinks, modelPath, modelDisplayName, isPrimaryModel} from './navigation.ts';
 import {chatFacts, type FactsSize} from './chat-facts.ts';
 import {closedBoards, closedBoardText, boardNotices, CLOSED_LINK} from './closed-boards.ts';
+import {isClosedRace} from './other-route.ts';
 
 // Integer factoring ranks every bound on one scale s, higher is better (scaleBand of each row names its band and value).
 const FACTORING_SCALE = 'One scale s, higher is better: time N^{c+o(1)} scores -c; N^{o(1)} scores 0; N^{1/(log log N)^{alpha-o(1)}} scores alpha (at most 100); 2^{(log N)^{theta+o(1)}} = 2^{b^{theta+o(1)}} with 0 <= theta < 1 scores 101 - theta, so it ranks above every alpha, and a lower theta ranks higher. Time is multitape Turing machine time; a word RAM bound gives the same score except for -c, because squaring the time doubles c. exactScore is s; scaleBand gives the band and its value.';
@@ -65,7 +66,7 @@ export function otherBoundAliases(row: OtherBoundsData['families'][number]): str
     .filter(alias => alias !== row.name.toLowerCase());
 }
 
-const closedText = (f: object) => { const c = (f as {closedStatus?: {label: string; text: string}}).closedStatus; return c ? {closed: `${c.label}: ${c.text}`} : {}; };
+const closedText = (f: object) => { const c = (f as {closedStatus?: {label: string; text: string}}).closedStatus; return c ? {closed: closedBoardText(c)} : {}; };
 
 function otherBoundRows(data: OtherBoundsData) {
   return data.families.map(f => {
@@ -89,7 +90,7 @@ function otherBoundRows(data: OtherBoundsData) {
       // A row with an open verifier route says so in state form, so the chat names the route (Lead, 2026-12-19: union-closed).
       // A reviewed Lean statement whose verifier route is not open yet.
       ...(f.openStatement && !verifierOtherRows[f.slug] ? {leanStatement: {text: 'This is our Lean statement of the race. An author can write a proof against it. Our verifier does not accept proofs for this race yet.', url: f.openStatement}} : {}),
-      ...(verifierOtherRows[f.slug] ? {leanSubmission: {text: 'This row accepts Lean submissions through our verifier: open a submission issue on bigospeedrun/verifier. A proof that our verifier checks shows as Lean Verified.',
+      ...(verifierOtherRows[f.slug] && !isClosedRace(f) ? {leanSubmission: {text: 'This row accepts Lean submissions through our verifier: open a submission issue on bigospeedrun/verifier. A proof that our verifier checks shows as Lean Verified.',
         url: verifierIssueUrl, ...(verifierOtherRows[f.slug].guide ? {conversionGuide: verifierOtherRows[f.slug].guide} : {})}} : {}),
       relevantRepos: f.repos.map(r => ({name: r.name, url: r.url, ...(r.note ? {note: r.note} : {})})),
     };
@@ -114,7 +115,7 @@ export const repositoryRuleSummaries: Record<string, {file: string; commit: stri
   },
 };
 
-function contributeRoutes(problems: Problem[]) {
+function contributeRoutes(problems: Problem[], closedRows: string[]) {
   const paths = (keep: (p: Problem) => boolean) => problems.filter(keep).map(p => '/' + p.slug);
   return {
     newResult: `Post a link to the public repository, commit or paper with the result in ${submitChannel} on our Discord (${discordUrl}). This applies to every problem, every Other bounds row and results that we missed. We list it as Claimed after we check that it states the same problem.`,
@@ -122,7 +123,7 @@ function contributeRoutes(problems: Problem[]) {
       problems: paths(p => prove2meCampaigns[p.slug] !== undefined),
       campaigns: problems.filter(p => prove2meCampaigns[p.slug]).map(p => ({problem: '/' + p.slug, url: prove2meCampaigns[p.slug]})),
       text: 'An additional way for the problems listed here: prove the bound on prove2.me, which checks each proof with Lean on its server, in the campaign of the race. When a proof states our exact problem, we review it, and it shows as Lean Verified, with a link to prove2.me, after our next hourly refresh.'},
-    leanProof: {problems: paths(p => verifierProblems.has(p.slug)), otherBoundsRows: Object.keys(verifierOtherRows).map(slug => '/other/' + slug),
+    leanProof: {problems: paths(p => verifierProblems.has(p.slug)), otherBoundsRows: Object.keys(verifierOtherRows).filter(slug => !closedRows.includes(slug)).map(slug => '/other/' + slug),
       repository: verifierUrl, instructions: verifierUrl + '#submit', issueForm: verifierIssueUrl, pullRequestProblems: paths(p => pullRequestProblems.has(p.slug)),
       text: 'Submit the Lean proof to bigospeedrun/verifier with its issue form (issueForm), which works for every problem and row listed here. A pull request works only for the problems in pullRequestProblems. The proof shows as Lean Verified when it passes. A run starts only for a bound that beats the best Lean Verified result on the board. An equal bound does not run. While the board has no Lean Verified result, every bound in its range runs. A Lean Verified row can have a worse bound than the classic one. We accept such proofs because later Lean proofs can build on them. A Claimed result does not block a run. It is the main path for these problems. The Other bounds rows in otherBoundsRows accept Lean submissions through our verifier too; the leanSubmission field of each row gives its link.'},
     reviewRepositories: 'If a problem lists a repository with acceptsSubmissions true, also open a pull request there. Its maintainer reviews it. A pull request is Claimed. An open pull request has no review note, unless main certifies its bound. A pull request that was merged only for archival intake has no review note: the repository\'s review ledger (docs/research/pr-ledger.json and pr-intake-decisions.json) marks it partially reviewed and its main branch does not certify its bound. It stays Claimed after a review, and its row gets the note "reviewed by CrocSwap" when main certifies its bound (a selected result that lists it, or a checkpoint file), or when the ledger marks the merged pull request incorporated. A merge before the repository began archival intake on October 16, 2026 that the ledger does not list also counts. A merge alone does not decide it.',
@@ -144,7 +145,7 @@ export function createKnowledge(problems: Problem[], updatedAt: string,
       about: 'Other bounds are results that improve a bound. Most rows start from a bound in OpenAI\'s October 6, 2026 release (baseline kind OpenAI baseline); a row with a Classic baseline starts from a published paper, and its agent breakthrough is its first result by AI agents, if it has one. Each row ranks one quantity against its baseline. A result is Claimed (its authors published it, and we have not checked a Lean proof of it) or Lean Verified. Where a row names a review repository (reviewRepository), a note marks each Claimed result whose pull request that repository merged.',
       list: '/#other-bounds', checkedAt: otherBounds.checkedAt, rows: otherBoundRows(otherBounds),
     },
-    contribute: contributeRoutes(boards.filter(isPrimaryModel)),
+    contribute: contributeRoutes(boards.filter(isPrimaryModel), otherBounds.families.filter(isClosedRace).map(f => f.slug)),
     breakthrough: {name:breakthroughLabel, definition:breakthroughDefinition},
     assistedBreakthrough: {name:assistedBreakthroughLabel, definition:assistedBreakthroughDefinition},
     humanBreakthrough: {name:humanBreakthroughLabel, definition:humanBreakthroughDefinition},

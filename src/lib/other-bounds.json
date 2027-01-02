@@ -2706,6 +2706,10 @@
       "name": "Sidorenko counterexample",
       "quantity": "C\\text{ in }-D+C",
       "direction": "lower",
+      "closedStatus": {
+        "label": "Race closed",
+        "text": "\\(C = 5\\) is the best possible value. skudo492's Lean proof of \\(C \\le 5\\) is Lean Verified. They also proved [in Lean](https://github.com/skudo492/sidorenko-residual-c5/blob/d3b3faa9e1ede1a0b09d08043ff52a1ba33f20ec/Submission.lean#L90) that no smaller whole number works, and our verifier checked that proof in a separate run ([run](https://github.com/bigospeedrun/verifier/actions/runs/53211774884), [receipt](https://bigospeedrun.com/sources/sidorenko-lower-53211774884-1-source.json)). Philip Youssef's written proof of the same bound was public first."
+      },
       "statement": "The quantity is the nondirect residual constant \\(C\\) in the exponent \\(-D+C\\). A lower constant is better. This is an internal proof step, conditional on transfer within the source orbit-counting argument. The counterexample still has \\(35\\) vertices and \\(66\\) edges; this constant does not give the full dimension. A Lean proof of a bound must prove exactly this statement. Take any finite field with \\(q\\) elements, \\(q\\) odd, and any symplectic space of dimension \\(2D\\) over it, with \\(D\\ge C\\). Choose 13 Lagrangian subspaces of it. For each of 33 fixed pairs of them (the pairs of OpenAI's argument), fix the dimension of the intersection: 0 or 2 on the 28 pairs that have separation count one there, and 0 on the other 5 pairs. Let \\(h\\) be the sum of the 33 dimensions. Count the choices that have these dimensions and whose 33 intersections are not in direct sum. This number times \\(q^{h}\\) is at most \\(A(D)\\,q^{-D+C}\\) times the number of all choices of 13 Lagrangian subspaces, where \\(A(D)\\) depends only on \\(D\\). \\(C\\) is a whole number.",
       "baseline": {
         "value": "1641",

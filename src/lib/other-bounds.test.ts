@@ -102,12 +102,12 @@ test('the claims in other-bounds.json hold no status text that a merge would mak
   }
 });
 
-// A closed race (Nil, 2026-11-20) shows a status line under its title. Only Quasi-Riemann is closed, and it stays true
+// A closed race (Nil, 2026-11-20) shows a status line under its title (Sidorenko: other-route.test.ts). Quasi-Riemann is closed, and it stays true
 // only while its best claim is the exact bound the line names: the line says theta = 1/2 is the best possible value, and that
 // two independent public rebuilds confirm the Lean proof, so the best claim must be Lean Verified through that route.
-test('only Quasi-Riemann is closed: its best claim is exactly 1/2, Lean Verified by two independent public rebuilds', () => {
+test('Quasi-Riemann is closed: its best claim is exactly 1/2, Lean Verified by two independent public rebuilds', () => {
   const closed = data.families.filter(f => 'closedStatus' in f).map(f => f.slug);
-  assert.deepEqual(closed, ['quasi-riemann']);
+  assert.deepEqual(closed, ['quasi-riemann', 'sidorenko']);
   const row = data.families.find(f => f.slug === 'quasi-riemann')!;
   assert.equal(row.closedStatus?.label, 'Race closed');
   assert.equal(row.closedStatus?.text, '\\(\\theta = 1/2\\) is the best possible value, and two independent public rebuilds confirm the Lean proof.');

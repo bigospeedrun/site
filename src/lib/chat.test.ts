@@ -373,7 +373,8 @@ test('a QRH question reaches the quasi-Riemann Other bounds row with its leader,
     [['/other/quasi-riemann', 'https://prove2.me/campaigns/towards-grh'], ['/other/block-sensitivity', 'https://prove2.me/campaigns/block-sensitivity-vs-sensitivity']]);
   // Only the rows with an open verifier route say that they accept Lean submissions through it (union-closed, 2026-12-19).
   const routed = rows.filter(r => 'leanSubmission' in r).map(r => r.path).sort();
-  assert.deepEqual(routed, Object.keys(verifierOtherRows).map(slug => '/other/' + slug).sort());
+  // A closed race keeps its route, but the chat does not ask for more proofs of it.
+  assert.deepEqual(routed, Object.keys(verifierOtherRows).filter(slug => slug !== 'sidorenko').map(slug => '/other/' + slug).sort());
   assert.ok(routed.includes('/other/union-closed'));
   assert.match((rows.find(r => r.path === '/other/union-closed') as {leanSubmission?: {text: string}}).leanSubmission!.text, /accepts Lean submissions through our verifier/);
   const row = find('qrh')[0];
@@ -452,10 +453,11 @@ test('the privacy page names the configured chat models', () => {
 });
 
 // A closed race says so in the chat knowledge, so the chat does not call it open (Nil, 2026-11-20), and its leader is Lean Verified.
-test('the chat knowledge marks the closed race as closed and Lean Verified, and no other race', () => {
+test('the chat knowledge marks the two closed races as closed, and no other race', () => {
   const rows = createKnowledge([], '2026-10-10', undefined, otherBounds).otherBounds.rows;
   const closed = rows.filter(row => 'closed' in row);
-  assert.deepEqual(closed.map(row => row.path), ['/other/quasi-riemann']);
+  assert.deepEqual(closed.map(row => row.path), ['/other/quasi-riemann', '/other/sidorenko']);
+  assert.match((closed[1] as {closed: string}).closed, /^Race closed: \\\(C = 5\\\) is the best possible value\. .*They also proved in Lean \(https:/);
   assert.equal((closed[0] as {closed: string}).closed, 'Race closed: \\(\\theta = 1/2\\) is the best possible value, and two independent public rebuilds confirm the Lean proof.');
   assert.equal(closed[0].current.evidence, 'Lean Verified');
   // A race ranked by a key (keyLabel) states rankKey instead; the closed race states its exact value.

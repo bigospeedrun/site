@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checked_at": "2027-01-01T23:09:22.126046Z",
+  "description": "Lean and nanoda passed; permitted-axiom audit passed",
+  "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53211774884",
+  "verifier_commit": "dca311d858922b65667bde0d580b2c8051331218",
+  "upstream_commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+  "source_commit": "d3b3faa9e1ede1a0b09d08043ff52a1ba33f20ec",
+  "statement_sha256": "4733d79b97ac672b6eff20e622081eebb2eec539bcfc6cccf0ca40ec9181466c",
+  "targets": [
+    "Race.not_bound_four"
+  ],
+  "score": "5",
+  "scope": "Check of skudo492's Lean proof (skudo492/sidorenko-residual-c5 at d3b3faa9) that Bound 4 is false, against our own statement: Bound is the one of challenges/other-sidorenko/Statement.lean, word for word, in another namespace. A bound with C also holds with every larger C (bound_mono in challenges/other-sidorenko/Validation.lean), so 0, 1, 2 and 3 are false too, and 5 is the least whole number.",
+  "artifact_path": "sources/sidorenko-lower-53211774884-1.zip",
+  "artifact_sha256": "0d53e8d05fd8501655b90f3fbec9f3609bf54c848a590dca522f09b0081c2279",
+  "source_receipt_path": "sources/sidorenko-lower-53211774884-1-source.json"
+}
