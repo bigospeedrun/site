@@ -46,3 +46,10 @@ export function recordEvidenceUrl(level: EvidenceLevel, record: {submission_url?
  }
  return source;
 }
+
+// The page where a paper is published (Hexagon, arXiv), when the row links a file on another site, for example the PDF on GitHub.
+// An Other bounds row links that page, so a Big O row shows it too (task 7b65c9bd).
+export function paperPageUrl(source: {kind?: string; url?: string} | undefined, link: string | undefined): string | undefined {
+ if (source?.kind !== 'paper' || !source.url?.startsWith('https://') || !link?.startsWith('https://')) return undefined;
+ return new URL(source.url).host === new URL(link).host ? undefined : source.url;
+}

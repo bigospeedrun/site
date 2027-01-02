@@ -440,6 +440,8 @@ test('an Other bounds row becomes a feed board with its own slug, table, leader 
  assert.equal(plainTex('O(n\\log^{1-2^{-38}}n)'),'O(n log^(1-2^(-38))n)');
  assert.equal(plainTex('O(n\\log n\\,4^{\\log^*n})'),'O(n log n 4^(log^*n))');
  assert.equal(plainTex('2\\log\\log n'),'2 log log n');
+ // The post of verifier #330 said 'kappa^(*) ≥ 19/27'.
+ assert.equal(plainTex('\\kappa^{*}\\ge\\tfrac{19}{27}'),'κ* ≥ 19/27');
 });
 test('Other bounds boards are seeded on first sight: old leaders never post, a later leader posts to its table',()=>{
  const main=board();const start=Date.parse('2026-10-16T00:00:00Z');
@@ -717,8 +719,8 @@ test('the 19/27 row of the critical-line race is the one planned post, as a new 
  const next=both(otherFeedBoard(criticalRow(true)));
  const first=plan(initial,next,[]);
  assert.deepEqual(first.messages.map(m=>m.key),[key]);
- assert.equal(first.messages[0].content,'**New claim** | **Simple zeta zeros on the critical line** | `kappa^(*) ≥ 0.703703` | by H. M. Bui, D. R. Heath-Brown and Levent Alpöge | Claimed | [bigospeedrun.com/other/critical-line-zeros](https://bigospeedrun.com/other/critical-line-zeros)');
- assert.equal(first.messages[0].x_text,'New claim!\n\nProblem: Simple zeta zeros on the critical line\nNew value: kappa^(*) ≥ 0.703703\nPlayers: H. M. Bui, D. R. Heath-Brown, Levent Alpöge\nStatus: Claimed (not verified)');
+ assert.equal(first.messages[0].content,'**New claim** | **Simple zeta zeros on the critical line** | `κ* ≥ 0.703703` | by H. M. Bui, D. R. Heath-Brown and Levent Alpöge | Claimed | [bigospeedrun.com/other/critical-line-zeros](https://bigospeedrun.com/other/critical-line-zeros)');
+ assert.equal(first.messages[0].x_text,'New claim!\n\nProblem: Simple zeta zeros on the critical line\nNew value: κ* ≥ 0.703703\nPlayers: H. M. Bui, D. R. Heath-Brown, Levent Alpöge\nStatus: Claimed (not verified)');
  // After the planner has posted it, the next run posts nothing: the key is reserved by then, not before.
  assert(!initial.reserved.includes(key),'not reserved before the post');
  assert.deepEqual(plan(first.state,next,[]).messages,[]);

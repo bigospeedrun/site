@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {authorFromProfile,dependencyLinkUrl,recordEvidenceUrl} from './record-links.ts';
+import {authorFromProfile,dependencyLinkUrl,paperPageUrl,recordEvidenceUrl} from './record-links.ts';
 test('authors use only published profile names and X handles, with login fallback',()=>{
  assert.deepEqual(authorFromProfile({name:'Unverified name',url:'https://github.com/Example/repo'},{}),{name:'Example',login:'Example',url:'https://github.com/Example',twitterUsername:undefined});
  assert.equal(authorFromProfile({name:'old',url:'https://github.com/Example'},{example:{name:'Published name',login:'example',twitter_username:'published'}}).twitterUsername,'published');
@@ -31,4 +31,14 @@ test('a dependency that says "linked" shows its source_url, and no other depende
  assert.equal(dependencyLinkUrl({statement:'The bound rests on the written proof.',source_url:url}),undefined);
  assert.equal(dependencyLinkUrl({statement:'a linked page',source_url:'javascript:alert(1)'}),undefined);
  assert.equal(dependencyLinkUrl({statement:'an unlinked page',source_url:url}),undefined);
+});
+
+test('a Big O row shows the page of its paper when its link opens a file on another site', () => {
+ const pdf = 'https://github.com/a/b/blob/c/paper.pdf', page = 'https://hexagonmath.org/2612.03304v1';
+ assert.equal(paperPageUrl({kind: 'paper', url: page}, pdf), page);
+ assert.equal(paperPageUrl({kind: 'paper', url: page}, page), undefined);
+ assert.equal(paperPageUrl({kind: 'paper', url: 'https://github.com/a/b'}, pdf), undefined);
+ assert.equal(paperPageUrl({kind: 'github', url: page}, pdf), undefined);
+ assert.equal(paperPageUrl(undefined, pdf), undefined);
+ assert.equal(paperPageUrl({kind: 'paper', url: page}, '/sources/x.json'), undefined);
 });
