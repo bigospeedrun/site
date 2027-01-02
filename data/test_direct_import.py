@@ -215,6 +215,27 @@ class DirectImportTests(unittest.TestCase):
         self.assertEqual((receipt['kernels']['lean']['status'],receipt['kernels']['lean']['segments'],receipt['kernels']['nanoda']),
                          ('passed',5,{'status':'incomplete','reason':'not_run_chain'}))
 
+    def test_a_board_that_waits_for_new_lean_tools_needs_them_in_the_receipt(self):
+        # Lead, 2027-01-01: the chain receipt of the 3-SAT smoke, as if it came from a board of CHECK_RELEASE.
+        source=json.loads((FIXTURES/'3sat-chain-smoke-receipt.json').read_text());names=source['theorem_names']
+        board,(release,since)=next(iter(gate.CHECK_RELEASE.items()))
+        self.assertEqual((board,release),('leanprover/lean4:v4.33.0-rc2','leanprover/lean4:v4.33.1'))
+        start=datetime.fromisoformat(since).timestamp()
+        ok,wait=('lean-verified','Lean and permitted-axiom audit passed; nanoda incomplete: not_run_chain'),('tools',gate.TOOLS_REASON)
+        for toolchain,finished,tools,expected in [
+                (board,start+60,None,wait),(board,start+60.5,{'lean_toolchain':board},wait),(board,start,'incore',wait),
+                (board,start+60,{'lean_toolchain':release,'comparator':'c'*40},ok),(board,start-60,None,ok),
+                ('leanprover/lean4:v4.34.1',start+60,None,ok)]:
+            receipt=copy.deepcopy(source);receipt['request']['lean_toolchain']=toolchain
+            receipt.update(finished_unix=finished,checked_at=datetime.fromtimestamp(finished,timezone.utc).isoformat().replace('+00:00','Z'))
+            if tools is not None:receipt['kernels']['lean']['check_tools']=tools
+            with self.subTest(toolchain=toolchain,finished=finished-start,tools=tools):
+                self.assertEqual(gate.validate_kernel_receipt(receipt,names,reviewed=receipt['profile'])[:2],expected)
+        # A rejection stays a rejection.
+        receipt=copy.deepcopy(source);receipt['request']['lean_toolchain']=board;receipt['kernels']['lean']['status']='rejected'
+        receipt.update(finished_unix=start+60,checked_at=datetime.fromtimestamp(start+60,timezone.utc).isoformat().replace('+00:00','Z'))
+        self.assertNotIn(gate.validate_kernel_receipt(receipt,names,reviewed=receipt['profile'])[0],('tools','lean-verified'))
+
     def test_3sat_runs_any_bound_until_a_lean_verified_row(self):
         # A larger alpha is better: with no Lean Verified row the gate is the end of the range, 0 (Nil ruling 2026-11-02),
         # so every bound runs. A Lean Verified 1/2 then gates: 1/2 again does not run, 51/100 does.

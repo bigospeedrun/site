@@ -834,7 +834,8 @@ def expected_request(submission, profile):
 def validate_proof(submission, receipt, trust, revision, run_url, allow_timeout=False):
     """allow_timeout (the issue route only): a receipt whose check stopped for time (timed_out) gives the decision
     'timeout' instead of a rejection, one whose check chain stopped for a verifier problem (chain_stopped) the decision
-    'chain', and one whose setup failed before any check (setup_failed) the decision 'setup'.
+    'chain', and one whose setup failed before any check (setup_failed) the decision 'setup'. A passing receipt can also give the decision
+    'tools' (waits_for_tools).
     The request, provenance and statement bindings apply as always; before prepare, only the provenance exists."""
     profile = reviewed_profile(trust, submission)
     base = trust['statements'][profile['challenge_file']]
@@ -871,6 +872,18 @@ def setup_outcome(submission, receipt, profile, base, revision, run_url):
     return 'setup', SETUP_REASON, completion_time(receipt)
 
 
+# A board whose Lean release waits for an update of the Lean tools (Lead, 2027-01-01): a receipt that ends at or after the time
+# gives Lean Verified only when its kernel check names the release here (kernels.lean.check_tools, which the verifier's check chain
+# writes). Otherwise it is no verdict (decision 'tools', the row stays Claimed). Earlier receipts keep their result.
+CHECK_RELEASE = {'leanprover/lean4:v4.33.0-rc2': ('leanprover/lean4:v4.33.1', '2027-01-02T03:00:00Z')}
+TOOLS_REASON = 'The check waits for an update of the Lean tools'
+
+def waits_for_tools(receipt, checked_at):
+    request = receipt.get('request') if isinstance(receipt.get('request'), dict) else {}
+    release, since = CHECK_RELEASE.get(request.get('lean_toolchain'), (None, ''))
+    tools = receipt['kernels']['lean'].get('check_tools')
+    return release is not None and checked_at >= since and (tools.get('lean_toolchain') if isinstance(tools, dict) else None) != release
+
 def validate_kernel_receipt(receipt, names, reviewed=None):
     """Shared Lean, permitted-axiom and advisory-kernel evidence policy. reviewed: the reviewed profile, which must turn
     nanoda off too before a nanoda that did not run (not_run_profile) is admitted."""
@@ -895,7 +908,9 @@ def validate_kernel_receipt(receipt, names, reviewed=None):
     if nanoda_state == 'rejected' or any(receipt['theorems'][name].get('nanoda_kernel') == 'rejected' for name in names):
         decision, reason = 'blocked', 'Nanoda rejected the proof; escalate to Lead'
     elif lean.get('status') == 'passed' and audit.get('status') == 'passed' and all(receipt['theorems'][name].get('lean_kernel') == 'passed' for name in names):
-        if receipt.get('verification_stage') == 'lean' and nanoda_state == 'pending' and nanoda.get('reason') == 'advisory_queued' and all(receipt['theorems'][name].get('nanoda_kernel') == 'pending' for name in names):
+        if waits_for_tools(receipt, checked_at):
+            decision, reason = 'tools', TOOLS_REASON
+        elif receipt.get('verification_stage') == 'lean' and nanoda_state == 'pending' and nanoda.get('reason') == 'advisory_queued' and all(receipt['theorems'][name].get('nanoda_kernel') == 'pending' for name in names):
             decision, reason = 'lean-verified', 'Lean and permitted-axiom audit passed; nanoda advisory check pending'
         elif nanoda_state == 'passed' and all(receipt['theorems'][name].get('nanoda_kernel') == 'passed' for name in names):
             decision, reason = 'lean-verified', 'Lean and nanoda passed; permitted-axiom audit passed'

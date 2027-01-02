@@ -105,10 +105,14 @@ SETUP_NOTE='Submitted bound; the verifier setup failed before the proof check, s
 # Reviewer, 2026-11-14 (verifier task b1457f08): a check chain that stopped for a verifier problem before a verdict
 # (direct_import.chain_stopped). As a timeout: listed as Claimed with this status, feed state 'failed', no post.
 CHAIN_NOTE='Submitted bound; the verifier\'s check chain stopped before a verdict, so the proof is neither verified nor rejected. The bound remains Claimed.'
+# Lead, 2027-01-01 (direct_import.waits_for_tools): the check must run again after an update of the Lean tools. As a timeout: listed as
+# Claimed with this status, feed state 'failed', no post.
+TOOLS_NOTE='Submitted bound; its proof check waits for an update of the verifier\'s Lean tools, so the proof is neither verified nor rejected. The bound remains Claimed.'
 # The final outcomes that are not a verdict on the proof: the "Not verified" reply does not drop such a row.
-NO_VERDICT={'timeout':TIMEOUT_NOTE,'setup':SETUP_NOTE,'chain':CHAIN_NOTE}
+NO_VERDICT={'timeout':TIMEOUT_NOTE,'setup':SETUP_NOTE,'chain':CHAIN_NOTE,'tools':TOOLS_NOTE}
 NO_VERDICT_LINES={'timeout':'the proof check ran out of time','setup':'the verifier setup failed before the proof check',
-                  'chain':'the verifier\'s check chain stopped before a verdict'}
+                  'chain':'the verifier\'s check chain stopped before a verdict',
+                  'tools':'the proof check waits for an update of the Lean tools'}
 HELD_NOTE='Proof checks passed; held for a lead review of credit (derivation report). The submitted bound remains Claimed.'
 # Lead, 2026-11-23 (verifier #212: "Ported from darkhipo/average-sensitivity-lean @ 78fe0e6" in the commit message; the record
 # post went out credited to the porter): a submission that calls itself a port or refile is held for a human credit decision.
