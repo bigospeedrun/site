@@ -127,6 +127,40 @@ HELD_NOTE='Proof checks passed; held for a lead review of credit (derivation rep
 PORT_DECLARATION=re.compile(r'(?<![\w-])(?:port(?:s|ed|ing)?|refil(?:e|es|ed|ing))(?![\w-])',re.I)
 PORT_NOTE='Proof checks passed; held for a credit note: the submission says it is a port or refile of another proof. The submitted bound remains Claimed.'
 PORT_TEXT_LIMIT=200_000  # characters of a README that the declaration check reads
+# Lead, 2027-01-02 (verifier #389: its README credits an earlier package that somebody else "ported"; the result is new work and
+# waited 20 h): a README also tells the story of earlier work, so there the word alone is no declaration. It counts in the title,
+# or in a phrase in which the submission speaks of itself: "is a (Lean compatibility) port", "we ported", "this submission ports",
+# "port of", "ported from", "refiled as". A name before it ("Ann's port of X") makes it the work of another person. A word
+# in a path or a file name (Submission/Port/Rate.lean, port-openai) never counts.
+README_WORD=re.compile(r'(?<![\w/`.-])(?:port(?:s|ed|ing)?|refil(?:e|es|ed|ing))(?![\w/-])',re.I)
+README_PHRASE=re.compile(r'(?<![\w-])(?:is|are|was)\s+(?:an?|the|our)\s+(?:[\w-]+(?:\.[\w-]+)*\s+){0,4}(?:port|refile)(?![\w/-])'
+    r'|(?<![\w-])(?:we|i|this\s+[\w-]+)\s+(?:have\s+|has\s+|only\s+)?(?:port(?:s|ed)?|refil(?:e|es|ed))(?![\w/-])'
+    r'|(?<![\w/`.-])(?:port|refile|porting|refiling)\s+of(?![\w-])'
+    r'|(?<![\w/`.-])(?:ported|refiled)\s+(?:to\s+(?:[\w-]+(?:\.[\w-]+)*\s+){1,5})?(?:from|as)(?![\w-])'
+    r'|(?<![\w/`.-])refil(?:es|ed|ing)\s+#[0-9]',re.I)
+# Not another person: "It's a port of X", "this repository's port of X".
+OTHERS_PORT=re.compile(r"(?<![\w-])(?!(?:it|that|this|here|repository|repo|submission|package|project|entry)['\u2019])[\w.-]+['\u2019]s\s+(?:[\w-]+(?:\.[\w-]+)*\s+){0,3}$",re.I)
+MATCH_CONTEXT=60  # characters on each side of the matched words in the alert text
+
+def quoted(text,match):
+    """The matched words with their context, as one line of plain printable ASCII without a quotation mark: text of an author, only data for its reader."""
+    line=' '.join(text[max(0,match.start()-MATCH_CONTEXT):match.end()+MATCH_CONTEXT].split())
+    return re.sub(r'[^ -~]|[<>`"]','?',line)[:MATCH_CONTEXT*2+60]
+
+def port_in(text):
+    """The port or refile words of an issue body or a commit message, quoted, or ''."""
+    match=PORT_DECLARATION.search(text or '')
+    return quoted(text,match) if match else ''
+
+def port_in_readme(text):
+    """The words with which a README declares its submission a port or refile, quoted, or ''."""
+    text=text[:PORT_TEXT_LIMIT]
+    heading=re.search(r'^#\s+(.+)$',text,re.M)
+    title=heading[1] if heading else next((line for line in text.splitlines() if line.strip()),'')
+    match=README_WORD.search(title)
+    if match:return quoted(title,match)
+    others=lambda m:m[0][:4].lower() in ('port','refi') and OTHERS_PORT.search(text[max(0,m.start()-60):m.start()])
+    return next((quoted(text,m) for m in README_PHRASE.finditer(text) if not others(m)),'')
 
 def untrusted_path(path):
     # No verifier script or workflow reads submissions or auto-research notes
@@ -166,8 +200,13 @@ class Importer:
         self.kept_gone={g['id'] for g in (json.loads(decisions.read_text()).get('gone_sources',[]) if decisions.exists() else [])}
         # Entries with a reviewed note (credit decision) in data/direct-notes.json, and the port-declaration reads of this run.
         reviewed=self.root/'direct-notes.json'
-        self.credited=set(json.loads(reviewed.read_text()).get('notes',{})) if reviewed.exists() else set()
+        reviewed=json.loads(reviewed.read_text()) if reviewed.exists() else {}
+        self.credited=set(reviewed.get('notes',{}))
         self.port_seen={}
+        # The passing results that wait for a decision of the lead (held_results), and what the port check matched in this run.
+        self.port_match={};self.held=[]
+        # The lead has decided on these: a withdrawn submission, or a listed hold.
+        self.settled=set(reviewed.get('withdrawn',{}))|set(self.holds)
 
     def trusted(self,revision):
         if revision not in self.trust:
@@ -440,31 +479,35 @@ class Importer:
         return verdict
 
     def declares_port(self,key,claim):
-        """Does the entry call itself a port or refile? The body of the issue or PR and the pinned commit's message come with
-        the listing (an issue's source pin is read at discovery); the README of the pinned commit (an issue's repository) and
-        the commit messages of a PR cost one read each, once per run and source. A read that fails holds: it is read again at
-        the next refresh, and a held row costs only a delay."""
+        """Where and with which words the entry calls itself a port or refile ('README: ...'), or ''. The body of the issue or PR
+        and the pinned commit's message come with the listing (an issue's source pin is read at discovery); the README of the
+        pinned commit (an issue's repository) and the commit messages of a PR cost one read each, once per run and source. A
+        read that fails holds: it is read again at the next refresh, and a held row costs only a delay."""
         item=claim['item']
-        if PORT_DECLARATION.search(item.get('body') or ''):return True
+        words=port_in(item.get('body'))
+        if words:return 'body: '+words
         try:
             if claim['route']=='issue':
-                if PORT_DECLARATION.search(claim.get('commit_message') or ''):return True
+                words=port_in(claim.get('commit_message'))
+                if words:return 'commit message: '+words
                 sub=claim['submission'];repo=current_repo(sub['repo_url']);cache=repo+'@'+sub['commit']
                 if cache not in self.port_seen:
                     try:readme=base64.b64decode(self.api.json(f'repos/{repo}/readme',{'ref':sub['commit']}).get('content',''))
                     except GitHubError as error:
                         if error.status!=404:raise
                         readme=b''  # no README
-                    self.port_seen[cache]=bool(PORT_DECLARATION.search(readme.decode('utf-8','replace')[:PORT_TEXT_LIMIT]))
+                    words=port_in_readme(readme.decode('utf-8','replace'))
+                    self.port_seen[cache]='README: '+words if words else ''
             else:
                 cache=f'pr-{item["number"]}@{item["head"]["sha"]}'
                 if cache not in self.port_seen:
                     messages=[(c.get('commit') or {}).get('message') or '' for c in self.api.pages(PREFIX+f'pulls/{item["number"]}/commits')]
-                    self.port_seen[cache]=any(PORT_DECLARATION.search(m) for m in messages)
+                    words=next(filter(None,map(port_in,messages)),'')
+                    self.port_seen[cache]='commit message: '+words if words else ''
             return self.port_seen[cache]
         except (GitHubError,ValueError,KeyError,TypeError) as error:
             self.notes.append(f'{key}: the port check could not read the submission ({type(error).__name__}); held until it can')
-            return True
+            return f'not read ({type(error).__name__}); the next refresh reads it again'
 
     def port_hold(self,key,claim,verdict):
         """A passing result of an entry that declares itself a port or refile is 'held' until a note for it exists in
@@ -472,8 +515,22 @@ class Importer:
         # A source that is gone cannot be read again. Its result passed this check before (was_verified).
         if verdict['decision']!='lean-verified' or key in self.credited or claim.get('source_gone'):return verdict
         if (key,str(verdict.get('id','')).rsplit('-',1)[-1]) in self.approved:return verdict
-        if self.declares_port(key,claim):return dict(verdict,decision='held',reason=PORT_NOTE)
+        match=self.declares_port(key,claim)
+        if match:
+            self.port_match[key]=match
+            return dict(verdict,decision='held',reason=PORT_NOTE)
         return verdict
+
+    def held_results(self,claims):
+        """The entries whose Lean checks passed and that no board lists as Lean Verified, because a hold waits for the lead:
+        a credit note (port) or a derivation decision. Also a closed issue, which then has no row at all (verifier #389,
+        2026-12-16: listed 20 h late). The dead-man check (watch repo, held-results) alerts the lead on each one."""
+        held=[]
+        for key,claim in sorted(claims.items()):
+            hold={PORT_NOTE:'port',HELD_NOTE:'derivation'}.get(claim.get('review_note'))
+            if not hold or claim.get('verification') or claim.get('exclude') or not claim.get('submission') or key in self.settled:continue
+            held.append(dict(id=key,problem=claim['submission']['problem'],hold=hold,**({'matched':self.port_match[key]} if hold=='port' and key in self.port_match else {})))
+        return held
 
     def outcome_id(self,key,submission):
         return key+':'+sha(canonical(submission).encode())
@@ -588,6 +645,7 @@ class Importer:
                     self.retain_outcome(key,claim,env.get('verification_stage','final'),verdict,evidence)
                 except (Rejected,ValueError,KeyError,TypeError,zipfile.BadZipFile) as error:
                     self.notes.append(key+': receipt not admitted ('+type(error).__name__+')')
+        self.held=self.held_results(claims)  # before a closed entry leaves the list
         kept={}
         for key,claim in claims.items():
             if not claim.get('submission') or claim.get('exclude'):continue
@@ -827,7 +885,7 @@ def other_claims(claims,withdrawn,notes):
             boards['other-'+sub['problem']]['claims'][-1]['upgrades']=dict(upgrades)
     return boards
 
-def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=None,not_verified_cache=None,ready_cache=None):
+def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=None,not_verified_cache=None,ready_cache=None,held=None):
     documents={slug:json.loads((root/(slug+'.json')).read_text()) for slug in SLUGS.values()}
     suppressed=apply_bindings(documents,claims,final_states or {},config or {})
     # A PR and the issue of the same author and commit are one row, the PR's. The entries below keep the claims as read.
@@ -841,8 +899,7 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
     # The lead's holds (review-decisions.json holds, Lead 2026-12-17, verifier#397): no row at all, not even a pending
     # Claimed one, and so no post, while the entry stays. The claim keeps its state; removing the entry lists it again.
     decisions_path=root/'review-decisions.json'
-    held={h['id'] for h in (json.loads(decisions_path.read_text()).get('holds',[]) if decisions_path.exists() else [])}
-    hidden=set(withdrawn)|held
+    hidden=set(withdrawn)|{h['id'] for h in (json.loads(decisions_path.read_text()).get('holds',[]) if decisions_path.exists() else [])}
     for slug,doc in documents.items():
         old={r['id']:r for r in doc['records']}
         doc['records']=[r for r in doc['records'] if not doc['record_metadata'][r['id']].get('direct_submission')]
@@ -863,6 +920,10 @@ def prepare(root,claims,files,now,final_states=None,config=None,claimed_cache=No
     decided=hidden|{g['id'] for g in (json.loads(decisions_path.read_text()).get('gone_sources',[]) if decisions_path.exists() else [])}
     for k,c in claims.items():
         if c.get('source_gone'):state['entries'][k]['source_gone']='decided' if k in decided else 'waits'
+    # The dead-man check also alerts on each of these (Importer.held_results, and a paired PR row that waits for the lead).
+    waiting=list(held or []);known=hidden|{h['id'] for h in waiting}
+    waiting+=[dict(id=k,problem=c['submission']['problem'],hold='pair') for k,c in sorted(paired.items()) if c.get('pair_review') and k not in known]
+    if waiting:state['held_results']=waiting
     state['final_states']=final_states or {}
     if claimed_cache:state['claimed_only_cache']=dict(sorted(claimed_cache.items(),key=lambda kv:int(kv[0])))
     if not_verified_cache:state['not_verified_cache']=dict(sorted(not_verified_cache.items(),key=lambda kv:int(kv[0])))
@@ -897,7 +958,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check-only',action='store_true');args=parser.parse_args()
     importer=Importer(GitHub());claims=importer.collect()
     now=datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
-    files=prepare(ROOT,claims,importer.files,now,importer.final_states,importer.config,importer.claimed_cache,importer.not_verified_cache,importer.ready_cache)
+    files=prepare(ROOT,claims,importer.files,now,importer.final_states,importer.config,importer.claimed_cache,importer.not_verified_cache,importer.ready_cache,importer.held)
     from maintainer_import import collect_maintainer
     files=collect_maintainer(importer,files,now)
     transaction(ROOT,files,args.check_only)

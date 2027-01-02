@@ -303,6 +303,15 @@ class ReviewedPairTests(unittest.TestCase):
         self.states={};self.end('direct-pr-99','blocked')
         self.assertEqual((self.one()[0]['tier'],self.one()[1]['verification']),('claimed','held'))
 
+    def test_a_pair_that_waits_for_the_lead_is_a_held_result(self):
+        # The dead-man check alerts on it, once per row.
+        def held(**given):return json.loads(prepare(ROOT,copy.deepcopy(self.claims),{},'2027-01-01T00:00:00Z',self.states,self.config,**given)['direct-submissions.json']).get('held_results')
+        self.pr['item']['labels']=[]
+        self.assertIsNone(held())
+        self.end('direct-issue-900','held')
+        self.assertEqual(held(),[dict(id='direct-pr-99',problem='apsp',hold='pair')])
+        port=dict(id='direct-pr-99',problem='apsp',hold='port');self.assertEqual(held(held=[port]),[port])
+
     def test_a_result_of_another_folder_or_controller_never_verifies(self):
         issue=self.claims['direct-issue-900']
         for change in [dict(controller_fingerprint='0'*64),dict(pr_identity=dict(number=1)),dict(decision='held')]:

@@ -3,6 +3,7 @@ import base64
 import copy
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -1115,6 +1116,59 @@ class RefreshTests(unittest.TestCase):
                      'passport','sport','export','deport','important','portion','proportional','refilling','refiled_at','port_hold']:
             self.assertIsNone(r.PORT_DECLARATION.search(text),text)
 
+    def test_a_readme_that_credits_an_earlier_port_is_no_declaration(self):
+        # Lead, 2027-01-02: lines of real submissions. The first ones credit the earlier work of another person, or name a file.
+        for text in ['# Snaky 16\n\nMax Petersen assembled that package and ported it to the verifier\u2019s Lean version.',   # 389
+                     '# Snaky\n\n## Credits\n\nassembled and ported by Max Petersen provide the shared soundness proofs',          # 426, 430
+                     '# 3SUM\n\nThe direct parent is [LamKappa\u2019s word-RAM port](https://github.com/x/y).\nThe port supplies the compiler.',  # 457
+                     '# 3SUM\n\n* [Rate](Submission/Port/Rate.lean) uses the algorithm. See `port-openai` and [`PORTING.md`](PORTING.md).',       # 456, 187
+                     '# DFT\n\nKuznetsov\'s integration, ported to words with LAMBDA layers',                                     # 208
+                     '# X\n\nIt builds on Ann\u2019s Lean 4.33.1 port of the proof.','# X\n\nBen\'s refile of #99 is the base.','']:
+            self.assertEqual(r.port_in_readme(text),'',text)
+        for text,words in [('# Integer 3SUM - Lean 4.33.1 Submission Port\n\nProof.','Submission Port'),                            # 433
+                           ('<img src="x">\n\n# DFT refile: the entry of Ann\n','DFT refile'),('DFT refile\n====\n','DFT refile'),    # 186
+                           ('# Zeros\n\n`Submission/GRH/` is a Lean compatibility port of the compact proof','is a Lean compatibility port'),  # 330
+                           ('# H\n\n| `Submission/OAI/**` | port of [`openai/math`](https://x) |','port of'),                            # 126
+                           ('# H\n\nWe ported the proof.','We ported'),('# H\n\nThis submission ports that template','This submission ports'),
+                           ('# H\n\nPorted from x/y @ 1.','Ported from'),('# H\n\nIt is refiled\nas a direct submission','refiled as'),
+                           ('# H\n\nAnn\'s port of X is the base. This is a port of it.','is a port of it'),
+                           ('# H\n\nAnn\'s proof is a port of X.','is a port of X'),
+                           ('# H\n\nIt\'s a port of X.','port of X'),('# H\n\nIt\u2019s a Lean 4 port of X.','port of X'),
+                           ('# H\n\nThis repository\'s port of X is new.','port of X'),('# H\n\nPorted to Lean 4.33.1 from x/y.','4.33.1 from'),
+                           ('# H\n\nA refiling of #99.','refiling of'),('# H\n\nRefiles #99.','Refiles #99')]:
+            self.assertIn(words,r.port_in_readme(text),text)
+        # The quoted words are one line of plain ASCII without markup, at most 180 characters.
+        line=r.port_in_readme('# H\n\n<b>`\u202e'+'x '*99+'\n\x1b[0m ported from "<script>\n'+'y'*999)
+        self.assertRegex(line,r'^[ -~]{1,180}$');self.assertNotRegex(line,'[<>`"]')
+
+    def test_held_results_names_each_passing_result_that_waits_for_the_lead(self):
+        def importer(notes=None,decisions=None):
+            base=self.collector(DiscoveryAPI())
+            (base.root/'direct-notes.json').write_text(json.dumps(notes or dict(notes={},withdrawn={})))
+            (base.root/'review-decisions.json').write_text(json.dumps(decisions or {}))
+            return r.Importer(self.port_api(),base.root)
+        def held(i,key='direct-issue-212',stages=('final',),message=self.PORT_MESSAGE,derivation=False,**extra):
+            claim=dict(self.port_claim(message=message),**extra)
+            verdict=dict(self.verdict_for(claim),derivation_hold=derivation)
+            for stage in stages:i.retain_outcome(key,claim,stage,i.port_hold(key,claim,i.lead_hold(key,i.derivation(key,verdict))),{'marker':stage})
+            return i.held_results({key:claim})
+        problem=self.port_claim()['submission']['problem']
+        # From the Lean checkpoint on, with the matched words; a closed issue too (#389 had no row at all).
+        for stages,extra in [(('lean',),{}),(('lean','final'),{}),(('final',),dict(closed=True))]:
+            entry,=held(importer(),stages=stages,**extra)
+            self.assertEqual((entry['id'],entry['problem'],entry['hold']),('direct-issue-212',problem,'port'))
+            self.assertRegex(entry['matched'],'^commit message: .*Ported from darkhipo')
+        self.assertEqual(held(importer(),message='New work',derivation=True),[dict(id='direct-issue-212',problem=problem,hold='derivation')])
+        # Nothing waits: a passing result that is listed, a note, a withdrawn submission, a hold of the lead, a test issue.
+        self.assertEqual(held(importer(),message='New work'),[])
+        self.assertEqual(held(importer(dict(notes={'direct-issue-212':dict(text='A note.')},withdrawn={}))),[])
+        self.assertEqual(held(importer(dict(notes={},withdrawn={'direct-issue-212':'By its author.'}))),[])
+        self.assertEqual(held(importer(None,{'holds':[{'id':'direct-issue-212','reason':'fork'}]}),message='New work'),[])
+        self.assertEqual(held(importer(),exclude=True),[])
+        # A README that could not be read holds, and says so.
+        i=importer();i.api=self.port_api(fail=r.GitHubError(500))
+        self.assertEqual(held(i,message='New work')[0]['matched'],'not read (GitHubError); the next refresh reads it again')
+
     def test_a_port_declared_in_the_commit_message_the_body_or_the_readme_is_held_until_a_note_exists(self):
         sources={'commit message':dict(message=self.PORT_MESSAGE),
                  'issue body':dict(body=self.issue()['body']+'\n\nThis is a port of darkhipo\'s proof.'),
@@ -1209,6 +1263,11 @@ class RefreshTests(unittest.TestCase):
                  patch.object(r,'validate_result',return_value=pass_result(claim)),patch.object(importer,'evidence',return_value={'marker':'x'}):
                 kept=importer.verify({'direct-issue-212':claim},{})
             outcomes[name]=(kept['direct-issue-212'],list(importer.final_states.values())[0]['decision'])
+            # The dead-man check reads the same list from direct-submissions.json; no list when nothing waits.
+            self.assertEqual([h['id'] for h in importer.held],[] if notes else ['direct-issue-212'])
+            shutil.copytree(ROOT,importer.root,dirs_exist_ok=True,ignore=shutil.ignore_patterns('sources','__pycache__'))
+            state=json.loads(r.prepare(importer.root,{},{},'2026-11-23T06:00:00Z',{},{},held=importer.held)['direct-submissions.json'])
+            self.assertEqual(state.get('held_results'),importer.held or None)
         held,state=outcomes['no note']
         self.assertEqual((held.get('verification'),held['review_note'],state),(None,r.PORT_NOTE,'held'))
         listed,state=outcomes['a note']
