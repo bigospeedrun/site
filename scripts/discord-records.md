@@ -143,8 +143,10 @@ As of 2026-12-31 (Lead), a Claimed row that waits for our own Lean run (`waitsFo
 stays on hold in the same way, with no 24-hour limit. When the same row is Lean Verified, it posts once, as "New record".
 
 As of 2027-01 (Lead, task 899750d3), the post of a direct submission waits for its note: `data/direct-notes.json` has an entry for
-the row with the field `assistance`, which names the AI tools that helped (`"OpenAI Codex"`), or is `"none stated"` when the README and the
-issue say nothing. For submission #498 and older, any note counts. Only the post waits: the import and the row do not. The next refresh
+the row. A note does not record AI help: it names a tool only when the submitter puts it in their own credit, and the posts never name
+one (Nil, 2027-01-02). Any entry releases the post, so write one only after you checked the credit, also when its text is about
+something else. A new version in the same pull request keeps the old entry: check it again before its run.
+Only the post waits: the import and the row do not. The next refresh
 after the note sends the post, with the same headline that it had without the wait. The planner keeps the event in `deferred`, with
 `credit.since`. The code is `src/lib/post-credit.ts`.
 
@@ -156,5 +158,3 @@ after the note sends the post, with the same headline that it had without the wa
 - The dead-man check of the watch repository tells Ops after 2 hours of waiting, and the lead when a post went out at the limit and when
   an X post has waited for 24 hours.
 - A post that you send by hand from `data/discord-unsent.json` keeps its `unconfirmed` mark when you move it to `data/records-posts.json`.
-
-The posts can name the tools in a line "AI assistance: ...". It is OFF (`SHOW_ASSISTANCE`) until Nil approves the text.

@@ -6,7 +6,7 @@ from fractions import Fraction
 from jsonschema import Draft202012Validator,FormatChecker
 sys.dont_write_bytecode=True  # a staged copy of the data folder must stay free of stray files
 from author_links import bad_author_links
-from direct_note_rules import assistance_ok,credit_ok,predecessor_ok,upgrades_ok
+from direct_note_rules import credit_ok,predecessor_ok,upgrades_ok
 import overhead
 ROOT=Path(__file__).resolve().parent
 TIERS=('verified','certified-conditional','claimed')
@@ -93,9 +93,7 @@ if (ROOT/'direct-notes.json').exists():
   assert re.fullmatch(r'direct-(issue|pr)-\d+',key),key
   assert predecessor_ok(n),key
   # Credited authors (optional; Other bounds rows only, see below): 1-5 distinct GitHub logins, in credit order.
-  assert set(n)<={'text','predecessor','authors','credit','upgrades','assistance'},key
-  # The AI assistance (assistance_ok). Since verifier #499 the record post waits for it, so a note without it is no error.
-  assert 'assistance' not in n or assistance_ok(n['assistance']),key
+  assert set(n)<={'text','predecessor','authors','credit','upgrades'},key
   # The hand claim of an Other bounds row that a Lean Verified result upgrades in place (optional; upgrades_ok).
   if 'upgrades' in n:
    assert upgrades_ok(n['upgrades']),key

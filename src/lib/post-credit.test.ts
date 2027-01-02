@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {plan,baseline,xReady,appendRecordPost,xMessage} from './records-feed.ts';
 import type {FeedBoard,FeedRecord,FeedSnapshot,FeedState,RecordPost} from './records-feed.ts';
-import {creditConfirmed,CREDIT_LIMIT,NO_ASSISTANCE,SHOW_ASSISTANCE} from './post-credit.ts';
+import {creditConfirmed,CREDIT_LIMIT} from './post-credit.ts';
 import type {DirectNotes} from './post-credit.ts';
 import {prepare} from './x-posts.ts';
 
@@ -12,20 +12,18 @@ const board=(leader:string,...records:FeedRecord[]):FeedBoard=>({slug:'apsp',nam
 const snapshot=(b:FeedBoard):FeedSnapshot=>({schema_version:1,boards:[b]});
 const base=row('hand','29/10','Claimed',['Bob']),mine=row('direct-issue-500','28/10');
 const first=baseline(snapshot(board('hand',base)));
-const noted:DirectNotes={'direct-issue-500':{assistance:'OpenAI Codex'}};
+const noted:DirectNotes={'direct-issue-500':{text:'The credit.'}};
 // Runs the passes in order and returns the messages of each.
 function passes(steps:{at:number;board:FeedBoard;notes?:DirectNotes;posts?:RecordPost[]}[],state:FeedState=first) {
  return steps.map(step=>{const result=plan(state,snapshot(step.board),step.posts??[],start+step.at*HOUR,step.notes??{});state=result.state;return {state,messages:result.messages};});
 }
 
-test('which notes confirm a row: the field since #499, any note before, and no note for a claim by hand',()=>{
+test('which notes confirm a row: its own note, and no note for a claim by hand',()=>{
  assert.equal(creditConfirmed('direct-issue-500',{}),false);
- assert.equal(creditConfirmed('direct-issue-500',{'direct-issue-500':{}}),false);
  assert.equal(creditConfirmed('direct-issue-500:1/88',noted),true);
- assert.equal(creditConfirmed('direct-pr-500',{'direct-pr-500':{assistance:NO_ASSISTANCE}}),true);
+ assert.equal(creditConfirmed('direct-pr-500',noted),false);
+ assert.equal(creditConfirmed('direct-pr-500',{'direct-pr-500':{}}),true);
  assert.equal(creditConfirmed('direct-issue-5001',noted),false);
- assert.equal(creditConfirmed('direct-issue-475',{'direct-issue-475':{}}),true);
- assert.equal(creditConfirmed('direct-issue-475',{}),false);
  assert.equal(creditConfirmed('phyous:0.392',{}),true);
 });
 
@@ -100,24 +98,13 @@ test('X waits for the note of an unconfirmed post, then gets the credit of the r
  const at=new Date(start).toISOString(),lead=board('direct-issue-500',base,mine),out=passes([{at:0,board:lead},{at:6,board:lead}])[1].messages[0];
  const posts=appendRecordPost([],out,at);assert.equal(posts[0].unconfirmed,true);
  const credited=snapshot(board('direct-issue-500',base,{...mine,authors:['Alice','Dan'],refiledBy:'Refiled by Eve'}));
- const go=(list:RecordPost[],notes:DirectNotes,show=false)=>{const ready=xReady(list,credited,notes,show);
+ const go=(list:RecordPost[],notes:DirectNotes)=>{const ready=xReady(list,credited,notes);
   return prepare(ready.posts,{},at,p=>ready.stale.has(p.key)?'later':undefined,p=>ready.waiting.has(p.key));};
  assert.deepEqual(go(posts,{}),{log:{},batch:[]},'no log entry, so a later plan looks again');
  const text=go(posts,noted).batch[0].x_text!;
  assert.equal(text,xMessage({...lead,name:'APSP'},{...mine,bound:'O(n^2.8)',authors:['Alice','Dan'],refiledBy:'Refiled by Eve'}));
- assert.match(go(posts,noted,true).batch[0].x_text!,/Refiled by Eve\nAI assistance: OpenAI Codex\nStatus: Lean Verified$/);
  const later:RecordPost={key:'["apsp","hand-3","27/10","attained"]:lean',text:'t',x_text:'New record!\n\nProblem: APSP\nNew value: O(n^2.7)\n',posted_at:at};
  const other:RecordPost={key:'["apsp","hand-4","285/100","attained"]:lean',text:'t',x_text:'Record verified!\n\nProblem: APSP\nValue: O(n^2.85)\n',posted_at:at};
  assert.deepEqual(go([...posts,other],noted).batch.map(p=>p.key),[out.key,other.key],'a verified row behind it does not overtake it');
  const both=go([...posts,later],noted);assert.deepEqual(both.batch.map(p=>p.key),[later.key]);assert.equal(both.log[out.key].status,'skipped');
-});
-
-test('the AI line is off; switched on it names the tools, and "none stated" adds nothing',()=>{
- assert.equal(SHOW_ASSISTANCE,false,'Nil has not approved the text yet');
- const lead=snapshot(board('direct-issue-500',base,mine));
- const post=(notes:DirectNotes,show?:boolean)=>plan(first,lead,[],start,notes,show).messages[0];
- assert.doesNotMatch(post(noted).content+post(noted).x_text,/AI/);
- assert.match(post(noted,true).content,/by Alice \| AI assistance: OpenAI Codex \| Lean Verified/);
- assert.match(post(noted,true).x_text!,/Player: Alice\nAI assistance: OpenAI Codex\nStatus/);
- assert.doesNotMatch(post({'direct-issue-500':{assistance:NO_ASSISTANCE}},true).content,/AI/);
 });

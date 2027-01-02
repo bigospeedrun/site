@@ -35,12 +35,6 @@ def credit_ok(credit):
             and accounts_ok(credit.get('accounts',{}),credit['names']))
 
 
-def assistance_ok(text):
-    """The AI tools that helped, as the submission names them ('OpenAI Codex', 'Claude and GPT'), or 'none stated' when its
-    README and issue say nothing. Plain text. The record posts read it (src/lib/post-credit.ts, scripts/discord-records.md)."""
-    return isinstance(text,str) and 0<len(text.strip())==len(text)<=120 and not re.search(r'[<>&$\\`\n]',text)
-
-
 def upgrades_ok(upgrades):
     """The hand claim of an Other bounds row (src/lib/other-bounds.json) that a Lean Verified direct result upgrades in
     place, by its handle and exact value in reduced form ('295', not '295/1'): {'handle': ..., 'value': ...}. The merge (src/lib/other-merge.ts) stops the

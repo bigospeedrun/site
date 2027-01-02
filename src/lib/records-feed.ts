@@ -2,7 +2,7 @@ import {compare,kappaExponentFraction,ranked,boundPrecision,boundExponent,scient
 import {overheadPlainBound,overheadStep} from './overhead.ts';
 import {evidenceName,evidenceLevels} from './evidence.ts';
 import {otherBoundLeader} from './other-leader.ts';
-import {assistanceOf,creditConfirmed,CREDIT_LIMIT,SHOW_ASSISTANCE} from './post-credit.ts';
+import {creditConfirmed,CREDIT_LIMIT} from './post-credit.ts';
 import type {DirectNotes} from './post-credit.ts';
 import type {ChartLine,Problem,RecordEntry} from './types';
 import type {KRelation} from './ranking.ts';
@@ -21,7 +21,7 @@ export interface FeedVerification {state:'pending'|'failed'|'held'; since:string
 // third key (ranking.ts thirdKey). kExponent and kRelation: the k of an exact DFT k row O(n sqrt(log n) (log log n)^k), attained
 // or an endpoint (Nil, Ask 3a41d3fe), the third key of the kind k. overhead: the bound text of a full running time on the matrix
 // multiplication board, "n^9/4 log^1.5" (Nil, Ask 7fbff652), or on integer multiplication, the third key of the kind overhead.
-export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string; kExponent?:string; kRelation?:KRelation; overhead?:string; assistance?:string}
+export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string; kExponent?:string; kRelation?:KRelation; overhead?:string}
 // table: the landing-page table of the board. 'big-o' (also when absent, in older
 // snapshots) posts to the Big O records channel; 'other-bounds' to the Other bounds one.
 export type FeedTable='big-o'|'other-bounds';
@@ -230,8 +230,7 @@ export function message(board:FeedBoard,record:FeedRecord,newRecord=true,recordR
  const joined=names.length<2?names.join(''):names.slice(0,-1).join(', ')+' and '+names.at(-1);
  const authors=discordText(joined.slice(0,500)||'Unknown author');
  const refiled=record.refiledBy?` | ${discordText(clean(record.refiledBy).slice(0,120))}`:'';
- const assisted=record.assistance?` | AI assistance: ${discordText(clean(record.assistance).slice(0,120))}`:'';
- return `**${headline(record,newRecord,recordRow)}** | **${discordText(clean(board.name))}** | \`${record.bound}\` | by ${authors}${refiled}${assisted} | ${record.evidence} | [${board.url.replace(/^https?:\/\//,'')}](${board.url})`;
+ return `**${headline(record,newRecord,recordRow)}** | **${discordText(clean(board.name))}** | \`${record.bound}\` | by ${authors}${refiled} | ${record.evidence} | [${board.url.replace(/^https?:\/\//,'')}](${board.url})`;
 }
 // Count each URL as X's fixed 23 characters; count Unicode code points elsewhere.
 export function xPostLength(text:string):number {
@@ -240,16 +239,16 @@ export function xPostLength(text:string):number {
 export function xMessage(board:FeedBoard,record:FeedRecord,newRecord=true,recordRow=true):string {
  return `${headline(record,newRecord,recordRow)}!\n\nProblem: ${board.name}\n${newRecord?'New value':'Value'}: ${record.bound}\n${xCredit(record)}`;
 }
-// The lines of an X post after the value: players, refiler, AI assistance, status.
+// The lines of an X post after the value: players, refiler, status.
 function xCredit(record:FeedRecord):string {
  const names=record.authors.map(name=>name.replace(/[\r\n\t]+/g,' ').trim());
  const status=record.evidence==='Claimed'?'Claimed (not verified)':record.evidence;
- return `${names.length>1?'Players':'Player'}: ${names.join(', ')||'Unknown author'}\n${record.refiledBy?record.refiledBy.replace(/[\r\n\t]+/g,' ').trim()+'\n':''}${record.assistance?`AI assistance: ${record.assistance.replace(/[\r\n\t]+/g,' ').trim()}\n`:''}Status: ${status}`;
+ return `${names.length>1?'Players':'Player'}: ${names.join(', ')||'Unknown author'}\n${record.refiledBy?record.refiledBy.replace(/[\r\n\t]+/g,' ').trim()+'\n':''}Status: ${status}`;
 }
 // The posts that X may get now. A post that went out without the note of its submission waits for it, then gets the credit lines of the
 // row as it is now: its Discord post can hold another name. One that a later new value of its race, or a later post of the same row, has
 // overtaken is out of date: `stale`. "Record verified" for another row does not overtake it.
-export function xReady(posts:RecordPost[],snapshot:FeedSnapshot,notes:DirectNotes,show=SHOW_ASSISTANCE):{posts:RecordPost[];waiting:Set<string>;stale:Set<string>} {
+export function xReady(posts:RecordPost[],snapshot:FeedSnapshot,notes:DirectNotes):{posts:RecordPost[];waiting:Set<string>;stale:Set<string>} {
  const waiting=new Set<string>(),stale=new Set<string>();
  const slugOf=(post:RecordPost)=>(JSON.parse(post.key.slice(0,post.key.lastIndexOf(':'))) as string[])[0];
  const idOf=(post:RecordPost)=>(JSON.parse(post.key.slice(0,post.key.lastIndexOf(':'))) as string[])[1];
@@ -261,8 +260,7 @@ export function xReady(posts:RecordPost[],snapshot:FeedSnapshot,notes:DirectNote
   if(posts.slice(index+1).some(later=>!later.deleted_at&&slugOf(later)===slugOf(post)&&overtakes(later)))stale.add(post.key);
   const head=post.x_text.match(/^[\s\S]*?^(?:New value|Value): .*\n/m)?.[0];
   if(!record||!head||!creditConfirmed(record.id,notes)){waiting.add(post.key);return post;}
-  const assistance=show?assistanceOf(record.id,notes):undefined;
-  return {...post,x_text:head+xCredit({...record,...(assistance?{assistance}:{})})};
+  return {...post,x_text:head+xCredit(record)};
  })};
 }
 // The row leads its board: the leader, or on the directed-sssp board a frontier row.
@@ -380,7 +378,7 @@ function smallOverheadStep(board:FeedBoard,record:FeedRecord,live:Pick<RecordPos
  const references=posted.length?posted:verified.slice(0,1);
  return references.some(text=>overheadStep(own,text)==='small');
 }
-export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<RecordPost,'key'>&Partial<RecordPost>)[]=[],now=Date.now(),notes?:DirectNotes,show=SHOW_ASSISTANCE):{state:FeedState;messages:FeedMessage[]} {
+export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<RecordPost,'key'>&Partial<RecordPost>)[]=[],now=Date.now(),notes?:DirectNotes):{state:FeedState;messages:FeedMessage[]} {
  const reserved=new Set(previous.reserved),messages:FeedMessage[]=[];
  // A deleted post (Lead, 2026-10-24, after #5270) says nothing public any more, so it is no announcement.
  // It still counts for the 3 h throttle below: the post did reach its channel for a while.
@@ -480,10 +478,9 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
     // Digits: an Other bounds post shows the bound as the row displays it (otherPostBound, Lead, 2026-12-02). Safety net:
     // when the text equals a live post of the board, one more digit each round; if no round gives a new text, nothing
     // posts (X refuses an identical text; the #62 post of 2026-10-24 got a 403 that way).
-    const assistance=show&&notes?assistanceOf(record.id,notes):undefined;
     const build=(extra:number)=>{
      const places=extra&&record.display?.includes('.')?record.display.split('.')[1].length+extra:0;
-     const row={...record,...(assistance?{assistance}:{}),bound:isOther(board.slug)?otherPostBound(board,record,places):postBound(board,record,3+extra)};
+     const row={...record,bound:isOther(board.slug)?otherPostBound(board,record,places):postBound(board,record,3+extra)};
      return {row,content:message(board,row,isNew,recordRow),x_text:xMessage(board,row,isNew,recordRow)};
     };
     let built=build(0);

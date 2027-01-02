@@ -1518,8 +1518,7 @@ class RefreshTests(unittest.TestCase):
         claim=r.other_claims(credit_claims,{},{'direct-issue-80':ported})['other-snaky']['claims'][0]
         self.assertEqual((claim['author'],[a['name'] for a in claim['authors']],claim['refiledBy']),('S. Litsey',['S. Litsey'],'Ported by MultiAgency swarm'))
         self.assertNotIn('refiledBy',r.other_claims(credit_claims,{},{'direct-issue-80':shown})['other-snaky']['claims'][0])
-        from direct_note_rules import assistance_ok,credit_ok
-        self.assertEqual([assistance_ok(x) for x in ('OpenAI Codex','none stated','',' x','a <b>','two\nlines','x'*121,None)],[True,True]+[False]*6)
+        from direct_note_rules import credit_ok
         for line,ok in [('Refiled by MultiAgency swarm',True),('Ported by MultiAgency swarm',True),('Refiled by Halit Ziya KARTAL',False),
                         ('By MultiAgency swarm',False),('Refiled by ',False),('Refiled by <b>x</b>',False),(' Refiled by x',False),(7,False)]:
             with self.subTest(line=line):self.assertEqual(credit_ok(dict(author='Halit Ziya KARTAL',names=['Halit Ziya KARTAL'],refiledBy=line)),ok)
