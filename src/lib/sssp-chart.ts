@@ -51,18 +51,17 @@ export function chartModel(board: any, labels: Record<string, string>, dates: Re
  const lower = parseFunction(chart.lower_bound);
  raw.push({ s: { id: 'lower-bound', label: '\\Omega(n + m)', kind: 'lower', dashed: true },
   pts: [...below.map((_, x) => ({ x, t: use(N) })), ...ticks.map((t, x) => ({ x: below.length + x, t: use(timeAt(lower, density(t))) }))] });
+ // A point row is marked at its own density when that density is a tick and the row is a record row: strictly faster there
+ // than every other row, the function rows too (Lead, 2026-11-06, the same rule as the record posts). Verifier #147
+ // (n^2 ; n^2) ties Dijkstra at m <= n^2: it is in the table, not on the chart. Its time gets a place on the axis when no
+ // line has it: before, a record with a new time had no mark (task 7d74319e).
+ const marks = board.records.filter((r: any) => r.score.includes(' ; ') && marked.has(r.id)).map((r: any) => { const p = parse(r.score);
+  return { id: r.id as string, x: ticks.findIndex(t => lexCmp(density(t), p.slice(0, 2)) === 0), t: p.slice(2) }; }).filter((k: { x: number }) => k.x >= 0);
+ for (const k of marks) use(k.t);
  const sorted = [...levels.values()].sort(lexCmp); const ys = sorted.map(t => `O(${latex(t)})`);
  const yi = (t: Q[]) => sorted.findIndex(s => lexCmp(s, t) === 0);
  for (const { s, pts } of raw) series.push({ ...s, points: pts.map(p => ({ x: p.x, y: yi(p.t) })) });
- // A point row is marked at its own density when that density is a tick and the row is a record row: strictly faster there
- // than every other row, the function rows too (Lead, 2026-11-06, the same rule as the record posts). Verifier #147
- // (n^2 ; n^2) ties Dijkstra at m <= n^2: it is in the table, not on the chart.
- const markers: ChartModel['markers'] = [];
- for (const r of board.records) {
-  if (!r.score.includes(' ; ') || !marked.has(r.id)) continue;
-  const p = parse(r.score); const x = ticks.findIndex(t => lexCmp(density(t), p.slice(0, 2)) === 0); const y = yi(p.slice(2));
-  if (x >= 0 && y >= 0) markers.push({ id: r.id, x: below.length + x, y, label: labels[r.id] ?? r.id });
- }
+ const markers: ChartModel['markers'] = marks.map((k: { id: string; x: number; t: Q[] }) => ({ id: k.id, x: below.length + k.x, y: yi(k.t), label: labels[k.id] ?? k.id }));
  return { xs, ys, series, markers };
 }
 
