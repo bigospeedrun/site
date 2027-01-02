@@ -24,7 +24,7 @@
       },
       "verification": {
         "decision": "lean-verified",
-        "reason": "Lean and permitted-axiom audit passed; nanoda advisory check pending",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: out_of_memory",
         "id": "direct-498-6ab8e980f1d1bc5a986ff28fa966c8ce0f8837107c937b3183362b1563594958",
         "problem_id": "3sum/word-ram",
         "score": "1814538596098051/1000000000000000",
@@ -32,23 +32,23 @@
         "source_commit": "9deaebc16628d4a5467ff2556d16aceb0697cdec",
         "source_url": "https://github.com/bcoverston/3sum-1815378547-lean",
         "authors": [],
-        "workflow_conclusion": null,
+        "workflow_conclusion": "success",
         "issue_submitter": "bcoverston",
         "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53283502492",
-        "checked_at": "2027-01-02T11:07:14.422506Z",
+        "checked_at": "2027-01-02T11:54:10.843100Z",
         "issue_created_at": "2027-01-02T05:37:00Z",
         "issue_updated_at_at_verification": "2027-01-02T05:45:43Z",
-        "issue_updated_at_at_import": "2027-01-02T11:07:17Z",
+        "issue_updated_at_at_import": "2027-01-02T11:54:40Z",
         "derivation_hold": false,
         "review_required": [
           "authorship",
           "first publication date",
           "historical record eligibility"
         ],
-        "receipt_path": "sources/direct-issue-498-53283502492-1-lean.json",
-        "receipt_sha256": "4a3a475528426b5df099ec3370240ed37dea7002aa0517818ee6401637e53097",
+        "receipt_path": "sources/direct-issue-498-53283502492-1.json",
+        "receipt_sha256": "a3ed31eb1caed3c1ad38006e4443fbc19deb6527ed21b2e2a83b9dd9d298565e",
         "policy_hash": "6bfcc8d9c8718d0bdfcd953683fbe8055c207a98bffc7c149dedcef68befa768",
-        "result_artifact_id": 18462365559,
+        "result_artifact_id": 18464451135,
         "controller_fingerprint": "1e6445c6ff915a24d391778a87162cb7d263dc8eabac4f59a1ad84b2560b2bc1",
         "pr_identity": null,
         "source_file": "Submission.lean"
@@ -16306,6 +16306,49 @@
         "policy_hash": "6bfcc8d9c8718d0bdfcd953683fbe8055c207a98bffc7c149dedcef68befa768",
         "result_artifact_id": 18458722027,
         "controller_fingerprint": "73c391aa86a8773e0d2f2ab9be50d7b340a4f22061da6c5f26a781bf158593e5",
+        "pr_identity": null,
+        "source_file": "Submission.lean"
+      }
+    },
+    "direct-issue-498:6ab8e980f1d1bc5a986ff28fa966c8ce0f8837107c937b3183362b1563594958": {
+      "key": "direct-issue-498",
+      "submission": {
+        "schema_version": 1,
+        "problem": "3sum",
+        "repo_url": "https://github.com/bcoverston/3sum-1815378547-lean",
+        "commit": "9deaebc16628d4a5467ff2556d16aceb0697cdec",
+        "bound": "1814538596098051/1000000000000000",
+        "authors": []
+      },
+      "decision": "lean-verified",
+      "evidence": {
+        "decision": "lean-verified",
+        "reason": "Lean and permitted-axiom audit passed; nanoda incomplete: out_of_memory",
+        "id": "direct-498-6ab8e980f1d1bc5a986ff28fa966c8ce0f8837107c937b3183362b1563594958",
+        "problem_id": "3sum/word-ram",
+        "score": "1814538596098051/1000000000000000",
+        "score_relation": "attained",
+        "source_commit": "9deaebc16628d4a5467ff2556d16aceb0697cdec",
+        "source_url": "https://github.com/bcoverston/3sum-1815378547-lean",
+        "authors": [],
+        "workflow_conclusion": "success",
+        "issue_submitter": "bcoverston",
+        "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53283502492",
+        "checked_at": "2027-01-02T11:54:10.843100Z",
+        "issue_created_at": "2027-01-02T05:37:00Z",
+        "issue_updated_at_at_verification": "2027-01-02T05:45:43Z",
+        "issue_updated_at_at_import": "2027-01-02T11:54:40Z",
+        "derivation_hold": false,
+        "review_required": [
+          "authorship",
+          "first publication date",
+          "historical record eligibility"
+        ],
+        "receipt_path": "sources/direct-issue-498-53283502492-1.json",
+        "receipt_sha256": "a3ed31eb1caed3c1ad38006e4443fbc19deb6527ed21b2e2a83b9dd9d298565e",
+        "policy_hash": "6bfcc8d9c8718d0bdfcd953683fbe8055c207a98bffc7c149dedcef68befa768",
+        "result_artifact_id": 18464451135,
+        "controller_fingerprint": "1e6445c6ff915a24d391778a87162cb7d263dc8eabac4f59a1ad84b2560b2bc1",
         "pr_identity": null,
         "source_file": "Submission.lean"
       }
