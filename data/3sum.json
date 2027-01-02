@@ -1997,6 +1997,42 @@
       }
     },
     {
+      "id": "direct-issue-498",
+      "kind": "improvement",
+      "score": "1814538596098051/1000000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-02T05:37:00Z",
+      "spec_version": "1",
+      "title": "bcoverston direct 3sum submission",
+      "authors": [
+        {
+          "name": "Ben Coverston",
+          "url": "https://github.com/bcoverston"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/498",
+      "source_commit": "9deaebc16628d4a5467ff2556d16aceb0697cdec",
+      "artifact": {
+        "path": "sources/direct-issue-498-submission.json",
+        "sha256": "bdcb7d349663cff0e6628113e4e805282f50b54fabac6daa5f75edb67c36ab80"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/498",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2027-01-02T05:37:00Z",
+      "site_observed_at": "2027-01-02T06:23:20Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/9deaebc16628d4a5467ff2556d16aceb0697cdec"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -3133,6 +3169,25 @@
       "credit_note": "Ben Coverston's Lean proof. The construction and the retuned numbers are from Appendix A of the paper in the account virgito, which states \\(1.81453948\\) (a Claimed row here); the fraction here is about \\(3.2\\times10^{-8}\\) lower. Its base is that account's Lean proof (issue 474), about \\(2.7\\times10^{-5}\\) above. New, by its README: one choice of row probabilities and one layout prove all the bounds together in Lean. It also credits Tao He, Yilin Liu and Sam Williams. OpenAI Codex assisted.",
       "verification": "pending"
     },
+    "direct-issue-498": {
+      "checked_at": "2027-01-02",
+      "source_url": "https://github.com/bcoverston/3sum-1815378547-lean/tree/9deaebc16628d4a5467ff2556d16aceb0697cdec",
+      "repo": "bcoverston/3sum-1815378547-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2027-01-02T05:37:00Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/498",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Ben Coverston's Lean proof, \\(5.4\\times10^{-8}\\) below Philip Youssef's written \\(1.81453865\\) and \\(8.5\\times10^{-7}\\) below Ben Coverston's own issue 497, its base. It proves the needed case of Philip Youssef's theorem on the price of a tensor in Lean, and adapts a part of Youssef's Lean file. New, by its README: six fee changes are tested at one center, not one, and the schedule is set again. The construction is that of the paper in the account virgito. OpenAI Codex assisted.",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2027-01-02",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -3232,5 +3287,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2027-01-02T03:21:56Z"
+  "updated_at": "2027-01-02T06:23:20Z"
 }
