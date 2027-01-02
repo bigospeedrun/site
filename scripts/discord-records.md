@@ -141,3 +141,20 @@ board before its post, the lesser row posts.
 
 As of 2026-12-31 (Lead), a Claimed row that waits for our own Lean run (`waitsForOurRun` in `src/lib/records-feed.ts`, one row id)
 stays on hold in the same way, with no 24-hour limit. When the same row is Lean Verified, it posts once, as "New record".
+
+As of 2027-01 (Lead, task 899750d3), the post of a direct submission waits for its note: `data/direct-notes.json` has an entry for
+the row with the field `assistance`, which names the AI tools that helped (`"OpenAI Codex"`), or is `"none stated"` when the README and the
+issue say nothing. For submission #498 and older, any note counts. Only the post waits: the import and the row do not. The next refresh
+after the note sends the post, with the same headline that it had without the wait. The planner keeps the event in `deferred`, with
+`credit.since`. The code is `src/lib/post-credit.ts`.
+
+- After 6 hours (`CREDIT_LIMIT`) the Discord post goes out without the note, marked `unconfirmed` in `data/records-posts.json`. Correct it by
+  hand if the note then says something else.
+- The X post of an `unconfirmed` entry waits for the note, without a limit, because X posts cannot be edited. It then gets the authors
+  and the refiler line of the row as it is at that time. If a later new value of the
+  same race, or a later post of the same row, is out first, it is logged as `skipped`.
+- The dead-man check of the watch repository tells Ops after 2 hours of waiting, and the lead when a post went out at the limit and when
+  an X post has waited for 24 hours.
+- A post that you send by hand from `data/discord-unsent.json` keeps its `unconfirmed` mark when you move it to `data/records-posts.json`.
+
+The posts can name the tools in a line "AI assistance: ...". It is OFF (`SHOW_ASSISTANCE`) until Nil approves the text.

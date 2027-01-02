@@ -19,7 +19,8 @@ export function oauthHeader(c:Credentials,url=endpoint,nonce=randomBytes(24).toS
  return 'OAuth '+Object.entries(oauth).sort().map(([k,v])=>`${encode(k)}="${encode(v)}"`).join(', ');
 }
 // skip: a reason to never post an entry (logged as skipped, so it cannot post later); it does not use a batch slot.
-export function prepare(posts:XEntry[],previous:XLog|undefined,at:string,skip?:(post:XEntry)=>string|undefined):{log:XLog;batch:XEntry[]} {
+// wait: the entry may not post yet; it gets no log entry, so a later plan looks at it again.
+export function prepare(posts:XEntry[],previous:XLog|undefined,at:string,skip?:(post:XEntry)=>string|undefined,wait?:(post:XEntry)=>boolean):{log:XLog;batch:XEntry[]} {
  const log:XLog={...previous},batch:XEntry[]=[];
  if(previous===undefined){
   for(const post of posts)log[post.key]={status:'skipped',at,reason:'before API start'};
@@ -29,6 +30,7 @@ export function prepare(posts:XEntry[],previous:XLog|undefined,at:string,skip?:(
   if(Object.hasOwn(log,post.key))continue;
   const reason=skip?.(post);
   if(reason){log[post.key]={status:'skipped',at,reason};continue;}
+  if(wait?.(post))continue;
   if(batch.length===5)break;
   log[post.key]={status:'unknown',at,reason:'reserved before API send'};
   batch.push(post);

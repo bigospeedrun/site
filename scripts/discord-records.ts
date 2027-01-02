@@ -4,6 +4,7 @@ import type {FeedSnapshot,FeedState,FeedMessage,RecordPost,UnsentLog} from '../s
 const statePath='data/discord-records.json';
 const postsPath='data/records-posts.json';
 const unsentPath='data/discord-unsent.json';
+const notesPath='data/direct-notes.json';
 const read=(path:string)=>JSON.parse(readFileSync(path,'utf8'));
 const write=(path:string,value:unknown)=>{writeFileSync(path+'.tmp',JSON.stringify(value,null,2)+'\n');renameSync(path+'.tmp',path);};
 async function main(){
@@ -37,7 +38,7 @@ async function main(){
  if(mode==='plan'&&!process.env.DISCORD_RECORDS_OTHER_WEBHOOK)snapshot={...snapshot,boards:[
   ...snapshot.boards.filter(b=>b.table!=='other-bounds'),...previous.snapshot.boards.filter(b=>b.table==='other-bounds')]};
  const posts:RecordPost[]=existsSync(postsPath)?read(postsPath):[];
- const result=plan(previous,snapshot,posts);
+ const result=plan(previous,snapshot,posts,Date.now(),existsSync(notesPath)?read(notesPath).notes:{});
  if(mode==='dry-run'){for(const m of result.messages)console.log(m.content);console.log(`${result.messages.length} planned messages; no writes or posts.`);return;}
  if(!process.env.DISCORD_RECORDS_WEBHOOK){console.log('Records webhook is not configured; notification state retained.');return;}
  // First the list of unsent posts: after this line, each reserved event is on it until Discord confirms the post.

@@ -2,6 +2,8 @@ import {compare,kappaExponentFraction,ranked,boundPrecision,boundExponent,scient
 import {overheadPlainBound,overheadStep} from './overhead.ts';
 import {evidenceName,evidenceLevels} from './evidence.ts';
 import {otherBoundLeader} from './other-leader.ts';
+import {assistanceOf,creditConfirmed,CREDIT_LIMIT,SHOW_ASSISTANCE} from './post-credit.ts';
+import type {DirectNotes} from './post-credit.ts';
 import type {ChartLine,Problem,RecordEntry} from './types';
 import type {KRelation} from './ranking.ts';
 import {parse,plain,D_NAMES,lexCmp} from './sssp.ts';
@@ -19,7 +21,7 @@ export interface FeedVerification {state:'pending'|'failed'|'held'; since:string
 // third key (ranking.ts thirdKey). kExponent and kRelation: the k of an exact DFT k row O(n sqrt(log n) (log log n)^k), attained
 // or an endpoint (Nil, Ask 3a41d3fe), the third key of the kind k. overhead: the bound text of a full running time on the matrix
 // multiplication board, "n^9/4 log^1.5" (Nil, Ask 7fbff652), or on integer multiplication, the third key of the kind overhead.
-export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string; kExponent?:string; kRelation?:KRelation; overhead?:string}
+export interface FeedRecord {id:string; score:string; relation:string; evidence:string; authors:string[]; refiledBy?:string; bound:string; display?:string; verification?:FeedVerification; lConstant?:string; rateConstant?:string; kExponent?:string; kRelation?:KRelation; overhead?:string; assistance?:string}
 // table: the landing-page table of the board. 'big-o' (also when absent, in older
 // snapshots) posts to the Big O records channel; 'other-bounds' to the Other bounds one.
 export type FeedTable='big-o'|'other-bounds';
@@ -35,14 +37,16 @@ export interface FeedBoard {slug:string; name:string; url:string; leader:string|
 export interface FeedSnapshot {schema_version:1; boards:FeedBoard[]}
 // silent: record ids whose rows never post, written by hand when the exact score of the row is not known yet, so its keys
 // cannot be reserved (Lead, 2026-12-26, verifier #436). The planner reserves the row's keys itself, and keeps the list.
-export interface FeedState {schema_version:1; snapshot:FeedSnapshot; reserved:string[]; deferred?:{key:string;slug:string;authors:string[];hold?:true;lesser?:true}[]; silent?:string[]}
-export interface FeedMessage {key:string; content:string; x_text?:string; authors?:string[]; table?:FeedTable}
+// credit: the post waits for the note of its submission (post-credit.ts) since this time; isNew: it was due as a new record.
+export interface FeedState {schema_version:1; snapshot:FeedSnapshot; reserved:string[]; deferred?:{key:string;slug:string;authors:string[];hold?:true;lesser?:true;credit?:{since:string;isNew:boolean}}[]; silent?:string[]}
+// unconfirmed: the post went out at the limit, without the note of its submission. X waits for that note (xReady).
+export interface FeedMessage {key:string; content:string; x_text?:string; authors?:string[]; table?:FeedTable; unconfirmed?:true}
 // deleted_at: the post was taken down by hand (or by the x-delete workflow). The planner then treats it as never
 // announced: it no longer blocks the same bound (announced) or the same shown value (lastValue).
-export interface RecordPost {key:string; text:string; x_text:string; posted_at:string; authors?:string[]; deleted_at?:string; deleted_reason?:string}
+export interface RecordPost {key:string; text:string; x_text:string; posted_at:string; authors?:string[]; unconfirmed?:true; deleted_at?:string; deleted_reason?:string}
 export function appendRecordPost(previous:RecordPost[],entry:FeedMessage,postedAt:string):RecordPost[] {
  if(previous.some(post=>post.key===entry.key))return previous.slice(-500);
- return [...previous,{key:entry.key,text:entry.content,x_text:entry.x_text??entry.content,posted_at:postedAt,...(entry.authors?{authors:entry.authors}:{})}].slice(-500);
+ return [...previous,{key:entry.key,text:entry.content,x_text:entry.x_text??entry.content,posted_at:postedAt,...(entry.authors?{authors:entry.authors}:{}),...(entry.unconfirmed?{unconfirmed:true as const}:{})}].slice(-500);
 }
 
 // Expand the site's scientific saving into decimal text without floating-point rounding.
@@ -226,16 +230,40 @@ export function message(board:FeedBoard,record:FeedRecord,newRecord=true,recordR
  const joined=names.length<2?names.join(''):names.slice(0,-1).join(', ')+' and '+names.at(-1);
  const authors=discordText(joined.slice(0,500)||'Unknown author');
  const refiled=record.refiledBy?` | ${discordText(clean(record.refiledBy).slice(0,120))}`:'';
- return `**${headline(record,newRecord,recordRow)}** | **${discordText(clean(board.name))}** | \`${record.bound}\` | by ${authors}${refiled} | ${record.evidence} | [${board.url.replace(/^https?:\/\//,'')}](${board.url})`;
+ const assisted=record.assistance?` | AI assistance: ${discordText(clean(record.assistance).slice(0,120))}`:'';
+ return `**${headline(record,newRecord,recordRow)}** | **${discordText(clean(board.name))}** | \`${record.bound}\` | by ${authors}${refiled}${assisted} | ${record.evidence} | [${board.url.replace(/^https?:\/\//,'')}](${board.url})`;
 }
 // Count each URL as X's fixed 23 characters; count Unicode code points elsewhere.
 export function xPostLength(text:string):number {
  return Array.from(text.replace(/https?:\/\/\S+/g,'x'.repeat(23))).length;
 }
 export function xMessage(board:FeedBoard,record:FeedRecord,newRecord=true,recordRow=true):string {
+ return `${headline(record,newRecord,recordRow)}!\n\nProblem: ${board.name}\n${newRecord?'New value':'Value'}: ${record.bound}\n${xCredit(record)}`;
+}
+// The lines of an X post after the value: players, refiler, AI assistance, status.
+function xCredit(record:FeedRecord):string {
  const names=record.authors.map(name=>name.replace(/[\r\n\t]+/g,' ').trim());
  const status=record.evidence==='Claimed'?'Claimed (not verified)':record.evidence;
- return `${headline(record,newRecord,recordRow)}!\n\nProblem: ${board.name}\n${newRecord?'New value':'Value'}: ${record.bound}\n${names.length>1?'Players':'Player'}: ${names.join(', ')||'Unknown author'}\n${record.refiledBy?record.refiledBy.replace(/[\r\n\t]+/g,' ').trim()+'\n':''}Status: ${status}`;
+ return `${names.length>1?'Players':'Player'}: ${names.join(', ')||'Unknown author'}\n${record.refiledBy?record.refiledBy.replace(/[\r\n\t]+/g,' ').trim()+'\n':''}${record.assistance?`AI assistance: ${record.assistance.replace(/[\r\n\t]+/g,' ').trim()}\n`:''}Status: ${status}`;
+}
+// The posts that X may get now. A post that went out without the note of its submission waits for it, then gets the credit lines of the
+// row as it is now: its Discord post can hold another name. One that a later new value of its race, or a later post of the same row, has
+// overtaken is out of date: `stale`. "Record verified" for another row does not overtake it.
+export function xReady(posts:RecordPost[],snapshot:FeedSnapshot,notes:DirectNotes,show=SHOW_ASSISTANCE):{posts:RecordPost[];waiting:Set<string>;stale:Set<string>} {
+ const waiting=new Set<string>(),stale=new Set<string>();
+ const slugOf=(post:RecordPost)=>(JSON.parse(post.key.slice(0,post.key.lastIndexOf(':'))) as string[])[0];
+ const idOf=(post:RecordPost)=>(JSON.parse(post.key.slice(0,post.key.lastIndexOf(':'))) as string[])[1];
+ return {waiting,stale,posts:posts.map((post,index)=>{
+  if(!post.unconfirmed)return post;
+  const board=snapshot.boards.find(b=>b.slug===slugOf(post));
+  const record=board?.records.find(r=>eventKey(board,r)===post.key);
+  const overtakes=(later:RecordPost)=>/^New value: /m.test(later.x_text)||idOf(later)===idOf(post);
+  if(posts.slice(index+1).some(later=>!later.deleted_at&&slugOf(later)===slugOf(post)&&overtakes(later)))stale.add(post.key);
+  const head=post.x_text.match(/^[\s\S]*?^(?:New value|Value): .*\n/m)?.[0];
+  if(!record||!head||!creditConfirmed(record.id,notes)){waiting.add(post.key);return post;}
+  const assistance=show?assistanceOf(record.id,notes):undefined;
+  return {...post,x_text:head+xCredit({...record,...(assistance?{assistance}:{})})};
+ })};
 }
 // The row leads its board: the leader, or on the directed-sssp board a frontier row.
 const leads=(board:FeedBoard,id:string)=>board.frontier?board.frontier.includes(id):id===board.leader;
@@ -352,7 +380,7 @@ function smallOverheadStep(board:FeedBoard,record:FeedRecord,live:Pick<RecordPos
  const references=posted.length?posted:verified.slice(0,1);
  return references.some(text=>overheadStep(own,text)==='small');
 }
-export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<RecordPost,'key'>&Partial<RecordPost>)[]=[],now=Date.now()):{state:FeedState;messages:FeedMessage[]} {
+export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<RecordPost,'key'>&Partial<RecordPost>)[]=[],now=Date.now(),notes?:DirectNotes,show=SHOW_ASSISTANCE):{state:FeedState;messages:FeedMessage[]} {
  const reserved=new Set(previous.reserved),messages:FeedMessage[]=[];
  // A deleted post (Lead, 2026-10-24, after #5270) says nothing public any more, so it is no announcement.
  // It still counts for the 3 h throttle below: the post did reach its channel for a while.
@@ -410,25 +438,30 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
     for(const k of [key,identity(board,record)+':record']){reserved.add(k);deferred.delete(k);}
     continue;
    }
-   const waiting=leads(board,record.id)&&recordRow&&deferred.has(key);
-   // A held direct claim (below) that now leads with Lean Verified posts once, as a new record.
-   const held=leads(board,record.id)&&recordRow&&key!==identity(board,record)+':record'&&deferred.get(identity(board,record)+':record')?.hold===true;
+   // A post that waits for its credit note (below). Its row can have lost the lead since, and it gained Lean Verified in an earlier pass.
+   const credit=deferred.get(key)?.credit;
+   const gained=gainedLean||credit!==undefined&&record.evidence==='Lean Verified'&&(!board.frontier||leads(board,record.id));
+   const waiting=leads(board,record.id)&&recordRow&&deferred.has(key)&&credit?.isNew!==false;
+   // A claim that did not post yet because of a hold or the wait for its note (below), and now leads with Lean Verified, posts once, as a
+   // new record.
+   const claim=deferred.get(identity(board,record)+':record');
+   const held=leads(board,record.id)&&recordRow&&key!==identity(board,record)+':record'&&(claim?.hold===true||claim?.credit!==undefined);
    // Rows imported from prove2.me (data/prove2me_import.py) are old results. When its
    // LEAN_VERIFIED switch flips, a row that does not lead its board posts nothing.
    if(gainedLean&&!newLeader&&!waiting&&record.id.startsWith('prove2me-')&&!leads(board,record.id)){reserved.add(key);continue;}
    // A row that gains Lean Verified behind another author's better Lean Verified row posts nothing (betterLean). It waits as a
    // 'lesser' entry as long as the better row has not posted: if the better row goes away first, this one posts after all.
    const freed=deferred.get(key)?.lesser===true;
-   if((gainedLean||freed)&&!leads(board,record.id)&&!reserved.has(key)&&betterLean(board,old,record)){
+   if((gained||freed)&&!leads(board,record.id)&&!reserved.has(key)&&betterLean(board,old,record)){
     deferred.set(key,{key,slug:board.slug,authors:record.authors,lesser:true});
     const claimKey=identity(board,record)+':record';
     if(deferred.delete(claimKey))reserved.add(claimKey);
     continue;
    }
-   if((newLeader||gainedLean||waiting||held||freed)&&!reserved.has(key)){
+   if((newLeader||gained||waiting||held||freed)&&!reserved.has(key)){
     const boundKey=postedBoundKey(key);
     if(announced.has(boundKey)){reserved.add(key);deferred.delete(key);continue;}
-    const verifiedUpgrade=gainedLean&&announced.has(postedBoundKey(identity(board,record)+':record'));
+    const verifiedUpgrade=gained&&announced.has(postedBoundKey(identity(board,record)+':record'));
     if(!verifiedUpgrade&&smallOverheadStep(board,record,live)){reserved.add(key);deferred.delete(key);continue;}
     const isNew=(newLeader||waiting||held)&&!verifiedUpgrade;
     // Nil, 2026-10-23: a direct submission goes to verification automatically, so its new-leader
@@ -447,9 +480,10 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
     // Digits: an Other bounds post shows the bound as the row displays it (otherPostBound, Lead, 2026-12-02). Safety net:
     // when the text equals a live post of the board, one more digit each round; if no round gives a new text, nothing
     // posts (X refuses an identical text; the #62 post of 2026-10-24 got a 403 that way).
+    const assistance=show&&notes?assistanceOf(record.id,notes):undefined;
     const build=(extra:number)=>{
      const places=extra&&record.display?.includes('.')?record.display.split('.')[1].length+extra:0;
-     const row=isOther(board.slug)?{...record,bound:otherPostBound(board,record,places)}:{...record,bound:postBound(board,record,3+extra)};
+     const row={...record,...(assistance?{assistance}:{}),bound:isOther(board.slug)?otherPostBound(board,record,places):postBound(board,record,3+extra)};
      return {row,content:message(board,row,isNew,recordRow),x_text:xMessage(board,row,isNew,recordRow)};
     };
     let built=build(0);
@@ -459,9 +493,15 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
     if(taken(built)){reserved.add(key);deferred.delete(key);continue;}
     const posted=built.row;
     if(isNew&&lastValue.get(board.slug)===posted.bound){reserved.add(key);deferred.delete(key);continue;}
+    // The note of the submission must be there first (post-credit.ts). The wait is a deferred entry, as the hold above.
+    const unconfirmed=notes!==undefined&&!creditConfirmed(record.id,notes);
+    const wait=unconfirmed?credit??{since:new Date(now).toISOString(),isNew}:undefined;
+    if(wait&&now-Date.parse(wait.since)<CREDIT_LIMIT){
+     deferred.set(key,{key,slug:board.slug,authors:record.authors,credit:{...wait,isNew}});continue;
+    }
     const group=authorKey(board.slug,record.authors);
     if(isNew&&now-(lastAccepted.get(group)??-Infinity)<3*60*60*1000){
-     deferred.set(key,{key,slug:board.slug,authors:record.authors});continue;
+     deferred.set(key,{key,slug:board.slug,authors:record.authors,...(wait?{credit:wait}:{})});continue;
     }
     reserved.add(key);deferred.delete(key);
     if(!isNew){
@@ -469,12 +509,20 @@ export function plan(previous:FeedState,snapshot:FeedSnapshot,posts:(Pick<Record
      if(deferred.delete(claimKey))reserved.add(claimKey);
     }
     if(isNew){
-     for(const [oldKey,entry] of deferred)if(authorKey(entry.slug,entry.authors)===group){
+     // A Lean Verified row that waits for its note stays: betterLean decides about it in each pass.
+     for(const [oldKey,entry] of deferred)if(authorKey(entry.slug,entry.authors)===group&&!(entry.credit&&oldKey.endsWith(':lean'))){
       reserved.add(oldKey);deferred.delete(oldKey);
      }
     }
-    messages.push({key,content:built.content,x_text:built.x_text,authors:record.authors,...(board.table?{table:board.table}:{})});
+    messages.push({key,content:built.content,x_text:built.x_text,authors:record.authors,...(board.table?{table:board.table}:{}),...(unconfirmed?{unconfirmed:true as const}:{})});
    }
+  }
+  // A wait for a note ends with its event: the row left the board or changed, a claim lost the lead or a row the frontier (a later lead
+  // defers it again), or its key was reserved by hand (a silent row).
+  for(const [key,entry] of deferred){
+   if(!entry.credit||entry.slug!==board.slug)continue;
+   const record=board.records.find(r=>eventKey(board,r)===key);
+   if(!record||reserved.has(key)||(record.evidence==='Claimed'||board.frontier)&&!leads(board,record.id))deferred.delete(key);
   }
   // The better row has posted, or never posts (a reserved key, or a carried row): the lesser row does not wait any more.
   for(const record of board.records){
@@ -504,11 +552,11 @@ const validWebhook=(url:string|undefined)=>/^https:\/\/discord\.com\/api\/webhoo
 // data/discord-unsent.json: each planned post that Discord has not confirmed, by event key. The plan writes it as 'unknown, reserved
 // before send', a confirmed post leaves it. What stays is lost without an alert, because a reserved event is never sent again: the
 // dead-man check (watch repo, record-posts) tells the lead, who sends it by hand (scripts/discord-records.md; Lead, 2026-12-30).
-export interface UnsentPost {status:'unknown'|'failed'; at:string; reason:string; code?:number; text:string; x_text?:string; authors?:string[]; table?:FeedTable}
+export interface UnsentPost {status:'unknown'|'failed'; at:string; reason:string; code?:number; text:string; x_text?:string; authors?:string[]; table?:FeedTable; unconfirmed?:true}
 export type UnsentLog=Record<string,UnsentPost>;
 type SendState=Pick<UnsentPost,'status'|'reason'|'code'>;
 export const unsentPost=(entry:FeedMessage,at:string,state:SendState={status:'unknown',reason:'reserved before send'}):UnsentPost=>
- ({...state,at,text:entry.content,...(entry.x_text?{x_text:entry.x_text}:{}),...(entry.authors?{authors:entry.authors}:{}),...(entry.table?{table:entry.table}:{})});
+ ({...state,at,text:entry.content,...(entry.x_text?{x_text:entry.x_text}:{}),...(entry.authors?{authors:entry.authors}:{}),...(entry.table?{table:entry.table}:{}),...(entry.unconfirmed?{unconfirmed:true as const}:{})});
 export async function deliver(webhook:string,messages:FeedMessage[],send:typeof fetch=fetch,onAccepted?:(entry:FeedMessage)=>void,otherWebhook?:string,onUnsent?:(entry:FeedMessage,state:SendState)=>void):Promise<{sent:number;failed:number}> {
  if(!validWebhook(webhook))throw new Error('Missing or invalid records webhook');
  if(messages.some(m=>m.table==='other-bounds')&&!validWebhook(otherWebhook))throw new Error('Missing or invalid Other bounds records webhook');

@@ -35,6 +35,9 @@ posts as before, and so does every board whose race-start row has another author
 a rational logs a warning and never stops the plan: that post goes out as before. Discord is not
 changed. The code is `src/lib/x-skip.ts`.
 
+An entry marked `unconfirmed` waits for the credit note of its submission and gets no log entry before
+that (`xReady`; see the last part of `scripts/discord-records.md`).
+
 Later plans reserve at most five unseen keys as `unknown`. The workflow commits
 and pushes these reservations before its send step can run. The sender consumes
 its temporary batch before making requests and waits at least two seconds
