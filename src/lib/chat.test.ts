@@ -368,9 +368,9 @@ test('a QRH question reaches the quasi-Riemann Other bounds row with its leader,
     .some(name => name.toLowerCase().includes(query.toLowerCase())));
   for (const query of ['qrh', 'QRH', 'riemann', 'quasi riemann', 'quasi-Riemann'])
     assert.deepEqual(find(query).map(row => row.path), ['/other/quasi-riemann'], query);
-  // Only the rows with a reviewed prove2.me campaign carry its link.
+  // Only the rows with an active, reviewed prove2.me campaign carry its link: prove2.me finished towards-grh at 1/2 (2027-01-02).
   assert.deepEqual(rows.filter(r => 'prove2meCampaign' in r).map(r => [r.path, (r as {prove2meCampaign?: string}).prove2meCampaign]),
-    [['/other/quasi-riemann', 'https://prove2.me/campaigns/towards-grh'], ['/other/block-sensitivity', 'https://prove2.me/campaigns/block-sensitivity-vs-sensitivity']]);
+    [['/other/block-sensitivity', 'https://prove2.me/campaigns/block-sensitivity-vs-sensitivity']]);
   // Only the rows with an open verifier route say that they accept Lean submissions through it (union-closed, 2026-12-19).
   const routed = rows.filter(r => 'leanSubmission' in r).map(r => r.path).sort();
   // A closed race keeps its route, but the chat does not ask for more proofs of it.

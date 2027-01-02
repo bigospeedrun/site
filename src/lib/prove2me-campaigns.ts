@@ -3,7 +3,5 @@ export default {
   "apsp": "apsp-exponent",
   "3sum": "3sum-exponent",
   "other-block-sensitivity": "block-sensitivity-vs-sensitivity",
-  "integer-multiplication": "integer-multiplication-kappa",
-  "matrix-multiplication": "matmul-omega",
-  "other-quasi-riemann": "towards-grh"
+  "integer-multiplication": "integer-multiplication-kappa"
 } as Record<string, string>;

@@ -1662,11 +1662,12 @@
    "campaign": {
     "id": "8603ca89-1eac-4cd6-97f6-9170d3a1716a",
     "slug": "matmul-omega",
-    "status": "active",
+    "status": "succeeded",
     "value_type": "real",
     "bound_type": "upper",
     "value_direction": "lower"
    },
+   "campaign_note": "prove2.me finished the campaign (status succeeded, first read 2027-01-02 16:23 UTC) with the final record 2.25, solved 2026-10-07: the OpenAI bound that our row links. All 9 entries are reviewed; no entry, value or solved time changed (BOS Integrations, 2027-01-02).",
    "statement_pattern": "omega ℂ ≤ \\(9 : ℝ\\) / 4",
    "statement_form": "Not the campaign goals (matMulExp K < c, tensor rank over every field) but the goal OAI.MatrixMultiplication.complex_omega_le_nine_quarters: Arithmetic.omega C <= 9/4, where Arithmetic.omega is the infimum of the exponents tau such that for every epsilon > 0 one positive constant C bounds the cost of a correct division-free straight-line program for n x n complex matrix multiplication by C n^(tau + epsilon) at every size n. The definition file Def_OAI_MatrixMultiplication_Arithmetic_omega is openai/math adc7f12 lean/ComparatorChallenges/MatrixMultiplication.lean with its original declarations; after removing comments and blank lines it differs from our trusted challenge only in the import lines (specific Mathlib modules instead of import Mathlib) and in leaving out our three target theorems (reviewed 2026-10-19). The goal is our challenge theorem complex_omega_le_nine_quarters.",
    "definitions": {
@@ -1764,11 +1765,12 @@
    "campaign": {
     "id": "f16891be-d1d7-4714-a81d-c15735bfda85",
     "slug": "towards-grh",
-    "status": "active",
+    "status": "succeeded",
     "value_type": "real",
     "bound_type": "upper",
     "value_direction": "lower"
    },
+   "campaign_note": "prove2.me finished the campaign (status succeeded, first read 2027-01-02 16:23 UTC) with the final record 0.5, solved 2026-11-29 UTC: the same bound as the Lean Verified 1/2 row of Levent Alpöge. All 4 entries are reviewed; no entry, value or solved time changed (BOS Integrations, 2027-01-02). The page links only active campaigns (scripts/sync-data.mjs).",
    "statement_form": "DirichletCharacter.LFunction χ s ≠ 0 for every modulus q > 0, every complex Dirichlet character χ mod q and every complex s with θ < Re(s), except s = 1 for the principal character (Mathlib definitions only; the goals import only Mathlib, reviewed 2026-11-05). That is our statement: the Dirichlet L-functions, zeta among them (modulus 1), have no zeros with real part above θ. It is the all-Dirichlet theorem of the row, not the Hecke part of the OpenAI paper.",
    "definitions": {},
    "entries": [
