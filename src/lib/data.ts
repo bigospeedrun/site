@@ -48,9 +48,9 @@ const bound=(slug:string,score:string,relation?:string)=>{
  return `O(n^{${value}${open?'+\\varepsilon':''}})`;
 };
 // The full running time that a row states (overhead.ts). An integer multiplication row that attains the saving 1/2 and states no factor
-// is the exact O(n sqrt(log n)), so it ranks before every row with a factor. A matrix multiplication row with no text proves less.
+// is the exact O(n sqrt(log n)), so it ranks before every row with a factor. A matrix multiplication or 3-SAT row with no text proves less.
 const overheadOf=(slug:string,r:{score:string;score_relation?:string;overhead?:string}):string|undefined=>
- slug==='matrix-multiplication'?r.overhead:slug==='integer-multiplication'?r.overhead??(r.score==='1/2'&&(r.score_relation??'attained')==='attained'?TAPE_EXACT:undefined):undefined;
+ slug==='matrix-multiplication'||slug==='3sat'?r.overhead:slug==='integer-multiplication'?r.overhead??(r.score==='1/2'&&(r.score_relation??'attained')==='attained'?TAPE_EXACT:undefined):undefined;
 // A model that `carries` another (apsp/randomized-word-ram carries apsp/word-ram) shows that model's rows on its own board, flagged
 // `carried`: a deterministic algorithm is a randomized one. The rows exist once, in the carried model's file. A carried row keeps its
 // evidence, links and note, and its bound is shown with the digits of this board. The carried model's baseline is the classic here too.

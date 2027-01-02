@@ -26,7 +26,15 @@ const TAPE=[
   plain:'O(n sqrt(log n) 2^(O((log log n)^(5/6) (log log log n)^(1/3))))'},
 ];
 export const TAPE_BOUNDS:readonly string[]=TAPE.map(bound=>bound.text);
-const tape=(text:string)=>TAPE.find(bound=>bound.text===text);
+// The 3-SAT board (Nil, 2027-01-01): the full running time of a row with the score 1/2, in the same way. A row with no text proves
+// 2^{n/(log n)^{1/2-o(1)}} only, so it ranks after every row with one. data/validate.py SAT_BOUNDS holds the same texts.
+const SAT=[
+ {text:'2^(C n loglog log^-1/2)',tex:'O^*(2^{O(n\\log\\log n/\\sqrt{\\log n})})',plain:'O*(2^(O(n log log n / sqrt(log n))))'},
+];
+export const SAT_BOUNDS:readonly string[]=SAT.map(bound=>bound.text);
+// A fixed bound of one of these two boards. A board has the texts of its own list only.
+const FIXED=[...TAPE,...SAT];
+const fixedAt=(text:string)=>FIXED.findIndex(bound=>bound.text===text);
 // The key of a bound text. Any other text is an error: a row that the site cannot rank must stop the build, not rank last.
 export function overheadKey(text:string):OverheadKey {
  if(text==='n^9/4')return {rank:0,number:'0+'};
@@ -73,19 +81,19 @@ export function factorStep(a:string,b:string,higher=false):'large'|'small'|undef
 const value=(key:OverheadKey):number=>Math.round(10*Number(key.number.replace('+','')));
 // Positive when bound a beats bound b, 0 when they are equal.
 export function overheadOrder(a:string,b:string):number {
- if(tape(a)&&tape(b))return TAPE_BOUNDS.indexOf(b)-TAPE_BOUNDS.indexOf(a);
+ if(fixedAt(a)>=0&&fixedAt(b)>=0)return fixedAt(b)-fixedAt(a);
  const x=overheadKey(a),y=overheadKey(b);return y.rank-x.rank||value(y)-value(x);
 }
 // The bound holds for every number above 0, and its text shows epsilon in place of the number.
-export const overheadOpen=(text:string):boolean=>{if(tape(text))return false;const key=overheadKey(text);return key.rank>0&&key.number==='0+'};
+export const overheadOpen=(text:string):boolean=>{if(fixedAt(text)>=0)return false;const key=overheadKey(text);return key.rank>0&&key.number==='0+'};
 // Two rows of one shape: a posts only at 10% or more below b (records-feed.ts). undefined when the shapes differ.
 export function overheadStep(a:string,b:string):'large'|'small'|undefined {
- if(tape(a)&&tape(b))return a===b?'small':undefined;
+ if(fixedAt(a)>=0&&fixedAt(b)>=0)return a===b?'small':undefined;
  const x=overheadKey(a),y=overheadKey(b);return x.rank!==y.rank?undefined:10*value(x)<=9*value(y)&&value(x)<value(y)?'large':'small';
 }
 // The bound as KaTeX (tex) or as plain text for posts. All logarithms have base 2. 2^{C log n / s} shows as n^{9/4 + C/s}.
 function render(text:string,tex:boolean):string {
- const fixed=tape(text);if(fixed)return tex?fixed.tex:fixed.plain;
+ const fixed=FIXED[fixedAt(text)];if(fixed)return tex?fixed.tex:fixed.plain;
  const {rank,number}=overheadKey(text);
  return shapeBound(rank,number==='0+'?tex?'\\varepsilon':'epsilon':number,tex);
 }

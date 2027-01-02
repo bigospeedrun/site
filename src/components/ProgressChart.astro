@@ -24,7 +24,7 @@ const symbol = other ? other.quantity.split('\\text{ in }')[0] : factoring?'s':r
 const form = Astro.props.boundLatex ?? (higher ? 'O(n\\log^{1-\\kappa} n)' : slug==='subset-sum' ? 'O(2^{\\alpha n})' : slug==='directed-sssp' ? 'O(n\\log^{\\alpha}n)' : 'O(n^{\\alpha})');
 const limit = other ? undefined : Astro.props.limit ?? scoreValue(higher ? source?.score.maximum??'1' : source?.score.minimum??'0');
 const limitBound = factoring ? 'N^{1/2+o(1)}' : randomFactoring ? '2^{(\\log N)^{o(1)}}' : slug==='3sat' ? 'O^*(2^n)' : higher || slug==='directed-sssp' ? 'O(n)' : slug==='subset-sum' ? (form.includes('*')?'O^*(1)':'O(1)') : limit===1 ? 'O(n)' : limit===0 ? 'O(1)' : `O(n^{${limit}})`;
-const classicRecord = ['apsp','3sum','matrix-multiplication','integer-factoring','integer-factoring-randomized'].includes(slug) ? source?.records.find((r:any)=>r.id==='classical-baseline') : undefined;
+const classicRecord = ['apsp','3sum','matrix-multiplication','3sat','integer-factoring','integer-factoring-randomized'].includes(slug) ? source?.records.find((r:any)=>r.id==='classical-baseline') : undefined;
 const classic = other ? other.classic : classicRecord ? scoreValue(classicRecord.score) : undefined;
 const integer = other?.integer ?? false;
 const dated = records.filter(r=>chartDate(r)!==undefined);
@@ -33,7 +33,7 @@ const entries:ChartEntry[] = other ? other.entries : dated.map(r=>({id:r.id,isBr
 const listed = other ? other.slug : Astro.props.slug;
 const classes = listed===undefined ? undefined : plotList(listed,entries);
 const words = classes?.words??RUNNING_TIME;
-const classicRow = !classes ? undefined : other ? other.classicRow : classicRecord ? {score:classicRecord.score,scoreRelation:classicRecord.score_relation} : undefined;
+const classicRow = !classes ? undefined : other ? other.classicRow : classes.classic ? classes.classic : classicRecord ? {score:classicRecord.score,scoreRelation:classicRecord.score_relation} : undefined;
 // The bands have no place for a row with a new form of bound. The plot leaves it out and says so, and the build goes on.
 if(classes)for(const entry of entries)if(!hasPlace(classes,entry)){entry.noPlace=true;console.warn(`Warning: the plot leaves out the ${listed} row ${entry.id}: bound-classes.ts has no class for its bound.`)}
 const defaultLevels=evidenceLevels.map(l=>l.id);
@@ -46,7 +46,7 @@ const values=[...entries.map(e=>scoreValue(e.score)),...[classic,limit].filter((
 const tickTemplates=Object.fromEntries((classes?classTemplates(classes,classRows):chartTickTemplates(values)).map(tex=>[tex,math(tex)]));
 const scale=chartWindowScale(chartWindow(entries,new Set<string>(defaultLevels),higher),limit,false,classic,integer);
 // The words on the dashed line of the classic bound.
-const classicBound=other?other.classicBound:classic===undefined?undefined:factoring?'N^{1/5+o(1)}':randomFactoring?'2^{(\\log N)^{1/2+o(1)}}':`O(n^{${classic}${slug==='matrix-multiplication'?'+\\varepsilon':''}})`;
+const classicBound=other?other.classicBound:classic===undefined?undefined:factoring?'N^{1/5+o(1)}':randomFactoring?'2^{(\\log N)^{1/2+o(1)}}':slug==='3sat'?'O^*(1.307031578^n)':`O(n^{${classic}${slug==='matrix-multiplication'?'+\\varepsilon':''}})`;
 // On the plain axis too, the matrix multiplication plot names the exponent 9/4 as the page text does.
 const settled=listed===undefined||classes?undefined:boundLists[listed]?.main;
 const tickNames=settled&&!settled.saving?{[scoreValue(settled.stuck)]:settled.stuck}:undefined;

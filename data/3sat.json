@@ -11,7 +11,7 @@
     "id": "subexponential-log-exponent",
     "version": "1",
     "symbol": "alpha",
-    "definition": "Worst-case time (n+m)^{O(1)} 2^{n/(log n)^(alpha-o(1))} on every run: for every fixed epsilon>0, at most (n+m)^{O(1)} 2^{n/(log n)^(alpha-epsilon)} for all large n; per-input success probability at least 2/3.",
+    "definition": "Worst-case time (n+m)^{O(1)} 2^{n/(log n)^(alpha-o(1))} on every run: for every fixed epsilon>0, at most (n+m)^{O(1)} 2^{n/(log n)^(alpha-epsilon)} for all large n; per-input success probability at least 2/3. Rows with the same alpha rank by the full running time that they state (overhead): at alpha = 1/2, time 2^{O(n log log n/sqrt(log n))} ranks before a row that proves only (alpha-o(1)).",
     "direction": "higher-is-better",
     "encoding": "rational-string",
     "minimum": "0",
@@ -87,21 +87,22 @@
       "dependencies": []
     },
     {
-      "id": "openai-eth-2026",
+      "id": "openai-eth-paper-2026",
       "kind": "improvement",
       "score": "1/2",
       "score_relation": "attained",
-      "tier": "verified",
+      "overhead": "2^(C n loglog log^-1/2)",
+      "tier": "claimed",
       "submitted_at": "2026-10-26T21:18:03Z",
       "upstream_status": "not-applicable",
       "upstream_status_at": "2026-10-26T21:18:03Z",
-      "site_observed_at": "2026-10-27T03:00:00Z",
+      "site_observed_at": "2027-01-02T07:00:00Z",
       "source": {
         "kind": "repo-artifact",
         "url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf"
       },
       "spec_version": "1",
-      "title": "OpenAI, The Exponential Time Hypothesis is False",
+      "title": "OpenAI, The Exponential Time Hypothesis is False (the bound of Theorem 1.1 in the paper)",
       "authors": [
         {
           "name": "openai",
@@ -120,6 +121,42 @@
         "certificate_path": null
       },
       "dependencies": [],
+      "source_commit": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a"
+    },
+    {
+      "id": "openai-eth-2026",
+      "kind": "improvement",
+      "score": "1/2",
+      "score_relation": "attained",
+      "tier": "verified",
+      "submitted_at": "2026-10-26T21:18:03Z",
+      "upstream_status": "not-applicable",
+      "upstream_status_at": "2026-10-26T21:18:03Z",
+      "site_observed_at": "2026-10-27T03:00:00Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf"
+      },
+      "spec_version": "1",
+      "title": "OpenAI, The Exponential Time Hypothesis is False (the bound of the Lean proof)",
+      "authors": [
+        {
+          "name": "openai",
+          "url": "https://github.com/openai"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/README.md",
+      "artifact": {
+        "path": "sources/3sat-openai-eth-2026.json",
+        "sha256": "ba46c735f0aeacb7747b3eb45c4ba2646b6858fc12a1fcef8a3f6ee2652d65d5"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
+        "theorem": "SqrtLogSpace.exact_count_and_sat; checked as Race.bound of our statement",
+        "certificate_path": null
+      },
+      "dependencies": [],
       "source_commit": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
       "rerun_status": {
         "state": "passed",
@@ -132,6 +169,7 @@
       "kind": "improvement",
       "score": "1/2",
       "score_relation": "attained",
+      "overhead": "2^(C n loglog log^-1/2)",
       "tier": "claimed",
       "submitted_at": "2026-10-27T03:07:21Z",
       "upstream_status": "not-applicable",
@@ -176,6 +214,19 @@
       "site_tier": "claimed",
       "comparison_key": "3sat/randomized-bit-model/v1"
     },
+    "openai-eth-paper-2026": {
+      "checked_at": "2027-01-02",
+      "source_url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
+      "site_badge": false,
+      "eligible_for_record": true,
+      "proof_status": "Written proof. The authors' Lean proof states a weaker running time, with (log log n)^2 in place of log log n; it has its own row.",
+      "comparison_status": "source scope only",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sat/randomized-bit-model/v1",
+      "publication_date": "2026-10-26T21:18:03Z",
+      "publication_date_precision": "minute"
+    },
     "openai-eth-2026": {
       "checked_at": "2026-10-27",
       "source_url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
@@ -193,7 +244,8 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/43694265500",
       "verification_source_commit": "42b408ae87763c845773d2d79fd2e42a2a47a88d",
       "verification_source_url": "https://github.com/bigospeedrun/verifier-smoke-3sat/tree/42b408ae87763c845773d2d79fd2e42a2a47a88d",
-      "refiled_by": "Ported by Big O Speedrun"
+      "refiled_by": "Ported by Big O Speedrun",
+      "credit_note": "This row is for OpenAI's Lean proof. The paper states a better bound, without a Lean proof, and that bound has its own row."
     },
     "anthropic-eth-2026": {
       "checked_at": "2026-10-30",

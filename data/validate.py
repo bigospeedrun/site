@@ -62,17 +62,19 @@ def check_k_exponent(slug,r):
 # Integer multiplication: the full running time behind n sqrt(log n) (Nil, 2026-12-31), on an attained 1/2. src/lib/overhead.ts
 # (TAPE_BOUNDS) holds the same texts and their order. C is a constant that the statement does not name.
 TAPE_BOUNDS=('n log^1/2','n log^1/2 2^(C loglog^5/6 logloglog^1/3)')
+# 3-SAT: the full running time at alpha = 1/2 (Nil, 2027-01-01), as SAT_BOUNDS of src/lib/overhead.ts.
+SAT_BOUNDS=('2^(C n loglog log^-1/2)',)
 def check_overhead(slug,r):
  """The bound text of a row of the matrix multiplication board that states its full running time (Nil, Ask 7fbff652, 2026-12-31):
  "n^9/4" with at most one factor (overhead.py), on a row with score 9/4 and relation attained, also with "0+". The third
  ranking key of that board. A row with no overhead proves n^(9/4+e) for every e > 0 only and ranks last at 9/4."""
  if 'overhead' not in r:return
- assert slug in ('matrix-multiplication','integer-multiplication'),'overhead is only for the matrix and integer multiplication boards: '+r['id']
+ assert slug in ('matrix-multiplication','integer-multiplication','3sat'),'overhead is only for the matrix multiplication, integer multiplication and 3-SAT boards: '+r['id']
  score='9/4' if slug=='matrix-multiplication' else '1/2'
  assert r['score']==score and r.get('score_relation')=='attained',f'overhead needs score {score} with relation attained: '+r['id']
  assert not {'k_exponent','k_relation','rate_constant','l_constant'}&set(r),'A row has overhead and another third key: '+r['id']
  if slug=='matrix-multiplication':overhead.parse(slug,r['overhead'])
- else:assert r['overhead'] in TAPE_BOUNDS,'overhead is not a bound of the integer multiplication board: '+r['id']
+ else:assert r['overhead'] in (SAT_BOUNDS if slug=='3sat' else TAPE_BOUNDS),'overhead is not a bound of this board: '+r['id']
 def check_factor(slug,r,meta):
  """The factor behind the power on 3SUM, APSP and Subset Sum (Lead, 2027-01-02): "log^1.5", or a division, "log^-1" (factor.py), on an attained row.
  The third ranking key of these boards: a division ranks before the rows of its score with no factor, a factor after them. Not yet on a

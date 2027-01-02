@@ -8,7 +8,7 @@
 // A row with a better main number than `stuck` comes after all classes: a later bound can get below n^{9/4}.
 // The plots of the exact DFT, integer multiplication and matrix multiplication pages read the lists (plotList). ranking.ts still ranks
 // the rows, and bound-classes.test.ts shows that the order is the same.
-import {factorKey,overheadBound,overheadKey,SHAPES,shapeBound,shapeFactor,TAPE_BOUNDS,TAPE_EXACT,type OverheadKey} from './overhead.ts';
+import {factorKey,overheadBound,overheadKey,SAT_BOUNDS,SHAPES,shapeBound,shapeFactor,TAPE_BOUNDS,TAPE_EXACT,type OverheadKey} from './overhead.ts';
 import {compare,rankKey,scoreNumber,type ThirdFields} from './ranking.ts';
 
 // The place in the plot of a finer bound than the key (own-bounds.ts): a k of the loglog band, or the C of the band 2^(C log* n).
@@ -175,6 +175,20 @@ const factoring:BoundList={
    read:row=>{const [n,d='1']=row.score.split('/');return less('100',row.score)?{value:`${101n*BigInt(d)-BigInt(n)}/${d}`,open:false}:undefined}},
  ],
 };
+// 3-SAT. The score is alpha in 2^{n/(log n)^{alpha-o(1)}}, and a row with alpha = 1/2 can state its full running time (overhead.ts). The
+// classic bound c^n has alpha = 0, but it is worse than every alpha > 0, so it has its own band. A band has no factor (n+m)^{O(1)}.
+const alphas=(id:string,takes:(row:BoundRow)=>boolean):BoundClass=>({id,symbol:'\\alpha',named:true,higher:true,tex:alpha=>`2^{n/(\\log n)^{${alpha}-o(1)}}`,
+ read:row=>row.overhead===undefined&&takes(row)?{value:row.score,open:false}:undefined});
+const sat:BoundList={
+ classic:{score:'0',form:'classic'},
+ before:[{id:'classic',tex:()=>'1.307031578^n',read:()=>undefined}],
+ classes:[
+  alphas('rate',row=>!less('1/2',row.score)),
+  ...[...SAT_BOUNDS].reverse().map(text=>({id:text,tex:()=>overheadBound(text).slice(4,-1),read:single(row=>row.overhead===text)})),
+  // A later row with a better alpha comes after the full running times at 1/2.
+  alphas('better',row=>less('1/2',row.score)),
+ ],
+};
 // Integer factoring, randomized: theta, and at theta = 1/3 the constant c of L_N[1/3, c]. A row that states no c is worse than every c.
 // A later row with another theta comes before or after the constants.
 const thetas=(id:string,takes:(score:string)=>boolean):BoundClass=>({id,symbol:'\\theta',named:true,tex:theta=>`2^{(\\log N)^{${theta}+o(1)}}`,
@@ -228,7 +242,7 @@ const powerRaces:Readonly<Record<string,PowerRace>>={
 export const factorRaces:ReadonlyMap<string,boolean>=new Map(Object.entries(powerRaces).map(([slug,race])=>[slug,!!race.higher]));
 // The boards have their slug as the key, and so have the Other bounds races.
 export const boundLists:Readonly<Record<string,BoundList>>={'exact-dft':dft,'integer-multiplication':integers,'matrix-multiplication':matrices,
- 'binary-polynomial-multiplication':binary,'sparse-squares':squares,'metric-tsp':tsp,'integer-factoring':factoring,'integer-factoring-randomized':randomized};
+ 'binary-polynomial-multiplication':binary,'sparse-squares':squares,'metric-tsp':tsp,'3sat':sat,'integer-factoring':factoring,'integer-factoring-randomized':randomized};
 // The list for the plot of a board with these dated rows. Bands need rows of two classes (Lead, 2027-01-01). The main number and the
 // epsilon class count as one: both are a power alone. So the matrix multiplication plot has one plain axis for the
 // exponent until the first row with a factor behind n^{9/4} comes, and then it changes to bands by itself.
