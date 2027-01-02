@@ -2043,6 +2043,42 @@
       }
     },
     {
+      "id": "direct-issue-502",
+      "kind": "improvement",
+      "score": "1814538492160051/1000000000000000",
+      "score_relation": "attained",
+      "tier": "claimed",
+      "submitted_at": "2027-01-02T16:20:06Z",
+      "spec_version": "1",
+      "title": "phyous direct 3sum submission",
+      "authors": [
+        {
+          "name": "Philip Youssef",
+          "url": "https://github.com/phyous"
+        }
+      ],
+      "predecessors": [],
+      "submission_url": "https://github.com/bigospeedrun/verifier/issues/502",
+      "source_commit": "e3945972ec444d195932079da72d56b56401b2f1",
+      "artifact": {
+        "path": "sources/direct-issue-502-submission.json",
+        "sha256": "9ed12db1115a0284f05b93d0c309042030e9a81cdc36d805b10a6e1054f69f58"
+      },
+      "evidence": {
+        "paper_url": "https://github.com/bigospeedrun/verifier/issues/502",
+        "theorem": "Race.bound",
+        "certificate_path": null
+      },
+      "dependencies": [],
+      "upstream_status": "open",
+      "upstream_status_at": "2027-01-02T16:20:06Z",
+      "site_observed_at": "2027-01-02T17:20:30Z",
+      "source": {
+        "kind": "repo-artifact",
+        "url": "https://github.com/phyous/3sum-paired-fees-lean/tree/e3945972ec444d195932079da72d56b56401b2f1"
+      }
+    },
+    {
       "id": "direct-issue-8",
       "kind": "improvement",
       "score": "980307/500000",
@@ -3200,6 +3236,25 @@
       "receipt_url": "https://github.com/bigospeedrun/verifier/actions/runs/53283502492",
       "verification": "passed"
     },
+    "direct-issue-502": {
+      "checked_at": "2027-01-02",
+      "source_url": "https://github.com/phyous/3sum-paired-fees-lean/tree/e3945972ec444d195932079da72d56b56401b2f1",
+      "repo": "phyous/3sum-paired-fees-lean",
+      "site_badge": false,
+      "eligible_for_record": false,
+      "proof_status": "Submitted bound; independent verification has not passed.",
+      "upstream_tier": "claimed",
+      "site_tier": "claimed",
+      "comparison_key": "3sum/word-ram/v1",
+      "publication_date": "2027-01-02T16:20:06Z",
+      "publication_date_precision": "date-time",
+      "publication_date_role": "Submission opened",
+      "publication_source_url": "https://github.com/bigospeedrun/verifier/issues/502",
+      "direct_submission": true,
+      "route": "issue",
+      "credit_note": "Philip Youssef's Lean proof, about \\(1.04\\times10^{-7}\\) below Ben Coverston's Lean Verified proof (issue 498), its base. New, by its README: a pair of fee changes in which an unknown payment cancels, and a fee change that follows the gain of another input. Both allow more screening before the correction step. It also uses the author's own inverse-fee theorem and the construction of the paper in the account virgito. Made with OpenAI Codex.",
+      "verification": "pending"
+    },
     "direct-issue-8": {
       "checked_at": "2027-01-02",
       "source_url": "https://github.com/Anchen0823/three-sum-1960614/blob/8c25c0325de5be4286413f39ca0c9278aad33f52/Submission.lean",
@@ -3299,5 +3354,5 @@
       "verification": "pending"
     }
   },
-  "updated_at": "2027-01-02T12:23:08Z"
+  "updated_at": "2027-01-02T17:20:30Z"
 }
