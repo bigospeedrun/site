@@ -18,13 +18,14 @@ const rows: Row[] = data.records.filter((r: any) => r.id !== 'classical-baseline
 const named = (id: string) => rows.find(r => r.id === id)!;
 const made = (score: string, overhead?: string): BoundRow => ({score, ...(overhead ? {overhead} : {})});
 
-test('the order on the page: the two papers share rank 1, then the Lean proof of OpenAI', () => {
-  const three = ['openai-eth-paper-2026', 'anthropic-eth-2026', 'openai-eth-2026'];
+test('the order on the page: the checked proof of Anthropic, the equal bound of the OpenAI paper, then the Lean proof of OpenAI', () => {
+  const three = ['anthropic-eth-2026', 'openai-eth-paper-2026', 'openai-eth-2026'];
+  assert.equal(named(three[0]).evidenceLevel, 'lean-verified');
   assert.deepEqual(ranked(rows.filter(r => three.includes(r.id)), 'higher-is-better').map(r => [r.record.id, r.rank, r.tie]), [[three[0], 1, false], [three[1], 1, true], [three[2], 3, false]]);
   assert.equal(named('openai-eth-2026').overhead, undefined, 'our check states only 1/2 - o(1)');
-  // The same bound with a Lean proof goes first, and a better alpha beats every row at 1/2.
-  const lean = {...named('anthropic-eth-2026'), evidenceLevel: 'lean-verified' as const}, better = {...named('openai-eth-2026'), id: 'better', score: '51/100'};
-  assert.deepEqual(ranked([named(three[0]), named(three[2]), lean, better], 'higher-is-better').map(r => r.record.id), ['better', lean.id, three[0], three[2]]);
+  // A better alpha beats every row at 1/2.
+  const better = {...named('openai-eth-2026'), id: 'better', score: '51/100'};
+  assert.deepEqual(ranked([...three.map(named), better], 'higher-is-better').map(r => r.record.id), ['better', ...three]);
 });
 
 test('the text of the bound; data/validate.py has the same list', () => {
@@ -49,12 +50,13 @@ test('the plot: one band for the classic bound, one for alpha and one for the fu
   for (const tex of classTemplates(LIST, all)) assert.doesNotMatch(math(tex), /katex-error/);
 });
 
-test('posts: the row for the paper is silent, and nothing else posts', () => {
+test('posts: the row for the paper and the check of the Anthropic proof are silent, and nothing else posts', () => {
   const board = (list: Row[]) => ({...feedBoard({slug: '3sat', direction: 'higher-is-better'}, list, '3-SAT'), table: 'big-o' as const});
-  const before = rows.filter(r => r.id !== 'openai-eth-paper-2026').map(({overhead, ...r}) => r as Row);
+  const before = rows.filter(r => r.id !== 'openai-eth-paper-2026').map(({overhead, ...r}) => ({...r, ...(r.id === 'anthropic-eth-2026' ? {evidenceLevel: 'claimed'} : {})}) as Row);
   const silent = JSON.parse(readFileSync(new URL('../../data/discord-records.json', import.meta.url), 'utf8')).silent;
   const state = {...baseline({schema_version: 1, boards: [board(before)]}), silent};
   const next = plan(state, {schema_version: 1, boards: [board(rows)]}, [], Date.parse('2027-01-02T00:00:00Z'));
   assert.deepEqual(next.messages, []);
+  assert.notDeepEqual(plan({...state, silent: []}, {schema_version: 1, boards: [board(rows)]}, [], Date.parse('2027-01-02T00:00:00Z')).messages, [], 'only the silent list stops the post');
   assert.deepEqual(plan(next.state, {schema_version: 1, boards: [board(rows)]}, [], Date.parse('2027-02-02T00:00:00Z')).messages, []);
 });

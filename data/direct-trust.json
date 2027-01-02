@@ -114499,6 +114499,242 @@
       "score": "1/100000",
       "score_relation": "attained",
       "statement_file": "VanDerWaerden.lean"
+    },
+    "3sat-anthropic": {
+      "run_id": 53298053791,
+      "controller": "61665aaca51c1354febf573f0f06aa98eb3694ba",
+      "profile": {
+        "bound": "1/2",
+        "challenge_file": "challenges/3sat-counting/Challenge.lean",
+        "challenge_sha256": "0a5b0013763090fe246d7e942e90e906e6c9259423d422ec4227846898f3ce7f",
+        "lean_toolchain": "leanprover/lean4:v4.33.1",
+        "manifest_file": "profiles/anthropic-lake-manifest.json",
+        "model": "3sat/deterministic-multi-stack-turing-machine",
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "runner": "github-split",
+        "score_relation": "attained",
+        "solution_dependencies": [
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "AppHalfPiecesStatement",
+              "AppRunningTimeStatement",
+              "AppVariablesStatement",
+              "CircuitLowerBoundStatement",
+              "ClauseBoundStatement",
+              "CliqueLevelsStatement",
+              "CountKSatStatement",
+              "CountedInstanceStatement",
+              "EightSquareStatement",
+              "FixedWidthVariableBoundStatement",
+              "KSatStatement",
+              "LevelsStatement",
+              "MainTheoremFormsStatement",
+              "NetworkStatements",
+              "PaperSentencesStatement",
+              "ParityChecksStatement",
+              "PartitionStatement",
+              "PiecesCountedStatement",
+              "PiecesFromEightSquaresStatement",
+              "PiecesStatement",
+              "PrintedStatement",
+              "StepMachineStatements",
+              "ThmEveryDeltaStatement",
+              "ThreeSatRateStatement",
+              "ThreeSatStatement",
+              "UniformInKStatement"
+            ],
+            "source_subdir": "eth/proof/statements"
+          },
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "QueryMachines",
+              "StepMachines",
+              "ToTuring",
+              "Tower",
+              "TwoMachines",
+              "Wrap"
+            ],
+            "source_subdir": "eth/proof/machines"
+          },
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "Eight",
+              "Groundwork",
+              "Paper",
+              "SingleBitPieces",
+              "Value"
+            ],
+            "source_subdir": "eth/proof/networks"
+          },
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "Enumerate",
+              "Exits",
+              "Printed",
+              "Suffices"
+            ],
+            "source_subdir": "eth/proof/threesat"
+          },
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "CircuitLowerBound",
+              "CountKSat",
+              "CountKSatRate",
+              "WidthK"
+            ],
+            "source_subdir": "eth/proof/consequences"
+          },
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "SparsificationLemma",
+              "SparsifyWidthK",
+              "StepSparsify",
+              "UniformInK"
+            ],
+            "source_subdir": "eth/proof/sparsification"
+          },
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "ClauseBound",
+              "CountedRecursion",
+              "CountedToPadded",
+              "ExplicitCost",
+              "GeneralPieces",
+              "PaddedDescent",
+              "PiecesCounted"
+            ],
+            "source_subdir": "eth/proof/rates"
+          },
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "CountedInstance",
+              "PairsToBound",
+              "RecursionToBound",
+              "RecursionWithPieces",
+              "SparsifyThenCount",
+              "ThmVariables",
+              "VariableBound"
+            ],
+            "source_subdir": "eth/proof/variables"
+          },
+          {
+            "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+            "lean_options": {
+              "autoImplicit": false,
+              "exponentiation.threshold": 2048,
+              "pp.unicode.fun": true,
+              "relaxedAutoImplicit": false
+            },
+            "license": "Apache-2.0",
+            "repo_url": "https://github.com/anthropics/formal-math",
+            "source_roots": [
+              "CountedRoute",
+              "MainRoute",
+              "MinOfBounds",
+              "NamesInOrder",
+              "WidthThree"
+            ],
+            "source_subdir": "eth/proof/maintheorem"
+          }
+        ],
+        "solution_module": "Solution",
+        "source_roots": [
+          "MainResults",
+          "Solution"
+        ],
+        "source_subdir": "eth",
+        "theorem_names": [
+          "MainResults.ethIsFalse",
+          "MainResults.mainTheorem"
+        ],
+        "tools_file": "profiles/anthropic-tools.json",
+        "upstream_commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+        "upstream_repo": "https://github.com/anthropics/formal-math"
+      },
+      "board": "3sat.json",
+      "problem_id": "3sat/randomized-bit-model",
+      "record_id": "anthropic-eth-2026",
+      "repo_url": "https://github.com/anthropics/formal-math",
+      "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+      "score": "1/2",
+      "score_relation": "attained",
+      "statement_file": "ThreeSatCounting.lean"
     }
   },
   "reviewed_pr_bindings": [
